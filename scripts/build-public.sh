@@ -54,6 +54,7 @@ ROOT_FILES=(
   "404.html"
   "CNAME"
   "robots.txt"
+  "llms.txt"           # How to read Demismatch first, for AI readers (Maarten, 30 Nov 2026)
   "sitemap.xml"
 )
 

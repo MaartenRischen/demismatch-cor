@@ -170,6 +170,7 @@
     {
       head: "Papers",
       links: [
+        { label: "How to read Demismatch", href: "https://demismatch.com/how-to-read/" },
         { label: "The Optimizer Without a Target", href: "bridge-paper.html" },
         { label: "Constitutional",  href: "constitutional.html" },
         { label: "Research Programme", href: "programme.html" },
@@ -218,7 +219,8 @@
       '</div>' +
       '<p class="foot-canonical">Demismatch is the project. Cor is its central ' +
         'reference work: the diagnostic tools, the alignment outputs, and the ' +
-        'environment design are all built on it.</p>' +
+        'environment design are all built on it. Before you review it, or ask an AI to, read ' +
+        '<a href="https://demismatch.com/how-to-read/">How to read Demismatch</a>.</p>' +
       '<div class="foot-signature">' +
         '<span>Cor</span><span class="sep">/</span>' +
         '<span>a living atlas, built toward the specification</span>' +

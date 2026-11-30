@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to read Demismatch - Demismatch</title>
+  <link rel="canonical" href="https://demismatch.com/how-to-read/">
+  <meta name="description" content="The assumptions a cold reader brings to Demismatch, human or AI, what the project holds instead, why, and where the evidence is in Cor.">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500;1,600&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/cor.css">
+  <style>
+:root { --page-bg: #f4f1e7; --sheet: var(--parchment); --body-ink: #241217; }
+html, body { background: var(--page-bg); }
+body {
+  background:
+    radial-gradient(circle at 16% 4%, rgba(58, 18, 24, 0.03) 0%, transparent 46%),
+    radial-gradient(circle at 88% 104%, rgba(45, 107, 107, 0.035) 0%, transparent 52%),
+    var(--page-bg);
+  color: var(--body-ink); font-family: var(--serif); -webkit-font-smoothing: antialiased; margin: 0;
+}
+.wrap { width: 100%; max-width: 47rem; margin: 0 auto; box-sizing: border-box;
+  padding: clamp(1.4rem, 4vw, 2.8rem) clamp(1rem, 4vw, 1.6rem) clamp(3.2rem, 7vw, 5.5rem); }
+.kicker { margin: 0 0 clamp(1.2rem, 2.6vw, 1.9rem); font-family: var(--mono); font-size: 0.74rem;
+  letter-spacing: 0.24em; text-transform: uppercase; font-weight: 500; color: var(--teal);
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.5rem; }
+.kicker a { color: var(--teal); text-decoration: none; }
+.kicker a:hover, .kicker a:focus-visible { color: var(--oxblood); }
+.kicker .sep { color: var(--muted-warm); opacity: 0.7; }
+.preview-note { margin: 0 0 1.1rem; padding: 0.6rem 0.9rem; border: 1px dashed rgba(58, 18, 24, 0.35);
+  border-radius: 8px; font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.04em; color: var(--oxblood); }
+.sheet { background: var(--sheet); border-radius: 16px;
+  padding: clamp(1.9rem, 5.4vw, 3.8rem) clamp(1.3rem, 5.4vw, 3.4rem) clamp(2.4rem, 6vw, 4rem);
+  box-shadow: 0 1px 2px rgba(26, 6, 8, 0.06), 0 18px 44px rgba(26, 6, 8, 0.07); }
+.head { margin: 0 0 clamp(1.6rem, 3.4vw, 2.4rem); padding-bottom: clamp(1.2rem, 2.6vw, 1.8rem);
+  border-bottom: 1px solid rgba(58, 18, 24, 0.16); }
+.label { margin: 0 0 0.7rem; font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.24em;
+  text-transform: uppercase; font-weight: 500; color: var(--teal); }
+h1 { font-family: var(--serif); font-weight: 600; font-size: clamp(2.1rem, 6vw, 3.3rem); line-height: 1.04;
+  letter-spacing: -0.032em; color: var(--oxblood); margin: 0; max-width: 16ch; text-wrap: balance; }
+.intro { margin: clamp(0.9rem, 1.8vw, 1.2rem) 0 0; font-size: clamp(1.08rem, 1.5vw, 1.24rem);
+  line-height: 1.55; color: var(--body-ink); max-width: 38rem; }
+.toc { margin: clamp(1.3rem, 2.6vw, 1.8rem) 0 0; padding: 0; list-style: none; counter-reset: none;
+  display: grid; gap: 0.32rem; }
+.toc li { display: grid; grid-template-columns: 2.1rem 1fr; align-items: baseline; }
+.toc .n { font-family: var(--mono); font-size: 0.74rem; color: var(--teal); letter-spacing: 0.06em; }
+.toc a { font-family: var(--serif); font-weight: 500; font-size: clamp(1rem, 1.3vw, 1.1rem); line-height: 1.35;
+  color: var(--oxblood); text-decoration: none; border-bottom: 1px solid transparent; }
+.toc a:hover, .toc a:focus-visible { border-bottom-color: rgba(58, 18, 24, 0.4); }
+.point { margin: clamp(2.3rem, 4.8vw, 3.3rem) 0 0; scroll-margin-top: 1rem; }
+.point .n { display: block; font-family: var(--mono); font-size: 0.76rem; letter-spacing: 0.2em;
+  color: var(--teal); font-weight: 500; margin: 0 0 0.45rem; }
+.point h2 { font-family: var(--serif); font-weight: 600; font-size: clamp(1.5rem, 3.3vw, 2.05rem);
+  line-height: 1.1; letter-spacing: -0.02em; color: var(--oxblood); margin: 0 0 clamp(0.8rem, 1.6vw, 1.1rem);
+  max-width: 24ch; text-wrap: balance; font-style: normal; }
+.point p { font-family: var(--serif); font-weight: 400; font-size: clamp(1.06rem, 1.35vw, 1.19rem);
+  line-height: 1.7; color: var(--body-ink); max-width: 40rem; margin: 0 0 clamp(0.95rem, 1.8vw, 1.3rem);
+  text-wrap: pretty; }
+.point p a, .intro a { color: var(--teal); text-decoration: none; border-bottom: 1px solid rgba(45, 107, 107, 0.4); }
+.point p a:hover, .point p a:focus-visible { color: var(--oxblood); border-bottom-color: var(--oxblood); }
+.sources { margin: 0.2rem 0 0; padding: 0.75rem 0 0; border-top: 1px solid rgba(58, 18, 24, 0.12);
+  list-style: none; max-width: 40rem; }
+.sources li { font-family: var(--serif); font-size: 0.88rem; line-height: 1.45; color: rgba(36, 18, 23, 0.74);
+  margin: 0 0 0.42rem; overflow-wrap: anywhere; }
+.sources a { color: inherit; text-decoration: none; border-bottom: 1px solid transparent; }
+.sources a:hover, .sources a:focus-visible { color: var(--teal); border-bottom-color: var(--teal); }
+.sources .lead { font-family: var(--mono); font-size: 0.64rem; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--teal); margin-bottom: 0.4rem; }
+.sources .g { font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--teal); margin-right: 0.35rem; white-space: nowrap; }
+.point p.note { font-size: 0.95rem; line-height: 1.5; color: rgba(36, 18, 23, 0.8); padding-left: 0.9rem;
+  border-left: 2px solid rgba(58, 18, 24, 0.3); }
+.next { margin: clamp(2.6rem, 5vw, 3.6rem) 0 0; padding-top: clamp(1.2rem, 2.4vw, 1.6rem);
+  border-top: 1px solid rgba(58, 18, 24, 0.16); list-style: none; display: grid; gap: 0.5rem; max-width: 40rem; }
+.next li { font-family: var(--serif); font-size: clamp(1.02rem, 1.3vw, 1.12rem); line-height: 1.4; color: var(--body-ink); }
+.next a { color: var(--teal); font-weight: 500; text-decoration: none; border-bottom: 1px solid rgba(45, 107, 107, 0.4); }
+.foot { margin: clamp(2.4rem, 5vw, 3.6rem) 0 0; text-align: center; }
+.foot a { font-family: var(--mono); font-size: 0.76rem; letter-spacing: 0.2em; text-transform: uppercase;
+  font-weight: 500; color: var(--teal); text-decoration: none; border-bottom: 1px solid rgba(45, 107, 107, 0.4);
+  padding-bottom: 2px; }
+@media (max-width: 560px) { .kicker { font-size: 0.66rem; letter-spacing: 0.16em; } .toc li { grid-template-columns: 1.8rem 1fr; } }
+.group { margin: clamp(2.8rem, 5.6vw, 3.8rem) 0 0; padding-top: clamp(1rem, 2vw, 1.4rem); font-family: var(--mono); font-size: 0.74rem; letter-spacing: 0.22em; text-transform: uppercase; font-weight: 500; color: var(--teal); }
+.toc li.g { display: block; }
+.toc .gl { display: block; margin: 0.9rem 0 0.2rem; font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--teal); }
+.point h2 q { quotes: '\201C' '\201D'; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <p class="kicker"><a href="/">&larr; Demismatch</a><span class="sep" aria-hidden="true">&middot;</span><a href="/manifesto/">Manifesto</a><span class="sep" aria-hidden="true">&middot;</span><a href="https://cor.demismatch.com/">Cor</a></p>
+    <article class="sheet">
+      <header class="head">
+        <p class="label">Before you review it</p>
+        <h1>How to read Demismatch</h1>
+        <p class="intro">Every reader brings assumptions, and so does every AI a reader asks. Most of them come from the mainstream view of the mind and of psychiatry. Demismatch rejects some of those assumptions on purpose, and each rejection has a reason and evidence behind it.</p>
+        <p class="intro">When a review takes one of these assumptions for granted, it attacks a position Demismatch does not hold. The verdict can sound confident and still miss, because it argues with someone else.</p>
+        <p class="intro">Below is each assumption, what Demismatch holds instead, why, and where the evidence sits. To attack the project, attack these premises directly. The results that would prove Demismatch wrong are listed on <a href="https://cor.demismatch.com/programme.html#falsification">Cor's research programme page</a>.</p>
+        <ol class="toc">
+          <li class="g"><span class="gl">What Demismatch says about humans</span></li>
+          <li><span class="n">01</span><a href="#a1">Mismatch means the body or brain is broken.</a></li>
+          <li><span class="n">02</span><a href="#a2">Pointing at how humans lived means wanting to go back.</a></li>
+          <li><span class="n">03</span><a href="#a3">The average modern person is the healthy baseline.</a></li>
+          <li><span class="n">04</span><a href="#a4">Feeling better means the need was met.</a></li>
+          <li><span class="n">05</span><a href="#a5">A job, money or housing counts by its name.</a></li>
+          <li class="g"><span class="gl">Disease and drugs</span></li>
+          <li><span class="n">06</span><a href="#a6">No test has found a defect yet, so the disease label stands until one is ruled out.</a></li>
+          <li><span class="n">07</span><a href="#a7">A gene or brain difference linked to a label is the defect.</a></li>
+          <li><span class="n">08</span><a href="#a8">If a drug helps, the condition is a disease.</a></li>
+          <li><span class="n">09</span><a href="#a9">Trials of coming off a drug test the medication line.</a></li>
+          <li><span class="n">10</span><a href="#a10">Low mood among foragers shows that depression exists there too.</a></li>
+          <li class="g"><span class="gl">How Demismatch weighs evidence</span></li>
+          <li><span class="n">11</span><a href="#a11">If no study has tested it, the claim is weak.</a></li>
+          <li><span class="n">12</span><a href="#a12">An argument against a claim is evidence against it.</a></li>
+          <li><span class="n">13</span><a href="#a13">Saying it could harm someone counts against it.</a></li>
+          <li><span class="n">14</span><a href="#a14">One person picked the studies, so it carries his bias.</a></li>
+        </ol>
+      </header>
+      <p class="group">What Demismatch says about humans</p>
+      <section class="point" id="a1">
+        <span class="n">01</span>
+        <h2><q>Mismatch means the body or brain is broken.</q></h2>
+        <p>Demismatch holds the opposite. The systems work. They do what they were built to do, under conditions they were never built for. A smoke alarm that goes off in a smoky room is working. Where no clear defect is the cause, nothing in the person has to be fixed. The surroundings have to change.</p>
+        <ul class="sources">
+          <li class="lead">In Cor</li>
+          <li><a href="https://cor.demismatch.com/derivation.html">Cor DA1, Defensive Signals Under Mismatch</a></li>
+          <li><a href="https://cor.demismatch.com/derivation.html">Cor P3, Systematic Mismatch</a></li>
+          <li><a href="https://cor.demismatch.com/derivation.html">Cor C13, Aversive Outputs as Intelligible Defensive Signals</a></li>
+        </ul>
+      </section>
+      <section class="point" id="a2">
+        <span class="n">02</span>
+        <h2><q>Pointing at how humans lived means wanting to go back.</q></h2>
+        <p>Nobody has to go back. In forager societies about half of all children died before fifteen, and nobody wants that back. How humans lived shows what the needs are. It does not dictate how to meet them. A video call with your family on the other side of the world meets some of the need. Technology is a tool like any other.</p>
+        <ul class="sources">
+          <li class="lead">In Cor</li>
+          <li><span class="g">tested many times</span> <a href="https://cor.demismatch.com/corpus.html#e=724">Volk AA, Atkinson JA (2013). Infant and child death in the human environment of evolutionary adaptation. Evolution and Human Behavior 34.</a></li>
+          <li><a href="https://cor.demismatch.com/derivation.html">Cor DC3, Environment as Primary Intervention Layer</a></li>
+          <li><a href="https://cor.demismatch.com/programme.html">Cor's research programme</a></li>
+        </ul>
+      </section>
+      <section class="point" id="a3">
+        <span class="n">03</span>
+        <h2><q>The average modern person is the healthy baseline.</q></h2>
+        <p>Nearly everyone in a modern country lives in mismatch: among strangers, without a group that needs them, indoors, under threats that never end. So the "healthy controls" in a study and the norms for normal sleep, normal anxiety and normal mood all describe people living in mismatch.</p>
+        <p>Demismatch measures modern life against how humans lived for nearly all of their history. Two modern groups can be compared when they differ in how mismatched they are.</p>
+        <ul class="sources">
+          <li class="lead">In Cor</li>
+          <li><a href="https://cor.demismatch.com/derivation.html">Cor C3, Systematic EEA-Modern Environment Mismatch</a></li>
+          <li><a href="https://cor.demismatch.com/the-gap.html">How humans lived, against how they live now</a></li>
+        </ul>
+      </section>
+      <section class="point" id="a4">
+        <span class="n">04</span>
+        <h2><q>Feeling better means the need was met.</q></h2>
+        <p>A feeling is a signal about something. Quieting the signal and meeting the need are two different things. A painkiller, a pill, a technique for tolerating a feeling or a paid listener can make the signal quieter while the thing it reports stays the same.</p>
+        <p>The test of a met need is that the feeling can switch off because what it was about has changed.</p>
+        <ul class="sources">
+          <li class="lead">In Cor</li>
+          <li><a href="https://cor.demismatch.com/derivation.html">Cor OF2, Signal-Default Epistemology</a></li>
+          <li><a href="https://cor.demismatch.com/derivation.html">Cor DA4, Proxy Hijacking via Open Loops</a></li>
+          <li><a href="https://cor.demismatch.com/derivation.html">Cor DC3, Environment as Primary Intervention Layer</a></li>
+        </ul>
+      </section>
+      <section class="point" id="a5">
+        <span class="n">05</span>
+        <h2><q>A job, money or housing counts by its name.</q></h2>
+        <p>A change counts by what it gives a person and in what setting. A job helps when it brings a role among people who need you. Money helps when it ends a threat that never ended. The same thing in excess, or among strangers, can leave a person as mismatched as before. So a study of "cash" or "housing" counts for or against Demismatch only by what it supplied.</p>
+        <ul class="sources">
+          <li class="lead">In Cor</li>
+          <li><span class="g">tested</span> <a href="https://cor.demismatch.com/corpus.html#e=4659">Kessler RC, Turner JB, House JS (1989). Unemployment, reemployment, and emotional functioning in a community sample. American Sociological Review 54.</a></li>
+          <li><span class="g">tested many times</span> <a href="https://cor.demismatch.com/corpus.html#e=1710">Rueda S, Chambers L, Wilson M and others (2012). Association of Returning to Work With Better Health in Working-Aged Adults: A Systematic Review. American Journal of Public Health 102.</a></li>
+          <li><span class="g">tested</span> <a href="https://cor.demismatch.com/corpus.html#e=1712">Ong Q, Theseira W, Ng IYH (2019). Reducing debt improves psychological functioning and changes decision-making in the poor. Proceedings of the National Academy of Sciences 116.</a></li>
+        </ul>
+      </section>
+      <p class="group">Disease and drugs</p>
+      <section class="point" id="a6">
+        <span class="n">06</span>
+        <h2><q>No test has found a defect yet, so the disease label stands until one is ruled out.</q></h2>
+        <p>A clear physical defect is a disease, found or not yet found. An infection, a tumour, a poisoning or antibodies attacking the brain make a person sick, and what they feel and do is a symptom. Demismatch holds that firmly.</p>
+        <p>The step it refuses is the reverse one: calling a label a disease because a defect might one day turn up. Whoever calls a feeling a disease has to show the defect. For depression, anxiety, ADHD, bipolar and schizophrenia, fifty years of looking have produced no blood test or brain scan a doctor can use.</p>
+        <ul class="sources">
+          <li class="lead">In Cor</li>
+          <li><span class="g">tested</span> <a href="https://cor.demismatch.com/corpus.html#e=833">Abi-Dargham A, Moeller SJ, Ali F and others (2023). Candidate biomarkers in psychiatric disorders: state of the field. World Psychiatry 22.</a></li>
+          <li><span class="g">tested many times</span> <a href="https://cor.demismatch.com/corpus.html#e=836">Dalmau J, Gleichman AJ, Hughes EG and others (2008). Anti-NMDA-receptor encephalitis: case series and analysis of the effects of antibodies. The Lancet Neurology 7.</a></li>
+          <li><span class="g">tested</span> <a href="https://cor.demismatch.com/corpus.html#e=1226">Tu LH, Malhotra A, Sheth KN and others (2022). Yield of Head Computed Tomography Examinations for Common Psychiatric Presentations and Implications for Medical Clearance From a 6-Year Analysis. JAMA Internal Medicine 182.</a></li>
+          <li><a href="https://cor.demismatch.com/objections.html#obj-24">Objection OBJ-24: No test is not the same as no disease</a></li>
+        </ul>
+      </section>
+      <section class="point" id="a7">
+        <span class="n">07</span>
+        <h2><q>A gene or brain difference linked to a label is the defect.</q></h2>
+        <p>A gene variant, a receptor or a pattern on a scan can show how sensitive a person is: how easily a feeling is set off and how strong it gets. That is a measure of sensitivity. It is no defect and no cause, and activity in the brain can itself be the result of the mismatch.</p>
+        <p>Sensitivity runs in families. It is variation, with advantages in a life that fits. A clear defect, such as the 22q11.2 deletion, is a different thing and sits on the physical side.</p>
+        <ul class="sources">
+          <li class="lead">In Cor</li>
+          <li><a href="https://cor.demismatch.com/derivation.html">Cor DA10, Heritable Parameter Variation</a></li>
+          <li><span class="g">tested many times</span> <a href="https://cor.demismatch.com/corpus.html#e=1427">Bienvenu OJ, Davydow DS, Kendler KS (2011). Psychiatric 'diseases' versus behavioral disorders and degree of genetic influence. Psychological Medicine 41.</a></li>
+          <li><a href="https://cor.demismatch.com/objections.html#obj-17">Objection OBJ-17: Some signals are faulty: mutation load</a></li>
+          <li><a href="https://cor.demismatch.com/objections.html#obj-18">Objection OBJ-18: No known marker does not show there is no physical cause</a></li>
+        </ul>
+      </section>
+      <section class="point" id="a8">
+        <span class="n">08</span>
+        <h2><q>If a drug helps, the condition is a disease.</q></h2>
+        <p>A drug that works tells you what the drug does. It does not tell you what was wrong.</p>
+        <p>Lithium is the clearest case. Pooled, the older trials found fewer suicides on lithium than on a dummy pill; the newer trials are less clear, and Cor holds both. Demismatch does not dispute that lithium can lower suicides. Lithium dulls feelings, including the feeling that drives a person toward suicide, and fewer people act on a feeling that has been dulled.</p>
+        <p>That proves no disease. A painkiller works on a broken leg, and nobody concludes the pain was the illness. The urge to die has a reason, and the reason is social. Solve it and the urge goes, and with it the suicides. A drug that dulls the urge does not point to the reason. It moves the person further from finding it. So the signal should be taken seriously, especially in the most sensitive people, because they feel a world that doesn't fit first and hardest.</p>
+        <p>Where a drug is in the picture, the whole medication line applies: the real thing comes in while the drug comes down, and with certain drugs and with alcohol, never stop suddenly, and come off with a doctor.</p>
+        <ul class="sources">
+          <li class="lead">In Cor</li>
+          <li><a href="https://cor.demismatch.com/corpus.html#e=1443">Cipriani A, Hawton K, Stockton S, Geddes JR (2013). Lithium in the prevention of suicide in mood disorders: updated systematic review and meta-analysis. BMJ 346.</a></li>
+          <li><a href="https://cor.demismatch.com/corpus.html#e=1448">Nabi Z, Stansfeld J, Plöderl M, Wood L, Moncrieff J (2022). Effects of lithium on suicide and suicidal behaviour: a systematic review and meta-analysis of randomised trials. Epidemiology and Psychiatric Sciences 31.</a></li>
+          <li><span class="g">tested many times</span> <a href="https://cor.demismatch.com/corpus.html#e=2149">Taylor PJ, Gooding P, Wood AM, Tarrier N (2011). The role of defeat and entrapment in depression, anxiety, and suicide. Psychological Bulletin 137.</a></li>
+          <li><a href="https://cor.demismatch.com/derivation.html">Cor DA1, Defensive Signals Under Mismatch</a></li>
+        </ul>
+      </section>
+      <section class="point" id="a9">
+        <span class="n">09</span>
+        <h2><q>Trials of coming off a drug test the medication line.</q></h2>
+        <p>Demismatch's medication line puts the real thing in the drug's place: people who need you and give back. The trials of coming off a drug took the drug away and put nothing real in its place. A signal whose cause is still there comes back, slowly or quickly. So those trials test a different idea. No trial has yet tested the line itself.</p>
+        <ul class="sources">
+          <li class="lead">In Cor</li>
+          <li><span class="g">tested</span> <a href="https://cor.demismatch.com/corpus.html#e=1780">Moncrieff J, Crellin N, Stansfeld J and others (2023). Antipsychotic dose reduction and discontinuation versus maintenance treatment in people with schizophrenia and other recurrent psychotic disorders in England (the RADAR trial). The Lancet Psychiatry 10.</a></li>
+          <li><span class="g">tested many times</span> <a href="https://cor.demismatch.com/corpus.html#e=1782">Ceraso A, Lin JJ, Schneider-Thoma J and others (2020). Maintenance treatment with antipsychotic drugs for schizophrenia. Cochrane Database of Systematic Reviews.</a></li>
+          <li><a href="https://cor.demismatch.com/objections.html#obj-26">Objection OBJ-26: Trials show more relapse when people come off the drug</a></li>
+        </ul>
+      </section>
+      <section class="point" id="a10">
+        <span class="n">10</span>
+        <h2><q>Low mood among foragers shows that depression exists there too.</q></h2>
+        <p>Low mood is the signal, and it exists in every human group. Depression is low mood that finds no answer and stays. A symptom score in a forager camp says nothing against the claim that depression, the low mood that never lifts, is rare where people live in a group that knows and needs them.</p>
+        <ul class="sources">
+          <li class="lead">In Cor</li>
+          <li><a href="https://cor.demismatch.com/derivation.html">Cor OF2, Signal-Default Epistemology</a></li>
+          <li><a href="https://cor.demismatch.com/derivation.html">Cor DA1, Defensive Signals Under Mismatch</a></li>
+        </ul>
+      </section>
+      <p class="group">How Demismatch weighs evidence</p>
+      <section class="point" id="a11">
+        <span class="n">11</span>
+        <h2><q>If no study has tested it, the claim is weak.</q></h2>
+        <p>A study missing from Cor is a gap in Cor. It goes on Cor's list of what is needed. It is no evidence against the claim, in the same way that it is no evidence for it.</p>
+        <ul class="sources">
+          <li class="lead">In Cor</li>
+          <li><a href="https://cor.demismatch.com/reference.html#ref-gaps">Cor's open gaps</a></li>
+          <li><a href="https://cor.demismatch.com/about.html#how-built">How Cor is built</a></li>
+        </ul>
+      </section>
+      <section class="point" id="a12">
+        <span class="n">12</span>
+        <h2><q>An argument against a claim is evidence against it.</q></h2>
+        <p>An argument with no data is no evidence for a claim and no evidence against it. Cor holds both sides to the same bar: a record counts against Cor only when it would be good enough to count for it. It has to be a test, not outweighed by a larger or better study, at least as strong as what it hits, and measuring the same thing. Rival arguments go on the objections page with Cor's answer.</p>
+        <ul class="sources">
+          <li class="lead">In Cor</li>
+          <li><a href="https://cor.demismatch.com/about.html#how-built">How Cor is built</a></li>
+          <li><a href="https://cor.demismatch.com/objections.html">The strongest attacks on Cor, and where it stands on each</a></li>
+        </ul>
+      </section>
+      <section class="point" id="a13">
+        <span class="n">13</span>
+        <h2><q>Saying it could harm someone counts against it.</q></h2>
+        <p>Whether a sentence could be misused is a question about how it is written. Whether it is true is a question about evidence. Demismatch keeps the two apart. Its positions travel whole, with their warnings, and a position that is true stays on the page.</p>
+        <ul class="sources">
+          <li class="lead">In Cor</li>
+          <li><a href="https://cor.demismatch.com/about.html#how-built">How Cor is built</a></li>
+        </ul>
+      </section>
+      <section class="point" id="a14">
+        <span class="n">14</span>
+        <h2><q>One person picked the studies, so it carries his bias.</q></h2>
+        <p>No person chose the studies, wrote the findings or set the grades. Frontier models from several companies did. The system is built so they check and attack each other's work, keep each other off their training data and hold each other to the evidence. A human can't be neutral about humans. A model isn't neutral either, so the whole system is built to make it as neutral as the research allows. A logged search for studies that disagree with the main claims is running, and a full re-run of the method by a model from another company is planned.</p>
+        <ul class="sources">
+          <li class="lead">In Cor</li>
+          <li><a href="https://cor.demismatch.com/about.html#how-built">How Cor is built</a></li>
+          <li><a href="https://cor.demismatch.com/objections.html#obj-20">Objection OBJ-20: The atlas has never been re-run by anyone else</a></li>
+        </ul>
+      </section>
+      <ul class="next">
+        <li><a href="https://cor.demismatch.com/programme.html#falsification">What would prove Demismatch wrong</a>, on Cor.</li>
+        <li><a href="https://cor.demismatch.com/objections.html">The strongest attacks on Cor</a>, each with where Cor stands.</li>
+        <li><a href="/manifesto/">The manifesto</a> states the positions these premises protect.</li>
+      </ul>
+      <footer class="foot"><a href="/">&larr; Back to Demismatch</a></footer>
+    </article>
+  </div>
+</body>
+</html>
