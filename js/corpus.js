@@ -231,6 +231,7 @@
     if (w.doi)  links.push('<a href="https://doi.org/' + encodeURI(w.doi) + '" target="_blank" rel="noopener">DOI &#8599;</a>');
     if (w.pmid) links.push('<a href="https://pubmed.ncbi.nlm.nih.gov/' + encodeURIComponent(w.pmid) + '/" target="_blank" rel="noopener">PubMed &#8599;</a>');
     if (w.isbn) links.push('<span>ISBN ' + esc(w.isbn) + '</span>');
+    if (w.web && /^https?:\/\//.test(w.web)) links.push('<a href="' + encodeURI(w.web) + '" target="_blank" rel="noopener">Web page &#8599;</a>');
     if (w.phys) links.push('<span title="Held in the physical collection">In physical collection</span>');
     if (!links.length) links.push('<span>No external identifier</span>');
     var cite = citeLine(w);
