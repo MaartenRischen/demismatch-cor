@@ -3,9 +3,9 @@
 
 *For clinicians, therapists, and coaches. What each mechanism looks like in a person, and what to change.*
 
-> Generated 2026-11-30 00:40 UTC, from the live Cor atlas snapshot built 2026-11-30 00:40 UTC. This printout reflects exactly what the Cor portal surfaces at the moment of download.
+> Generated 2026-11-30 01:30 UTC, from the live Cor atlas snapshot built 2026-11-30 01:29 UTC. This printout reflects exactly what the Cor portal surfaces at the moment of download.
 
-> **The atlas in numbers:** 15 mechanisms (15 with a derived proxy gradient), 18 foundations, 15 convergences, 4183 works, 6093 extractions, 84 researchers. Plus **The Gap**: 54 EEA baseline parameters across 9 domains (0 contested-flagged).
+> **The atlas in numbers:** 15 mechanisms (15 with a derived proxy gradient), 18 foundations, 15 convergences, 4182 works, 6091 extractions, 84 researchers. Plus **The Gap**: 54 EEA baseline parameters across 9 domains (0 contested-flagged).
 
 ---
 ## How to read this document
@@ -803,7 +803,7 @@ What the environment used to supply, what it supplies now, and the gap you are a
 #### What marks someone as "them" (alliance cues)
 `EEA-SOC-19 · Social structure` - **tested many times**
 
-**Ancestrally:** Foragers marked groups by language and dialect, and, Kurzban, Tooby and Cosmides argue, rarely met people genetically distant enough to look like another race (ext 1052). The tested part: the mind sorts people by alliance, and the sorting can be redrawn within minutes. When team membership cut across race, US participants sorted people by race less (a preregistered replication with 463 people found the drop at a smaller size; race was not erased). Arbitrary labels produce favouritism toward one's own group; a meta-analysis of cooperation experiments gives d 0.32, larger when outcomes depend on each other, and driven more by favouring 'us' than by harming 'them'.
+**Ancestrally:** Foragers marked groups by language and dialect, and, Kurzban, Tooby and Cosmides argue, rarely met people genetically distant enough to look like another race (ext 1052). The tested part: the brain sorts people by alliance, and the sorting can be redrawn within minutes. When team membership cut across race, US participants sorted people by race less (a preregistered replication with 463 people found the drop at a smaller size; race was not erased). Arbitrary labels produce favouritism toward one's own group; a meta-analysis of cooperation experiments gives d 0.32, larger when outcomes depend on each other, and driven more by favouring 'us' than by harming 'them'.
 
 **Now (modern default):** Large labelled groups (parties, nations, teams) supply alliance cues without any shared life. In the US, the gap between feelings toward one's own and the other party grew from 22.64 to 40.87 points on a 0 to 100 scale between 1978 and 2016, driven by colder feelings toward the other side. The rise is not general: across 12 OECD democracies six saw it fall. Posts about the political out-group are shared more (each out-group word about 67% higher odds, US media and Congress). US students claim a team's win as their own and say 'we' nearly twice as often after a win.
 
@@ -1312,4 +1312,4 @@ What the environment used to supply, what it supplies now, and the gap you are a
 
 Human systems signal when their conditions are not met, and modern environments withhold those conditions at scale. Preferences are mechanism outputs, not ground truth. The load-bearing claim of every proxy gradient: the cue is identical at every level; only the resolving function changes, so a proxy can fire the cue without supplying what actually resolves it.
 
-*Cor is a living atlas, built toward the full specification. Every figure above is read from the baked snapshot built 2026-11-30 00:40 UTC; nothing is hand-entered. Some fields are finished and evidence-graded; some are still in progress. The structure is fixed; the filling-in is ongoing. This Practitioner / Applied edition was compiled 2026-11-30 00:40 UTC.*
+*Cor is a living atlas, built toward the full specification. Every figure above is read from the baked snapshot built 2026-11-30 01:29 UTC; nothing is hand-entered. Some fields are finished and evidence-graded; some are still in progress. The structure is fixed; the filling-in is ongoing. This Practitioner / Applied edition was compiled 2026-11-30 01:30 UTC.*

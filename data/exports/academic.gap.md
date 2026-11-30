@@ -495,7 +495,7 @@ Cor is a mismatch framework; this is its quantitative edge. For each mechanism w
 #### What marks someone as "them" (alliance cues)
 `EEA-SOC-19 · Social structure` - **tested many times**
 
-**EEA baseline.** Foragers marked groups by language and dialect, and, Kurzban, Tooby and Cosmides argue, rarely met people genetically distant enough to look like another race (ext 1052). The tested part: the mind sorts people by alliance, and the sorting can be redrawn within minutes. When team membership cut across race, US participants sorted people by race less (a preregistered replication with 463 people found the drop at a smaller size; race was not erased). Arbitrary labels produce favouritism toward one's own group; a meta-analysis of cooperation experiments gives d 0.32, larger when outcomes depend on each other, and driven more by favouring 'us' than by harming 'them'.
+**EEA baseline.** Foragers marked groups by language and dialect, and, Kurzban, Tooby and Cosmides argue, rarely met people genetically distant enough to look like another race (ext 1052). The tested part: the brain sorts people by alliance, and the sorting can be redrawn within minutes. When team membership cut across race, US participants sorted people by race less (a preregistered replication with 463 people found the drop at a smaller size; race was not erased). Arbitrary labels produce favouritism toward one's own group; a meta-analysis of cooperation experiments gives d 0.32, larger when outcomes depend on each other, and driven more by favouring 'us' than by harming 'them'.
 
 **EEA value** (illustrative, not constants):
 
