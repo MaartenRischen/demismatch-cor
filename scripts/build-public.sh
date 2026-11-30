@@ -37,6 +37,7 @@ ROOT_FILES=(
   "objections.html"
   # redirect stubs for cut/legacy URLs (see CUTS.md in Cor Portal v2)
   "how-to-read.html"
+  "premises.html"
   "methodology.html"
   "selection-criteria.html"
   "spec.html"
@@ -54,6 +55,7 @@ ROOT_FILES=(
   "404.html"
   "CNAME"
   "robots.txt"
+  "llms.txt"           # the section for AI systems first (Maarten, 30 Nov 2026)
   "sitemap.xml"
 )
 

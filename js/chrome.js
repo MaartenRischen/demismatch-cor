@@ -170,6 +170,7 @@
     {
       head: "Papers",
       links: [
+        { label: "The premises, and the evidence for each", href: "https://demismatch.com/premises/" },
         { label: "The Optimizer Without a Target", href: "bridge-paper.html" },
         { label: "Constitutional",  href: "constitutional.html" },
         { label: "Research Programme", href: "programme.html" },
@@ -218,7 +219,9 @@
       '</div>' +
       '<p class="foot-canonical">Demismatch is the project. Cor is its central ' +
         'reference work: the diagnostic tools, the alignment outputs, and the ' +
-        'environment design are all built on it.</p>' +
+        'environment design are all built on it. ' +
+        '<a href="https://demismatch.com/premises/">The premises, and the evidence for each</a>: ' +
+        'what Demismatch rests on.</p>' +
       '<div class="foot-signature">' +
         '<span>Cor</span><span class="sep">/</span>' +
         '<span>a living atlas, built toward the specification</span>' +
