@@ -3,9 +3,9 @@
 
 *For clinicians, therapists, and coaches. What each mechanism looks like in a person, and what to change.*
 
-> Generated 2026-11-26 11:41 UTC, from the live Cor atlas snapshot built 2026-11-26 11:40 UTC. This printout reflects exactly what the Cor portal surfaces at the moment of download.
+> Generated 2026-11-30 00:40 UTC, from the live Cor atlas snapshot built 2026-11-30 00:40 UTC. This printout reflects exactly what the Cor portal surfaces at the moment of download.
 
-> **The atlas in numbers:** 15 mechanisms (15 with a derived proxy gradient), 18 foundations, 15 convergences, 3940 works, 5818 extractions, 84 researchers. Plus **The Gap**: 53 EEA baseline parameters across 9 domains (0 contested-flagged).
+> **The atlas in numbers:** 15 mechanisms (15 with a derived proxy gradient), 18 foundations, 15 convergences, 4183 works, 6093 extractions, 84 researchers. Plus **The Gap**: 54 EEA baseline parameters across 9 domains (0 contested-flagged).
 
 ---
 ## How to read this document
@@ -578,11 +578,11 @@ What the environment used to supply, what it supplies now, and the gap you are a
 
 > This section holds EEA numbers NEXT TO the spec, not inside it: each parameter is a mechanism's resolution baseline + the modern default + the gap between them. Each label says how well the ancestral figure was tested: tested many times, tested once, seen in animals, argued, not yet tested, or contested. Most of information_environment is held out. Exact figures from single forager populations are ILLUSTRATIVE, NOT CONSTANTS.
 
-**53 parameters across 9 domains** (grades: tested many times 28, tested once 13, argued, not yet tested 12; 0 carry a contested flag).
+**54 parameters across 9 domains** (grades: tested many times 28, tested once 14, argued, not yet tested 12; 0 carry a contested flag).
 **Grade legend.**
 
 - **tested many times** (28): consistent results across independent groups or methods, or a meta-analysis of good studies
-- **tested once** (13): one good study, or one group's results, not yet repeated
+- **tested once** (14): one good study, or one group's results, not yet repeated
 - **argued, not yet tested** (12): a reasoned case with no direct test
 
 ### Social structure
@@ -590,13 +590,13 @@ What the environment used to supply, what it supplies now, and the gap you are a
 #### Social network layers (~5/15/50/150)
 `EEA-SOC-01 · Social structure` - **tested many times**
 
-**Ancestrally:** The ancestral social world was structured as a series of hierarchically inclusive, nested relationship layers, each roughly three times the size of the one inside it: an innermost support clique of ~5 close confidants who provided emotional and physical support, a sympathy group of ~15 (contacted at least monthly), an affinity/band layer of ~50 (the typical overnight foraging camp), and an active personal network of ~150 (the outer ceiling of stable, individually-known relationships). Each layer carried a qualitatively different grade of intimacy and contact frequency, with the heaviest investment concentrated in the inner ~5-15. These sizes are found among foragers: across 339 forager societies, aggregated residential groups averaged 54 people and periodic multi-group gatherings 165 (ext 1048). Measured residential camps are often smaller: the median residential group across 263 forager societies was 27 people (ext 754), and Hadza camps center near 30 individuals (ext 603). They are found again in modern networks (modern side below). This was the full architecture within which status was monitored and alliances tracked: a personally-known reference group bounded at ~150, not an anonymous mass. Human social groups cluster at characteristic values of approximately 5, 12, 35, 150, 500, and 2,000 (ext 490). Forager populations were organized in nested levels, with each level about three to four times larger than the one below it, from families through camps to regional groups (ext 685).
+**Ancestrally:** The ancestral social world was structured as a series of hierarchically inclusive, nested relationship layers, each roughly three times the size of the one inside it: an innermost support clique of ~5 close confidants who provided emotional and physical support, a sympathy group of ~15 (contacted at least monthly), an affinity layer of ~50 (the typical overnight foraging camp), and an active personal network of ~150 (the outer ceiling of stable, individually-known relationships). Each layer carried a qualitatively different grade of intimacy and contact frequency, with the heaviest investment concentrated in the inner ~5-15. These sizes are found among foragers: across 339 forager societies, aggregated residential groups averaged 54 people and periodic multi-group gatherings 165 (ext 1048). Measured residential camps are often smaller: the median residential group across 263 forager societies was 27 people (ext 754), and Hadza camps center near 30 individuals (ext 603). They are found again in modern networks (modern side below). This was the full architecture within which status was monitored and alliances tracked: a personally-known reference group bounded at ~150, not an anonymous mass. Human social groups cluster at characteristic values of approximately 5, 12, 35, 150, 500, and 2,000 (ext 490). Forager populations were organized in nested levels, with each level about three to four times larger than the one below it, from families through camps to regional groups (ext 685).
 
-**Now (modern default):** The modern environment delivers a radically inverted network shape: nominal friend counts that for a small minority run to many hundreds or thousands (ext 4624), while the layers that actually carry support and intimacy stay under the same ceiling. Online networks reproduce the same ~5/15 inner structure when genuine ties are measured (support clique ~4, sympathy group ~14, not significantly different from offline values), and mean platform friend counts hover near ~150-190 (across all 721 million Facebook users of May 2011 the mean was about 190 and the median 99; Ugander et al. 2011, ext 4624), but the bulk of nominal connections are not considered close friends (only ~27.6% of Facebook friends are considered 'genuine' (i.e. close) friends, ext 508). Dunbar proposes that face-to-face meetings are needed from time to time to keep friendships from sliding down the network layers until they become mere acquaintances, and that social media may slow this decay and cannot replace in-person contact (ext 509). The result is a wide, shallow periphery of weak or fictive ties layered on top of a core that the larger network does not enlarge: among 117 adults, more time on social media went with more online friends and with no larger or emotionally closer offline network (Pollet, Roberts and Dunbar 2011).
+**Now (modern default):** The modern environment delivers a radically inverted network shape: nominal friend counts that for a small minority run to many hundreds or thousands (ext 4624), while the layers that actually carry support and intimacy stay under the same ceiling. Online networks reproduce the same ~5/15 inner structure when genuine ties are measured (support clique ~4, sympathy group ~14, not significantly different from offline values), and mean platform friend counts hover near ~150-190 (across all 721 million Facebook users of May 2011 the mean was about 190 and the median 99; Ugander et al. 2011, ext 4624), but the bulk of nominal connections are not considered close friends (only ~27.6% of Facebook friends are considered 'genuine' (i.e. close) friends, ext 508). Dunbar proposes that face-to-face meetings are needed from time to time to keep friendships from sliding down the network layers until they become mere acquaintances, and that social media may slow this decay and cannot replace in-person contact (ext 509). The result is a wide, shallow periphery of weak or fictive ties layered on top of a core that stays small: among 117 adults, more time on social media went with more online friends and with no larger or emotionally closer offline network (Pollet, Roberts and Dunbar 2011); in a Dutch panel of 2,724 people, those on social media at least an hour a day named 27 percent more confidants than non-users, a one-step rise in the same person's use went with a core only 1.2 percent larger, and the average core was 2.4 to 2.7 people (Vriens and van Ingen 2017, ext 5930).
 
 **The gap to work with:** The mismatch is between the number of ties the modern environment presents (a mean of about 190 Facebook friends, and many hundreds or thousands for a small minority, ext 4624) and the number of people a person actually knows and invests in, found among foragers and in modern networks (~150, with real support concentrated in the inner ~5-15). People with large networks had on average weaker ties, measured as time spent calling (ext 4349). Status monitoring (M5) and alliance/reputation tracking (M11), evolved for a ~150 personally-known reference group, are now flooded by reference groups, while the trust-bearing inner layers remain capped and are under-fed when face-to-face contact is displaced.
 
-**Serves:** M11 - Cooperation / Alliance, M3 - Social Bonding, M5 - Status Monitoring  ·  evidence links: 27
+**Serves:** M11 - Cooperation / Alliance, M3 - Social Bonding, M5 - Status Monitoring  ·  evidence links: 29
 
 #### Lifetime known-individual pool (~1,000)
 `EEA-SOC-02 · Social structure` - **tested once**
@@ -611,60 +611,60 @@ What the environment used to supply, what it supplies now, and the gap you are a
 
 *Hold this loosely: the figure is illustrative (often a single forager population) and graded accordingly - do not treat it as a clinical target.*
 
-#### Band / camp size (a few dozen people)
+#### Camp size (a few dozen people)
 `EEA-SOC-03 · Social structure` - **tested many times**
 
-**Ancestrally:** Ancestral humans lived in small, residentially co-present foraging bands (camps): a single overnight camp typically held on the order of a few dozen people - a median residential group of 27 people across 263 forager societies (ext 754), and about 30 individuals in Hadza camps (ext 603) - a scale that sits within the Dunbar 'band' layer (~35) and 'overnight camp' layer (~50) of the nested social network. At this scale every co-resident is a personally known, named individual whose behaviour can be directly observed and tracked over time.
+**Ancestrally:** Ancestral humans lived in small, residentially co-present foraging camps: a single overnight camp typically held on the order of a few dozen people - a median residential group of 27 people across 263 forager societies (ext 754), and about 30 individuals in Hadza camps (ext 603) - a scale that sits within the Dunbar layers of about 35 and about 50 (the 'overnight camp' layer) of the nested social network. At this scale every co-resident is a personally known, named individual whose behaviour can be directly observed and tracked over time.
 
-**Now (modern default):** Modern humans do not live in a single bounded, personally-known residential band. Daily life is partitioned across many large, partly anonymous groupings - workplaces, apartment buildings, transit systems, schools, and online networks. The small, stable, fully-known co-resident group of a few dozen people has no direct modern equivalent; its functions are split across institutions.
+**Now (modern default):** Modern humans do not live in a single bounded, personally-known residential camp. Daily life is partitioned across many large, partly anonymous groupings - workplaces, apartment buildings, transit systems, schools, and online networks. The small, stable, fully-known co-resident group of a few dozen people has no direct modern equivalent; its functions are split across institutions.
 
-**The gap to work with:** The ancestral social field was a small set of a few dozen personally-known people sharing a camp, sitting within the band/overnight-camp Dunbar layer. The modern default replaces this with chronic immersion in groupings far larger than the band scale. The delta is a mismatch between the scale at which our cooperation, status-monitoring, and bonding machinery was calibrated (a bounded, fully-known band/camp of a few dozen people) and the scale we actually inhabit (large, partly anonymous aggregations plus a thin set of disposable ties), so the band-sized layer that once carried daily social life is no longer delivered by any single modern structure.
+**The gap to work with:** The ancestral social field was a small set of a few dozen personally-known people sharing a camp, sitting within the overnight-camp Dunbar layer. The modern default replaces this with chronic immersion in groupings far larger than the camp scale. The delta is a mismatch between the scale at which our cooperation, status-monitoring, and bonding machinery was calibrated (a bounded, fully-known camp of a few dozen people) and the scale we actually inhabit (large, partly anonymous aggregations plus a thin set of disposable ties), so the camp-sized layer that once carried daily social life is no longer delivered by any single modern structure.
 
 **Serves:** M11 - Cooperation / Alliance, M3 - Social Bonding  ·  evidence links: 10
 
 #### Within-camp kin fraction (low; campmates mostly unrelated)
 `EEA-SOC-04 · Social structure` - **tested many times**
 
-**Ancestrally:** A person's residential camp/band was NOT a clan of close relatives. Across forager societies the typical residential group (~28 adults) was composed mostly of individuals to whom the focal person was not closely related: primary/first-order kin (parents, siblings, offspring) made up only a small minority of co-residents (under 10% of a residential camp; Apicella et al. 2012, ext 601), and most campmates were unrelated or only distantly related. An agent-based model suggests that, even if all individuals seek to live with as many kin as possible, within-camp relatedness is reduced if men and women have equal influence in selecting camp members (Dyble et al. 2015, ext 687).
+**Ancestrally:** A person's residential camp was NOT a clan of close relatives. Across forager societies the typical residential group (~28 adults) was composed mostly of individuals to whom the focal person was not closely related: primary/first-order kin (parents, siblings, offspring) made up only a small minority of co-residents (under 10% of a residential camp; Apicella et al. 2012, ext 601), and most campmates were unrelated or only distantly related. An agent-based model suggests that, even if all individuals seek to live with as many kin as possible, within-camp relatedness is reduced if men and women have equal influence in selecting camp members (Dyble et al. 2015, ext 687).
 
 **Now (modern default):** Modern social environments invert the ancestral pattern in two opposite directions at once. (1) The family one is related to is, for about two in three US adults aged 25 or over with a living parent or adult child, not all within 30 miles (three in four have one within 30 miles, about a third have all of them that near, and 13 percent share a home with one; Choi et al. 2020, ext 4204). (2) The larger groups one spends daily life inside (workplace, neighborhood, online networks, institutions) are NOT self-assembled through mutual choice, reciprocity, and reputation tracking; membership is assigned by employment, address, or platform. The result is that 'who you live and work among' is no longer the output of a relationship-selection process; it is administratively or commercially determined.
 
-**The gap to work with:** The ancestral signal was: 'the group around me is mostly unrelated people I (or my band) actively chose and continuously vetted through reciprocity and reputation; kinship is not what holds us together, the relationships are.' The modern signal is degraded on the selection axis: the unrelated people around us are still mostly unrelated (that part matches), but they are assigned rather than chosen, and the reciprocity/reputation machinery that turned unrelated campmates into durable trusted allies is largely absent or shallow. Mechanisms M3 (bonding) and M11 (cooperation/alliance) evolved expecting that low kin-relatedness would be compensated by self-selected, reciprocal, reputation-anchored dyads. Modernity delivers the low relatedness WITHOUT the compensating chosen-and-vetted dyadic structure, so the mechanisms fire in a world of unrelated-but-also-unbonded co-residents, which is a key part of why being surrounded by people can still register as social isolation.
+**The gap to work with:** The ancestral signal was: 'the group around me is mostly unrelated people I (or my camp) actively chose and continuously vetted through reciprocity and reputation; kinship is not what holds us together, the relationships are.' The modern signal is degraded on the selection axis: the unrelated people around us are still mostly unrelated (that part matches), but they are assigned rather than chosen, and the reciprocity/reputation machinery that turned unrelated campmates into durable trusted allies is largely absent or shallow. Mechanisms M3 (bonding) and M11 (cooperation/alliance) evolved expecting that low kin-relatedness would be compensated by self-selected, reciprocal, reputation-anchored dyads. Modernity delivers the low relatedness WITHOUT the compensating chosen-and-vetted dyadic structure, so the mechanisms fire in a world of unrelated-but-also-unbonded co-residents, which is a key part of why being surrounded by people can still register as social isolation.
 
-**Serves:** M11 - Cooperation / Alliance, M3 - Social Bonding  ·  evidence links: 6
+**Serves:** M11 - Cooperation / Alliance, M3 - Social Bonding  ·  evidence links: 7
 
 #### Membership turnover (camp dissolves and reconstitutes; most campmates change between survey waves)
 `EEA-SOC-05 · Social structure` - **tested once**
 
-**Ancestrally:** The residential group (camp/band) was a fission-fusion structure that continuously dissolved and reconstituted rather than a fixed-membership unit. Among the Hadza, entire camps relocated roughly every 4-8 weeks and individuals reshuffled across camps such that only a minority of campmates carried over from one survey wave to the next (Smith et al. 2018, Hadza waves 1 to 3 years apart; the exact proportion is unverified, see eea_value). Crucially, despite this high residential churn, assortment on cooperation persisted (cooperators clustered together across reshuffles). Group composition was fluid.
+**Ancestrally:** The residential group (camp) was a fission-fusion structure that continuously dissolved and reconstituted rather than a fixed-membership unit. Among the Hadza, entire camps relocated roughly every 4-8 weeks and individuals reshuffled across camps such that only a minority of campmates carried over from one survey wave to the next (Smith et al. 2018, Hadza waves 1 to 3 years apart: of all the people a person lived with at either of two successive waves, 12.1 percent lived with them at both, ext 602; 21.9 percent of a person's campmates were in the same camp with them at the next survey, ext 604). Crucially, despite this high residential churn, assortment on cooperation persisted (cooperators clustered together across reshuffles). Group composition was fluid.
 
 **Now (modern default):** Modern social environments invert the structure: the GROUP labels are stable and durable (a workplace, a school cohort, a neighborhood, a social-media platform or feed) while the actual dyadic relationships within them are shallow, interchangeable, and disposable. People remain nominal members of named, persistent groups, yet cycle through co-members with little individual reciprocal investment, and there is no institution analogous to a delayed-reciprocity partnership (e.g. hxaro) that conserves a specific bond once physical proximity ends. In a Dutch panel followed over seven years, a lack of opportunities to meet (in contexts such as work, family, sports clubs, voluntary associations and the neighbourhood) was an important reason why many relationships ended (Mollenhorst, Volker and Flap 2014, ext 2649).
 
 **The gap to work with:** The ancestral and modern environments are inverted on which layer is stable. Ancestrally the GROUP churned (most campmates changed between survey waves). Modernity delivers the opposite: stable, durable group labels (workplace, cohort, feed) paired with shallow, disposable dyads and no mechanism (no hxaro-equivalent) for conserving a specific bond once proximity ends. The mismatch lies in where turnover lands: on the relationships, which evolved to persist, instead of on group membership, which evolved to be fluid. That leaves the co-regulating, reputation-tracking reciprocal dyad chronically unmet.
 
-**What actually has to be present (resolution unit):** The durable reciprocal dyad - a specific, individually-known partner with whom reciprocity, co-regulation, and reputation are tracked over years. What needs conserving across membership turnover is not the group or the amount of contact but the persistence of particular bonded relationships; the bond, not the band, is the conserved unit.
+**What actually has to be present (resolution unit):** The durable reciprocal dyad - a specific, individually-known partner with whom reciprocity, co-regulation, and reputation are tracked over years. What needs conserving across membership turnover is not the group or the amount of contact but the persistence of particular bonded relationships; the bond, not the camp, is the conserved unit.
 
-**Serves:** M11 - Cooperation / Alliance, M3 - Social Bonding  ·  evidence links: 4
+**Serves:** M11 - Cooperation / Alliance, M3 - Social Bonding  ·  evidence links: 5
 
 *Hold this loosely: the figure is illustrative (often a single forager population) and graded accordingly - do not treat it as a clinical target.*
 
-#### Selection rule / "shuffle algorithm" (choice-driven; homophily + cooperation + reciprocity)
+#### Selection rule / "shuffle algorithm" (choice-driven; homophily + reciprocity)
 `EEA-SOC-06 · Social structure` - **tested once**
 
-**Ancestrally:** Who you lived alongside was produced by an ongoing, choice-driven assortment process operating across frequent residential reshuffling. In Hadza camps this "algorithm" had recurring structure: (1) homophily - in both the campmate and gift networks, social ties were more likely between people similar in age, height, weight, body fat, and handgrip strength; (2) strong reciprocity - in the campmate network an ego was roughly 37-51x (point ~44x) more likely to name an alter who named them; (3) cooperator assortment - cooperators clustered with cooperators, an association extending out to two degrees of separation in gift networks; plus transitivity and geographic decay. The output was a camp continually re-composed of preferred, reciprocating, similarly-cooperative partners.
+**Ancestrally:** Who you lived alongside was produced by an ongoing, choice-driven assortment process operating across frequent residential reshuffling. In Hadza camps this "algorithm" had recurring structure: (1) homophily - in both the campmate and gift networks, social ties were more likely between people similar in age, height, weight, body fat, and handgrip strength; (2) strong reciprocity - in the campmate network an ego was roughly 37-51x (point ~44x) more likely to name an alter who named them; (3) cooperator assortment - cooperators clustered with cooperators, an association extending out to two degrees of separation in gift networks; plus transitivity and geographic decay. Cooperative assortment persisted across reshuffles (ext 602), but similarity in cooperation did not predict which pairs lived together later, while having shared a camp before did (Smith et al. 2018, ext 5917).
 
 **Now (modern default):** Where modern matching exists (dating apps, professional networks, recommender feeds), the optimization target is engagement, novelty, or proximity-of-the-moment, not durable mutual reciprocity, demonstrated cooperativeness, or transitive trust within a personally-known group.
 
 **The gap to work with:** The EEA delivered a continuous, agency-rich sorting process that filtered one's immediate social world toward reciprocating, cooperative, vouched-for partners. The modern environment inverts this: the explicit matching systems that do exist optimize for engagement/novelty rather than reciprocity and demonstrated cooperation. The result is reduced control over WHO populates one's social field, weaker assortment on actual cooperativeness, and loss of the transitive-reputation signal that let ancestral humans cluster with trustworthy reciprocators out to two degrees. The mismatch is a broken selection rule: the inputs the ancestral algorithm ran on (mutual choice, observed reciprocity, cooperator reputation) are no longer the primary determinants of who one lives and works among.
 
-**Serves:** M11 - Cooperation / Alliance, M3 - Social Bonding  ·  evidence links: 4
+**Serves:** M11 - Cooperation / Alliance, M3 - Social Bonding  ·  evidence links: 5
 
 *Hold this loosely: the figure is illustrative (often a single forager population) and graded accordingly - do not treat it as a clinical target.*
 
 #### Relationship longevity & maintenance (durable dyads; maintenance institutions like hxaro conserve bonds across distance)
 `EEA-SOC-07 · Social structure` - **tested once**
 
-**Ancestrally:** In ancestral foraging life the load-bearing social unit was the durable, reciprocal DYAD, not the group. Groups continuously reshuffled (entire camps shifted location every 4 to 8 weeks, with most campmates changing from one survey wave to the next). Among the Ju/'hoansi, hxaro was a formal delayed-reciprocity gift-partnership system with ties passed down across generations (ext 2272), spanning dispersed bands up to ~200 km apart; the average person spent 4.4 months a year living with hxaro partners (ext 752). Trivers's conditions for the evolution of reciprocal altruism describe exactly this regime: a long lifetime, low dispersal, and repeated interaction with the same small set of individuals, so that an investment in a specific partner reliably paid back over time.
+**Ancestrally:** In ancestral foraging life the load-bearing social unit was the durable, reciprocal DYAD, not the group. Groups continuously reshuffled (entire camps shifted location every 4 to 8 weeks, with most campmates changing from one survey wave to the next). Ties to kin and community were kept across the churn: adult brothers and sisters often lived together across 32 forager societies (ext 2117); 87 percent of Pume women and 84 percent of men stayed with the community where they lived at their first marriage, also through later marriages, in census records spanning 25 years (ext 5919); and Martu women kept their same-sex kin in their groups after marriage (ext 5920). Among the Ju/'hoansi, hxaro was a formal delayed-reciprocity gift-partnership system with ties passed down across generations (ext 2272), spanning dispersed camps up to ~200 km apart; the average person spent 4.4 months a year living with hxaro partners (ext 752). Trivers's conditions for the evolution of reciprocal altruism describe exactly this regime: a long lifetime, low dispersal, and repeated interaction with the same small set of individuals, so that an investment in a specific partner reliably paid back over time.
 
 **Now (modern default):** The modern environment inverts the ancestral pattern: it supplies stable GROUP labels (a workplace, a school cohort, a social-media feed, a city) while the dyads inside them are shallow and disposable, and there is no institutional equivalent of hxaro that conserves a specific bond once physical proximity ends. When two people stop sharing a context, the relationship is simply allowed to decay; nothing structurally obligates either party to keep servicing it. Dunbar proposes that friendships require recurring face-to-face contact to avoid sliding down through the network layers and eventually dropping out of the personal network entirely, and that online media at best slows that decay rather than preventing it (ext 509). Sutcliffe and colleagues propose that trust is a function of the time invested in a relationship, and that the costs of maintaining a relationship (most obviously, time) are roughly linear with the number of relationships (ext 503, 505).
 
@@ -672,7 +672,7 @@ What the environment used to supply, what it supplies now, and the gap you are a
 
 **What actually has to be present (resolution unit):** The durable, spatially-dispersed reciprocal DYAD plus the maintenance institutions that conserve it across distance and time, i.e., a specific named partner whose bond is actively serviced (face-to-face when possible, and via hxaro-type delayed-reciprocity exchange when apart) so the relationship persists and survives the reshuffling of any particular group. The resolution requires migrating a bond to an institution that keeps it alive once proximity ends, not merely accumulating more low-investment ties.
 
-**Serves:** M11 - Cooperation / Alliance, M3 - Social Bonding  ·  evidence links: 8
+**Serves:** M11 - Cooperation / Alliance, M3 - Social Bonding  ·  evidence links: 13
 
 *Hold this loosely: the figure is illustrative (often a single forager population) and graded accordingly - do not treat it as a clinical target.*
 
@@ -694,7 +694,7 @@ What the environment used to supply, what it supplies now, and the gap you are a
 #### Behavioral observability / reputation visibility
 `EEA-SOC-09 · Social structure` - **argued, not yet tested**
 
-**Ancestrally:** In a band/camp embedded in a personally-known reference group, a person's relevant behavior was directly observable by, or transmitted through gossip to, people who knew them by name and knew their history. Reputation was a shared, continuously-updated, distributed record: as Boehm puts it, "the band keeps a dossier on every individual, noting positive and negative points." Where campmates differed, they knew it: asked one by one in 12 Hadza camps, they agreed more on who hunts best (r 0.23) and a little more on who works hardest (r 0.08). They barely agreed on who shares the most food, who tells the fewest lies and who has the best heart (ext 2795). Project position (21 Nov 2026): anyone still in camp shared and was honest enough to be kept there, so on those points there was little left to rank, and such labels sort strangers more than campmates. The study's authors read the low agreement as moral behaviour that changes across time and situations to fit local circumstances (ext 2796). Observability had teeth: those who deviated (theft, deception, stinginess, free-riding) were subject to gossip, ridicule, ostracism, and ultimately exclusion, and everyone knew this monitoring was constant, so it functioned as a deterrent and most foragers tried to exert self-control accordingly. Tomasello argues that because foraging was obligately collaborative, individuals had to evaluate partners and track how they themselves were being evaluated (ext 239). The net result: visibility was embodied, hard to fake over time, attached to a single durable identity, and backed by real consequences.
+**Ancestrally:** In a camp embedded in a personally-known reference group, a person's relevant behavior was directly observable by, or transmitted through gossip to, people who knew them by name and knew their history. Reputation was a shared, continuously-updated, distributed record: as Boehm puts it, "the band keeps a dossier on every individual, noting positive and negative points." Where campmates differed, they knew it: asked one by one in 12 Hadza camps, they agreed more on who hunts best (r 0.23) and a little more on who works hardest (r 0.08). They barely agreed on who shares the most food, who tells the fewest lies and who has the best heart (ext 2795). Project position (21 Nov 2026): anyone still in camp shared and was honest enough to be kept there, so on those points there was little left to rank, and such labels sort strangers more than campmates. The study's authors read the low agreement as moral behaviour that changes across time and situations to fit local circumstances (ext 2796). Observability had teeth: those who deviated (theft, deception, stinginess, free-riding) were subject to gossip, ridicule, ostracism, and ultimately exclusion, and everyone knew this monitoring was constant, so it functioned as a deterrent and most foragers tried to exert self-control accordingly. Tomasello argues that because foraging was obligately collaborative, individuals had to evaluate partners and track how they themselves were being evaluated (ext 239). The net result: visibility was embodied, hard to fake over time, attached to a single durable identity, and backed by real consequences.
 
 **Now (modern default):** The visibility that does exist is mediated, curated, and quantitatively inflated. On average, UK respondents considered only 27.6% of their Facebook friends genuine close friends (with a strong modal value between 0 and 10%), so networks are padded with weakly-accountable acquaintances rather than people tracking one's actual conduct. Mediated contact cannot substitute for the embodied, face-to-face observation the bonding/reputation system evolved for: Dunbar proposes that without periodic in-person contact, ties decay through the network layers into mere acquaintance, and that social media may slow this decay (ext 509). Visibility is now selectively self-presented (gameable), fragmented across multiple personas and contexts, and policed (if at all) by distant institutions or algorithms rather than by named peers with whom one shares a future. Reputation is either absent (anonymity), sortable away (exit/blocking, fresh accounts), or captured by platform metrics.
 
@@ -707,13 +707,13 @@ What the environment used to supply, what it supplies now, and the gap you are a
 #### Leadership and dominance (no rulers; prestige; exit available)
 `EEA-SOC-10 · Social structure` - **tested many times**
 
-**Ancestrally:** Mobile hunter-gatherer bands had no rulers. Decisions that affected the group were reached by discussion toward consensus. Influence came from prestige. Anyone who tried to dominate was mocked, shunned or expelled, and in extreme cases killed. People could also leave a camp for another one, and that option checked anyone who tried to take control.
+**Ancestrally:** Mobile hunter-gatherer groups had no rulers. Decisions that affected the group were reached by discussion toward consensus. Influence came from prestige. Anyone who tried to dominate was mocked, shunned or expelled, and in extreme cases killed. People could also leave a camp for another one, and that option checked anyone who tried to take control.
 
 **Now (modern default):** Rulers are chosen at state scale. The polity is in practice impossible to leave.
 
 **The gap to work with:** The forager checks on dominance (ridicule, shunning, walking away, a voice in a face-to-face decision) have no reach over rulers. One person's say shrinks from a share of a camp consensus to one vote.
 
-**Serves:** M11 - Cooperation / Alliance, M5 - Status Monitoring  ·  evidence links: 15
+**Serves:** M11 - Cooperation / Alliance, M5 - Status Monitoring  ·  evidence links: 16
 
 #### Status reference group (ranked against people who know you)
 `EEA-SOC-11 · Social structure` - **tested once**
@@ -757,9 +757,9 @@ What the environment used to supply, what it supplies now, and the gap you are a
 
 **Now (modern default):** Wealth Gini coefficients in modern states are far higher: about 0.80 for the USA in 2000 and 0.73 for China, figures Kohler et al. cite from other studies. Among the Ju/'hoansi, possession data from 1974 (/Kae/kae, Botswana) and 2017 to 2018 (Nyae Nyae, Namibia) show that cash income brought large differences in material wealth, even between neighbours (ext 1034).
 
-**The gap to work with:** Wealth gaps went from small, mostly in body and skill, to very large, mostly in owned and inherited property. Ju/'hoansi social and political equality held for decades after cash arrived, so a wealth gap does not by itself bring rule by the wealthy.
+**The gap to work with:** Wealth gaps went from small, mostly in body and skill, to very large, mostly in owned and inherited property. Americans greatly underestimated how unequal wealth is (ext 4079). Ju/'hoansi social and political equality held for decades after cash arrived, so a wealth gap does not by itself bring rule by the wealthy.
 
-**Serves:** M11 - Cooperation / Alliance, M5 - Status Monitoring  ·  evidence links: 7
+**Serves:** M11 - Cooperation / Alliance, M5 - Status Monitoring  ·  evidence links: 8
 
 #### Famous strangers (one-way bonds)
 `EEA-SOC-15 · Social structure` - **tested once**
@@ -777,7 +777,7 @@ What the environment used to supply, what it supplies now, and the gap you are a
 #### Size of "us" (the language group)
 `EEA-SOC-16 · Social structure` - **tested once**
 
-**Ancestrally:** A forager lived in a camp of a few dozen inside a wider group that shared a language and intermarried. Across 339 forager societies the regional ethnic unit had a geometric mean of about 840 people, with a wide spread (one standard deviation on the log scale runs from roughly 240 to 2,900). In 2012 the Eastern Hadza numbered about 950 people in 49 named bands sharing one language; the Ache tribe was defined by one language, had no tribe-wide leaders, and never gathered as a whole.
+**Ancestrally:** A forager lived in a camp of a few dozen inside a wider group that shared a language and intermarried. Across 339 forager societies the regional ethnic unit had a geometric mean of about 840 people, with a wide spread (one standard deviation on the log scale runs from roughly 240 to 2,900). In 2012 the Eastern Hadza numbered about 950 people in 49 named camps sharing one language; the Ache tribe was defined by one language, had no tribe-wide leaders, and never gathered as a whole.
 
 **Now (modern default):** People identify with nations, parties, religions and fan bases.
 
@@ -790,13 +790,13 @@ What the environment used to supply, what it supplies now, and the gap you are a
 #### Contact between groups (visiting and exchange alongside hostility)
 `EEA-SOC-17 · Social structure` - **tested once**
 
-**Ancestrally:** Forager bands were linked. Among the Hadza and Ache, adults who were in-laws or ritual partners interacted across bands more often, and in-law ties mattered about as much as blood ties. In 1974 Ju/'hoansi adults at /Kae/kae kept on average 15 gift-exchange partners living 2 to 200 km away and spent on average 4.4 months a year living with them. Humans form peaceful ties between groups, which chimpanzees do not. Hostility was also part of the record: the Ache and Hadza had hostile relations with neighbouring ethnic groups and no long-distance trade, and in 20 of 21 mobile forager societies about 15% of recorded killings were between groups.
+**Ancestrally:** Forager camps were linked. Among the Hadza and Ache, adults who were in-laws or ritual partners interacted across camps more often, and in-law ties mattered about as much as blood ties. In 1974 Ju/'hoansi adults at /Kae/kae kept on average 15 gift-exchange partners living 2 to 200 km away and spent on average 4.4 months a year living with them. Humans form peaceful ties between groups, which chimpanzees do not. Hostility was also part of the record: the Ache and Hadza had hostile relations with neighbouring ethnic groups and no long-distance trade, and in 20 of 21 mobile forager societies about 15% of recorded killings were between groups.
 
 **Now (modern default):** Contact between large groups runs through trade, media and institutions.
 
 **The gap to work with:** Forager groups were tied by marriage, visits and gifts that ran through people one knew, alongside real hostility toward some neighbours.
 
-**Serves:** M11 - Cooperation / Alliance, M3 - Social Bonding  ·  evidence links: 5
+**Serves:** M11 - Cooperation / Alliance, M3 - Social Bonding  ·  evidence links: 6
 
 *Hold this loosely: the figure is illustrative (often a single forager population) and graded accordingly - do not treat it as a clinical target.*
 
@@ -814,7 +814,7 @@ What the environment used to supply, what it supplies now, and the gap you are a
 #### Food shared and eaten in company
 `EEA-SOC-20 · Social structure` - **tested once**
 
-**Ancestrally:** A review of 45 small-scale groups reports food transfers beyond the household throughout, and in all 10 groups where it was checked big game reached more families than small game. Among the Hadza of Tanzania at least 90% of the meat of large animals left the hunter's household. Among the Aka of the Congo a cook and her children ate about 20% of the stew she made, about 75% of the stew a woman ate came from other women's pots, serving was done in plain view, and the men usually ate together at the men's shelter. Among the Ju/'hoansi of Botswana each family ate the evening meal at its own fire and people then gathered at shared fires. Among the Great Andamanese a pig brought home whole was roasted at a public cooking place and each family ate at its own hut. Batek camps in Malaysia, about 34 people, shared food at once, stored none and ate almost nothing out of camp. Hadza men ate on the foray, out of camp, about 90 percent of what they are estimated to spend in a day, most of it honey (ext 3162). No record shows a whole camp eating as one table every day. Sharing with the whole band was the exception and went with bands under 40 to 50 people.
+**Ancestrally:** A review of 45 small-scale groups reports food transfers beyond the household throughout, and in all 10 groups where it was checked big game reached more families than small game. Among the Hadza of Tanzania at least 90% of the meat of large animals left the hunter's household. Among the Aka of the Congo a cook and her children ate about 20% of the stew she made, about 75% of the stew a woman ate came from other women's pots, serving was done in plain view, and the men usually ate together at the men's shelter. Among the Ju/'hoansi of Botswana each family ate the evening meal at its own fire and people then gathered at shared fires. Among the Great Andamanese a pig brought home whole was roasted at a public cooking place and each family ate at its own hut. Batek camps in Malaysia, about 34 people, shared food at once, stored none and ate almost nothing out of camp. Hadza men ate on the foray, out of camp, about 90 percent of what they are estimated to spend in a day, most of it honey (ext 3162). No record shows a whole camp eating as one table every day. Sharing with the whole camp was the exception and went with camps under 40 to 50 people.
 
 **Now (modern default):** In the United States 26% of adults ate every meal of the previous day alone in 2023, more than half again above the 2003 level; among people living alone it was about 70%. In a UK poll of 2,000 adults nearly 70% had never had a meal with a neighbour. Shared meals vary widely between countries today: 11.7 lunches and dinners a week with someone known in Senegal, 2.7 in Bangladesh and Estonia. Food now comes from a shop, and a household's food does not pass through other households.
 
@@ -930,7 +930,7 @@ What the environment used to supply, what it supplies now, and the gap you are a
 
 **The gap to work with:** Sex no longer signals possible children. The motivation system that rewards sex runs as before, while the number of children is now set by a separate decision.
 
-**Serves:** M13 - Energy Regulation, M14 - Reproductive Motivation  ·  evidence links: 5
+**Serves:** M13 - Energy Regulation, M14 - Reproductive Motivation  ·  evidence links: 6
 
 #### Paternity and affairs (rates vary between societies)
 `EEA-MATE-10 · Mating & reproduction` - **tested many times**
@@ -957,7 +957,7 @@ What the environment used to supply, what it supplies now, and the gap you are a
 
 **What actually has to be present (resolution unit):** Reliable, present alloparental supply - care plus provisioning actually delivered by invested caregivers - NOT bare kin count or genealogical presence. Four relatives who live far away and do not share the daily load do not satisfy the parameter; what the infant and mother expect is dependable, hands-on, repeated care from a stable surround.
 
-**Serves:** M3 - Social Bonding, M9 - Care / Alloparenting  ·  evidence links: 27
+**Serves:** M3 - Social Bonding, M9 - Care / Alloparenting  ·  evidence links: 30
 
 #### Caregiver continuity and reliability (present, not merely countable)
 `EEA-CARE-02 · Care & development` - **argued, not yet tested**
@@ -970,14 +970,14 @@ What the environment used to supply, what it supplies now, and the gap you are a
 
 **What actually has to be present (resolution unit):** Reliable, present caregiver supply - responsive caregivers actually and repeatedly available across time, including continuity of body contact - NOT a count of designated or genealogically-related caregivers. The naive reading (enough named caregivers exist) misleads; what regulates the infant is dependable presence.
 
-**Serves:** M15 - Touch, M3 - Social Bonding, M9 - Care / Alloparenting  ·  evidence links: 14
+**Serves:** M15 - Touch, M3 - Social Bonding, M9 - Care / Alloparenting  ·  evidence links: 15
 
 *Hold this loosely: the figure is illustrative (often a single forager population) and graded accordingly - do not treat it as a clinical target.*
 
 #### Mixed-age child playgroups as developmental input
 `EEA-CARE-03 · Care & development` - **tested many times**
 
-**Ancestrally:** Ancestral children developed social competence through play with a mixed-age band of other children - younger and older mixed together - rather than under continuous adult supervision or in age-segregated peer cohorts. Rough-and-tumble play during the juvenile period is a dedicated developmental input: in the mammalian design, play is a distinct emotional system (Panksepp's PLAY) and, in rats, play experience physically tunes the maturing prefrontal cortex (ext 212), refining, as Pellis and Pellis propose (ext 216), the circuits that later dampen the amygdala and support emotional regulation. Critically, the AMOUNT and quality of play partners matters: female rats raised with more play partners show progressively greater play experience and corresponding PFC development, and even the untreated playmates of more-playful partners tended to have greater cortical thickness (ext 220) - play is a partnered input, so a richer multi-partner (and, in the human case, multi-age) play environment is the expected calibrating stimulus.
+**Ancestrally:** Ancestral children developed social competence through play with a mixed-age group of other children - younger and older mixed together - rather than under continuous adult supervision or in age-segregated peer cohorts. Rough-and-tumble play during the juvenile period is a dedicated developmental input: in the mammalian design, play is a distinct emotional system (Panksepp's PLAY) and, in rats, play experience physically tunes the maturing prefrontal cortex (ext 212), refining, as Pellis and Pellis propose (ext 216), the circuits that later dampen the amygdala and support emotional regulation. Critically, the AMOUNT and quality of play partners matters: female rats raised with more play partners show progressively greater play experience and corresponding PFC development, and even the untreated playmates of more-playful partners tended to have greater cortical thickness (ext 220) - play is a partnered input, so a richer multi-partner (and, in the human case, multi-age) play environment is the expected calibrating stimulus.
 
 **Now (modern default):** Modern childhood compresses or eliminates free mixed-age play: age-segregated grade cohorts and daycare, adult-structured and supervised activities, indoor screen-based leisure, reduced unsupervised outdoor roaming, and safety norms that discourage rough-and-tumble.
 
@@ -985,20 +985,20 @@ What the environment used to supply, what it supplies now, and the gap you are a
 
 **What actually has to be present (resolution unit):** Self-directed, mixed-age, physically-active free play actually engaged in - partnered play experience - NOT adult-structured activities, solitary screen play, or scheduled lessons that occupy time without delivering the rough-and-tumble, role-reversal, peer-negotiated input the circuits expect.
 
-**Serves:** M4 - Social Calibration / Play, M9 - Care / Alloparenting  ·  evidence links: 18
+**Serves:** M4 - Social Calibration / Play, M9 - Care / Alloparenting  ·  evidence links: 21
 
-#### Multigenerational presence (older people inside the band's giving and getting)
+#### Multigenerational presence (older people inside the camp's giving and getting)
 `EEA-CARE-04 · Care & development` - **tested many times**
 
-**Ancestrally:** Older people kept a place in the band's giving and getting. They gave food (ext 3088), care (ext 2084) and knowledge (ext 3827) where they could, and they were given to (ext 3088, 3665). The project's position: reciprocity runs across the whole life, so a grandmother who gave for a lifetime holds her place when she takes. What older people gave differed by group. Among the Hadza, grandmothers foraged most when their newest grandchild was youngest (ext 2063). Among the Tsimane, net food flowed down the generations: grandmothers gave a net 117 kcal a day to their grandchildren and grandfathers 223, into their 70s (ext 3088). Among the Aka, care by others, largely grandmothers, lowered mothers' work by up to 216 kcal over nine hours (ext 2084). Tsimane adults named grandparents most often as the source of the stories they knew (ext 3827). Among the Ache and Hiwi, older women did not contribute food that eased the deficits of middle-aged couples raising children, and about 10 percent of middle-aged Ache women lived with their own mothers (ext 2301). Agta adults named old age among the needs that decided whom they gave to in an experimental sharing game (ext 3665). The grandmother hypothesis (and Lieberman's active-grandparent corollary) holds that the long human life after the last birth (among 52 wild mammal species, longer than chance only in humans, orcas and short-finned pilot whales, ext 3722) was selected for and made possible by older adults remaining physically active to help rear children, grandchildren, and other young kin, increasing inclusive fitness through kin-selected provisioning. Older people are thus part of the alloparental supply: a band of several generations in which the old kept a place in the exchange and were no absent generation.
+**Ancestrally:** Older people kept a place in the camp's giving and getting. They gave food (ext 3088), care (ext 2084) and knowledge (ext 3827) where they could, and they were given to (ext 3088, 3665). The project's position: reciprocity runs across the whole life, so a grandmother who gave for a lifetime holds her place when she takes. What older people gave differed by group. Among the Hadza, grandmothers foraged most when their newest grandchild was youngest (ext 2063). Among the Tsimane, net food flowed down the generations: grandmothers gave a net 117 kcal a day to their grandchildren and grandfathers 223, into their 70s (ext 3088). Among the Aka, care by others, largely grandmothers, lowered mothers' work by up to 216 kcal over nine hours (ext 2084). Tsimane adults named grandparents most often as the source of the stories they knew (ext 3827). Among the Ache and Hiwi, older women did not contribute food that eased the deficits of middle-aged couples raising children, and about 10 percent of middle-aged Ache women lived with their own mothers (ext 2301). Agta adults named old age among the needs that decided whom they gave to in an experimental sharing game (ext 3665). The grandmother hypothesis (and Lieberman's active-grandparent corollary) holds that the long human life after the last birth (among 52 wild mammal species, longer than chance only in humans, orcas and short-finned pilot whales, ext 3722) was selected for and made possible by older adults remaining physically active to help rear children, grandchildren, and other young kin, increasing inclusive fitness through kin-selected provisioning. Older people are thus part of the alloparental supply: a camp of several generations in which the old kept a place in the exchange and were no absent generation.
 
 **Now (modern default):** Among US adults aged 25 or over with a living parent or adult child, 13.2% lived with a parent or adult child, 74.8% had the nearest one within 30 miles and 6.8% had the nearest one 500 miles or more away (ext 4204). In ten European countries 58 percent of grandmothers and 49 percent of grandfathers looked after a grandchild in the past year (Hank and Buber 2009, ext 4209).
 
-**The gap to work with:** The mismatch is between older people who keep a place in the daily giving and getting of a band of several generations (M9, M3) and the modern default of grandparents who live apart from it.
+**The gap to work with:** The mismatch is between older people who keep a place in the daily giving and getting of a camp of several generations (M9, M3) and the modern default of grandparents who live apart from it.
 
-**What actually has to be present (resolution unit):** Older relatives present and inside the family's daily giving and getting: giving care, food or knowledge where they can, and being provided for. NOT mere grandparental existence or living-relative count. A surviving grandmother several time zones away does not fill the place a band of several generations gave her.
+**What actually has to be present (resolution unit):** Older relatives present and inside the family's daily giving and getting: giving care, food or knowledge where they can, and being provided for. NOT mere grandparental existence or living-relative count. A surviving grandmother several time zones away does not fill the place a camp of several generations gave her.
 
-**Serves:** M3 - Social Bonding, M9 - Care / Alloparenting  ·  evidence links: 23
+**Serves:** M3 - Social Bonding, M9 - Care / Alloparenting  ·  evidence links: 25
 
 
 ### Touch & contact
@@ -1014,7 +1014,7 @@ What the environment used to supply, what it supplies now, and the gap you are a
 
 **What actually has to be present (resolution unit):** Reliable supply of skin-to-skin, affective contact, especially in infancy and under stress, and NOT a raw count of any contact. Two kinds of touch carry it: firm, moderate pressure is what helped in the preterm massage studies (ext 293), and slow, gentle stroking is what C-tactile fibres respond to, firing most at stroking speeds of 1 to 10 cm per second that people rate the most pleasant (ext 2147, 2689).
 
-**Serves:** M15 - Touch, M3 - Social Bonding, M9 - Care / Alloparenting  ·  evidence links: 21
+**Serves:** M15 - Touch, M3 - Social Bonding, M9 - Care / Alloparenting  ·  evidence links: 24
 
 #### Co-sleeping
 `EEA-TOUCH-02 · Touch & contact` - **tested many times**
@@ -1027,7 +1027,7 @@ What the environment used to supply, what it supplies now, and the gap you are a
 
 **What actually has to be present (resolution unit):** Reliable presence of nighttime body contact / proximity that preserves the touch and co-regulation channel through the sleep period; the relevant variable is continuity of contact across the 24-hour cycle, not sleep duration.
 
-**Serves:** M15 - Touch, M3 - Social Bonding, M7 - Circadian Regulation  ·  evidence links: 10
+**Serves:** M15 - Touch, M3 - Social Bonding, M7 - Circadian Regulation  ·  evidence links: 12
 
 #### Affective grooming/touch from trusted others (adult social touch)
 `EEA-TOUCH-03 · Touch & contact` - **argued, not yet tested**
@@ -1040,7 +1040,7 @@ What the environment used to supply, what it supplies now, and the gap you are a
 
 **What actually has to be present (resolution unit):** Reliable supply of affiliative touch from trusted others (the grooming homolog), present as an ongoing relational channel; not one-off or transactional touch, and not mere co-presence without contact.
 
-**Serves:** M15 - Touch, M3 - Social Bonding  ·  evidence links: 7
+**Serves:** M15 - Touch, M3 - Social Bonding  ·  evidence links: 9
 
 *Hold this loosely: the figure is illustrative (often a single forager population) and graded accordingly - do not treat it as a clinical target.*
 
@@ -1088,6 +1088,19 @@ What the environment used to supply, what it supplies now, and the gap you are a
 
 *Hold this loosely: the figure is illustrative (often a single forager population) and graded accordingly - do not treat it as a clinical target.*
 
+#### Cold through the year and the body's own heat
+`EEA-CIRC-04 · Circadian & sensory` - **tested once**
+
+**Ancestrally:** People lived through the seasons' outdoor temperature in shelters with no climate control: Hadza sleep in grass huts with no electric light or climate control (ext 3520), and the San were recorded through the winter (ext 2225).
+
+**Now (modern default):** Heated homes hold people warm through winter: in UK national surveys, winter bedroom temperature rose from 15.2 to 18.5 degrees C between 1978 and 1996 as central heating spread from 31% of homes in 1970 to 91% in 2006 (Mavrogianni et al. 2013, ext 5952).
+
+**The gap to work with:** Mild cold switches on heat-making brown fat and raises insulin sensitivity: 2 hours at 16 degrees C showed brown fat activity in 23 of 24 men and none at 22 degrees C (ext 4100), and ten days of up to 6 hours a day at 14 to 15 degrees C raised insulin sensitivity by 43% (glucose infusion rate) in men with type 2 diabetes (ext 4095). A home held at comfort temperature all winter removes that signal.
+
+**Serves:** M13 - Energy Regulation  ·  evidence links: 5
+
+*Hold this loosely: the figure is illustrative (often a single forager population) and graded accordingly - do not treat it as a clinical target.*
+
 
 ### Subsistence & time-use
 
@@ -1102,7 +1115,7 @@ What the environment used to supply, what it supplies now, and the gap you are a
 
 **What actually has to be present (resolution unit):** Incidental all-day movement woven into the fabric of living (errands, carrying, standing, walking between activities, active rest postures) - NOT a set-aside 'exercise' session. The functional target is the continuous distribution of low-level activity across waking hours, not weekly minutes of vigorous training.
 
-**Serves:** M10 - Movement  ·  evidence links: 13
+**Serves:** M10 - Movement  ·  evidence links: 15
 
 #### Effort-to-outcome contingency (closed-loop, self-attributable)
 `EEA-SUBS-02 · Subsistence & time-use` - **argued, not yet tested**
@@ -1115,7 +1128,7 @@ What the environment used to supply, what it supplies now, and the gap you are a
 
 **What actually has to be present (resolution unit):** Reliably PRESENT and DETECTABLE response-outcome contingency that the actor can attribute to their own effort - not mere busyness, throughput, or nominal 'autonomy.' What must be restored is the closed, legible loop between action and observed result, not the quantity of work.
 
-**Serves:** M2 - Pursuit / Exploration, M6 - Controllability / Agency  ·  evidence links: 10
+**Serves:** M2 - Pursuit / Exploration, M6 - Controllability / Agency  ·  evidence links: 11
 
 *Hold this loosely: the figure is illustrative (often a single forager population) and graded accordingly - do not treat it as a clinical target.*
 
@@ -1130,7 +1143,7 @@ What the environment used to supply, what it supplies now, and the gap you are a
 
 **What actually has to be present (resolution unit):** Genuine variety of self-directed, skill-recruiting tasks across the day that engage exploration and problem-solving - not nominal 'multitasking' (rapid switching among equally shallow operations) and not enrichment proxies bolted on outside the core work.
 
-**Serves:** M2 - Pursuit / Exploration  ·  evidence links: 4
+**Serves:** M2 - Pursuit / Exploration  ·  evidence links: 6
 
 *Hold this loosely: the figure is illustrative (often a single forager population) and graded accordingly - do not treat it as a clinical target.*
 
@@ -1202,7 +1215,7 @@ What the environment used to supply, what it supplies now, and the gap you are a
 
 **What actually has to be present (resolution unit):** The binding constraint on energy balance: ancestrally INTAKE (food availability/composition), not expenditure. The mismatch is unbounded intake, not insufficient calorie-burning; exercise is a weak proxy for the metabolic problem.
 
-**Serves:** M13 - Energy Regulation  ·  evidence links: 9
+**Serves:** M13 - Energy Regulation  ·  evidence links: 10
 
 
 ### Threat & safety
@@ -1233,7 +1246,7 @@ What the environment used to supply, what it supplies now, and the gap you are a
 
 **What actually has to be present (resolution unit):** Calibrate to CONTROLLABILITY = whether a behavioral response reliably terminates or averts the threat, not to mere familiarity or low intensity. A predictable-but-uncontrollable stressor (you see it coming, nothing you do helps) is the toxic case; an unfamiliar-but-action-resolvable one is ancestral-normal.
 
-**Serves:** M1 - Threat Management, M6 - Controllability / Agency  ·  evidence links: 6
+**Serves:** M1 - Threat Management, M6 - Controllability / Agency  ·  evidence links: 8
 
 *Hold this loosely: the figure is illustrative (often a single forager population) and graded accordingly - do not treat it as a clinical target.*
 
@@ -1248,14 +1261,14 @@ What the environment used to supply, what it supplies now, and the gap you are a
 
 **What actually has to be present (resolution unit):** Calibrate to RESOLVABILITY: a present threat that a behavioral all-clear (and a social all-clear via proximity/touch/reunion) can terminate - NOT bare threat count or alarm frequency. The ancestral system tolerated abundant false alarms; what it did not tolerate, and what modernity supplies, is alarms with no all-clear. The unit is 'can this activation be closed,' not 'how many alarms occur.'
 
-**Serves:** M1 - Threat Management, M3 - Social Bonding, M8 - Immune Regulation  ·  evidence links: 6
+**Serves:** M1 - Threat Management, M3 - Social Bonding, M8 - Immune Regulation  ·  evidence links: 7
 
 *Hold this loosely: the figure is illustrative (often a single forager population) and graded accordingly - do not treat it as a clinical target.*
 
 #### Killing between groups
 `EEA-THREAT-04 · Threat & safety` - **tested many times**
 
-**Ancestrally:** Lethal raids between groups occurred among foragers, and in some populations they were frequent. Killing between groups was part of the ancestral setting. Bowles compiled 23 sources and found war deaths averaged 14% of all deaths (archaeological 12%, ethnographic 16%; single sites 0% to 46%), in samples that include sedentary and contact-period groups, so his 14% is no forager default. Fry and Soderberg found that in 21 mobile forager band societies most of 148 recorded killings had one killer and one victim; about a third were between groups, but 38 of those 50 came from one society, the Tiwi, and in the other 20 societies about 15% were. A phylogenetic estimate puts all killing by other humans at about 2% of deaths.
+**Ancestrally:** Lethal raids between groups occurred among foragers, and in some populations they were frequent. Killing between groups was part of the ancestral setting. Bowles compiled 23 sources and found war deaths averaged 14% of all deaths (archaeological 12%, ethnographic 16%; single sites 0% to 46%), in samples that include sedentary and contact-period groups, so his 14% is no forager default. Fry and Soderberg found that in 21 mobile forager societies most of 148 recorded killings had one killer and one victim; about a third were between groups, but 38 of those 50 came from one society, the Tiwi, and in the other 20 societies about 15% were. A phylogenetic estimate puts all killing by other humans at about 2% of deaths.
 
 **Now (modern default):** Killing between groups is done by states with armies.
 
@@ -1269,7 +1282,7 @@ What the environment used to supply, what it supplies now, and the gap you are a
 #### Signal provenance and accountability (information from known, reputation-bearing, face-to-face sources)
 `EEA-INFO-01 · Information environment` - **argued, not yet tested**
 
-**Ancestrally:** Barkow lists mass communication and media and the ubiquity of strangers among the features of modern industrial societies that could not have existed in the Pleistocene (ext 2648). Boehm's ethnography of forager gossip describes a band that effectively keeps a running 'dossier' on every individual - provenance was the substrate of trust.
+**Ancestrally:** Barkow lists mass communication and media and the ubiquity of strangers among the features of modern industrial societies that could not have existed in the Pleistocene (ext 2648). Boehm's ethnography of forager gossip describes a camp that effectively keeps a running 'dossier' on every individual - provenance was the substrate of trust.
 
 **Now (modern default):** The shift Tomasello describes - from face-to-face 'I-you' joint intentionality to impersonal 'we-as-group' collective intentionality - is taken to an extreme by mass and digital media, where signals are detached from any reputation-bearing source the receiver can sanction or even locate.
 
@@ -1299,4 +1312,4 @@ What the environment used to supply, what it supplies now, and the gap you are a
 
 Human systems signal when their conditions are not met, and modern environments withhold those conditions at scale. Preferences are mechanism outputs, not ground truth. The load-bearing claim of every proxy gradient: the cue is identical at every level; only the resolving function changes, so a proxy can fire the cue without supplying what actually resolves it.
 
-*Cor is a living atlas, built toward the full specification. Every figure above is read from the baked snapshot built 2026-11-26 11:40 UTC; nothing is hand-entered. Some fields are finished and evidence-graded; some are still in progress. The structure is fixed; the filling-in is ongoing. This Practitioner / Applied edition was compiled 2026-11-26 11:41 UTC.*
+*Cor is a living atlas, built toward the full specification. Every figure above is read from the baked snapshot built 2026-11-30 00:40 UTC; nothing is hand-entered. Some fields are finished and evidence-graded; some are still in progress. The structure is fixed; the filling-in is ongoing. This Practitioner / Applied edition was compiled 2026-11-30 00:40 UTC.*

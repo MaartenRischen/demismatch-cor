@@ -1,6 +1,6 @@
 {
   "meta": {
-    "source_built_at": "2026-11-26T11:40:47.020872+00:00",
+    "source_built_at": "2026-11-30T00:40:20.253058+00:00",
     "source": "Cor v2 Supabase (anon REST, build-time read)",
     "mechanism_count": 15,
     "gradients_derived": 15,
@@ -28,16 +28,16 @@
     "convergences": 15,
     "domains": 23,
     "gaps": 16,
-    "works": 3940,
-    "extractions": 5818,
+    "works": 4183,
+    "extractions": 6093,
     "researchers": 84,
-    "mechanism_evidence": 6149,
+    "mechanism_evidence": 6491,
     "empirical_demonstrations": 9,
     "applications": 8,
     "bridge_theses": 1,
-    "eea_parameters": 53,
-    "parameter_mechanism": 105,
-    "parameter_evidence": 608,
+    "eea_parameters": 54,
+    "parameter_mechanism": 106,
+    "parameter_evidence": 652,
     "foundation_convergences": 15,
     "mechanism_ages": 27,
     "challenges": 12
@@ -266,6 +266,18 @@
         "epistemic_grade": "forced"
       },
       {
+        "code": "C9",
+        "name": "Allostatic Load Accumulation",
+        "statement": "Chronic unresolved activation of stress-response systems produces cumulative physiological damage across multiple organ systems (allostatic load), reversible in part by environmental correction - established independently by McEwen's neuroendocrinology of allostasis and allostatic load and Sapolsky's primate stress physiology linking hierarchy type to cortisol and downstream pathology. The ACE Study was a third leg until 21 Nov 2026 and is withdrawn: it is a link from adults' own recall. A third line takes its place: population studies by groups outside McEwen's laboratory, using the multi-system load score, found the score higher in middle age after social adversity across the life course (ext 5079), and a higher score tied to higher all-cause mortality, across 10 studies (pooled hazard ratio 1.22, ext 4271) and in a national Scottish sample followed for 10 years (5882).",
+        "forces_mechanism": null,
+        "independent_literatures": [
+          "McEwen allostasis and allostatic load neuroendocrinology",
+          "Sapolsky primate stress physiology",
+          "Population cohort epidemiology of multi-system allostatic load"
+        ],
+        "epistemic_grade": "strongly_supported"
+      },
+      {
         "code": "C3",
         "name": "Systematic EEA-Modern Environment Mismatch",
         "statement": "Modern post-agricultural, post-industrial environments push evolved adaptations outside their expected operating ranges in systematic and predictable ways - established independently by Eaton & Konner's discordance hypothesis, Li/van Vugt/Colarelli's mismatch-identification framework, Boyd & Richerson's gene-culture coevolution constraint (matched must include cultural scaffolding), and Henrich's WEIRD empirical diagnostic showing Western populations anchor the extreme end of the cross-cultural distribution.",
@@ -301,18 +313,6 @@
           "Öhman & Mineka fear module cognitive neuroscience"
         ],
         "epistemic_grade": "forced"
-      },
-      {
-        "code": "C9",
-        "name": "Allostatic Load Accumulation",
-        "statement": "Chronic unresolved activation of stress-response systems produces cumulative physiological damage across multiple organ systems (allostatic load), reversible in part by environmental correction - established independently by McEwen's neuroendocrinology of allostasis and allostatic load and Sapolsky's primate stress physiology linking hierarchy type to cortisol and downstream pathology. The ACE Study was a third leg until 21 Nov 2026 and is withdrawn: it is a link from adults' own recall. A third line takes its place: population studies by groups outside McEwen's laboratory, using the multi-system load score, found the score higher in middle age after social adversity across the life course (ext 5079), and a higher score tied to higher all-cause mortality, across 10 studies (pooled hazard ratio 1.22, ext 4271) and in a national Scottish sample followed for 10 years (5882).",
-        "forces_mechanism": null,
-        "independent_literatures": [
-          "McEwen allostasis and allostatic load neuroendocrinology",
-          "Sapolsky primate stress physiology",
-          "Population cohort epidemiology of multi-system allostatic load"
-        ],
-        "epistemic_grade": "strongly_supported"
       },
       {
         "code": "C15",
@@ -464,7 +464,7 @@
         ]
       },
       "evidence": {
-        "link_count": 664,
+        "link_count": 694,
         "researchers": [
           "Panksepp",
           "LeDoux",
@@ -564,7 +564,7 @@
         ]
       },
       "evidence": {
-        "link_count": 674,
+        "link_count": 707,
         "researchers": [
           "Panksepp",
           "Berridge"
@@ -663,7 +663,7 @@
         ]
       },
       "evidence": {
-        "link_count": 1161,
+        "link_count": 1266,
         "researchers": [
           "Bowlby",
           "Panksepp",
@@ -760,7 +760,7 @@
         ]
       },
       "evidence": {
-        "link_count": 216,
+        "link_count": 221,
         "researchers": [
           "Panksepp",
           "Pellis & Pellis",
@@ -863,7 +863,7 @@
         ]
       },
       "evidence": {
-        "link_count": 549,
+        "link_count": 577,
         "researchers": [
           "Gilbert",
           "Price",
@@ -974,7 +974,7 @@
         "interacts_with": []
       },
       "evidence": {
-        "link_count": 178,
+        "link_count": 185,
         "researchers": [
           "Maier & Seligman"
         ]
@@ -1062,7 +1062,7 @@
         ]
       },
       "evidence": {
-        "link_count": 251,
+        "link_count": 254,
         "researchers": [
           "Walker",
           "Roenneberg",
@@ -1095,11 +1095,11 @@
       "name": "Immune Regulation",
       "grade": null,
       "tier": null,
-      "description": "Cytokine signaling system. Overrides voluntary intention. Hub connecting inflammation to low mood via DA3 cascade.",
+      "description": "Cytokine signaling system. Its cytokines act on the brain and set a motivational state, sickness behaviour: withdrawal, malaise and loss of interest in reward; cytokines alone, with no germ, bring it on (ext 224, 4682). Hub connecting inflammation to low mood via DA3 cascade.",
       "eli5": "Sickness behavior.",
       "resolution_conditions": "Pathogen cleared, inflammation resolved.",
       "mismatch_prediction": "Chronic low-grade inflammation from diet, sedentarism, social isolation.",
-      "phylogenetic_age": "~550-830Myr (innate immunity, animals; contested); adaptive immunity ~420-470Myr (jawed vertebrates)",
+      "phylogenetic_age": "~550-830Myr (innate immunity, animals; contested); the RAG-based adaptive immunity humans have (antibodies, T cell receptors, MHC) ~420-470Myr (jawed vertebrates); lampreys and hagfish evolved a separate adaptive system on other receptors (VLRs)",
       "proxy_gradient": {
         "raw": "5 levels (Kind B: the trigger drifts from a real clearable pathogen toward psychosocial/lifestyle signals with nothing to clear AND the inflammatory off-switch degrades; ordered by how achievable clear→resolve→baseline remains): acute infection/injury fought off and fully resolved (FULL) → recurrent acute stress resolving each time but with incomplete recovery (ATTENUATED) → sustained lifestyle drivers (sedentarism, poor diet, sleep loss) keeping inflammation simmering (PARTIAL) → chronic social isolation/status stress defeating the inflammatory off-switch (MINIMAL) → self-sustaining chronic low-grade inflammation, allostatic-load collapse (DEFEATED). The order of PARTIAL (lifestyle drivers) and MINIMAL (social isolation) is untested.",
         "preamble": "5 levels (Kind B: the trigger drifts from a real clearable pathogen toward psychosocial/lifestyle signals with nothing to clear AND the inflammatory off-switch degrades; ordered by how achievable clear→resolve→baseline remains)",
@@ -1173,7 +1173,7 @@
         ]
       },
       "evidence": {
-        "link_count": 180,
+        "link_count": 183,
         "researchers": [
           "Dantzer",
           "Danese",
@@ -1285,7 +1285,7 @@
         "interacts_with": []
       },
       "evidence": {
-        "link_count": 384,
+        "link_count": 423,
         "researchers": [
           "Hrdy",
           "Panksepp",
@@ -1398,7 +1398,7 @@
         ]
       },
       "evidence": {
-        "link_count": 161,
+        "link_count": 171,
         "researchers": [
           "Pontzer",
           "Lieberman",
@@ -1488,7 +1488,7 @@
         "interacts_with": []
       },
       "evidence": {
-        "link_count": 719,
+        "link_count": 760,
         "researchers": [
           "Trivers",
           "Boehm",
@@ -1563,7 +1563,7 @@
         ]
       },
       "evidence": {
-        "link_count": 85,
+        "link_count": 90,
         "researchers": [
           "Rozin",
           "Curtis",
@@ -1668,7 +1668,7 @@
         ]
       },
       "evidence": {
-        "link_count": 269,
+        "link_count": 278,
         "researchers": [
           "Pontzer",
           "Keys"
@@ -1775,7 +1775,7 @@
         ]
       },
       "evidence": {
-        "link_count": 523,
+        "link_count": 539,
         "researchers": [
           "Panksepp",
           "Fisher",
@@ -1869,7 +1869,7 @@
         "interacts_with": []
       },
       "evidence": {
-        "link_count": 135,
+        "link_count": 143,
         "researchers": [
           "McGlone",
           "Field"
@@ -1990,7 +1990,8 @@
         "codes": [
           "EEA-CIRC-01",
           "EEA-CIRC-02",
-          "EEA-CIRC-03"
+          "EEA-CIRC-03",
+          "EEA-CIRC-04"
         ]
       },
       {
@@ -2034,11 +2035,11 @@
     ],
     "grade_dist": {
       "tested many times": 28,
-      "tested once": 13,
+      "tested once": 14,
       "argued, not yet tested": 12
     },
     "contested_count": 0,
-    "total": 53,
+    "total": 54,
     "domains_present": 9,
     "parameters": [
       {
@@ -2046,11 +2047,11 @@
         "domain": "social_structure",
         "domain_display": "Social structure",
         "name": "Social network layers (~5/15/50/150)",
-        "eea_baseline": "The ancestral social world was structured as a series of hierarchically inclusive, nested relationship layers, each roughly three times the size of the one inside it: an innermost support clique of ~5 close confidants who provided emotional and physical support, a sympathy group of ~15 (contacted at least monthly), an affinity/band layer of ~50 (the typical overnight foraging camp), and an active personal network of ~150 (the outer ceiling of stable, individually-known relationships). Each layer carried a qualitatively different grade of intimacy and contact frequency, with the heaviest investment concentrated in the inner ~5-15. These sizes are found among foragers: across 339 forager societies, aggregated residential groups averaged 54 people and periodic multi-group gatherings 165 (ext 1048). Measured residential camps are often smaller: the median residential group across 263 forager societies was 27 people (ext 754), and Hadza camps center near 30 individuals (ext 603). They are found again in modern networks (modern side below). This was the full architecture within which status was monitored and alliances tracked: a personally-known reference group bounded at ~150, not an anonymous mass. Human social groups cluster at characteristic values of approximately 5, 12, 35, 150, 500, and 2,000 (ext 490). Forager populations were organized in nested levels, with each level about three to four times larger than the one below it, from families through camps to regional groups (ext 685).",
+        "eea_baseline": "The ancestral social world was structured as a series of hierarchically inclusive, nested relationship layers, each roughly three times the size of the one inside it: an innermost support clique of ~5 close confidants who provided emotional and physical support, a sympathy group of ~15 (contacted at least monthly), an affinity layer of ~50 (the typical overnight foraging camp), and an active personal network of ~150 (the outer ceiling of stable, individually-known relationships). Each layer carried a qualitatively different grade of intimacy and contact frequency, with the heaviest investment concentrated in the inner ~5-15. These sizes are found among foragers: across 339 forager societies, aggregated residential groups averaged 54 people and periodic multi-group gatherings 165 (ext 1048). Measured residential camps are often smaller: the median residential group across 263 forager societies was 27 people (ext 754), and Hadza camps center near 30 individuals (ext 603). They are found again in modern networks (modern side below). This was the full architecture within which status was monitored and alliances tracked: a personally-known reference group bounded at ~150, not an anonymous mass. Human social groups cluster at characteristic values of approximately 5, 12, 35, 150, 500, and 2,000 (ext 490). Forager populations were organized in nested levels, with each level about three to four times larger than the one below it, from families through camps to regional groups (ext 685).",
         "eea_value": {
           "unit": "individuals",
           "layer_sizes": {
-            "affinity_band": "50, the typical hunter-gatherer overnight camp (ext 404); 35, the band (ext 490); 27, the median residential group across 263 forager societies (ext 754)",
+            "affinity_band": "50, the typical hunter-gatherer overnight camp (ext 404); 35, Dunbar's 1998 estimate (ext 490); 27, the median residential group across 263 forager societies (ext 754)",
             "active_network": "150 (ext 404, 490)",
             "support_clique": "5 (ext 404, 490)",
             "sympathy_group": "15 (ext 404); 12 (ext 490)"
@@ -2059,7 +2060,7 @@
           "outer_ceiling_approx": 150,
           "tribal_clan_grouping": "clusters in the low hundreds (ethnographic)"
         },
-        "modern_default": "The modern environment delivers a radically inverted network shape: nominal friend counts that for a small minority run to many hundreds or thousands (ext 4624), while the layers that actually carry support and intimacy stay under the same ceiling. Online networks reproduce the same ~5/15 inner structure when genuine ties are measured (support clique ~4, sympathy group ~14, not significantly different from offline values), and mean platform friend counts hover near ~150-190 (across all 721 million Facebook users of May 2011 the mean was about 190 and the median 99; Ugander et al. 2011, ext 4624), but the bulk of nominal connections are not considered close friends (only ~27.6% of Facebook friends are considered 'genuine' (i.e. close) friends, ext 508). Dunbar proposes that face-to-face meetings are needed from time to time to keep friendships from sliding down the network layers until they become mere acquaintances, and that social media may slow this decay and cannot replace in-person contact (ext 509). The result is a wide, shallow periphery of weak or fictive ties layered on top of a core that the larger network does not enlarge: among 117 adults, more time on social media went with more online friends and with no larger or emotionally closer offline network (Pollet, Roberts and Dunbar 2011).",
+        "modern_default": "The modern environment delivers a radically inverted network shape: nominal friend counts that for a small minority run to many hundreds or thousands (ext 4624), while the layers that actually carry support and intimacy stay under the same ceiling. Online networks reproduce the same ~5/15 inner structure when genuine ties are measured (support clique ~4, sympathy group ~14, not significantly different from offline values), and mean platform friend counts hover near ~150-190 (across all 721 million Facebook users of May 2011 the mean was about 190 and the median 99; Ugander et al. 2011, ext 4624), but the bulk of nominal connections are not considered close friends (only ~27.6% of Facebook friends are considered 'genuine' (i.e. close) friends, ext 508). Dunbar proposes that face-to-face meetings are needed from time to time to keep friendships from sliding down the network layers until they become mere acquaintances, and that social media may slow this decay and cannot replace in-person contact (ext 509). The result is a wide, shallow periphery of weak or fictive ties layered on top of a core that stays small: among 117 adults, more time on social media went with more online friends and with no larger or emotionally closer offline network (Pollet, Roberts and Dunbar 2011); in a Dutch panel of 2,724 people, those on social media at least an hour a day named 27 percent more confidants than non-users, a one-step rise in the same person's use went with a core only 1.2 percent larger, and the average core was 2.4 to 2.7 people (Vriens and van Ingen 2017, ext 5930).",
         "gap_statement": "The mismatch is between the number of ties the modern environment presents (a mean of about 190 Facebook friends, and many hundreds or thousands for a small minority, ext 4624) and the number of people a person actually knows and invests in, found among foragers and in modern networks (~150, with real support concentrated in the inner ~5-15). People with large networks had on average weaker ties, measured as time spent calling (ext 4349). Status monitoring (M5) and alliance/reputation tracking (M11), evolved for a ~150 personally-known reference group, are now flooded by reference groups, while the trust-bearing inner layers remain capped and are under-fed when face-to-face contact is displaced.",
         "resolution_unit": null,
         "evidence_grade": "replicated",
@@ -2088,7 +2089,7 @@
             "evidence_role": "primary",
             "evidence_quality": "replicated",
             "author_quote": "the various human groups that can be identified in any society seem to cluster rather tightly around a series of values (5, 12, 35, 150, 500, and 2,000) with virtually no overlap in the variance around these characteristic values.",
-            "content": "Human social groups cluster at characteristic values of approximately 5, 12, 35, 150, 500, and 2,000 with virtually no overlap in variance between layers. These represent stable points in the degrees of familiarity and correspond to support clique, sympathy group, band, clan/vill"
+            "content": "Human social groups cluster at characteristic values of approximately 5, 12, 35, 150, 500, and 2,000 with virtually no overlap in variance between layers. These represent stable points in the degrees of familiarity and correspond to the layers the authors call \"support clique\", \""
           },
           {
             "extraction_id": 25,
@@ -2193,7 +2194,7 @@
             "evidence_role": "supporting",
             "evidence_quality": "replicated",
             "author_quote": "We suggest that while residential and foraging groups are often small, there is little evidence that these groups are drawn from small communities nested within small-scale societies. Most mobile hunter-gatherers live in groups dominated by links between non-relatives, where residential group membership is fluid and supports large-scale social networks of interaction",
-            "content": "Forager residential groups vary widely in size and composition, and people moved between many groups across a regional network, so a single fixed small band is an oversimplification."
+            "content": "Forager residential groups vary widely in size and composition, and people moved between many groups across a regional network, so a single fixed small camp is an oversimplification."
           },
           {
             "extraction_id": 5092,
@@ -2242,7 +2243,7 @@
             "evidence_role": "supporting",
             "evidence_quality": "thin",
             "author_quote": "Using fractal analysis, we identify, with high statistical confidence, a discrete hierarchy of group sizes with a preferred scaling ratio close to three",
-            "content": "Pooling 61 published estimates of human group and network sizes (support cliques, sympathy groups, forager overnight camps, communities, mega-bands and tribes, from many countries and from hunter-gatherer ethnography), the authors found mean sizes of about 4.6, 14.3, 42.6, 132.5,"
+            "content": "Pooling 61 published estimates of human group and network sizes (support cliques, sympathy groups, forager overnight camps, communities, \"mega-bands\" and tribes, from many countries and from hunter-gatherer ethnography), the authors found mean sizes of about 4.6, 14.3, 42.6, 132."
           },
           {
             "extraction_id": 5860,
@@ -2264,9 +2265,23 @@
             "evidence_quality": "thin",
             "author_quote": "The Hadza live in temporary camps that average about 30 individuals.",
             "content": "Hadza camp size centers near 30 individuals, composed of several unrelated nuclear families."
+          },
+          {
+            "extraction_id": 5930,
+            "evidence_role": "supporting",
+            "evidence_quality": "thin",
+            "author_quote": "More specifically, each unit increase in social media use corresponded with 4.1% larger CDNs, which means that we found people who spend at least an hour a day on social media to have 27.3% larger CDNs than those who never use any type of social media. The longitudinal effect was small: an increase in the frequency of social media use by one unit increased CDN size by 1.2%.",
+            "content": "In two waves of the Netherlands Life Course Survey (a probability sample of Dutch residents aged 15 to 45; wave 1 2008 to 2010 with 5,312 respondents, wave 2 in 2013; 2,724 people in the panel model), people named up to five people with whom they had discussed important matters i"
+          },
+          {
+            "extraction_id": 5932,
+            "evidence_role": "supporting",
+            "evidence_quality": "thin",
+            "author_quote": "Of the 20 posts viewed by participants, an average of 8.42 (Mdn=8.00, SD=5.07) resulted in a social comparison.",
+            "content": "In Study 1, 213 introductory psychology students (157 women) browsed their own Facebook or Instagram news feed and rated the first 20 posts. On average 8.42 of the 20 posts (median 8) prompted a social comparison, and most of these comparisons were upward: 5.32 upward, 1.90 later"
           }
         ],
-        "evidence_count": 27
+        "evidence_count": 29
       },
       {
         "code": "EEA-SOC-02",
@@ -2326,7 +2341,7 @@
             "evidence_role": "supporting",
             "evidence_quality": "replicated",
             "author_quote": "the various human groups that can be identified in any society seem to cluster rather tightly around a series of values (5, 12, 35, 150, 500, and 2,000) with virtually no overlap in the variance around these characteristic values.",
-            "content": "Human social groups cluster at characteristic values of approximately 5, 12, 35, 150, 500, and 2,000 with virtually no overlap in variance between layers. These represent stable points in the degrees of familiarity and correspond to support clique, sympathy group, band, clan/vill"
+            "content": "Human social groups cluster at characteristic values of approximately 5, 12, 35, 150, 500, and 2,000 with virtually no overlap in variance between layers. These represent stable points in the degrees of familiarity and correspond to the layers the authors call \"support clique\", \""
           },
           {
             "extraction_id": 509,
@@ -2361,7 +2376,7 @@
             "evidence_role": "supporting",
             "evidence_quality": "replicated",
             "author_quote": "We suggest that while residential and foraging groups are often small, there is little evidence that these groups are drawn from small communities nested within small-scale societies. Most mobile hunter-gatherers live in groups dominated by links between non-relatives, where residential group membership is fluid and supports large-scale social networks of interaction",
-            "content": "Forager residential groups vary widely in size and composition, and people moved between many groups across a regional network, so a single fixed small band is an oversimplification."
+            "content": "Forager residential groups vary widely in size and composition, and people moved between many groups across a regional network, so a single fixed small camp is an oversimplification."
           },
           {
             "extraction_id": 841,
@@ -2398,17 +2413,17 @@
         "code": "EEA-SOC-03",
         "domain": "social_structure",
         "domain_display": "Social structure",
-        "name": "Band / camp size (a few dozen people)",
-        "eea_baseline": "Ancestral humans lived in small, residentially co-present foraging bands (camps): a single overnight camp typically held on the order of a few dozen people - a median residential group of 27 people across 263 forager societies (ext 754), and about 30 individuals in Hadza camps (ext 603) - a scale that sits within the Dunbar 'band' layer (~35) and 'overnight camp' layer (~50) of the nested social network. At this scale every co-resident is a personally known, named individual whose behaviour can be directly observed and tracked over time.",
+        "name": "Camp size (a few dozen people)",
+        "eea_baseline": "Ancestral humans lived in small, residentially co-present foraging camps: a single overnight camp typically held on the order of a few dozen people - a median residential group of 27 people across 263 forager societies (ext 754), and about 30 individuals in Hadza camps (ext 603) - a scale that sits within the Dunbar layers of about 35 and about 50 (the 'overnight camp' layer) of the nested social network. At this scale every co-resident is a personally known, named individual whose behaviour can be directly observed and tracked over time.",
         "eea_value": {
-          "units": "co-resident people in a single band / overnight camp",
-          "source_status": "Band about 35 (Dunbar 1998, ext 490) and overnight camp about 50 (Dunbar 2010, ext 404). Median residential group of 27 people across 263 forager societies (Marlowe 2005, ext 754). Mean experienced band size of 28.2 adults across 32 present-day foraging societies (Hill et al. 2011, ext 2116).",
+          "units": "co-resident people in a single overnight camp",
+          "source_status": "Dunbar layer of about 35 (Dunbar 1998, ext 490) and overnight camp about 50 (Dunbar 2010, ext 404). Median residential group of 27 people across 263 forager societies (Marlowe 2005, ext 754). Mean experienced camp size of 28.2 adults across 32 present-day foraging societies (Hill et al. 2011, ext 2116).",
           "dunbar_band_layer": 35,
           "dunbar_overnight_camp_layer": 50,
           "mean_experienced_band_size_adults": 28.2
         },
-        "modern_default": "Modern humans do not live in a single bounded, personally-known residential band. Daily life is partitioned across many large, partly anonymous groupings - workplaces, apartment buildings, transit systems, schools, and online networks. The small, stable, fully-known co-resident group of a few dozen people has no direct modern equivalent; its functions are split across institutions.",
-        "gap_statement": "The ancestral social field was a small set of a few dozen personally-known people sharing a camp, sitting within the band/overnight-camp Dunbar layer. The modern default replaces this with chronic immersion in groupings far larger than the band scale. The delta is a mismatch between the scale at which our cooperation, status-monitoring, and bonding machinery was calibrated (a bounded, fully-known band/camp of a few dozen people) and the scale we actually inhabit (large, partly anonymous aggregations plus a thin set of disposable ties), so the band-sized layer that once carried daily social life is no longer delivered by any single modern structure.",
+        "modern_default": "Modern humans do not live in a single bounded, personally-known residential camp. Daily life is partitioned across many large, partly anonymous groupings - workplaces, apartment buildings, transit systems, schools, and online networks. The small, stable, fully-known co-resident group of a few dozen people has no direct modern equivalent; its functions are split across institutions.",
+        "gap_statement": "The ancestral social field was a small set of a few dozen personally-known people sharing a camp, sitting within the overnight-camp Dunbar layer. The modern default replaces this with chronic immersion in groupings far larger than the camp scale. The delta is a mismatch between the scale at which our cooperation, status-monitoring, and bonding machinery was calibrated (a bounded, fully-known camp of a few dozen people) and the scale we actually inhabit (large, partly anonymous aggregations plus a thin set of disposable ties), so the camp-sized layer that once carried daily social life is no longer delivered by any single modern structure.",
         "resolution_unit": null,
         "evidence_grade": "replicated",
         "contested": false,
@@ -2427,7 +2442,7 @@
             "evidence_role": "supporting",
             "evidence_quality": "replicated",
             "author_quote": "the various human groups that can be identified in any society seem to cluster rather tightly around a series of values (5, 12, 35, 150, 500, and 2,000) with virtually no overlap in the variance around these characteristic values.",
-            "content": "Human social groups cluster at characteristic values of approximately 5, 12, 35, 150, 500, and 2,000 with virtually no overlap in variance between layers. These represent stable points in the degrees of familiarity and correspond to support clique, sympathy group, band, clan/vill"
+            "content": "Human social groups cluster at characteristic values of approximately 5, 12, 35, 150, 500, and 2,000 with virtually no overlap in variance between layers. These represent stable points in the degrees of familiarity and correspond to the layers the authors call \"support clique\", \""
           },
           {
             "extraction_id": 404,
@@ -2448,21 +2463,21 @@
             "evidence_role": "supporting",
             "evidence_quality": "replicated",
             "author_quote": null,
-            "content": "In 32 present-day forager societies, most members of a residential band were not close genetic kin of one another."
+            "content": "In 32 present-day forager societies, most members of a residential camp were not close genetic kin of one another."
           },
           {
             "extraction_id": 684,
             "evidence_role": "supporting",
             "evidence_quality": "replicated",
             "author_quote": "We suggest that while residential and foraging groups are often small, there is little evidence that these groups are drawn from small communities nested within small-scale societies. Most mobile hunter-gatherers live in groups dominated by links between non-relatives, where residential group membership is fluid and supports large-scale social networks of interaction",
-            "content": "Forager residential groups vary widely in size and composition, and people moved between many groups across a regional network, so a single fixed small band is an oversimplification."
+            "content": "Forager residential groups vary widely in size and composition, and people moved between many groups across a regional network, so a single fixed small camp is an oversimplification."
           },
           {
             "extraction_id": 686,
             "evidence_role": "supporting",
             "evidence_quality": "replicated",
             "author_quote": null,
-            "content": "Foragers range from small mobile bands to large settled societies with ranks and stored food, so no single foraging type describes them all."
+            "content": "Foragers range from small mobile camps to large settled societies with ranks and stored food, so no single foraging type describes them all."
           },
           {
             "extraction_id": 754,
@@ -2483,7 +2498,7 @@
             "evidence_role": "supporting",
             "evidence_quality": "replicated",
             "author_quote": "we analyzed co-residence patterns among 32 present-day foraging societies (total n = 5067 individuals, mean experienced band size = 28.2 adults).",
-            "content": "Across 32 present-day forager societies (5,067 individuals in the co-residence data), the mean experienced band size, the size of the band the average individual lived in, was 28.2 adults."
+            "content": "Across 32 present-day forager societies (5,067 individuals in the co-residence data), the mean experienced camp size, the size of the camp the average individual lived in, was 28.2 adults."
           },
           {
             "extraction_id": 756,
@@ -2500,7 +2515,7 @@
         "domain": "social_structure",
         "domain_display": "Social structure",
         "name": "Within-camp kin fraction (low; campmates mostly unrelated)",
-        "eea_baseline": "A person's residential camp/band was NOT a clan of close relatives. Across forager societies the typical residential group (~28 adults) was composed mostly of individuals to whom the focal person was not closely related: primary/first-order kin (parents, siblings, offspring) made up only a small minority of co-residents (under 10% of a residential camp; Apicella et al. 2012, ext 601), and most campmates were unrelated or only distantly related. An agent-based model suggests that, even if all individuals seek to live with as many kin as possible, within-camp relatedness is reduced if men and women have equal influence in selecting camp members (Dyble et al. 2015, ext 687).",
+        "eea_baseline": "A person's residential camp was NOT a clan of close relatives. Across forager societies the typical residential group (~28 adults) was composed mostly of individuals to whom the focal person was not closely related: primary/first-order kin (parents, siblings, offspring) made up only a small minority of co-residents (under 10% of a residential camp; Apicella et al. 2012, ext 601), and most campmates were unrelated or only distantly related. An agent-based model suggests that, even if all individuals seek to live with as many kin as possible, within-camp relatedness is reduced if men and women have equal influence in selecting camp members (Dyble et al. 2015, ext 687).",
         "eea_value": {
           "source_caveat": "Low within-camp relatedness: Hill et al. 2011 (PMID 21393537, 32-society co-residence census) is in Cor as work 172 (ext 683); Dyble et al. 2015 (PMID 25977551) is in Cor as work 176 (ext 687). The under-10 percent primary-kin figure is verbatim in Apicella et al. 2012 (work 115, core, ext 601), which restates Hill et al. 2011 across hunter-gatherer societies; Smith et al. 2018 gives primary kin per camp for the Hadza (work 116, core, ext 605).",
           "camp_size_adults_approx": 28,
@@ -2508,7 +2523,7 @@
           "primary_kin_fraction_of_camp": "<~0.10"
         },
         "modern_default": "Modern social environments invert the ancestral pattern in two opposite directions at once. (1) The family one is related to is, for about two in three US adults aged 25 or over with a living parent or adult child, not all within 30 miles (three in four have one within 30 miles, about a third have all of them that near, and 13 percent share a home with one; Choi et al. 2020, ext 4204). (2) The larger groups one spends daily life inside (workplace, neighborhood, online networks, institutions) are NOT self-assembled through mutual choice, reciprocity, and reputation tracking; membership is assigned by employment, address, or platform. The result is that 'who you live and work among' is no longer the output of a relationship-selection process; it is administratively or commercially determined.",
-        "gap_statement": "The ancestral signal was: 'the group around me is mostly unrelated people I (or my band) actively chose and continuously vetted through reciprocity and reputation; kinship is not what holds us together, the relationships are.' The modern signal is degraded on the selection axis: the unrelated people around us are still mostly unrelated (that part matches), but they are assigned rather than chosen, and the reciprocity/reputation machinery that turned unrelated campmates into durable trusted allies is largely absent or shallow. Mechanisms M3 (bonding) and M11 (cooperation/alliance) evolved expecting that low kin-relatedness would be compensated by self-selected, reciprocal, reputation-anchored dyads. Modernity delivers the low relatedness WITHOUT the compensating chosen-and-vetted dyadic structure, so the mechanisms fire in a world of unrelated-but-also-unbonded co-residents, which is a key part of why being surrounded by people can still register as social isolation.",
+        "gap_statement": "The ancestral signal was: 'the group around me is mostly unrelated people I (or my camp) actively chose and continuously vetted through reciprocity and reputation; kinship is not what holds us together, the relationships are.' The modern signal is degraded on the selection axis: the unrelated people around us are still mostly unrelated (that part matches), but they are assigned rather than chosen, and the reciprocity/reputation machinery that turned unrelated campmates into durable trusted allies is largely absent or shallow. Mechanisms M3 (bonding) and M11 (cooperation/alliance) evolved expecting that low kin-relatedness would be compensated by self-selected, reciprocal, reputation-anchored dyads. Modernity delivers the low relatedness WITHOUT the compensating chosen-and-vetted dyadic structure, so the mechanisms fire in a world of unrelated-but-also-unbonded co-residents, which is a key part of why being surrounded by people can still register as social isolation.",
         "resolution_unit": null,
         "evidence_grade": "replicated",
         "contested": false,
@@ -2541,7 +2556,7 @@
             "evidence_role": "supporting",
             "evidence_quality": "replicated",
             "author_quote": null,
-            "content": "In 32 present-day forager societies, most members of a residential band were not close genetic kin of one another."
+            "content": "In 32 present-day forager societies, most members of a residential camp were not close genetic kin of one another."
           },
           {
             "extraction_id": 687,
@@ -2555,7 +2570,7 @@
             "evidence_role": "supporting",
             "evidence_quality": "replicated",
             "author_quote": "we analyzed co-residence patterns among 32 present-day foraging societies (total n = 5067 individuals, mean experienced band size = 28.2 adults).",
-            "content": "Across 32 present-day forager societies (5,067 individuals in the co-residence data), the mean experienced band size, the size of the band the average individual lived in, was 28.2 adults."
+            "content": "Across 32 present-day forager societies (5,067 individuals in the co-residence data), the mean experienced camp size, the size of the camp the average individual lived in, was 28.2 adults."
           },
           {
             "extraction_id": 4204,
@@ -2563,16 +2578,23 @@
             "evidence_quality": "thin",
             "author_quote": "Among adults with at least one living parent or adult child, a significant majority (74.8%) had their nearest parent or adult child within 30 miles, and about one third (35.5%) had all parents and adult children living that close.",
             "content": "In the 2013 Panel Study of Income Dynamics (about 12,000 US adults aged 25 or over with a living parent or adult child), 13.2% lived with a parent or adult child and 74.8% had the nearest one within 30 miles; 6.8% had the nearest one 500 miles or more away. Only 35.5% had all of"
+          },
+          {
+            "extraction_id": 5924,
+            "evidence_role": "supporting",
+            "evidence_quality": "thin",
+            "author_quote": "Across 271 Agta adults, mean relatedness to all other adults in the population was r = 0.010 (SD = 0.006) and mean relatedness to adult campmates was r = 0.074",
+            "content": "Among the Palanan Agta, hunter-gatherers of the northern Philippines (271 adults in 15 camps, genealogies collected in 2013 and 2014), mean relatedness of an adult to all other adults in the population was r 0.010 and to their adult campmates r 0.074; mean camp size was 18.1 adul"
           }
         ],
-        "evidence_count": 6
+        "evidence_count": 7
       },
       {
         "code": "EEA-SOC-05",
         "domain": "social_structure",
         "domain_display": "Social structure",
         "name": "Membership turnover (camp dissolves and reconstitutes; most campmates change between survey waves)",
-        "eea_baseline": "The residential group (camp/band) was a fission-fusion structure that continuously dissolved and reconstituted rather than a fixed-membership unit. Among the Hadza, entire camps relocated roughly every 4-8 weeks and individuals reshuffled across camps such that only a minority of campmates carried over from one survey wave to the next (Smith et al. 2018, Hadza waves 1 to 3 years apart; the exact proportion is unverified, see eea_value). Crucially, despite this high residential churn, assortment on cooperation persisted (cooperators clustered together across reshuffles). Group composition was fluid.",
+        "eea_baseline": "The residential group (camp) was a fission-fusion structure that continuously dissolved and reconstituted rather than a fixed-membership unit. Among the Hadza, entire camps relocated roughly every 4-8 weeks and individuals reshuffled across camps such that only a minority of campmates carried over from one survey wave to the next (Smith et al. 2018, Hadza waves 1 to 3 years apart: of all the people a person lived with at either of two successive waves, 12.1 percent lived with them at both, ext 602; 21.9 percent of a person's campmates were in the same camp with them at the next survey, ext 604). Crucially, despite this high residential churn, assortment on cooperation persisted (cooperators clustered together across reshuffles). Group composition was fluid.",
         "eea_value": {
           "source": "Smith et al. 2018, Current Biology, doi 10.1016/j.cub.2018.07.064 (Hadza; survey waves 2010, 2013, 2014, 2016); in Cor as core work 116",
           "not_yet_in_cor": false,
@@ -2587,7 +2609,7 @@
         },
         "modern_default": "Modern social environments invert the structure: the GROUP labels are stable and durable (a workplace, a school cohort, a neighborhood, a social-media platform or feed) while the actual dyadic relationships within them are shallow, interchangeable, and disposable. People remain nominal members of named, persistent groups, yet cycle through co-members with little individual reciprocal investment, and there is no institution analogous to a delayed-reciprocity partnership (e.g. hxaro) that conserves a specific bond once physical proximity ends. In a Dutch panel followed over seven years, a lack of opportunities to meet (in contexts such as work, family, sports clubs, voluntary associations and the neighbourhood) was an important reason why many relationships ended (Mollenhorst, Volker and Flap 2014, ext 2649).",
         "gap_statement": "The ancestral and modern environments are inverted on which layer is stable. Ancestrally the GROUP churned (most campmates changed between survey waves). Modernity delivers the opposite: stable, durable group labels (workplace, cohort, feed) paired with shallow, disposable dyads and no mechanism (no hxaro-equivalent) for conserving a specific bond once proximity ends. The mismatch lies in where turnover lands: on the relationships, which evolved to persist, instead of on group membership, which evolved to be fluid. That leaves the co-regulating, reputation-tracking reciprocal dyad chronically unmet.",
-        "resolution_unit": "The durable reciprocal dyad - a specific, individually-known partner with whom reciprocity, co-regulation, and reputation are tracked over years. What needs conserving across membership turnover is not the group or the amount of contact but the persistence of particular bonded relationships; the bond, not the band, is the conserved unit.",
+        "resolution_unit": "The durable reciprocal dyad - a specific, individually-known partner with whom reciprocity, co-regulation, and reputation are tracked over years. What needs conserving across membership turnover is not the group or the amount of contact but the persistence of particular bonded relationships; the bond, not the camp, is the conserved unit.",
         "evidence_grade": "thin",
         "contested": false,
         "confidence_note": "Smith et al. 2018 (Hadza; ext 602). The preprint figures (12.1% in v1, 21.9% in v2) use different definitions, and the published figure has not been read. Survey waves are 1 to 3 years apart, so neither figure is an annual rate. Single Hadza population.",
@@ -2619,7 +2641,7 @@
             "evidence_role": "supporting",
             "evidence_quality": "replicated",
             "author_quote": "We suggest that while residential and foraging groups are often small, there is little evidence that these groups are drawn from small communities nested within small-scale societies. Most mobile hunter-gatherers live in groups dominated by links between non-relatives, where residential group membership is fluid and supports large-scale social networks of interaction",
-            "content": "Forager residential groups vary widely in size and composition, and people moved between many groups across a regional network, so a single fixed small band is an oversimplification."
+            "content": "Forager residential groups vary widely in size and composition, and people moved between many groups across a regional network, so a single fixed small camp is an oversimplification."
           },
           {
             "extraction_id": 2649,
@@ -2627,16 +2649,23 @@
             "evidence_quality": "thin",
             "author_quote": "Notably, we found that a lack of meeting opportunities is an important reason why many personal relationships are discontinued, and that a path-dependent use of social contexts makes new relationships more likely to emerge in a specific context if existing network members are already met in that context.",
             "content": "In a Dutch panel followed over seven years, the average number of confidants and practical helpers people named changed only slightly, but the people filling those roles changed considerably. A lack of opportunities to meet (in contexts such as work, family, sports clubs, volunta"
+          },
+          {
+            "extraction_id": 5917,
+            "evidence_role": "supporting",
+            "evidence_quality": "thin",
+            "author_quote": "We find little evidence that cooperative behavior within individuals is stable over time or that similarity in cooperation between dyads predicts their future cohabitation.",
+            "content": "Among Hadza hunter-gatherers of Tanzania (published abstract: 56 camps, 383 people, 137 of them with data in two or more of the years 2010, 2013, 2014 and 2016), the published abstract reports little evidence that a person's cooperation in a public goods game stayed stable across"
           }
         ],
-        "evidence_count": 4
+        "evidence_count": 5
       },
       {
         "code": "EEA-SOC-06",
         "domain": "social_structure",
         "domain_display": "Social structure",
-        "name": "Selection rule / \"shuffle algorithm\" (choice-driven; homophily + cooperation + reciprocity)",
-        "eea_baseline": "Who you lived alongside was produced by an ongoing, choice-driven assortment process operating across frequent residential reshuffling. In Hadza camps this \"algorithm\" had recurring structure: (1) homophily - in both the campmate and gift networks, social ties were more likely between people similar in age, height, weight, body fat, and handgrip strength; (2) strong reciprocity - in the campmate network an ego was roughly 37-51x (point ~44x) more likely to name an alter who named them; (3) cooperator assortment - cooperators clustered with cooperators, an association extending out to two degrees of separation in gift networks; plus transitivity and geographic decay. The output was a camp continually re-composed of preferred, reciprocating, similarly-cooperative partners.",
+        "name": "Selection rule / \"shuffle algorithm\" (choice-driven; homophily + reciprocity)",
+        "eea_baseline": "Who you lived alongside was produced by an ongoing, choice-driven assortment process operating across frequent residential reshuffling. In Hadza camps this \"algorithm\" had recurring structure: (1) homophily - in both the campmate and gift networks, social ties were more likely between people similar in age, height, weight, body fat, and handgrip strength; (2) strong reciprocity - in the campmate network an ego was roughly 37-51x (point ~44x) more likely to name an alter who named them; (3) cooperator assortment - cooperators clustered with cooperators, an association extending out to two degrees of separation in gift networks; plus transitivity and geographic decay. Cooperative assortment persisted across reshuffles (ext 602), but similarity in cooperation did not predict which pairs lived together later, while having shared a camp before did (Smith et al. 2018, ext 5917).",
         "eea_value": {
           "homophily_traits": [
             "age",
@@ -2699,16 +2728,23 @@
             "evidence_quality": "thin",
             "author_quote": "We present an agent-based model suggesting that, even if all individuals in a community seek to live with as many kin as possible, within-camp relatedness is reduced if men and women have equal influence in selecting camp members. Our model closely approximates observed patterns of co-residence among Agta and Mbendjele BaYaka hunter-gatherers.",
             "content": "Dyble and colleagues built an agent-based model of camp formation in which every individual tries to live with as many kin as possible. Within-camp relatedness came out low when men and women had equal influence over who joined the camp, and the model closely matched observed pat"
+          },
+          {
+            "extraction_id": 5917,
+            "evidence_role": "supporting",
+            "evidence_quality": "thin",
+            "author_quote": "We find little evidence that cooperative behavior within individuals is stable over time or that similarity in cooperation between dyads predicts their future cohabitation.",
+            "content": "Among Hadza hunter-gatherers of Tanzania (published abstract: 56 camps, 383 people, 137 of them with data in two or more of the years 2010, 2013, 2014 and 2016), the published abstract reports little evidence that a person's cooperation in a public goods game stayed stable across"
           }
         ],
-        "evidence_count": 4
+        "evidence_count": 5
       },
       {
         "code": "EEA-SOC-07",
         "domain": "social_structure",
         "domain_display": "Social structure",
         "name": "Relationship longevity & maintenance (durable dyads; maintenance institutions like hxaro conserve bonds across distance)",
-        "eea_baseline": "In ancestral foraging life the load-bearing social unit was the durable, reciprocal DYAD, not the group. Groups continuously reshuffled (entire camps shifted location every 4 to 8 weeks, with most campmates changing from one survey wave to the next). Among the Ju/'hoansi, hxaro was a formal delayed-reciprocity gift-partnership system with ties passed down across generations (ext 2272), spanning dispersed bands up to ~200 km apart; the average person spent 4.4 months a year living with hxaro partners (ext 752). Trivers's conditions for the evolution of reciprocal altruism describe exactly this regime: a long lifetime, low dispersal, and repeated interaction with the same small set of individuals, so that an investment in a specific partner reliably paid back over time.",
+        "eea_baseline": "In ancestral foraging life the load-bearing social unit was the durable, reciprocal DYAD, not the group. Groups continuously reshuffled (entire camps shifted location every 4 to 8 weeks, with most campmates changing from one survey wave to the next). Ties to kin and community were kept across the churn: adult brothers and sisters often lived together across 32 forager societies (ext 2117); 87 percent of Pume women and 84 percent of men stayed with the community where they lived at their first marriage, also through later marriages, in census records spanning 25 years (ext 5919); and Martu women kept their same-sex kin in their groups after marriage (ext 5920). Among the Ju/'hoansi, hxaro was a formal delayed-reciprocity gift-partnership system with ties passed down across generations (ext 2272), spanning dispersed camps up to ~200 km apart; the average person spent 4.4 months a year living with hxaro partners (ext 752). Trivers's conditions for the evolution of reciprocal altruism describe exactly this regime: a long lifetime, low dispersal, and repeated interaction with the same small set of individuals, so that an investment in a specific partner reliably paid back over time.",
         "eea_value": {
           "_note": "The 200 km hxaro range and about 15 partners per adult come from Wiessner & Huang 2022 (ext 752; Ju/'hoansi, 1974). Partnerships passed down across generations: Wiessner & Huang 2022 (ext 2272). For turnover: no number is used; see campmate_turnover_status. Camps shift every ~4-8 weeks (Smith et al. 2018, core work 116).",
           "campmate_turnover_status": "UNVERIFIED: see EEA-SOC-05. Smith et al. 2018 (Hadza; in Cor as core work 116) preprint v1 reports 12.1% repeated campmates and v2 reports 21.9%, under different definitions; survey waves are 1 to 3 years apart, so neither is an annual rate; the published figure was not read.",
@@ -2788,9 +2824,44 @@
             "evidence_quality": "thin",
             "author_quote": "Hxaro partnerships involved considerable long-term planning for storing in social relationships and anticipating delayed returns. Although initially established by close consanguineous ties, relatedness became diluted as ties were passed down across generations",
             "content": "Wiessner and Huang describe hxaro, the Ju/'hoansi gift-exchange partnership, from Wiessner's fieldwork at /Kae/kae, Botswana, in the 1970s: partners stored help in each other and planned for returns that came years later. Partnerships began with close blood kin, and relatedness t"
+          },
+          {
+            "extraction_id": 2117,
+            "evidence_role": "supporting",
+            "evidence_quality": "replicated",
+            "author_quote": "We found that hunter-gatherers display a unique social structure where (i) either sex may disperse or remain in their natal group, (ii) adult brothers and sisters often co-reside, and (iii) most individuals in residential groups are genetically unrelated.",
+            "content": "In the same 32 forager societies, either sex could leave or stay in the group it was born in, adult brothers and sisters often lived together, and most individuals in a residential camp were not genetic relatives of one another."
+          },
+          {
+            "extraction_id": 5918,
+            "evidence_role": "supporting",
+            "evidence_quality": "thin",
+            "author_quote": "Most marriages in our sample are natolocal, both spouses remaining in the community where they grew up throughout their adult lives.",
+            "content": "Among the Savanna Pume of the Venezuelan llanos (mobile foragers who move residential camp several times a year and add a little cultivated manioc), census and genealogical data from 1982 to 2007 for two villages of 164 people gave the postmarital residence of 105 married adults"
+          },
+          {
+            "extraction_id": 5919,
+            "evidence_role": "supporting",
+            "evidence_quality": "thin",
+            "author_quote": "Although there is lability in group composition during temporary camps, visits or seasonal household reorganisation, primary village associations are remarkably stable.",
+            "content": "In the same Pume census data spanning 25 years, 87 percent of women (n 54) and 84 percent of men (n 49) stayed affiliated with the community where they lived at their first marriage, also through later marriages; 32 percent of men and 22 percent of women had married more than onc"
+          },
+          {
+            "extraction_id": 5920,
+            "evidence_role": "supporting",
+            "evidence_quality": "thin",
+            "author_quote": "Our results show that adult women had more same-sex kin and more closely related kin present than adult men, and they retained these links after marriage.",
+            "content": "Using historic group composition data from Western Desert Martu Aborigines of Australia, Scelza and Bliege Bird report that adult women had more same-sex kin and more closely related kin in their groups than adult men, and kept these links after marriage. Married women lived with"
+          },
+          {
+            "extraction_id": 5931,
+            "evidence_role": "supporting",
+            "evidence_quality": "thin",
+            "author_quote": "Additionally, CDN composition changed considerably. Only 800 respondents (32%) listed the same CDN in Waves 1 and 2. Contrarily, 544 respondents (21%) reported a completely new set of CDN members.",
+            "content": "In the same panel, the people named changed a great deal between waves three to five years apart: only 800 respondents (32 percent) named the same core discussion network in both waves, 544 (21 percent) named a completely new set, and the other 47 percent named a mix of kept, los"
           }
         ],
-        "evidence_count": 8
+        "evidence_count": 13
       },
       {
         "code": "EEA-SOC-08",
@@ -2804,7 +2875,7 @@
         "resolution_unit": "The durable, reputationally-tracked reciprocal dyad: ancestrally every new face was evaluated against a finite web of known, vouched-for relationships, and it was that web of bonds - not the count of strangers per se - that gave novelty its diagnostic and protective meaning. The mismatch resolves only insofar as new encounters can be anchored back into durable, accountable relationships rather than left as anonymous one-off contacts.",
         "evidence_grade": "theoretical",
         "contested": false,
-        "confidence_note": "Grade: argued, not yet tested. No study measures how often ancestral humans met strangers. The premise is a bounded pool of personally known people in nested layers of about 5, 12, 35 and 150 (Dunbar 1998, ext 490). For the stranger-as-threat side: in chimpanzees, attacks from conspecifics, including lethal raids by males from neighbouring groups, are major sources of mortality (Hrdy 2009, ext 383), and across 18 communities most killings were by males and of members of other communities (Wilson et al. 2014, ext 671). This is animal evidence. Ambush killing between groups is documented in several nomadic forager societies, and how often it happened is disputed (Wrangham & Glowacki 2012, ext 672; Bowles 2009, ext 673). Infants show wariness toward an approaching stranger in lab studies (Waters et al. 1975, ext 676). In 21 mobile forager bands most recorded killings were homicides, a few were feuds and a minority were war (Fry & Söderberg 2013, ext 674), and Tomasello describes cooperation with in-group strangers (Tomasello 2014, ext 238, 250). Bowlby's claim that strangers are an innate fear cue (ext 574) comes from a book that was not read directly and is not linked as evidence.",
+        "confidence_note": "Grade: argued, not yet tested. No study measures how often ancestral humans met strangers. The premise is a bounded pool of personally known people in nested layers of about 5, 12, 35 and 150 (Dunbar 1998, ext 490). For the stranger-as-threat side: in chimpanzees, attacks from conspecifics, including lethal raids by males from neighbouring groups, are major sources of mortality (Hrdy 2009, ext 383), and across 18 communities most killings were by males and of members of other communities (Wilson et al. 2014, ext 671). This is animal evidence. Ambush killing between groups is documented in several nomadic forager societies, and how often it happened is disputed (Wrangham & Glowacki 2012, ext 672; Bowles 2009, ext 673). Infants show wariness toward an approaching stranger in lab studies (Waters et al. 1975, ext 676). In 21 mobile forager groups most recorded killings were homicides, a few were feuds and a minority were war (Fry & Söderberg 2013, ext 674), and Tomasello describes cooperation with in-group strangers (Tomasello 2014, ext 238, 250). Bowlby's claim that strangers are an innate fear cue (ext 574) comes from a book that was not read directly and is not linked as evidence.",
         "mechanism_codes": [
           "M1",
           "M11",
@@ -2821,7 +2892,7 @@
             "evidence_role": "supporting",
             "evidence_quality": "replicated",
             "author_quote": "the various human groups that can be identified in any society seem to cluster rather tightly around a series of values (5, 12, 35, 150, 500, and 2,000) with virtually no overlap in the variance around these characteristic values.",
-            "content": "Human social groups cluster at characteristic values of approximately 5, 12, 35, 150, 500, and 2,000 with virtually no overlap in variance between layers. These represent stable points in the degrees of familiarity and correspond to support clique, sympathy group, band, clan/vill"
+            "content": "Human social groups cluster at characteristic values of approximately 5, 12, 35, 150, 500, and 2,000 with virtually no overlap in variance between layers. These represent stable points in the degrees of familiarity and correspond to the layers the authors call \"support clique\", \""
           },
           {
             "extraction_id": 485,
@@ -2835,7 +2906,7 @@
             "evidence_role": "supporting",
             "evidence_quality": "cross_species",
             "author_quote": "Attacks from conspecifics (both infanticide and deaths due to lethal raids by bands of males from neighboring groups) are major sources of mortality.",
-            "content": "In chimpanzees, attacks from conspecifics - including infanticide and lethal raids by bands of males from neighboring groups - are major sources of mortality."
+            "content": "In chimpanzees, attacks from conspecifics - including infanticide and lethal raids by parties of males from neighboring groups - are major sources of mortality."
           },
           {
             "extraction_id": 671,
@@ -2870,7 +2941,7 @@
             "evidence_role": "primary",
             "evidence_quality": "thin",
             "author_quote": "More than half of the lethal aggression events were perpetrated by lone individuals, and almost two-thirds resulted from accidents, interfamilial disputes, within-group executions, or interpersonal motives such as competition over a particular woman.",
-            "content": "In 21 mobile forager band societies drawn from the Standard Cross-Cultural Sample, more than half of lethal events had a lone perpetrator, and most killings classify as homicides; a few were feuds and a minority were war."
+            "content": "In 21 mobile forager societies drawn from the Standard Cross-Cultural Sample, more than half of lethal events had a lone perpetrator, and most killings classify as homicides; a few were feuds and a minority were war."
           },
           {
             "extraction_id": 238,
@@ -2894,10 +2965,10 @@
         "domain": "social_structure",
         "domain_display": "Social structure",
         "name": "Behavioral observability / reputation visibility",
-        "eea_baseline": "In a band/camp embedded in a personally-known reference group, a person's relevant behavior was directly observable by, or transmitted through gossip to, people who knew them by name and knew their history. Reputation was a shared, continuously-updated, distributed record: as Boehm puts it, \"the band keeps a dossier on every individual, noting positive and negative points.\" Where campmates differed, they knew it: asked one by one in 12 Hadza camps, they agreed more on who hunts best (r 0.23) and a little more on who works hardest (r 0.08). They barely agreed on who shares the most food, who tells the fewest lies and who has the best heart (ext 2795). Project position (21 Nov 2026): anyone still in camp shared and was honest enough to be kept there, so on those points there was little left to rank, and such labels sort strangers more than campmates. The study's authors read the low agreement as moral behaviour that changes across time and situations to fit local circumstances (ext 2796). Observability had teeth: those who deviated (theft, deception, stinginess, free-riding) were subject to gossip, ridicule, ostracism, and ultimately exclusion, and everyone knew this monitoring was constant, so it functioned as a deterrent and most foragers tried to exert self-control accordingly. Tomasello argues that because foraging was obligately collaborative, individuals had to evaluate partners and track how they themselves were being evaluated (ext 239). The net result: visibility was embodied, hard to fake over time, attached to a single durable identity, and backed by real consequences.",
+        "eea_baseline": "In a camp embedded in a personally-known reference group, a person's relevant behavior was directly observable by, or transmitted through gossip to, people who knew them by name and knew their history. Reputation was a shared, continuously-updated, distributed record: as Boehm puts it, \"the band keeps a dossier on every individual, noting positive and negative points.\" Where campmates differed, they knew it: asked one by one in 12 Hadza camps, they agreed more on who hunts best (r 0.23) and a little more on who works hardest (r 0.08). They barely agreed on who shares the most food, who tells the fewest lies and who has the best heart (ext 2795). Project position (21 Nov 2026): anyone still in camp shared and was honest enough to be kept there, so on those points there was little left to rank, and such labels sort strangers more than campmates. The study's authors read the low agreement as moral behaviour that changes across time and situations to fit local circumstances (ext 2796). Observability had teeth: those who deviated (theft, deception, stinginess, free-riding) were subject to gossip, ridicule, ostracism, and ultimately exclusion, and everyone knew this monitoring was constant, so it functioned as a deterrent and most foragers tried to exert self-control accordingly. Tomasello argues that because foraging was obligately collaborative, individuals had to evaluate partners and track how they themselves were being evaluated (ext 239). The net result: visibility was embodied, hard to fake over time, attached to a single durable identity, and backed by real consequences.",
         "eea_value": {
           "identity": "single durable identity",
-          "observability": "within band/camp; gossip diffusion",
+          "observability": "within camp; gossip diffusion",
           "accountability": "gossip, ridicule, ostracism, exclusion",
           "reference_group_basis": "personally-known, named, repeat-interaction reference group"
         },
@@ -2906,7 +2977,7 @@
         "resolution_unit": null,
         "evidence_grade": "theoretical",
         "contested": false,
-        "confidence_note": "Grade: argued, not yet tested. Forager bands track reputation through gossip, ridicule and ostracism (Boehm 1999, ext 373, 375), and Tomasello argues that partners evaluate each other (Tomasello 2014, ext 239). The threat of gossip made people more generous in experiments (Feinberg et al. 2012, ext 719), and in 15 small-scale communities shame tracked how much the community would devalue an act (Sznycer et al. 2018, ext 722). Modern side: respondents counted only 27.6% of their Facebook friends as genuine (Dunbar 2016, ext 508), and Dunbar proposes that ties decay without face-to-face meetings (ext 509; cross-sectional data). Two meta-analyses found no evidence that artificial surveillance cues, such as images of watching eyes, raise generosity (Northover et al. 2017, ext 829). No study compares ancestral and modern observability directly. The comparison is the framework's reading.",
+        "confidence_note": "Grade: argued, not yet tested. Forager camps track reputation through gossip, ridicule and ostracism (Boehm 1999, ext 373, 375), and Tomasello argues that partners evaluate each other (Tomasello 2014, ext 239). The threat of gossip made people more generous in experiments (Feinberg et al. 2012, ext 719), and in 15 small-scale communities shame tracked how much the community would devalue an act (Sznycer et al. 2018, ext 722). Modern side: respondents counted only 27.6% of their Facebook friends as genuine (Dunbar 2016, ext 508), and Dunbar proposes that ties decay without face-to-face meetings (ext 509; cross-sectional data). Two meta-analyses found no evidence that artificial surveillance cues, such as images of watching eyes, raise generosity (Northover et al. 2017, ext 829). No study compares ancestral and modern observability directly. The comparison is the framework's reading.",
         "mechanism_codes": [
           "M11",
           "M5"
@@ -2921,7 +2992,7 @@
             "evidence_role": "primary",
             "evidence_quality": "replicated",
             "author_quote": "In effect, the band keeps a dossier on every individual, noting positive and negative points. Group members exercise the right to take action if a deviant begins to intimidate other group members individually - or threatens the social equilibrium of the group or its very ability to function.",
-            "content": "Gossip as information processing and social control: the band keeps a dossier on every individual, noting positive and negative points. Types of deviance that all groups watch for include murder, deception, theft, and stinginess. Everyone knows gossiping is constantly taking plac"
+            "content": "Gossip as information processing and social control: in Boehm's words, \"the band keeps a dossier on every individual, noting positive and negative points.\" Types of deviance that all groups watch for include murder, deception, theft, and stinginess. Everyone knows gossiping is co"
           },
           {
             "extraction_id": 375,
@@ -3001,7 +3072,7 @@
         "domain": "social_structure",
         "domain_display": "Social structure",
         "name": "Leadership and dominance (no rulers; prestige; exit available)",
-        "eea_baseline": "Mobile hunter-gatherer bands had no rulers. Decisions that affected the group were reached by discussion toward consensus. Influence came from prestige. Anyone who tried to dominate was mocked, shunned or expelled, and in extreme cases killed. People could also leave a camp for another one, and that option checked anyone who tried to take control.",
+        "eea_baseline": "Mobile hunter-gatherer groups had no rulers. Decisions that affected the group were reached by discussion toward consensus. Influence came from prestige. Anyone who tried to dominate was mocked, shunned or expelled, and in extreme cases killed. People could also leave a camp for another one, and that option checked anyone who tried to take control.",
         "eea_value": null,
         "modern_default": "Rulers are chosen at state scale. The polity is in practice impossible to leave.",
         "gap_statement": "The forager checks on dominance (ridicule, shunning, walking away, a voice in a face-to-face decision) have no reach over rulers. One person's say shrinks from a share of a camp consensus to one vote.",
@@ -3030,14 +3101,14 @@
             "evidence_role": "primary",
             "evidence_quality": "theoretical",
             "author_quote": "it takes some effort to keep the political tables turned",
-            "content": "In small local groups that are egalitarian, such as bands, the main political actors - usually adult heads of households - are the individuals who actively participate when the entire group must arrive at important consensual decisions. When the subordinates take charge to firmly"
+            "content": "In small local groups that are egalitarian, such as forager camps, the main political actors - usually adult heads of households - are the individuals who actively participate when the entire group must arrive at important consensual decisions. When the subordinates take charge t"
           },
           {
             "extraction_id": 372,
             "evidence_role": "primary",
             "evidence_quality": "replicated",
             "author_quote": "The most frequent type of power coalition in egalitarian bands consists of the entire adult community coalescing against a deviant. In addition to the proscription of bullying by upstarts, all foragers are opposed to incest, murder within the group, and undue selfish use of deception.",
-            "content": "The entire moral community coalesces against deviants. All foragers oppose incest, murder within the group, and undue selfish use of deception. The most frequent type of power coalition in egalitarian bands consists of the entire adult community acting collectively against a devi"
+            "content": "The entire moral community coalesces against deviants. All foragers oppose incest, murder within the group, and undue selfish use of deception. The most frequent type of power coalition in egalitarian groups consists of the entire adult community acting collectively against a dev"
           },
           {
             "extraction_id": 374,
@@ -3072,7 +3143,7 @@
             "evidence_role": "supporting",
             "evidence_quality": "replicated",
             "author_quote": "Certainly leadership exists among egalitarian hunter-gatherers, but is highly variable, generally dependent upon individual ability and demonstrated success in activities valued by the group",
-            "content": "Garfield, von Rueden and Hagen review the ethnography of egalitarian hunter-gatherers, nomadic or semi-nomadic bands that largely lack inherited status and wealth. They conclude that leadership exists in these societies but is highly variable, depends on individual ability and de"
+            "content": "Garfield, von Rueden and Hagen review the ethnography of egalitarian hunter-gatherers, nomadic or semi-nomadic groups that largely lack inherited status and wealth. They conclude that leadership exists in these societies but is highly variable, depends on individual ability and d"
           },
           {
             "extraction_id": 709,
@@ -3122,9 +3193,16 @@
             "evidence_quality": "thin",
             "author_quote": "Third, collective camp movement decisions were not made by single individuals but instead, were made through a process of informal group discussion that involved most adults",
             "content": "Endicott and colleagues write that Batek decisions to move camp were taken by no single person: they came out of informal group discussion that involved most adults, with disagreement on the way to eventual consensus."
+          },
+          {
+            "extraction_id": 5926,
+            "evidence_role": "supporting",
+            "evidence_quality": "thin",
+            "author_quote": "The insignificant shape effects indicate that status was not self-reinforcing. If anything, there is a weak tendency for status to regress to the mean.",
+            "content": "Among Tsimane forager-horticulturalists of lowland Bolivia, all men aged 21 and over in one village were followed in three waves (2009, 72 men; 2014, 78; 2017, 89). Each named the men who had shared food with him or helped him hunt, fish or farm in the previous six months, and ab"
           }
         ],
-        "evidence_count": 15
+        "evidence_count": 16
       },
       {
         "code": "EEA-SOC-11",
@@ -3234,7 +3312,7 @@
             "evidence_role": "supporting",
             "evidence_quality": "replicated",
             "author_quote": "In effect, the band keeps a dossier on every individual, noting positive and negative points. Group members exercise the right to take action if a deviant begins to intimidate other group members individually - or threatens the social equilibrium of the group or its very ability to function.",
-            "content": "Gossip as information processing and social control: the band keeps a dossier on every individual, noting positive and negative points. Types of deviance that all groups watch for include murder, deception, theft, and stinginess. Everyone knows gossiping is constantly taking plac"
+            "content": "Gossip as information processing and social control: in Boehm's words, \"the band keeps a dossier on every individual, noting positive and negative points.\" Types of deviance that all groups watch for include murder, deception, theft, and stinginess. Everyone knows gossiping is co"
           },
           {
             "extraction_id": 2031,
@@ -3268,7 +3346,7 @@
         "resolution_unit": null,
         "evidence_grade": "replicated",
         "contested": false,
-        "confidence_note": "Grade, rubric v2 (26 Nov 2026, the owner's answer to choice 7): tested many times for the two routes to rank (Cheng et al. 2013, ext 622; von Rueden et al. 2011, ext 623; Garfield and Hagen 2020, ext 624). The rule that authority stays inside the activity holds for command (Lewis 2014, ext 1035, Mbendjele BaYaka; von Rueden et al. 2014, ext 1038, Tsimane) and fails for respect (von Rueden et al. 2008, ext 1036, one Tsimane village; ext 624, the Chabu). Main weakness: each field test is one population, and the respect samples are a semi-sedentary village and a recently settled community, which leaves room for mobile bands to differ. The modern side is described, not measured here.",
+        "confidence_note": "Grade, rubric v2 (26 Nov 2026, the owner's answer to choice 7): tested many times for the two routes to rank (Cheng et al. 2013, ext 622; von Rueden et al. 2011, ext 623; Garfield and Hagen 2020, ext 624). The rule that authority stays inside the activity holds for command (Lewis 2014, ext 1035, Mbendjele BaYaka; von Rueden et al. 2014, ext 1038, Tsimane) and fails for respect (von Rueden et al. 2008, ext 1036, one Tsimane village; ext 624, the Chabu). Main weakness: each field test is one population, and the respect samples are a semi-sedentary village and a recently settled community, which leaves room for mobile groups to differ. The modern side is described, not measured here.",
         "mechanism_codes": [
           "M11",
           "M5"
@@ -3304,7 +3382,7 @@
             "evidence_role": "supporting",
             "evidence_quality": "replicated",
             "author_quote": "Certainly leadership exists among egalitarian hunter-gatherers, but is highly variable, generally dependent upon individual ability and demonstrated success in activities valued by the group",
-            "content": "Garfield, von Rueden and Hagen review the ethnography of egalitarian hunter-gatherers, nomadic or semi-nomadic bands that largely lack inherited status and wealth. They conclude that leadership exists in these societies but is highly variable, depends on individual ability and de"
+            "content": "Garfield, von Rueden and Hagen review the ethnography of egalitarian hunter-gatherers, nomadic or semi-nomadic groups that largely lack inherited status and wealth. They conclude that leadership exists in these societies but is highly variable, depends on individual ability and d"
           },
           {
             "extraction_id": 1035,
@@ -3478,7 +3556,7 @@
           "hunter_gatherer_house_size_gini_median": 0.17
         },
         "modern_default": "Wealth Gini coefficients in modern states are far higher: about 0.80 for the USA in 2000 and 0.73 for China, figures Kohler et al. cite from other studies. Among the Ju/'hoansi, possession data from 1974 (/Kae/kae, Botswana) and 2017 to 2018 (Nyae Nyae, Namibia) show that cash income brought large differences in material wealth, even between neighbours (ext 1034).",
-        "gap_statement": "Wealth gaps went from small, mostly in body and skill, to very large, mostly in owned and inherited property. Ju/'hoansi social and political equality held for decades after cash arrived, so a wealth gap does not by itself bring rule by the wealthy.",
+        "gap_statement": "Wealth gaps went from small, mostly in body and skill, to very large, mostly in owned and inherited property. Americans greatly underestimated how unequal wealth is (ext 4079). Ju/'hoansi social and political equality held for decades after cash arrived, so a wealth gap does not by itself bring rule by the wealthy.",
         "resolution_unit": null,
         "evidence_grade": "replicated",
         "contested": false,
@@ -3540,9 +3618,16 @@
             "evidence_quality": "thin",
             "author_quote": "The wealth Gini coefficient estimates for individual countries in Table 9 range from a low of 0.547 for Japan to the high values reported for Brazil (0.784) and the USA (0.801).",
             "content": "Within countries in the same estimate, wealth was always more unequal than income: wealth Gini coefficients ran from 0.547 for Japan to 0.784 for Brazil and 0.801 for the USA, and 0.803 for Switzerland, while most income Gini coefficients lie between 0.3 and 0.5. The median share"
+          },
+          {
+            "extraction_id": 4079,
+            "evidence_role": "supporting",
+            "evidence_quality": "thin",
+            "author_quote": "First, respondents dramatically underestimated the current level of wealth inequality.",
+            "content": "A nationally representative online panel of Americans was asked to estimate the current distribution of wealth in the United States and to build their ideal one. Respondents greatly underestimated current wealth inequality, and the distributions they built as ideal were far more"
           }
         ],
-        "evidence_count": 7
+        "evidence_count": 8
       },
       {
         "code": "EEA-SOC-15",
@@ -3618,7 +3703,7 @@
         "domain": "social_structure",
         "domain_display": "Social structure",
         "name": "Size of \"us\" (the language group)",
-        "eea_baseline": "A forager lived in a camp of a few dozen inside a wider group that shared a language and intermarried. Across 339 forager societies the regional ethnic unit had a geometric mean of about 840 people, with a wide spread (one standard deviation on the log scale runs from roughly 240 to 2,900). In 2012 the Eastern Hadza numbered about 950 people in 49 named bands sharing one language; the Ache tribe was defined by one language, had no tribe-wide leaders, and never gathered as a whole.",
+        "eea_baseline": "A forager lived in a camp of a few dozen inside a wider group that shared a language and intermarried. Across 339 forager societies the regional ethnic unit had a geometric mean of about 840 people, with a wide spread (one standard deviation on the log scale runs from roughly 240 to 2,900). In 2012 the Eastern Hadza numbered about 950 people in 49 named camps sharing one language; the Ache tribe was defined by one language, had no tribe-wide leaders, and never gathered as a whole.",
         "eea_value": {
           "lower_levels": "family 4.5, dispersed group 15.6, aggregated camp 54, periodic gathering 165 (Hamilton et al. 2007)",
           "eastern_hadza_2012": 950,
@@ -3659,7 +3744,7 @@
             "evidence_role": "primary",
             "evidence_quality": "thin",
             "author_quote": "During the 2012 interview period, the Eastern Hadza consisted of approximately 950 individuals living in 49 named bands.",
-            "content": "In 2012 the Eastern Hadza sub-tribe numbered about 950 people in 49 named bands, 200 metres to about 80 km apart (mean about 35 km), sharing an isolate click language. The Ache tribe was defined by one mutually intelligible language, had no tribe-wide leaders, never gathered as a"
+            "content": "In 2012 the Eastern Hadza sub-tribe numbered about 950 people in 49 named camps, 200 metres to about 80 km apart (mean about 35 km), sharing an isolate click language. The Ache tribe was defined by one mutually intelligible language, had no tribe-wide leaders, never gathered as a"
           },
           {
             "extraction_id": 606,
@@ -3673,7 +3758,7 @@
             "evidence_role": "supporting",
             "evidence_quality": "replicated",
             "author_quote": "We suggest that while residential and foraging groups are often small, there is little evidence that these groups are drawn from small communities nested within small-scale societies. Most mobile hunter-gatherers live in groups dominated by links between non-relatives, where residential group membership is fluid and supports large-scale social networks of interaction",
-            "content": "Forager residential groups vary widely in size and composition, and people moved between many groups across a regional network, so a single fixed small band is an oversimplification."
+            "content": "Forager residential groups vary widely in size and composition, and people moved between many groups across a regional network, so a single fixed small camp is an oversimplification."
           },
           {
             "extraction_id": 754,
@@ -3687,7 +3772,7 @@
             "evidence_role": "supporting",
             "evidence_quality": "thin",
             "author_quote": "First, both study populations are small and encapsulated, with hostile relations with neighbors.",
-            "content": "In Ache and Hadza interviews, adults who were in-laws (affinal kin) or partners in a ritual relationship had higher yearly rates of interaction across bands, and affinal kinship mattered about as much as genetic kinship. The authors add that both populations had hostile relations"
+            "content": "In Ache and Hadza interviews, adults who were in-laws (affinal kin) or partners in a ritual relationship had higher yearly rates of interaction across camps, and affinal kinship mattered about as much as genetic kinship. The authors add that both populations had hostile relations"
           }
         ],
         "evidence_count": 7
@@ -3697,7 +3782,7 @@
         "domain": "social_structure",
         "domain_display": "Social structure",
         "name": "Contact between groups (visiting and exchange alongside hostility)",
-        "eea_baseline": "Forager bands were linked. Among the Hadza and Ache, adults who were in-laws or ritual partners interacted across bands more often, and in-law ties mattered about as much as blood ties. In 1974 Ju/'hoansi adults at /Kae/kae kept on average 15 gift-exchange partners living 2 to 200 km away and spent on average 4.4 months a year living with them. Humans form peaceful ties between groups, which chimpanzees do not. Hostility was also part of the record: the Ache and Hadza had hostile relations with neighbouring ethnic groups and no long-distance trade, and in 20 of 21 mobile forager societies about 15% of recorded killings were between groups.",
+        "eea_baseline": "Forager camps were linked. Among the Hadza and Ache, adults who were in-laws or ritual partners interacted across camps more often, and in-law ties mattered about as much as blood ties. In 1974 Ju/'hoansi adults at /Kae/kae kept on average 15 gift-exchange partners living 2 to 200 km away and spent on average 4.4 months a year living with them. Humans form peaceful ties between groups, which chimpanzees do not. Hostility was also part of the record: the Ache and Hadza had hostile relations with neighbouring ethnic groups and no long-distance trade, and in 20 of 21 mobile forager societies about 15% of recorded killings were between groups.",
         "eea_value": {
           "juhoansi_hxaro_partners": 15,
           "juhoansi_months_with_partners": 4.4
@@ -3707,7 +3792,7 @@
         "resolution_unit": null,
         "evidence_grade": "thin",
         "contested": false,
-        "confidence_note": "Grade, rubric v2 (11 Nov 2026): tested once per population. Contact between bands within one language group is documented in several populations (Hill et al. 2014; Wiessner and Huang 2022, ext 752). Cor has no measured rate of marriage or trade between different language groups. Hill et al. 2014 warn that their two populations had hostile neighbours and no long-distance trade, so their interaction networks may be narrower than those of foragers with peaceful neighbours or trade networks.",
+        "confidence_note": "Grade, rubric v2 (11 Nov 2026): tested once per population. Contact between camps within one language group is documented in several populations (Hill et al. 2014; Wiessner and Huang 2022, ext 752). Cor has no measured rate of marriage or trade between different language groups. Hill et al. 2014 warn that their two populations had hostile neighbours and no long-distance trade, so their interaction networks may be narrower than those of foragers with peaceful neighbours or trade networks.",
         "mechanism_codes": [
           "M11",
           "M3"
@@ -3722,7 +3807,7 @@
             "evidence_role": "primary",
             "evidence_quality": "thin",
             "author_quote": "First, both study populations are small and encapsulated, with hostile relations with neighbors.",
-            "content": "In Ache and Hadza interviews, adults who were in-laws (affinal kin) or partners in a ritual relationship had higher yearly rates of interaction across bands, and affinal kinship mattered about as much as genetic kinship. The authors add that both populations had hostile relations"
+            "content": "In Ache and Hadza interviews, adults who were in-laws (affinal kin) or partners in a ritual relationship had higher yearly rates of interaction across camps, and affinal kinship mattered about as much as genetic kinship. The authors add that both populations had hostile relations"
           },
           {
             "extraction_id": 752,
@@ -3750,10 +3835,17 @@
             "evidence_role": "primary",
             "evidence_quality": "thin",
             "author_quote": "three-quarters (38 of 50) of intergroup disputes took place among the Tiwi alone",
-            "content": "In 21 mobile forager band societies from the Standard Cross-Cultural Sample, ethnographies recorded 148 lethal events. About one third involved people of different groups, but 38 of those 50 came from one society, the Tiwi; in the other 20 societies about 15% of events were betwe"
+            "content": "In 21 mobile forager societies from the Standard Cross-Cultural Sample, ethnographies recorded 148 lethal events. About one third involved people of different groups, but 38 of those 50 came from one society, the Tiwi; in the other 20 societies about 15% of events were between gr"
+          },
+          {
+            "extraction_id": 5936,
+            "evidence_role": "supporting",
+            "evidence_quality": "thin",
+            "author_quote": "In 2015, 17% of all U.S. newlyweds had a spouse of a different race or ethnicity, marking more than a fivefold increase since 1967, when 3% of newlyweds were intermarried, according to a new Pew Research Center analysis of U.S. Census Bureau data.",
+            "content": "In a Pew Research Center analysis of US Census Bureau data (American Community Survey), 17 percent of US newlyweds in 2015 had a spouse of a different race or ethnicity, up from 3 percent in 1967. Among all married people in 2015, one in ten (about 11 million people) had a spouse"
           }
         ],
-        "evidence_count": 5
+        "evidence_count": 6
       },
       {
         "code": "EEA-SOC-19",
@@ -3924,7 +4016,7 @@
             "evidence_role": "supporting",
             "evidence_quality": "thin",
             "author_quote": "During the 2012 interview period, the Eastern Hadza consisted of approximately 950 individuals living in 49 named bands.",
-            "content": "In 2012 the Eastern Hadza sub-tribe numbered about 950 people in 49 named bands, 200 metres to about 80 km apart (mean about 35 km), sharing an isolate click language. The Ache tribe was defined by one mutually intelligible language, had no tribe-wide leaders, never gathered as a"
+            "content": "In 2012 the Eastern Hadza sub-tribe numbered about 950 people in 49 named camps, 200 metres to about 80 km apart (mean about 35 km), sharing an isolate click language. The Ache tribe was defined by one mutually intelligible language, had no tribe-wide leaders, never gathered as a"
           }
         ],
         "evidence_count": 21
@@ -3934,10 +4026,10 @@
         "domain": "social_structure",
         "domain_display": "Social structure",
         "name": "Food shared and eaten in company",
-        "eea_baseline": "A review of 45 small-scale groups reports food transfers beyond the household throughout, and in all 10 groups where it was checked big game reached more families than small game. Among the Hadza of Tanzania at least 90% of the meat of large animals left the hunter's household. Among the Aka of the Congo a cook and her children ate about 20% of the stew she made, about 75% of the stew a woman ate came from other women's pots, serving was done in plain view, and the men usually ate together at the men's shelter. Among the Ju/'hoansi of Botswana each family ate the evening meal at its own fire and people then gathered at shared fires. Among the Great Andamanese a pig brought home whole was roasted at a public cooking place and each family ate at its own hut. Batek camps in Malaysia, about 34 people, shared food at once, stored none and ate almost nothing out of camp. Hadza men ate on the foray, out of camp, about 90 percent of what they are estimated to spend in a day, most of it honey (ext 3162). No record shows a whole camp eating as one table every day. Sharing with the whole band was the exception and went with bands under 40 to 50 people.",
+        "eea_baseline": "A review of 45 small-scale groups reports food transfers beyond the household throughout, and in all 10 groups where it was checked big game reached more families than small game. Among the Hadza of Tanzania at least 90% of the meat of large animals left the hunter's household. Among the Aka of the Congo a cook and her children ate about 20% of the stew she made, about 75% of the stew a woman ate came from other women's pots, serving was done in plain view, and the men usually ate together at the men's shelter. Among the Ju/'hoansi of Botswana each family ate the evening meal at its own fire and people then gathered at shared fires. Among the Great Andamanese a pig brought home whole was roasted at a public cooking place and each family ate at its own hut. Batek camps in Malaysia, about 34 people, shared food at once, stored none and ate almost nothing out of camp. Hadza men ate on the foray, out of camp, about 90 percent of what they are estimated to spend in a day, most of it honey (ext 3162). No record shows a whole camp eating as one table every day. Sharing with the whole camp was the exception and went with camps under 40 to 50 people.",
         "eea_value": {
           "batek_camp_size": 34.2,
-          "whole_band_sharing": "bands under 40 to 50 people",
+          "whole_band_sharing": "camps under 40 to 50 people",
           "hadza_large_game_leaving_hunters_household": "at least 90% (20 carcasses)",
           "aka_share_of_own_stew_eaten_by_cooks_family": "about 20%",
           "aka_share_of_stew_eaten_that_other_women_cooked": "about 75%"
@@ -5072,7 +5164,7 @@
         "resolution_unit": null,
         "evidence_grade": "replicated",
         "contested": false,
-        "confidence_note": "Grade, rubric v2 (11 Nov 2026): tested many times for modern use levels (Haakenstad et al. 2022, 1,162 surveys). The size of contraception's effect on fertility is one natural experiment (Bailey 2010, thin; the 40% share is the author's own rough counterfactual). Lactational suppression: Ellison 2003 (ext 875), a review; McNeilly 2002 argues that suckling, not energy load, sets how long it lasts. Both agree that breastfeeding suppresses ovulation. In two prospective studies, fully breastfeeding women without periods who used no contraception had pregnancy rates of about 1 percent in the first six months after birth (Van der Wijden and Manion 2015). Evidence cited (abstract or book only): ext 875.",
+        "confidence_note": "Grade, rubric v2 (11 Nov 2026): tested many times for modern use levels (Haakenstad et al. 2022, 1,162 surveys). The size of contraception's effect on fertility is one natural experiment (Bailey 2010, thin; the 40% share is the author's own rough counterfactual). Lactational suppression: Ellison 2003 (ext 875), a review; McNeilly 2001 (ext 6108), a review, holds that in normally nourished women suckling is the only physiological signal that suppresses fertility, and relates how long it lasts to the strength of suckling. Both agree that breastfeeding suppresses ovulation. In two prospective studies, fully breastfeeding women without periods who used no contraception had pregnancy rates of about 1 percent in the first six months after birth (Van der Wijden and Manion 2015). Evidence cited (abstract or book only): ext 875, 6108.",
         "mechanism_codes": [
           "M13",
           "M14"
@@ -5116,9 +5208,16 @@
             "evidence_quality": "meta_analysis",
             "author_quote": "Life table pregnancy rates for fully breastfeeding women who were amenorrheic but not using any contraceptive method were 0.88% in one study and 0.9% to 1.2% (95% confidence interval 0.0 to 2.4) in a second study, depending on the definition of menstruation used. The life table menstruation rate at six months in all studies varied between 11.1% and 39.4%.",
             "content": "A Cochrane review included 15 prospective studies of sexually active, fully breastfeeding women without periods (11 groups using the lactational amenorrhoea method and 3 control groups), with pregnancy confirmed by examination or test. Two controlled studies of the method reporte"
+          },
+          {
+            "extraction_id": 6108,
+            "evidence_role": "supporting",
+            "evidence_quality": "thin",
+            "author_quote": "The variability in the duration of lactational amenorrhoea between women is related to the variation in the strength of the suckling stimulus, a unique situation between each mother and baby.",
+            "content": "In a review of how lactation suppresses fertility, McNeilly writes that the suckling stimulus is the controlling signal and, in normally nourished, healthy women, the only truly physiological signal that suppresses fertility. Fertility returns through a sequence from near-complet"
           }
         ],
-        "evidence_count": 5
+        "evidence_count": 6
       },
       {
         "code": "EEA-MATE-10",
@@ -5454,9 +5553,30 @@
             "evidence_quality": "thin",
             "author_quote": "The social partners for infants in traditional farming villages are multiple, reflecting the distribution of responsibilities in large multigenerational households.",
             "content": "Reviewing her group's and others' cross-cultural studies, Keller describes infant care in Western middle-class families as mainly by the mother, with some help from the father and occasionally a grandmother or babysitter, built on one-to-one face-to-face exchanges. In rural subsi"
+          },
+          {
+            "extraction_id": 6095,
+            "evidence_role": "supporting",
+            "evidence_quality": "thin",
+            "author_quote": "Overall, allomaternal child-holding was observed at lower rates in the !Xun than in the Baka, occurring in 9% of observed intervals among the !Xun and 15% among the Baka across observations of children up to 59 months of age.",
+            "content": "Among the !Xun of Namibia (17 children observed in 2004) and the Baka of Cameroon (23 children observed from February to July 2023; all children aged 0 to 4 in each village), focal follows of children aged 1 to 59 months (136 and 368 hours, coded every 30 seconds) found that for"
+          },
+          {
+            "extraction_id": 6096,
+            "evidence_role": "supporting",
+            "evidence_quality": "thin",
+            "author_quote": "In contrast, allomaternal breastfeeding was observed among the Baka, involving infants aged 1, 2, and 6 months. The allomaternal caregivers included the focal child's maternal aunt, maternal grandmother, paternal grandmother, and a nonkin caregiver (the wife of the paternal grandfather's younger brother).",
+            "content": "Among the Baka of Cameroon, women other than the mother were seen breastfeeding infants aged 1, 2 and 6 months during focal follows; the nursing women were the child's maternal aunt, maternal grandmother, paternal grandmother and one non-kin woman (the wife of the paternal grandf"
+          },
+          {
+            "extraction_id": 6097,
+            "evidence_role": "supporting",
+            "evidence_quality": "thin",
+            "author_quote": "In both populations unrelated campmates and siblings stand out, each were responsible for ~30% of the time children spend in close proximity to others. Their combined aggregate involvement in the networks is more than three timese the combined aggregate involvement of fathers and grandmothers.",
+            "content": "Among Agta (Philippines) and BaYaka (Republic of Congo) hunter-gatherers in 2014, every camp member wore a radio sensor for 5 to 9 days that logged who was within 3 metres of whom every 2 minutes, with records kept from 05:00 to 20:00. In children under 4 (46 to 49 children), rel"
           }
         ],
-        "evidence_count": 27
+        "evidence_count": 30
       },
       {
         "code": "EEA-CARE-02",
@@ -5579,16 +5699,23 @@
             "evidence_quality": "thin",
             "author_quote": "The mean number of allomothers (in-degree) a child has in the proximity, physical contact, close care, and crying response networks are 14.4 (SD = 6.0), 7.2 (SD = 4.0), 7.9 (SD = 3.8), and 2.5 (SD = 1.6), respectively",
             "content": "In the same 18 BaYaka children, the mean number of allomothers (caregivers other than the mother) was 14.4 in the proximity network, 7.2 in the physical-contact network, 7.9 for close care and 2.5 for responding to crying. Allomothers gave 40 to 50 percent of care in each domain,"
+          },
+          {
+            "extraction_id": 6102,
+            "evidence_role": "supporting",
+            "evidence_quality": "thin",
+            "author_quote": "Children who experienced more caregiver stability had higher kindergarten social skills.",
+            "content": "In 1,055 children from the Family Life Project, a representative sample of families in rural US counties, followed from 6 to 36 months in non-parental child care, children who had more caregiver stability (fewer sequential child-care caregivers) had higher social skills at kinder"
           }
         ],
-        "evidence_count": 14
+        "evidence_count": 15
       },
       {
         "code": "EEA-CARE-03",
         "domain": "care_development",
         "domain_display": "Care & development",
         "name": "Mixed-age child playgroups as developmental input",
-        "eea_baseline": "Ancestral children developed social competence through play with a mixed-age band of other children - younger and older mixed together - rather than under continuous adult supervision or in age-segregated peer cohorts. Rough-and-tumble play during the juvenile period is a dedicated developmental input: in the mammalian design, play is a distinct emotional system (Panksepp's PLAY) and, in rats, play experience physically tunes the maturing prefrontal cortex (ext 212), refining, as Pellis and Pellis propose (ext 216), the circuits that later dampen the amygdala and support emotional regulation. Critically, the AMOUNT and quality of play partners matters: female rats raised with more play partners show progressively greater play experience and corresponding PFC development, and even the untreated playmates of more-playful partners tended to have greater cortical thickness (ext 220) - play is a partnered input, so a richer multi-partner (and, in the human case, multi-age) play environment is the expected calibrating stimulus.",
+        "eea_baseline": "Ancestral children developed social competence through play with a mixed-age group of other children - younger and older mixed together - rather than under continuous adult supervision or in age-segregated peer cohorts. Rough-and-tumble play during the juvenile period is a dedicated developmental input: in the mammalian design, play is a distinct emotional system (Panksepp's PLAY) and, in rats, play experience physically tunes the maturing prefrontal cortex (ext 212), refining, as Pellis and Pellis propose (ext 216), the circuits that later dampen the amygdala and support emotional regulation. Critically, the AMOUNT and quality of play partners matters: female rats raised with more play partners show progressively greater play experience and corresponding PFC development, and even the untreated playmates of more-playful partners tended to have greater cortical thickness (ext 220) - play is a partnered input, so a richer multi-partner (and, in the human case, multi-age) play environment is the expected calibrating stimulus.",
         "eea_value": null,
         "modern_default": "Modern childhood compresses or eliminates free mixed-age play: age-segregated grade cohorts and daycare, adult-structured and supervised activities, indoor screen-based leisure, reduced unsupervised outdoor roaming, and safety norms that discourage rough-and-tumble.",
         "gap_statement": "The mismatch is between mixed-age, self-organized, physically-active play as the evolved calibrating input for the juvenile prefrontal cortex (M4, embedded in the alloparental child-minding network, M9) and a modern environment that supplies age-segregated, adult-structured substitutes. In rats, play with partners shapes the developing cortex (Pellis & Pellis 2009, ext 212, 220). Cor reads reduced free play in children as a missing developmental input. In children, general risky outdoor play (13 studies) and places that allow risky play (21 studies) went with better physical, mental, social and cognitive outcomes in a review of 74 studies (Ramsden et al. 2026, ext 5097), and children whose parents reported more time playing adventurously before the pandemic had slightly fewer internalising symptoms and more positive affect during the first Covid-19 lockdown (Dodd, Nesbit and FitzGibbon 2023, ext 5104).",
@@ -5730,20 +5857,41 @@
             "evidence_quality": "thin",
             "author_quote": "Small, significant associations between adventurous play and internalising problems, as well as positive affect during the first UK-wide Covid-19 lockdown, were found; children who spend more time playing adventurously had fewer internalising problems and more positive affect during the Covid-19 lockdown.",
             "content": "In two cross-sectional surveys of parents of children aged 5 to 11 (417 in Northern Ireland and a nationally representative 1,919 in Great Britain, April 2020), children whose parents reported more time playing adventurously before the pandemic had slightly fewer internalising sy"
+          },
+          {
+            "extraction_id": 6103,
+            "evidence_role": "supporting",
+            "evidence_quality": "thin",
+            "author_quote": "BaYaka children were highly active, engaging in over 3 h of moderate-to-vigorous physical activity (MVPA) daily, surpassing British adolescents by over 70 min. Unlike US children, whose activity diminished with age, BaYaka children's activity levels increased, irrespective of gender.",
+            "content": "Wrist accelerometers worn by 51 Mbendjele BaYaka hunter-gatherer children aged 3 to 18 in the Republic of Congo (150 days of data, 2018 and 2022) recorded on average over three hours a day of moderate-to-vigorous activity (boys 206, girls 192 minutes), about 20 minutes of it vigo"
+          },
+          {
+            "extraction_id": 6104,
+            "evidence_role": "supporting",
+            "evidence_quality": "thin",
+            "author_quote": "The results indicate that preschoolers' physical activity is characterized as sedentary in nature throughout their preschool day (i.e., 89% sedentary, 8% light activity, and 3% MVPA).",
+            "content": "Direct observation of 3-, 4- and 5-year-old children through the preschool day in preschools found the children's activity sedentary in 89% of observations, light in 8% and moderate to vigorous in 3%. Children were most active during outdoor play periods."
+          },
+          {
+            "extraction_id": 6105,
+            "evidence_role": "supporting",
+            "evidence_quality": "thin",
+            "author_quote": "The overall mean for MVPA was 45.1 minutes and 46.1% of practice time.",
+            "content": "In 200 players aged 7 to 14 from 29 community soccer and baseball or softball teams in San Diego County, accelerometers worn during practices recorded on average 45.1 minutes of moderate-to-vigorous activity, 46.1% of practice time. Only 24% reached 60 minutes of moderate-to-vigo"
           }
         ],
-        "evidence_count": 18
+        "evidence_count": 21
       },
       {
         "code": "EEA-CARE-04",
         "domain": "care_development",
         "domain_display": "Care & development",
-        "name": "Multigenerational presence (older people inside the band's giving and getting)",
-        "eea_baseline": "Older people kept a place in the band's giving and getting. They gave food (ext 3088), care (ext 2084) and knowledge (ext 3827) where they could, and they were given to (ext 3088, 3665). The project's position: reciprocity runs across the whole life, so a grandmother who gave for a lifetime holds her place when she takes. What older people gave differed by group. Among the Hadza, grandmothers foraged most when their newest grandchild was youngest (ext 2063). Among the Tsimane, net food flowed down the generations: grandmothers gave a net 117 kcal a day to their grandchildren and grandfathers 223, into their 70s (ext 3088). Among the Aka, care by others, largely grandmothers, lowered mothers' work by up to 216 kcal over nine hours (ext 2084). Tsimane adults named grandparents most often as the source of the stories they knew (ext 3827). Among the Ache and Hiwi, older women did not contribute food that eased the deficits of middle-aged couples raising children, and about 10 percent of middle-aged Ache women lived with their own mothers (ext 2301). Agta adults named old age among the needs that decided whom they gave to in an experimental sharing game (ext 3665). The grandmother hypothesis (and Lieberman's active-grandparent corollary) holds that the long human life after the last birth (among 52 wild mammal species, longer than chance only in humans, orcas and short-finned pilot whales, ext 3722) was selected for and made possible by older adults remaining physically active to help rear children, grandchildren, and other young kin, increasing inclusive fitness through kin-selected provisioning. Older people are thus part of the alloparental supply: a band of several generations in which the old kept a place in the exchange and were no absent generation.",
+        "name": "Multigenerational presence (older people inside the camp's giving and getting)",
+        "eea_baseline": "Older people kept a place in the camp's giving and getting. They gave food (ext 3088), care (ext 2084) and knowledge (ext 3827) where they could, and they were given to (ext 3088, 3665). The project's position: reciprocity runs across the whole life, so a grandmother who gave for a lifetime holds her place when she takes. What older people gave differed by group. Among the Hadza, grandmothers foraged most when their newest grandchild was youngest (ext 2063). Among the Tsimane, net food flowed down the generations: grandmothers gave a net 117 kcal a day to their grandchildren and grandfathers 223, into their 70s (ext 3088). Among the Aka, care by others, largely grandmothers, lowered mothers' work by up to 216 kcal over nine hours (ext 2084). Tsimane adults named grandparents most often as the source of the stories they knew (ext 3827). Among the Ache and Hiwi, older women did not contribute food that eased the deficits of middle-aged couples raising children, and about 10 percent of middle-aged Ache women lived with their own mothers (ext 2301). Agta adults named old age among the needs that decided whom they gave to in an experimental sharing game (ext 3665). The grandmother hypothesis (and Lieberman's active-grandparent corollary) holds that the long human life after the last birth (among 52 wild mammal species, longer than chance only in humans, orcas and short-finned pilot whales, ext 3722) was selected for and made possible by older adults remaining physically active to help rear children, grandchildren, and other young kin, increasing inclusive fitness through kin-selected provisioning. Older people are thus part of the alloparental supply: a camp of several generations in which the old kept a place in the exchange and were no absent generation.",
         "eea_value": null,
         "modern_default": "Among US adults aged 25 or over with a living parent or adult child, 13.2% lived with a parent or adult child, 74.8% had the nearest one within 30 miles and 6.8% had the nearest one 500 miles or more away (ext 4204). In ten European countries 58 percent of grandmothers and 49 percent of grandfathers looked after a grandchild in the past year (Hank and Buber 2009, ext 4209).",
-        "gap_statement": "The mismatch is between older people who keep a place in the daily giving and getting of a band of several generations (M9, M3) and the modern default of grandparents who live apart from it.",
-        "resolution_unit": "Older relatives present and inside the family's daily giving and getting: giving care, food or knowledge where they can, and being provided for. NOT mere grandparental existence or living-relative count. A surviving grandmother several time zones away does not fill the place a band of several generations gave her.",
+        "gap_statement": "The mismatch is between older people who keep a place in the daily giving and getting of a camp of several generations (M9, M3) and the modern default of grandparents who live apart from it.",
+        "resolution_unit": "Older relatives present and inside the family's daily giving and getting: giving care, food or knowledge where they can, and being provided for. NOT mere grandparental existence or living-relative count. A surviving grandmother several time zones away does not fill the place a camp of several generations gave her.",
         "evidence_grade": "replicated",
         "contested": false,
         "confidence_note": "Grade, rubric v2 (22 Nov 2026): tested many times for what the row claims, that older people were present and inside the giving and getting. Post-reproductive survival is common across foragers (Gurven and Kaplan 2007, ext 723), and food and care from older people were measured by separate teams among the Tsimane (ext 3088) and the Aka (ext 2084); main weakness: each flow is measured in one population, and among the Ache and Hiwi older women did not ease the deficits of middle-aged couples (ext 2301). The grandmother hypothesis in the baseline is an evolutionary reading, which the label does not cover; on child survival, across 17 studies in patrilineal populations surviving maternal grandparents went with lower child mortality and paternal grandparents did not (Strassmann and Garrard 2011, ext 3536). On child growth, among 127 Aka children grandmothers were the allomother most linked to better nutritional status, clearest from 9 months to 3 years (Meehan, Helfrecht and Quinlan 2014). On food the row states a project position (21 Nov 2026): a grandmother who gave for a lifetime need not feed anyone to hold her place. Measured flows differ by group: down the generations among the Tsimane (ext 3088); Hadza grandmothers foraged more when grandchildren were youngest (ext 2063); among the Ache and Hiwi older women did not ease the deficits of middle-aged couples (ext 2301).",
@@ -5916,9 +6064,23 @@
             "evidence_quality": "meta_analysis",
             "author_quote": "Using two different methodologies, we found that the survival of the maternal grandmother and grandfather, but not the paternal grandmother and grandfather, was associated with decreased grandoffspring mortality.",
             "content": "A meta-analysis of 17 studies in patrilineal populations, using two methods, found that the survival of the maternal grandmother and the maternal grandfather was associated with lower grandchild mortality, and the survival of the paternal grandmother and paternal grandfather was"
+          },
+          {
+            "extraction_id": 6109,
+            "evidence_role": "supporting",
+            "evidence_quality": "thin",
+            "author_quote": "During the care day and care moment, grandparents showed higher relative levels of LIPA (∆=4.0% and ∆=7.9%, respectively) and lower relative levels of SB (∆=3.7% and ∆=6.7%, respectively) as compared to their respective non-care day and non-care moment (all p < 0.001).",
+            "content": "In 92 Flemish grandparents aged 50 and over (mean 64.6, 67% women) who gave non-residential grandchild care (grandchildren not living with them), hip-worn accelerometers worn for seven days (2021 to 2022) showed that on days with grandchild care they spent more time in light acti"
+          },
+          {
+            "extraction_id": 6110,
+            "evidence_role": "supporting",
+            "evidence_quality": "thin",
+            "author_quote": "Transfers from the elderly parents to their children are much more frequent and also usually much more intense than those in the opposite direction.",
+            "content": "In the 2004 Survey of Health, Ageing and Retirement in Europe (ten Western European countries), money and social support flowed mainly down the generations: transfers from older parents to their adult children were much more frequent, and usually larger, than transfers the other"
           }
         ],
-        "evidence_count": 23
+        "evidence_count": 25
       },
       {
         "code": "EEA-TOUCH-01",
@@ -6095,9 +6257,30 @@
             "evidence_quality": "thin",
             "author_quote": "The data suggest that the effects of maternal deprivation in the rat pup (suppression of growth hormone release and protein synthesis) are regulated by a specific form of tactile stimulation: only brush stroking of maternally deprived rat pups returned growth parameters to normal; other forms of stimulation, including kinesthetic and vestibular stimulation, were ineffective in restoring normal functions.",
             "content": "Abstract only. Animal evidence. Reviewing the literature and their own laboratories' data, Schanberg and Field report that in rat pups (laboratory rat, Rattus norvegicus) separated from the mother, growth hormone release and protein synthesis are suppressed, and that only brush s"
+          },
+          {
+            "extraction_id": 6111,
+            "evidence_role": "supporting",
+            "evidence_quality": "thin",
+            "author_quote": "In sum, 323 observations were placements in seating devices (24%) and 1024 observations of “other” placements (76%) were analyzed.",
+            "content": "In 60 US infants aged 4 to 6 months (Southeastern US, mostly White and higher income), mothers answered 12 text prompts a day on three days about where the infant was at that moment. Of the awake reports, the infant was held in 41.1%, on the floor or furniture without support in"
+          },
+          {
+            "extraction_id": 6112,
+            "evidence_role": "supporting",
+            "evidence_quality": "thin",
+            "author_quote": "Parents reportedly used containers for 5.15 hours daily.",
+            "content": "In a survey of parents of infants under 19 months, parents reported using containers (positional pillows among them) for 5.15 hours a day. More reported container time went with poorer fine motor scores on the Ages and Stages Questionnaire, and longer bouts in positional pillows"
+          },
+          {
+            "extraction_id": 6114,
+            "evidence_role": "supporting",
+            "evidence_quality": "thin",
+            "author_quote": "Compared to the control group, the experimental group had gained significantly more weight and had larger increases in length and head circumference after the 4-week intervention period and at 6 months of age.",
+            "content": "Fifty-eight full-term newborns in Korean orphanage care were randomised within 14 days of birth to routine orphanage care (28) or routine care plus 15 minutes of massage, a female voice and eye-to-eye contact twice a day, five days a week, for four weeks (30). The stimulated infa"
           }
         ],
-        "evidence_count": 21
+        "evidence_count": 24
       },
       {
         "code": "EEA-TOUCH-02",
@@ -6156,7 +6339,7 @@
             "evidence_role": "supporting",
             "evidence_quality": "thin",
             "author_quote": "There was no significantly increased risk for SIDS associated with bed-sharing in the absence of sofa-sharing, alcohol consumption and smoking.",
-            "content": "In a secondary analysis of two English case-control studies (400 SIDS infants and 1,386 controls with sleep-environment data; south-west England and four other former health regions 1993 to 1996, south-west England 2003 to 2006), co-sleeping on a sofa or chair, or next to an adul"
+            "content": "In a secondary analysis of two English case-control studies (400 SIDS infants and 1,386 controls with sleep-environment data; south-west England and four other former health regions 1993 to 1996, south-west England 2003 to 2006), co-sleeping on a sofa or chair went with about 18"
           },
           {
             "extraction_id": 3347,
@@ -6192,9 +6375,23 @@
             "evidence_quality": "thin",
             "author_quote": "Bed-sharing with parents ranged from 5.8% in New Zealand to 83.2% in Vietnam.",
             "content": "Abstract only. Parents of 29,287 infants and toddlers (birth to 36 months) in 17 countries and regions, 12 mostly Asian and 5 mostly white Western (Australia, Canada, New Zealand, United Kingdom, United States), filled in an internet sleep questionnaire. Bed-sharing with parents"
+          },
+          {
+            "extraction_id": 5916,
+            "evidence_role": "supporting",
+            "evidence_quality": "thin",
+            "author_quote": "No systematic observations were made at night. However, it is customary and apparently universal for !Kung infants to sleep on the same skin mat with their mothers until they are weaned.",
+            "content": "Konner and Worthman report that no systematic observations of !Kung forager mothers and infants were made at night, and that it was customary and apparently universal for !Kung infants to sleep on the same skin mat with their mothers until they were weaned. In interviews of 21 mo"
+          },
+          {
+            "extraction_id": 6117,
+            "evidence_role": "supporting",
+            "evidence_quality": "thin",
+            "author_quote": "The analysis revealed that alcohol had a very significant effect in slowing down the response of all subjects.",
+            "content": "In Ball and Bruck's 2003 laboratory experiment, reanalysed here, 14 young adults aged 18 to 25 (7 men, 7 women, all self-described deep sleepers) were woken from stage 4 sleep by a sound that rose from 35 dBA in 5 dBA steps every 30 seconds (a female voice warning of fire, the Au"
           }
         ],
-        "evidence_count": 10
+        "evidence_count": 12
       },
       {
         "code": "EEA-TOUCH-03",
@@ -6271,9 +6468,23 @@
             "evidence_quality": "thin",
             "author_quote": "Social touch triggered pleasurable sensations and increased MOR availability in thalamus, striatum, and frontal, cingulate, and insular cortices.",
             "content": "Eighteen healthy men aged 20 to 26 in Finland, in relationships of 1 to 4.5 years, had two PET scans with [11C]carfentanil, a tracer for mu-opioid receptors: once lying alone and once while their female partner caressed their body in a non-sexual way. The touch felt pleasant, and"
+          },
+          {
+            "extraction_id": 6115,
+            "evidence_role": "supporting",
+            "evidence_quality": "thin",
+            "author_quote": "After conflict discussions hand-holding resulted in lower heart rate reactivity and higher heart rate variability in student couples and higher positive affect in student and clinical couples.",
+            "content": "In 53 Dutch student couples who held two 8-minute conflict discussions, each followed by a 3-minute recovery period, partners held hands and looked at each other in one recovery period and sat apart behind a screen holding a ball in each hand in the other, in random order. During"
+          },
+          {
+            "extraction_id": 6116,
+            "evidence_role": "supporting",
+            "evidence_quality": "thin",
+            "author_quote": "No differences between the physiological effects of experimenter and partner delivered slow stroking were found.",
+            "content": "In a preregistered laboratory experiment, 110 adults in romantic relationships (mean age 24) viewed blocks of negative pictures three times and then received slow stroking (5 cm a second) from the experimenter or from their partner, or focused on their own skin. Stroking by the p"
           }
         ],
-        "evidence_count": 7
+        "evidence_count": 9
       },
       {
         "code": "EEA-CIRC-01",
@@ -6640,6 +6851,64 @@
         "evidence_count": 2
       },
       {
+        "code": "EEA-CIRC-04",
+        "domain": "circadian_sensory",
+        "domain_display": "Circadian & sensory",
+        "name": "Cold through the year and the body's own heat",
+        "eea_baseline": "People lived through the seasons' outdoor temperature in shelters with no climate control: Hadza sleep in grass huts with no electric light or climate control (ext 3520), and the San were recorded through the winter (ext 2225).",
+        "eea_value": null,
+        "modern_default": "Heated homes hold people warm through winter: in UK national surveys, winter bedroom temperature rose from 15.2 to 18.5 degrees C between 1978 and 1996 as central heating spread from 31% of homes in 1970 to 91% in 2006 (Mavrogianni et al. 2013, ext 5952).",
+        "gap_statement": "Mild cold switches on heat-making brown fat and raises insulin sensitivity: 2 hours at 16 degrees C showed brown fat activity in 23 of 24 men and none at 22 degrees C (ext 4100), and ten days of up to 6 hours a day at 14 to 15 degrees C raised insulin sensitivity by 43% (glucose infusion rate) in men with type 2 diabetes (ext 4095). A home held at comfort temperature all winter removes that signal.",
+        "resolution_unit": null,
+        "evidence_grade": "thin",
+        "contested": false,
+        "confidence_note": "Grade, rubric v2 (30 Nov 2026): tested once, clause by clause. Each clause rests on one study in Cor: Hadza huts (ext 3520), San winter recordings (ext 2225), UK winter indoor temperatures from national surveys whose methods differed between years (ext 5952), brown fat in 24 men in one laboratory (ext 4100), insulin sensitivity in eight men with type 2 diabetes (ext 4095). The last sentence of gap_statement is the project's reading. The row claims no effect on body weight: the link from cold to body fat has not been tested in humans (Johnson et al. 2011).",
+        "mechanism_codes": [
+          "M13"
+        ],
+        "mechanism_names": {
+          "M13": "Energy Regulation"
+        },
+        "evidence": [
+          {
+            "extraction_id": 3520,
+            "evidence_role": "primary",
+            "evidence_quality": "thin",
+            "author_quote": "The majority of Hadza participants co-sleep with at least one other individual and the majority of married couples sleep with their spouse and their children on the same sleeping surface.",
+            "content": "Among the Hadza foragers of Tanzania, who sleep in grass huts with no electric light or climate control, interviews found that most people share their sleeping place with at least one other person, and most married couples sleep on the same surface as their spouse and their child"
+          },
+          {
+            "extraction_id": 2225,
+            "evidence_role": "primary",
+            "evidence_quality": "thin",
+            "author_quote": "We saw such episodes in only 7% of the recording afternoons in the San winter data. This should be considered the maximum incidence of napping, since we cannot exclude the possibility that some or all of these were waking rest periods.",
+            "content": "Naps were rare. Automated scoring found no afternoon naps in 210 winter days of San recordings and 10 naps in 364 summer days (3% of days). Visual scoring of low-movement spells of 15 minutes or more found them on 7% of San winter afternoons and 22% of summer days, averaging 32 m"
+          },
+          {
+            "extraction_id": 5952,
+            "evidence_role": "primary",
+            "evidence_quality": "thin",
+            "author_quote": "A higher increasing rate is observed in bedroom temperatures (1.8°C per decade, from 15.2°C in 1978 to 18.5°C in 1996). Clearly, this indicates the impact of central heating penetration in the UK residential sector.",
+            "content": "A review of national household surveys of winter indoor temperatures in the UK compared spot measurements from the 1978 national field survey (901 houses) with the 1996 English house condition survey (16,000 to 17,500 homes). Mean living-room temperature rose from 18.3 to 19.1 de"
+          },
+          {
+            "extraction_id": 4100,
+            "evidence_role": "primary",
+            "evidence_quality": "thin",
+            "author_quote": "Brown-adipose-tissue activity was observed in 23 of the 24 subjects (96%) during cold exposure but not under thermoneutral conditions. The activity was significantly lower in the overweight or obese subjects than in the lean subjects (P = 0.007).",
+            "content": "Twenty-four healthy men, 10 lean and 14 overweight or obese, were scanned with combined positron emission tomography and computed tomography at 22 degrees Celsius and again after two hours at 16 degrees Celsius. Brown adipose tissue activity appeared in 23 of the 24 men during mi"
+          },
+          {
+            "extraction_id": 4095,
+            "evidence_role": "primary",
+            "evidence_quality": "thin",
+            "author_quote": "Insulin sensitivity was markedly increased after cold acclimation as indicated by on average a 43% increase in the glucose infusion rate during the clamp (Fig. 2a).",
+            "content": "Eight overweight men with type 2 diabetes, average age 59.3 years, sat in a room at 14 to 15 degrees Celsius for ten days running, 2 hours on day 1, 4 hours on day 2 and 6 hours on days 3 to 10. Measured with a hyperinsulinemic-euglycemic clamp before and after, the glucose infus"
+          }
+        ],
+        "evidence_count": 5
+      },
+      {
         "code": "EEA-SUBS-01",
         "domain": "subsistence_timeuse",
         "domain_display": "Subsistence & time-use",
@@ -6769,9 +7038,23 @@
             "evidence_quality": "theoretical",
             "author_quote": "We have also medicalized exercise. By this I mean we pathologize a lack of physical activity, and we prescribe particular doses and types of exercise to help prevent and treat disease. The U.S. government recommends I engage in at least 150 minutes of moderate or 75 minutes of vigorous exercise a week and weight train at least twice a week. Epidemiologists have calculated that this level of activity will reduce my risk of dying prematurely by 50 percent and lower my chances of getting heart disease, Alzheimer's, and certain cancers by roughly 30 to 50 percent. Insurance companies offer me incentives to exercise, and entire professions have sprung up to motivate me to exercise in the first place, help me work out, and fix me up once I get injured.",
             "content": "Lieberman's description of the medicalization, commercialization, and industrialization of exercise as modern substitutes for the daily physical activity that industrialization extracted. He frames this explicitly as pathologizing inactivity and prescribing dose-response exercise"
+          },
+          {
+            "extraction_id": 5959,
+            "evidence_role": "supporting",
+            "evidence_quality": "thin",
+            "author_quote": "Thigh muscles were inactive for 67.5±11.9% of the measurement time",
+            "content": "In 84 Finnish adult volunteers who wore shorts with textile electrodes recording thigh muscle activity (EMG) through an ordinary day (mean recording time 11.3 hours), the quadriceps and hamstring muscles were inactive, below 90 percent of the activity level of standing, for 67.5"
+          },
+          {
+            "extraction_id": 5960,
+            "evidence_role": "supporting",
+            "evidence_quality": "thin",
+            "author_quote": "Sitting in prolonged bouts of 60 continuous minutes or more accounted for 25.3% and 24.4% of total daily sitting in men and women, respectively",
+            "content": "In the 1970 British Cohort Study, 5,346 adults aged about 47 wore a thigh-mounted accelerometer (activPAL3 micro) that records posture for 7 days in 2016 to 2018. Men sat 9.5 hours a day and women 9.0 hours, 59.4 and 57.3 percent of waking hours; 73.8 percent sat 8 hours a day or"
           }
         ],
-        "evidence_count": 13
+        "evidence_count": 15
       },
       {
         "code": "EEA-SUBS-02",
@@ -6864,9 +7147,16 @@
             "evidence_quality": "longitudinal",
             "author_quote": "People at the same level in the occupational hierarchy with differing amounts of control had markedly different rates of disease - low control consistently led to more disease.",
             "content": "People at the same level in the occupational hierarchy with differing amounts of control had markedly different rates of disease - low control consistently led to more disease. In Whitehall II, within-grade variation in control predicted heart disease: the low control that tended"
+          },
+          {
+            "extraction_id": 5963,
+            "evidence_role": "supporting",
+            "evidence_quality": "thin",
+            "author_quote": "Exposure to a greater number of monitoring practices was associated with higher odds of reporting a lack of autonomy (OR = 1.572).",
+            "content": "In the 2022 OSH Pulse survey of 22,856 employed people across the 27 EU countries, each added digital monitoring practice (digital supervision, third-party evaluation and others) went with 1.57 times the odds of reporting a lack of autonomy or influence over work pace and process"
           }
         ],
-        "evidence_count": 10
+        "evidence_count": 11
       },
       {
         "code": "EEA-SUBS-03",
@@ -6915,9 +7205,23 @@
             "evidence_quality": "thin",
             "author_quote": "Job satisfaction and psychological distress were mainly related to subjective monotony, whereas sickness absence was equally related to the work conditions and subjective monotony. The highest impact was observed for short-cycle repetitive work.",
             "content": "In 1,278 male and female blue-collar workers (study from an occupational health institute in Israel), objective work conditions (work underload, repetitive work, as against varied work) and felt monotony were related to lower job satisfaction, more psychological distress and more"
+          },
+          {
+            "extraction_id": 5964,
+            "evidence_role": "supporting",
+            "evidence_quality": "longitudinal",
+            "author_quote": "In cross-sectional analyses, the odds for physical inactivity were 26% higher (odds ratio = 1.26, 95% confidence interval: 1.15, 1.38) for employees with high-strain jobs (low control/high demands) and 21% higher (odds ratio = 1.21, 95% confidence interval: 1.11, 1.31) for those with passive jobs (low control/low demands) compared with employees in low-strain jobs (high control/low demands).",
+            "content": "Pooling 14 European cohort studies (170,162 employees, 1985 to 2008), the odds of being physically inactive in leisure time were 26 percent higher for people in high-strain jobs (low control, high demands) and 21 percent higher for people in passive jobs (low control, low demands"
+          },
+          {
+            "extraction_id": 5965,
+            "evidence_role": "supporting",
+            "evidence_quality": "thin",
+            "author_quote": "The results revealed that POQ raised job boredom of an individual and thus increased their intensive smartphone use.",
+            "content": "In four-wave time-lagged data from 450 employees in 62 teams (mean age 35), perceived overqualification for the job went with more job boredom, and job boredom went with more intensive smartphone use; the indirect path was weaker among workers with high affective commitment to th"
           }
         ],
-        "evidence_count": 4
+        "evidence_count": 6
       },
       {
         "code": "EEA-SUBS-04",
@@ -7381,9 +7685,16 @@
             "evidence_quality": "meta_analysis",
             "author_quote": "We conclude that the small magnitude of weight loss observed from the majority of evaluated exercise interventions is primarily due to low doses of prescribed exercise energy expenditures compounded by a concomitant increase in caloric intake.",
             "content": "A systematic review of 15 supervised aerobic exercise trials in sedentary healthy adults computed the energy deficit from measured changes in body fat and lean mass. In 13 of the 15 trials the achieved deficit was below 500 kcal a day, and in most trials it was smaller than the e"
+          },
+          {
+            "extraction_id": 5957,
+            "evidence_role": "supporting",
+            "evidence_quality": "thin",
+            "author_quote": "believed that the primary cause of obesity was diet (50.4%) or exercise (41.3%)",
+            "content": "Asked the main cause of obesity (eating too much, not exercising enough, or genetics), South Koreans from a nationally representative sample (301 asked, 254 in the analysis) split mainly between diet (50.4%) and lack of exercise (41.3%); only 8.3% named genes. In four studies in"
           }
         ],
-        "evidence_count": 9
+        "evidence_count": 10
       },
       {
         "code": "EEA-THREAT-01",
@@ -7440,7 +7751,7 @@
             "evidence_role": "supporting",
             "evidence_quality": "thin",
             "author_quote": "The proportion of human deaths phylogenetically predicted to be caused by interpersonal violence stood at 2%.",
-            "content": "Phylogenetic comparison across mammals predicts that about 2 percent of human deaths are caused by interpersonal violence, similar to the value inferred for the ancestor of primates and apes and to rates seen in prehistoric bands and tribes."
+            "content": "Phylogenetic comparison across mammals predicts that about 2 percent of human deaths are caused by interpersonal violence, similar to the value inferred for the ancestor of primates and apes and to rates seen in prehistoric forager groups and tribes."
           },
           {
             "extraction_id": 723,
@@ -7536,9 +7847,23 @@
             "evidence_quality": "replicated",
             "author_quote": "Illnesses account for 70 percent, violence and accidents for 20 percent, and degenerative diseases for 9 percent of all deaths in our sample.",
             "content": "Pooling 3,328 recorded deaths from hunter-gatherer and forager-horticulturalist populations (among them Hadza, !Kung, Ache, Hiwi, Agta, Yanomamo and Tsimane, some partly acculturated), Gurven and Kaplan find that illness accounted for about 70% of deaths, violence and accidents f"
+          },
+          {
+            "extraction_id": 5962,
+            "evidence_role": "supporting",
+            "evidence_quality": "thin",
+            "author_quote": "The results of this survey indicated that employees who had their performance electronically monitored perceived their working conditions as more stressful, and reported higher levels of job boredom, psychological tension, anxiety, depression, anger, health complaints and fatigue.",
+            "content": "In a survey of 745 employees of seven US telecommunications companies and AT&T (directory assistance, service representative and clerical jobs; response rate about 25 percent), those whose performance was electronically monitored reported their working conditions as more stressfu"
+          },
+          {
+            "extraction_id": 5963,
+            "evidence_role": "supporting",
+            "evidence_quality": "thin",
+            "author_quote": "Exposure to a greater number of monitoring practices was associated with higher odds of reporting a lack of autonomy (OR = 1.572).",
+            "content": "In the 2022 OSH Pulse survey of 22,856 employed people across the 27 EU countries, each added digital monitoring practice (digital supervision, third-party evaluation and others) went with 1.57 times the odds of reporting a lack of autonomy or influence over work pace and process"
           }
         ],
-        "evidence_count": 6
+        "evidence_count": 8
       },
       {
         "code": "EEA-THREAT-03",
@@ -7605,16 +7930,23 @@
             "evidence_quality": "theoretical",
             "author_quote": "the cost of chronic exposure to fluctuating or heightened neural or neuroendocrine response resulting from repeated or chronic environmental challenge.",
             "content": "Allostatic load is the cost of chronic exposure to fluctuating or heightened neural or neuroendocrine response resulting from repeated or chronic environmental challenge. Rather than maintaining constant internal conditions (homeostasis), physiologic systems fluctuate to meet dem"
+          },
+          {
+            "extraction_id": 5969,
+            "evidence_role": "supporting",
+            "evidence_quality": "thin",
+            "author_quote": "Primary results revealed that 91.4% of worry predictions did not come true.",
+            "content": "Twenty-nine people diagnosed with generalized anxiety disorder recorded their worries when prompted over 10 days of ecological momentary assessment and tracked the outcomes for 30 days; independent raters coded the records. Of the worry predictions, 91.4 percent did not come true"
           }
         ],
-        "evidence_count": 6
+        "evidence_count": 7
       },
       {
         "code": "EEA-THREAT-04",
         "domain": "threat_safety",
         "domain_display": "Threat & safety",
         "name": "Killing between groups",
-        "eea_baseline": "Lethal raids between groups occurred among foragers, and in some populations they were frequent. Killing between groups was part of the ancestral setting. Bowles compiled 23 sources and found war deaths averaged 14% of all deaths (archaeological 12%, ethnographic 16%; single sites 0% to 46%), in samples that include sedentary and contact-period groups, so his 14% is no forager default. Fry and Soderberg found that in 21 mobile forager band societies most of 148 recorded killings had one killer and one victim; about a third were between groups, but 38 of those 50 came from one society, the Tiwi, and in the other 20 societies about 15% were. A phylogenetic estimate puts all killing by other humans at about 2% of deaths.",
+        "eea_baseline": "Lethal raids between groups occurred among foragers, and in some populations they were frequent. Killing between groups was part of the ancestral setting. Bowles compiled 23 sources and found war deaths averaged 14% of all deaths (archaeological 12%, ethnographic 16%; single sites 0% to 46%), in samples that include sedentary and contact-period groups, so his 14% is no forager default. Fry and Soderberg found that in 21 mobile forager societies most of 148 recorded killings had one killer and one victim; about a third were between groups, but 38 of those 50 came from one society, the Tiwi, and in the other 20 societies about 15% were. A phylogenetic estimate puts all killing by other humans at about 2% of deaths.",
         "eea_value": {
           "bowles_war_deaths_share": "14% of deaths (selected samples)",
           "gomez_all_lethal_violence": "about 2% of deaths",
@@ -7682,21 +8014,21 @@
             "evidence_role": "primary",
             "evidence_quality": "thin",
             "author_quote": "three-quarters (38 of 50) of intergroup disputes took place among the Tiwi alone",
-            "content": "In 21 mobile forager band societies from the Standard Cross-Cultural Sample, ethnographies recorded 148 lethal events. About one third involved people of different groups, but 38 of those 50 came from one society, the Tiwi; in the other 20 societies about 15% of events were betwe"
+            "content": "In 21 mobile forager societies from the Standard Cross-Cultural Sample, ethnographies recorded 148 lethal events. About one third involved people of different groups, but 38 of those 50 came from one society, the Tiwi; in the other 20 societies about 15% of events were between gr"
           },
           {
             "extraction_id": 674,
             "evidence_role": "primary",
             "evidence_quality": "thin",
             "author_quote": "More than half of the lethal aggression events were perpetrated by lone individuals, and almost two-thirds resulted from accidents, interfamilial disputes, within-group executions, or interpersonal motives such as competition over a particular woman.",
-            "content": "In 21 mobile forager band societies drawn from the Standard Cross-Cultural Sample, more than half of lethal events had a lone perpetrator, and most killings classify as homicides; a few were feuds and a minority were war."
+            "content": "In 21 mobile forager societies drawn from the Standard Cross-Cultural Sample, more than half of lethal events had a lone perpetrator, and most killings classify as homicides; a few were feuds and a minority were war."
           },
           {
             "extraction_id": 675,
             "evidence_role": "primary",
             "evidence_quality": "thin",
             "author_quote": "The proportion of human deaths phylogenetically predicted to be caused by interpersonal violence stood at 2%.",
-            "content": "Phylogenetic comparison across mammals predicts that about 2 percent of human deaths are caused by interpersonal violence, similar to the value inferred for the ancestor of primates and apes and to rates seen in prehistoric bands and tribes."
+            "content": "Phylogenetic comparison across mammals predicts that about 2 percent of human deaths are caused by interpersonal violence, similar to the value inferred for the ancestor of primates and apes and to rates seen in prehistoric forager groups and tribes."
           }
         ],
         "evidence_count": 9
@@ -7706,7 +8038,7 @@
         "domain": "information_environment",
         "domain_display": "Information environment",
         "name": "Signal provenance and accountability (information from known, reputation-bearing, face-to-face sources)",
-        "eea_baseline": "Barkow lists mass communication and media and the ubiquity of strangers among the features of modern industrial societies that could not have existed in the Pleistocene (ext 2648). Boehm's ethnography of forager gossip describes a band that effectively keeps a running 'dossier' on every individual - provenance was the substrate of trust.",
+        "eea_baseline": "Barkow lists mass communication and media and the ubiquity of strangers among the features of modern industrial societies that could not have existed in the Pleistocene (ext 2648). Boehm's ethnography of forager gossip describes a camp that effectively keeps a running 'dossier' on every individual - provenance was the substrate of trust.",
         "eea_value": null,
         "modern_default": "The shift Tomasello describes - from face-to-face 'I-you' joint intentionality to impersonal 'we-as-group' collective intentionality - is taken to an extreme by mass and digital media, where signals are detached from any reputation-bearing source the receiver can sanction or even locate.",
         "gap_statement": "The evolved machinery for weighing information by source reputation and face-to-face accountability is deprived of the provenance cues it was calibrated to use. Receivers must evaluate high-stakes claims from sources they cannot place in any reputational web, and senders bear little reputational cost for deception - removing the gossip/ostracism feedback loop that ancestrally policed signal honesty.",
@@ -7730,7 +8062,7 @@
             "evidence_role": "primary",
             "evidence_quality": "replicated",
             "author_quote": "In effect, the band keeps a dossier on every individual, noting positive and negative points. Group members exercise the right to take action if a deviant begins to intimidate other group members individually - or threatens the social equilibrium of the group or its very ability to function.",
-            "content": "Gossip as information processing and social control: the band keeps a dossier on every individual, noting positive and negative points. Types of deviance that all groups watch for include murder, deception, theft, and stinginess. Everyone knows gossiping is constantly taking plac"
+            "content": "Gossip as information processing and social control: in Boehm's words, \"the band keeps a dossier on every individual, noting positive and negative points.\" Types of deviance that all groups watch for include murder, deception, theft, and stinginess. Everyone knows gossiping is co"
           },
           {
             "extraction_id": 509,
@@ -7783,7 +8115,7 @@
             "evidence_role": "primary",
             "evidence_quality": "replicated",
             "author_quote": "In effect, the band keeps a dossier on every individual, noting positive and negative points. Group members exercise the right to take action if a deviant begins to intimidate other group members individually - or threatens the social equilibrium of the group or its very ability to function.",
-            "content": "Gossip as information processing and social control: the band keeps a dossier on every individual, noting positive and negative points. Types of deviance that all groups watch for include murder, deception, theft, and stinginess. Everyone knows gossiping is constantly taking plac"
+            "content": "Gossip as information processing and social control: in Boehm's words, \"the band keeps a dossier on every individual, noting positive and negative points.\" Types of deviance that all groups watch for include murder, deception, theft, and stinginess. Everyone knows gossiping is co"
           },
           {
             "extraction_id": 375,

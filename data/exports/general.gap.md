@@ -4,7 +4,7 @@ Here is the same idea as a list you can scan: for each part of life, what the wo
 
 > This section holds EEA numbers NEXT TO the spec, not inside it: each parameter is a mechanism's resolution baseline + the modern default + the gap between them. Each label says how well the ancestral figure was tested: tested many times, tested once, seen in animals, argued, not yet tested, or contested. Most of information_environment is held out. Exact figures from single forager populations are ILLUSTRATIVE, NOT CONSTANTS.
 
-**53 parameters across 9 domains** (grades: tested many times 28, tested once 13, argued, not yet tested 12; 0 carry a contested flag).
+**54 parameters across 9 domains** (grades: tested many times 28, tested once 14, argued, not yet tested 12; 0 carry a contested flag).
 ### Social structure
 
 **Social network layers (~5/15/50/150)** (tested many times)
@@ -13,16 +13,16 @@ Here is the same idea as a list you can scan: for each part of life, what the wo
 **Lifetime known-individual pool (~1,000)** (tested once)
   - EEA delivered a finite, slowly-accreting lifetime roster (~1,000+).
 
-**Band / camp size (a few dozen people)** (tested many times)
-  - The ancestral social field was a small set of a few dozen personally-known people sharing a camp, sitting within the band/overnight-camp Dunbar layer. The modern default replaces this with chronic immersion in groupings far larger than the band scale. The delta is a mismatch between the scale at which our cooperation, status-monitoring, and bonding machinery was calibrated (a bounded, fully-known band/camp of a few dozen people) and the scale we actually inhabit (large, partly anonymous aggregations plus a thin set of disposable ties), so the band-sized layer that once carried daily social life is no longer delivered by any single modern structure.
+**Camp size (a few dozen people)** (tested many times)
+  - The ancestral social field was a small set of a few dozen personally-known people sharing a camp, sitting within the overnight-camp Dunbar layer. The modern default replaces this with chronic immersion in groupings far larger than the camp scale. The delta is a mismatch between the scale at which our cooperation, status-monitoring, and bonding machinery was calibrated (a bounded, fully-known camp of a few dozen people) and the scale we actually inhabit (large, partly anonymous aggregations plus a thin set of disposable ties), so the camp-sized layer that once carried daily social life is no longer delivered by any single modern structure.
 
 **Within-camp kin fraction (low; campmates mostly unrelated)** (tested many times)
-  - The ancestral signal was: 'the group around me is mostly unrelated people I (or my band) actively chose and continuously vetted through reciprocity and reputation; kinship is not what holds us together, the relationships are.' The modern signal is degraded on the selection axis: the unrelated people around us are still mostly unrelated (that part matches), but they are assigned rather than chosen, and the reciprocity/reputation machinery that turned unrelated campmates into durable trusted allies is largely absent or shallow. Mechanisms M3 (bonding) and M11 (cooperation/alliance) evolved expecting that low kin-relatedness would be compensated by self-selected, reciprocal, reputation-anchored dyads. Modernity delivers the low relatedness WITHOUT the compensating chosen-and-vetted dyadic structure, so the mechanisms fire in a world of unrelated-but-also-unbonded co-residents, which is a key part of why being surrounded by people can still register as social isolation.
+  - The ancestral signal was: 'the group around me is mostly unrelated people I (or my camp) actively chose and continuously vetted through reciprocity and reputation; kinship is not what holds us together, the relationships are.' The modern signal is degraded on the selection axis: the unrelated people around us are still mostly unrelated (that part matches), but they are assigned rather than chosen, and the reciprocity/reputation machinery that turned unrelated campmates into durable trusted allies is largely absent or shallow. Mechanisms M3 (bonding) and M11 (cooperation/alliance) evolved expecting that low kin-relatedness would be compensated by self-selected, reciprocal, reputation-anchored dyads. Modernity delivers the low relatedness WITHOUT the compensating chosen-and-vetted dyadic structure, so the mechanisms fire in a world of unrelated-but-also-unbonded co-residents, which is a key part of why being surrounded by people can still register as social isolation.
 
 **Membership turnover (camp dissolves and reconstitutes; most campmates change between survey waves)** (tested once)
   - The ancestral and modern environments are inverted on which layer is stable. Ancestrally the GROUP churned (most campmates changed between survey waves). Modernity delivers the opposite: stable, durable group labels (workplace, cohort, feed) paired with shallow, disposable dyads and no mechanism (no hxaro-equivalent) for conserving a specific bond once proximity ends. The mismatch lies in where turnover lands: on the relationships, which evolved to persist, instead of on group membership, which evolved to be fluid. That leaves the co-regulating, reputation-tracking reciprocal dyad chronically unmet.
 
-**Selection rule / "shuffle algorithm" (choice-driven; homophily + cooperation + reciprocity)** (tested once)
+**Selection rule / "shuffle algorithm" (choice-driven; homophily + reciprocity)** (tested once)
   - The EEA delivered a continuous, agency-rich sorting process that filtered one's immediate social world toward reciprocating, cooperative, vouched-for partners. The modern environment inverts this: the explicit matching systems that do exist optimize for engagement/novelty rather than reciprocity and demonstrated cooperation. The result is reduced control over WHO populates one's social field, weaker assortment on actual cooperativeness, and loss of the transitive-reputation signal that let ancestral humans cluster with trustworthy reciprocators out to two degrees. The mismatch is a broken selection rule: the inputs the ancestral algorithm ran on (mutual choice, observed reciprocity, cooperator reputation) are no longer the primary determinants of who one lives and works among.
 
 **Relationship longevity & maintenance (durable dyads; maintenance institutions like hxaro conserve bonds across distance)** (tested once)
@@ -47,7 +47,7 @@ Here is the same idea as a list you can scan: for each part of life, what the wo
   - Status-seeking was tied to children; the motive still runs while the payoff in children has weakened or reversed. Across industrial populations, wealth, measured mostly as income, went with higher fertility in 8 of 12 longitudinal findings, and income went with more children in men and fewer in women (Stulp and Barrett 2016); in three industrial samples the link between men's wealth and their number of children was the weakest of eleven human samples, though still positive (ext 3657), and in Britain higher-income men had more children only because low-income men were more often childless, while women's own income went with fewer children (ext 3658).
 
 **Wealth gaps (low to moderate in foragers)** (tested many times)
-  - Wealth gaps went from small, mostly in body and skill, to very large, mostly in owned and inherited property. Ju/'hoansi social and political equality held for decades after cash arrived, so a wealth gap does not by itself bring rule by the wealthy.
+  - Wealth gaps went from small, mostly in body and skill, to very large, mostly in owned and inherited property. Americans greatly underestimated how unequal wealth is (ext 4079). Ju/'hoansi social and political equality held for decades after cash arrived, so a wealth gap does not by itself bring rule by the wealthy.
 
 **Famous strangers (one-way bonds)** (tested once)
   - The bonding and status systems meet familiar, admired faces that never return the bond and never rank you. In a preregistered experiment, thinking about a favourite media figure lowered negative mood about as much as thinking about a friend, and did not lower loneliness, which thinking about a friend did (ext 1371); De Backer et al. 2007 read celebrity interest as learning from models plus mistaking celebrities for members of one's own network (argued).
@@ -109,8 +109,8 @@ Here is the same idea as a list you can scan: for each part of life, what the wo
 **Mixed-age child playgroups as developmental input** (tested many times)
   - The mismatch is between mixed-age, self-organized, physically-active play as the evolved calibrating input for the juvenile prefrontal cortex (M4, embedded in the alloparental child-minding network, M9) and a modern environment that supplies age-segregated, adult-structured substitutes. In rats, play with partners shapes the developing cortex (Pellis & Pellis 2009, ext 212, 220). Cor reads reduced free play in children as a missing developmental input. In children, general risky outdoor play (13 studies) and places that allow risky play (21 studies) went with better physical, mental, social and cognitive outcomes in a review of 74 studies (Ramsden et al. 2026, ext 5097), and children whose parents reported more time playing adventurously before the pandemic had slightly fewer internalising symptoms and more positive affect during the first Covid-19 lockdown (Dodd, Nesbit and FitzGibbon 2023, ext 5104).
 
-**Multigenerational presence (older people inside the band's giving and getting)** (tested many times)
-  - The mismatch is between older people who keep a place in the daily giving and getting of a band of several generations (M9, M3) and the modern default of grandparents who live apart from it.
+**Multigenerational presence (older people inside the camp's giving and getting)** (tested many times)
+  - The mismatch is between older people who keep a place in the daily giving and getting of a camp of several generations (M9, M3) and the modern default of grandparents who live apart from it.
 
 
 ### Touch & contact
@@ -135,6 +135,9 @@ Here is the same idea as a list you can scan: for each part of life, what the wo
 
 **Sleep in the nightly period of falling temperature** (tested once)
   - Modern sleep environments have largely eliminated the daily cycle of temperature change (Yetish et al. 2015, ext 745). In Hadza, San and Tsimane the sleep period consistently occurred during the nighttime period of falling environmental temperature (ext 745).
+
+**Cold through the year and the body's own heat** (tested once)
+  - Mild cold switches on heat-making brown fat and raises insulin sensitivity: 2 hours at 16 degrees C showed brown fat activity in 23 of 24 men and none at 22 degrees C (ext 4100), and ten days of up to 6 hours a day at 14 to 15 degrees C raised insulin sensitivity by 43% (glucose infusion rate) in men with type 2 diabetes (ext 4095). A home held at comfort temperature all winter removes that signal.
 
 
 ### Subsistence & time-use
