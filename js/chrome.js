@@ -172,6 +172,7 @@
       links: [
         { label: "The premises, and the evidence for each", href: "https://demismatch.com/premises/" },
         { label: "The Optimizer Without a Target", href: "bridge-paper.html" },
+        { label: "Re-run by other models", href: "rerun.html" },
         { label: "Constitutional",  href: "constitutional.html" },
         { label: "Research Programme", href: "programme.html" },
         { label: "Objections", href: "objections.html" }
