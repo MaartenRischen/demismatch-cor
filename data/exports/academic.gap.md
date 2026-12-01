@@ -32,14 +32,14 @@ Cor is a mismatch framework; this is its quantitative edge. For each mechanism w
 
 **Serves mechanisms:** M11 - Cooperation / Alliance, M3 - Social Bonding, M5 - Status Monitoring
 
-**Evidence (29 links):**
+**Evidence (30 links):**
 
 - ext#404 · tested many times · primary: "The innermost group consists of about three to five people."
 - ext#490 · tested many times · primary: "the various human groups that can be identified in any society seem to cluster rather tightly around a series of values (5, 12, 35, 150, 500, and 2,000) with virtually no overlap in the variance around these characteristic values."
 - ext#25 · contested · primary: "for the twenty-odd tribal societies where census data are available, these clan groups turn out to have a mean size of 153"
 - ext#483 · seen in animals · supporting: "Group size is found to be a function of relative neocortical volume, but the ecological variables are not. This is interpreted as evidence in favour of the social intellect theory and against the ecological theories."
 - ext#485 · argued, not yet tested · supporting: "the number of neocortical neurons limits the organism's information-processing capacity and that this then limits the number of relationships that an individual can monitor simultaneously."
-- (+24 more linked extraction(s))
+- (+25 more linked extraction(s))
 
 *Confidence note: Grade, rubric v2 (22 Nov 2026): tested many times for the layering. Forager populations were organised in nested levels, each about three to four times the size of the one below, across 339 societies in Binford's compilation (Hamilton et al. 2007, ext 1048: families of about 4.5, dispersed groups of 15.6, residential groups of 54, periodic gatherings of 165). Pooled published group and network sizes fall into a hierarchy with a ratio of about 3.2 between successive sizes (Zhou et al. 2005, ext 2042), and personal networks fall into nested layers about three times the size of the one inside in phone records of the 26,680 users who called at least 100 others (Mac Carron, Kaski and Dunbar 2016, ext 2026) and in Facebook and Twitter contact data (Dunbar et al. 2015, ext 4336; Arnaboldi et al. 2016, ext 3323). A model with one fixed capacity for relationships, in which closer ties cost more, reproduces the layers, and about 98 percent of 84 students' networks showed them with a scaling ratio of about 2.7 to 3.1 (Tamarit et al. 2018). Main weakness: the forager levels are group sizes, not one person's network, and the modern network data all come from Dunbar's group and its collaborators. The number 150 was first derived from a primate neocortex-ratio regression, and re-analyses of that regression disagree (Lindenfors, Wartel and Lind 2021, ext 619; Dunbar and Shultz 2023, ext 5868); the group sizes here rest on the forager and network counts above. Forager residential groups are fluid (Bird et al. 2019, ext 684), which concerns who shares a camp, not the layers of a person's network.*
 
@@ -167,7 +167,7 @@ Cor is a mismatch framework; this is its quantitative edge. For each mechanism w
 #### Selection rule / "shuffle algorithm" (choice-driven; homophily + reciprocity)
 `EEA-SOC-06 · Social structure` - **tested once**
 
-**EEA baseline.** Who you lived alongside was produced by an ongoing, choice-driven assortment process operating across frequent residential reshuffling. In Hadza camps this "algorithm" had recurring structure: (1) homophily - in both the campmate and gift networks, social ties were more likely between people similar in age, height, weight, body fat, and handgrip strength; (2) strong reciprocity - in the campmate network an ego was roughly 37-51x (point ~44x) more likely to name an alter who named them; (3) cooperator assortment - cooperators clustered with cooperators, an association extending out to two degrees of separation in gift networks; plus transitivity and geographic decay. Cooperative assortment persisted across reshuffles (ext 602), but similarity in cooperation did not predict which pairs lived together later, while having shared a camp before did (Smith et al. 2018, ext 5917).
+**EEA baseline.** Who you lived alongside was produced by an ongoing, choice-driven assortment process operating across frequent residential reshuffling. In Hadza camps this "algorithm" had recurring structure: (1) homophily - in both the campmate and gift networks, social ties were more likely between people similar in age, height, weight, body fat, and handgrip strength; (2) strong reciprocity - in the campmate network an ego was roughly 37-51x (point ~44x) more likely to name an alter who named them; (3) cooperator assortment - cooperators clustered with cooperators, an association extending out to two degrees of separation in gift networks; plus transitivity and geographic decay. Cooperative assortment persisted across reshuffles (ext 602), but similarity in cooperation did not predict which pairs lived together later, while having shared a camp before did (Smith et al. 2018, ext 5917). Among Agta foragers in the Philippines, a sharing game found no sign of cooperators preferring cooperators: players gave more to kin, to campmates who had given to them and to people in need, and more often to less cooperative campmates (Smith et al. 2019, ext 3664).
 
 **EEA value** (illustrative, not constants):
 
@@ -177,17 +177,18 @@ Cor is a mismatch framework; this is its quantitative edge. For each mechanism w
 
 **Modern default.** Where modern matching exists (dating apps, professional networks, recommender feeds), the optimization target is engagement, novelty, or proximity-of-the-moment, not durable mutual reciprocity, demonstrated cooperativeness, or transitive trust within a personally-known group.
 
-**The gap.** The EEA delivered a continuous, agency-rich sorting process that filtered one's immediate social world toward reciprocating, cooperative, vouched-for partners. The modern environment inverts this: the explicit matching systems that do exist optimize for engagement/novelty rather than reciprocity and demonstrated cooperation. The result is reduced control over WHO populates one's social field, weaker assortment on actual cooperativeness, and loss of the transitive-reputation signal that let ancestral humans cluster with trustworthy reciprocators out to two degrees. The mismatch is a broken selection rule: the inputs the ancestral algorithm ran on (mutual choice, observed reciprocity, cooperator reputation) are no longer the primary determinants of who one lives and works among.
+**The gap.** The EEA delivered a continuous, agency-rich sorting process that filtered one's immediate social world toward reciprocating, vouched-for partners, and among the Hadza toward cooperative ones. The modern environment inverts this: the explicit matching systems that do exist optimize for engagement/novelty rather than reciprocity and demonstrated cooperation. The result is reduced control over WHO populates one's social field and loss of the transitive-reputation signal that let Hadza cooperators cluster with each other out to two degrees (among the Agta, giving followed kinship, past giving and need, not the recipient's cooperativeness, ext 3664). The mismatch is a broken selection rule: the inputs the ancestral algorithm ran on (mutual choice, observed reciprocity, and among the Hadza cooperator reputation) are no longer the primary determinants of who one lives and works among.
 
 **Serves mechanisms:** M11 - Cooperation / Alliance, M3 - Social Bonding
 
-**Evidence (5 links):**
+**Evidence (6 links):**
 
 - ext#598 · tested once · primary: "An "ego" (the naming person) is 44.2 times (95% C.I. 37.6 to 51.4) more likely to name an "alter" (the named person) in the campmate network, and 14.3 times (95% C.I. 12.2 to 16.4) more likely to name an alter in the gift network, if the alter reciprocated the social tie by also naming the ego as a friend"
 - ext#599 · tested once · primary: "in both the campmate and gift networks, social ties are significantly more likely when two people are similar in age, height, weight, body fat, and handgrip strength."
 - ext#600 · tested once · supporting: "social distance appears to be as important as genetic relatedness and physical proximity in explaining assortativity in cooperation"
 - ext#687 · tested once · supporting: "We present an agent-based model suggesting that, even if all individuals in a community seek to live with as many kin as possible, within-camp relatedness is reduced if men and women have equal influence in selecting camp members. Our model closely approximates observed patterns of co-residence among Agta and Mbendjele BaYaka hunter-gatherers."
 - ext#5917 · tested once · supporting: "We find little evidence that cooperative behavior within individuals is stable over time or that similarity in cooperation between dyads predicts their future cohabitation."
+- (+1 more linked extraction(s))
 
 *Confidence note: Shuffle algorithm now grounded in Apicella 2012 full text: trait homophily, strong reciprocity (44.2x campmate / 14.3x gift), and social distance as important as genetic relatedness (kinship not the sole glue). Single Hadza population; kept thin.*
 
@@ -369,14 +370,14 @@ Cor is a mismatch framework; this is its quantitative edge. For each mechanism w
 
 **Serves mechanisms:** M14 - Reproductive Motivation, M5 - Status Monitoring
 
-**Evidence (13 links):**
+**Evidence (17 links):**
 
 - ext#731 · tested many times · primary: "Contra the egalitarianism hypothesis, the effect of status on men’s RS does not differ significantly by subsistence type"
 - ext#1033 · tested many times · primary: "The effect of status on number of surviving offspring, the RS measure that most closely corresponds to biological fitness, is roughly a third smaller in monogamous populations"
 - ext#770 · tested many times · supporting: "Anecdotal evidence from many hunter-gatherer societies suggests that successful hunters experience higher prestige and greater reproductive success. Detailed quantitative data on these patterns are now available for five widely dispersed cases (Ache, Hadza, !Kung, Lamalera, and Meriam) and indicate that better hunters exhibit higher age-corrected reproductive success than other men in their social group"
 - ext#623 · tested once · supporting: "Prestigious but not dominant men marry wives who first give birth at earlier ages, which multivariate analysis suggests is the strongest pathway between status and fitness in this population."
 - ext#410 · argued, not yet tested · supporting: "You are engaged in maladaptive behavior right now."
-- (+8 more linked extraction(s))
+- (+12 more linked extraction(s))
 
 *Confidence note: Grade, rubric v2 (11 Nov 2026): tested many times for the ancestral link, men only. Strongest study: von Rueden and Jaeggi 2016 (ext 731), 288 effects from 33 societies; weakness: very different status measures pooled, all correlational. Among the Batek, 45 years of data showed no link between foraging success or sharing and lifetime reproductive success (Kraft et al. 2019, ext 1583); with 44 adults, where the authors calculate that about 200 are needed to detect the average forager effect (ext 1584), the study was too small to test it. Two studies measured raiding: among the Waorani, men who raided more often than average did not have more wives or children (ext 897); among the Nyangatom, younger men's raiding showed no link to wives or children, while elders whom peers named as prolific raiders had more of both (ext 892). The modern link is tested: in industrial populations wealth, measured mostly as income, went with higher fertility in 8 of 12 longitudinal findings, men's income went with more children and women's income and education with fewer (Stulp and Barrett 2016); the grade of this row covers the ancestral link only.*
 
@@ -652,14 +653,14 @@ Cor is a mismatch framework; this is its quantitative edge. For each mechanism w
 
 **Serves mechanisms:** M14 - Reproductive Motivation
 
-**Evidence (11 links):**
+**Evidence (12 links):**
 
 - ext#1000 · tested many times · primary: "The mean interbirth interval between offspring when the first survives to the birth of the second is more than 1.5 times longer among wild chimpanzees"
 - ext#844 · tested many times · primary: "Average age at first reproduction from four modern human foraging groups: Ache (19.5 years) Hill & Hurtado (1996) ; !Kung (19.2 years) Howell (1979) ; Hadza (18.77 years), Blurton Jones (unpublished data); Hiwi (20.5 years) Kaplan et al. (2000) ."
 - ext#845 · tested once · supporting: "Of 130 women interviewed (who had given birth), the mean age at first birth was 20.2 (s.d. = 4.3)"
 - ext#1006 · tested many times · primary: "In these societies, the age of menarche ranged from 12.6-18.4, and the age at growth spurt takeoff ranged from 10-13.5 years."
 - ext#852 · tested once · supporting: Across 22 small-scale societies, African Pygmies, Philippine Negritos and the Hiwi had relatively early puberty, menarche and first reproduction for their adult body size, alongside low subadult survival.
-- (+6 more linked extraction(s))
+- (+7 more linked extraction(s))
 
 *Confidence note: Grade, rubric v2 (11 Nov 2026): tested many times. Forager first-birth ages from separate field teams (Kaplan et al. 2000; Robson and Wood 2008, ext 844; Page et al. 2025, ext 845); menarche range from Hochberg et al. 2011 (22 societies, mixed subsistence). Modern first birth from national birth registration. The 'about fifteen years' gap is arithmetic from these figures. Most of an expert panel judged the US data from 1940 to 1994 enough to suggest earlier menarche in girls, and a minority did not (Euling et al. 2008, ext 1017); the gap uses the current age, and the 1995 to 2017 drop is small (12.1 to 11.9). Gluckman and Hanson's maturity argument is theoretical. Background-tier evidence cited (abstract or book only): ext 845, 852, 1017, 1008.*
 
@@ -680,14 +681,14 @@ Cor is a mismatch framework; this is its quantitative edge. For each mechanism w
 
 **Serves mechanisms:** M14 - Reproductive Motivation, M9 - Care / Alloparenting
 
-**Evidence (11 links):**
+**Evidence (12 links):**
 
 - ext#1001 · tested many times · primary: "Among 75 small-scale natural fertility subsistence societies, mean ± SD TFR was 5.98 ± 1.40, and only 7 (9%) had TFR < 4"
 - ext#1000 · tested many times · primary: "The mean interbirth interval between offspring when the first survives to the birth of the second is more than 1.5 times longer among wild chimpanzees"
 - ext#851 · tested once · supporting: "very few chimpanzees survive to complete their potential TFR (10% of chimpanzees, compared to 33% of hunter-gatherers and 49% of non-foragers)"
 - ext#846 · tested once · supporting: "NBJ aimed to further evaluate and refine the backload model he had built with Richard Sibly to explain the four year birth intervals that Nancy Howell observed among foraging !Kung mothers at Dobe ( Blurton Jones and Sibly 1978 )"
 - ext#1007 · tested once · supporting: "The median number of menses per lifetime was approximately 100, about a third as many as experienced by an American woman who had three live births."
-- (+6 more linked extraction(s))
+- (+7 more linked extraction(s))
 
 *Confidence note: Grade, rubric v2 (11 Nov 2026): tested many times for about six births and 3 to 4 year spacing (Gurven and Davison 2019 life tables from five forager populations plus 75 societies; Kaplan et al. 2000). Lifetime menses is one non-forager population (Strassmann 1999, abstract only): thin. Modern TFR and childlessness from GBD 2021 and European census data. Background-tier evidence cited (abstract or book only): ext 846, 1007, 814, 832.*
 
@@ -706,14 +707,14 @@ Cor is a mismatch framework; this is its quantitative edge. For each mechanism w
 
 **Serves mechanisms:** M14 - Reproductive Motivation, M5 - Status Monitoring
 
-**Evidence (17 links):**
+**Evidence (19 links):**
 
 - ext#1003 · tested once · primary: "This variation between populations with regard to Bateman's first principle is inconsistent with the universal sex roles that Bateman envisaged"
 - ext#770 · tested many times · primary: "Anecdotal evidence from many hunter-gatherer societies suggests that successful hunters experience higher prestige and greater reproductive success. Detailed quantitative data on these patterns are now available for five widely dispersed cases (Ache, Hadza, !Kung, Lamalera, and Meriam) and indicate that better hunters exhibit higher age-corrected reproductive success than other men in their social group"
 - ext#772 · tested once · supporting: "we find that men with low voice pitch have higher reproductive success and more children born to them. However, voice pitch in men does not predict child mortality"
 - ext#771 · tested once · supporting: "Finally, men with stronger upper-bodies experienced greater reproductive success, a result that is largely mediated by hunting reputation"
 - ext#692 · tested once · supporting: "Hadza men value fertility in a mate more than women do, and women value intelligence more than men do. Women place great importance on men's foraging, and both sexes rate character as important."
-- (+12 more linked extraction(s))
+- (+14 more linked extraction(s))
 
 *Confidence note: Grade, rubric v2 (11 Nov 2026): tested many times that good hunters and high-status men had more children (ext 770, ext 731) and that male variance in reproductive success is higher on average (Brown et al. 2009, 18 populations). The size of the sex gap varies with the marriage system (Brown et al. 2009, ext 1003), as the baseline states. The sex differences in stated preferences barely show up in whom people like when they meet (Eastwick et al. 2014, ext 757), as the gap statement states. Across 45 countries (14,399 people), gender equality was not robustly related to the sex differences in stated preferences, except for financial prospects and partner age (Walter et al. 2020, ext 695, 999); Zentner and Mitura 2012 (ext 1009) found smaller gaps with more parity across 10 nations, and 31 in a re-analysis of Buss's 1989 data. Modern sexual inactivity: one survey series (Ueda et al. 2020). Background-tier evidence cited (abstract or book only): ext 770, 771, 692, 694, 1009, 757, 805. Among 44 Batek adults followed for 45 years, foraging return and sharing were unrelated to fertility and to surviving children (Kraft et al. 2019, ext 1583); the authors calculate that about 200 people are needed to detect the average forager effect (ext 1584), so the study was too small to test it.*
 
@@ -863,14 +864,14 @@ Cor is a mismatch framework; this is its quantitative edge. For each mechanism w
 
 **Serves mechanisms:** M15 - Touch, M3 - Social Bonding, M9 - Care / Alloparenting
 
-**Evidence (15 links):**
+**Evidence (18 links):**
 
 - ext#281 · argued, not yet tested · primary: "Clearly, for cooperatively breeding mammals, a female's physical capacity to conceive and bear viable young is only a small part of the equation. She must also be able to carry through with the enterprise - rearing offspring to independence."
 - ext#402 · argued, not yet tested · primary: "for their pronounced ambivalence toward newborns and their extremely contingent maternal commitment. Infants have adapted, as we will see later, with special traits for attracting the attention of potential caretakers."
 - ext#276 · argued, not yet tested · primary: "Bowlby demonstrated that babies are genetically programmed to seek and form an attachment to a trusted figure. Secure attachment to one or more trusted caretakers is an essential aspect of emotional development in humans, just as it is in all other primates."
 - ext#296 · argued, not yet tested · supporting: "The skin is the first and the largest sense organ to develop prenatally. The fetus is suspended in amniotic fluid and receives active stimulation from the fluid and the mother and others as they touch her abdomen. The fetus becomes increasingly active as this happens. The fetus also touches itself by thumb sucking and grasping the umbilical cord. The fetus gets a continuous massage for the entire nine months from both the amniotic fluid and the mother's insides. In addition, a pregnant woman naturally massages her baby in the womb. Touch alters oxytocin (an estrogen-dependent chemical), which relaxes the individual, promotes touch, encourages bonding, triggers milk letdown during breastfeeding, and sets off the uterine contractions that accompany childbirth."
 - ext#294 · seen in animals · supporting: "Several decades ago, Harry Harlow, at the University of Wisconsin, performed a classic experiment on touching monkeys. He built one surrogate mother out of terry cloth and a second surrogate mother out of wire mesh. For some of the monkey infants, the terry-cloth mother provided milk, and the wire mother did not. For others, the condition was reversed. The monkey infants preferred the cloth mother without the milk over the wire mother with milk, suggesting that they needed the touch stimulation as much as, if not more than, the nourishment."
-- (+10 more linked extraction(s))
+- (+13 more linked extraction(s))
 
 *Confidence note: The extractions for the continuity/reliability claim (276, 281, 402) are graded theoretical (Hrdy/Bowlby interpretive synthesis); the forager care findings 701, 702 and 842 are graded thin; the touch items are 296 (theoretical), 294 (cross_species, Harlow/Suomi) and 705 (replicated). The row is graded argued, not yet tested. The specific operationalization of 'continuity' as a measured construct is not pinned to a number, hence eea_value is null and the parameter is qualitative.*
 
@@ -1366,14 +1367,14 @@ Cor is a mismatch framework; this is its quantitative edge. For each mechanism w
 
 **Serves mechanisms:** M1 - Threat Management, M8 - Immune Regulation
 
-**Evidence (9 links):**
+**Evidence (10 links):**
 
 - ext#150 · argued, not yet tested · primary: "In contemporary society, as we've noted, most of our stressors do not come and go in the kind of short, life-or-death confrontations that drove the evolution of 'fight or flight.' We can have the same overbearing boss, the same long commute, the same worries about health care and retirement, and the same feelings of social isolation, hour after hour, year after year. Moreover, we now experience these persistent stressors over a life span that, on average, extends well beyond what was the norm during all but the last few centuries of our species' existence. The environment is entirely different now than it was in our environment of evolutionary adaptation"
 - ext#331 · tested many times · primary: "while the acute stress response involves enhanced immunity, chronic stress suppresses immunity, increasing vulnerability to some infectious diseases."
 - ext#130 · seen in animals · supporting: "Acute and chronic stress cause an imbalance of neural circuitry subserving cognition, decision making, anxiety and mood that can increase or decrease expression of those behaviors and behavioral states. In the short term, such as for increased fearful vigilance and anxiety in a threatening environment, these changes may be adaptive; but, if the danger passes and the behavioral state persists along with the changes in neural circuitry, such maladaptation may need intervention"
 - ext#345 · argued, not yet tested · supporting: "the Smoke Detector Principle. Most of the responses that cause human suffering are unnecessary in the individual instance but still perfectly normal because they have low costs but protect against huge possible losses. They are like false alarms from smoke detectors. The occasional wail when you burn the toast is worth it to ensure that you are warned"
 - ext#675 · tested once · supporting: "The proportion of human deaths phylogenetically predicted to be caused by interpersonal violence stood at 2%."
-- (+4 more linked extraction(s))
+- (+5 more linked extraction(s))
 
 *Confidence note: The acute-vs-chronic physiology is replicated in the corpus (Sapolsky id 331, graded replicated; McEwen id 130, graded cross_species): acute stress enhances and chronic stress suppresses immunity, and short-term vigilance changes that persist after the danger passes become maladaptive. The mismatch FRAMING (ancestral pulsatile vs modern continuous) is interpretive and rests on Cacioppo's prose (id 150, theoretical), so the row is graded argued, not yet tested, even though the underlying stress biology is well-replicated. No daily threat-frequency number is asserted. Uncontrollable threats were not rare in absolute terms. About half of forager children died before age 15 (Volk & Atkinson 2013, Evolution and Human Behavior 34(3):182-192, doi:10.1016/j.evolhumbehav.2012.11.007: mean child mortality 48.8% across 20 hunter-gatherer samples, as coded by HRAF), and illness, which accounted for about 70% of deaths in pooled hunter-gatherer and forager-horticulturalist samples (ext 725), was a recurring threat that no individual action could resolve. Uncontrollable loss was still common.*
 

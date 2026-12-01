@@ -3,9 +3,9 @@
 
 *For any thoughtful adult. Plain language, every term defined, the whole picture.*
 
-> Generated 2026-11-30 10:19 UTC, from the live Cor atlas snapshot built 2026-11-30 10:18 UTC. This printout reflects exactly what the Cor portal surfaces at the moment of download.
+> Generated 2026-12-01 03:15 UTC, from the live Cor atlas snapshot built 2026-12-01 03:14 UTC. This printout reflects exactly what the Cor portal surfaces at the moment of download.
 
-> **The atlas in numbers:** 15 mechanisms (15 with a derived proxy gradient), 18 foundations, 15 convergences, 4228 works, 6151 extractions, 84 researchers. Plus **The Gap**: 54 EEA baseline parameters across 9 domains (0 contested-flagged).
+> **The atlas in numbers:** 15 mechanisms (15 with a derived proxy gradient), 18 foundations, 15 convergences, 4544 works, 6483 extractions, 84 researchers. Plus **The Gap**: 54 EEA baseline parameters across 9 domains (0 contested-flagged).
 
 ---
 ## How to read this document
@@ -519,7 +519,7 @@ Here is the same idea as a list you can scan: for each part of life, what the wo
   - The ancestral and modern environments are inverted on which layer is stable. Ancestrally the GROUP churned (most campmates changed between survey waves). Modernity delivers the opposite: stable, durable group labels (workplace, cohort, feed) paired with shallow, disposable dyads and no mechanism (no hxaro-equivalent) for conserving a specific bond once proximity ends. The mismatch lies in where turnover lands: on the relationships, which evolved to persist, instead of on group membership, which evolved to be fluid. That leaves the co-regulating, reputation-tracking reciprocal dyad chronically unmet.
 
 **Selection rule / "shuffle algorithm" (choice-driven; homophily + reciprocity)** (tested once)
-  - The EEA delivered a continuous, agency-rich sorting process that filtered one's immediate social world toward reciprocating, cooperative, vouched-for partners. The modern environment inverts this: the explicit matching systems that do exist optimize for engagement/novelty rather than reciprocity and demonstrated cooperation. The result is reduced control over WHO populates one's social field, weaker assortment on actual cooperativeness, and loss of the transitive-reputation signal that let ancestral humans cluster with trustworthy reciprocators out to two degrees. The mismatch is a broken selection rule: the inputs the ancestral algorithm ran on (mutual choice, observed reciprocity, cooperator reputation) are no longer the primary determinants of who one lives and works among.
+  - The EEA delivered a continuous, agency-rich sorting process that filtered one's immediate social world toward reciprocating, vouched-for partners, and among the Hadza toward cooperative ones. The modern environment inverts this: the explicit matching systems that do exist optimize for engagement/novelty rather than reciprocity and demonstrated cooperation. The result is reduced control over WHO populates one's social field and loss of the transitive-reputation signal that let Hadza cooperators cluster with each other out to two degrees (among the Agta, giving followed kinship, past giving and need, not the recipient's cooperativeness, ext 3664). The mismatch is a broken selection rule: the inputs the ancestral algorithm ran on (mutual choice, observed reciprocity, and among the Hadza cooperator reputation) are no longer the primary determinants of who one lives and works among.
 
 **Relationship longevity & maintenance (durable dyads; maintenance institutions like hxaro conserve bonds across distance)** (tested once)
   - The specific missing piece is a maintenance institution: the EEA had hxaro-type structures (formalized, inheritable, distance-spanning, long-term delayed reciprocity) that actively preserved a named dyad, whereas modernity has no hxaro-equivalent and instead relies on shared proximity/context as the only glue. When that proximity ends (job change, move, leaving school), the bond is not migrated to an institution that keeps it alive; it decays. The result is many stable-looking memberships sitting on top of disposable, shallow ties.
@@ -694,4 +694,4 @@ Here is the same idea as a list you can scan: for each part of life, what the wo
 
 Human systems signal when their conditions are not met, and modern environments withhold those conditions at scale. Preferences are mechanism outputs, not ground truth. The load-bearing claim of every proxy gradient: the cue is identical at every level; only the resolving function changes, so a proxy can fire the cue without supplying what actually resolves it.
 
-*Cor is a living atlas, built toward the full specification. Every figure above is read from the baked snapshot built 2026-11-30 10:18 UTC; nothing is hand-entered. Some fields are finished and evidence-graded; some are still in progress. The structure is fixed; the filling-in is ongoing. This Curious Newcomer edition was compiled 2026-11-30 10:19 UTC.*
+*Cor is a living atlas, built toward the full specification. Every figure above is read from the baked snapshot built 2026-12-01 03:14 UTC; nothing is hand-entered. Some fields are finished and evidence-graded; some are still in progress. The structure is fixed; the filling-in is ongoing. This Curious Newcomer edition was compiled 2026-12-01 03:15 UTC.*

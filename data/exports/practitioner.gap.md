@@ -22,7 +22,7 @@ What the environment used to supply, what it supplies now, and the gap you are a
 
 **The gap to work with:** The mismatch is between the number of ties the modern environment presents (a mean of about 190 Facebook friends, and many hundreds or thousands for a small minority, ext 4624) and the number of people a person actually knows and invests in, found among foragers and in modern networks (~150, with real support concentrated in the inner ~5-15). People with large networks had on average weaker ties, measured as time spent calling (ext 4349). Status monitoring (M5) and alliance/reputation tracking (M11), evolved for a ~150 personally-known reference group, are now flooded by reference groups, while the trust-bearing inner layers remain capped and are under-fed when face-to-face contact is displaced.
 
-**Serves:** M11 - Cooperation / Alliance, M3 - Social Bonding, M5 - Status Monitoring  ·  evidence links: 29
+**Serves:** M11 - Cooperation / Alliance, M3 - Social Bonding, M5 - Status Monitoring  ·  evidence links: 30
 
 #### Lifetime known-individual pool (~1,000)
 `EEA-SOC-02 · Social structure` - **tested once**
@@ -77,13 +77,13 @@ What the environment used to supply, what it supplies now, and the gap you are a
 #### Selection rule / "shuffle algorithm" (choice-driven; homophily + reciprocity)
 `EEA-SOC-06 · Social structure` - **tested once**
 
-**Ancestrally:** Who you lived alongside was produced by an ongoing, choice-driven assortment process operating across frequent residential reshuffling. In Hadza camps this "algorithm" had recurring structure: (1) homophily - in both the campmate and gift networks, social ties were more likely between people similar in age, height, weight, body fat, and handgrip strength; (2) strong reciprocity - in the campmate network an ego was roughly 37-51x (point ~44x) more likely to name an alter who named them; (3) cooperator assortment - cooperators clustered with cooperators, an association extending out to two degrees of separation in gift networks; plus transitivity and geographic decay. Cooperative assortment persisted across reshuffles (ext 602), but similarity in cooperation did not predict which pairs lived together later, while having shared a camp before did (Smith et al. 2018, ext 5917).
+**Ancestrally:** Who you lived alongside was produced by an ongoing, choice-driven assortment process operating across frequent residential reshuffling. In Hadza camps this "algorithm" had recurring structure: (1) homophily - in both the campmate and gift networks, social ties were more likely between people similar in age, height, weight, body fat, and handgrip strength; (2) strong reciprocity - in the campmate network an ego was roughly 37-51x (point ~44x) more likely to name an alter who named them; (3) cooperator assortment - cooperators clustered with cooperators, an association extending out to two degrees of separation in gift networks; plus transitivity and geographic decay. Cooperative assortment persisted across reshuffles (ext 602), but similarity in cooperation did not predict which pairs lived together later, while having shared a camp before did (Smith et al. 2018, ext 5917). Among Agta foragers in the Philippines, a sharing game found no sign of cooperators preferring cooperators: players gave more to kin, to campmates who had given to them and to people in need, and more often to less cooperative campmates (Smith et al. 2019, ext 3664).
 
 **Now (modern default):** Where modern matching exists (dating apps, professional networks, recommender feeds), the optimization target is engagement, novelty, or proximity-of-the-moment, not durable mutual reciprocity, demonstrated cooperativeness, or transitive trust within a personally-known group.
 
-**The gap to work with:** The EEA delivered a continuous, agency-rich sorting process that filtered one's immediate social world toward reciprocating, cooperative, vouched-for partners. The modern environment inverts this: the explicit matching systems that do exist optimize for engagement/novelty rather than reciprocity and demonstrated cooperation. The result is reduced control over WHO populates one's social field, weaker assortment on actual cooperativeness, and loss of the transitive-reputation signal that let ancestral humans cluster with trustworthy reciprocators out to two degrees. The mismatch is a broken selection rule: the inputs the ancestral algorithm ran on (mutual choice, observed reciprocity, cooperator reputation) are no longer the primary determinants of who one lives and works among.
+**The gap to work with:** The EEA delivered a continuous, agency-rich sorting process that filtered one's immediate social world toward reciprocating, vouched-for partners, and among the Hadza toward cooperative ones. The modern environment inverts this: the explicit matching systems that do exist optimize for engagement/novelty rather than reciprocity and demonstrated cooperation. The result is reduced control over WHO populates one's social field and loss of the transitive-reputation signal that let Hadza cooperators cluster with each other out to two degrees (among the Agta, giving followed kinship, past giving and need, not the recipient's cooperativeness, ext 3664). The mismatch is a broken selection rule: the inputs the ancestral algorithm ran on (mutual choice, observed reciprocity, and among the Hadza cooperator reputation) are no longer the primary determinants of who one lives and works among.
 
-**Serves:** M11 - Cooperation / Alliance, M3 - Social Bonding  ·  evidence links: 5
+**Serves:** M11 - Cooperation / Alliance, M3 - Social Bonding  ·  evidence links: 6
 
 *Hold this loosely: the figure is illustrative (often a single forager population) and graded accordingly - do not treat it as a clinical target.*
 
@@ -174,7 +174,7 @@ What the environment used to supply, what it supplies now, and the gap you are a
 
 **The gap to work with:** Status-seeking was tied to children; the motive still runs while the payoff in children has weakened or reversed. Across industrial populations, wealth, measured mostly as income, went with higher fertility in 8 of 12 longitudinal findings, and income went with more children in men and fewer in women (Stulp and Barrett 2016); in three industrial samples the link between men's wealth and their number of children was the weakest of eleven human samples, though still positive (ext 3657), and in Britain higher-income men had more children only because low-income men were more often childless, while women's own income went with fewer children (ext 3658).
 
-**Serves:** M14 - Reproductive Motivation, M5 - Status Monitoring  ·  evidence links: 13
+**Serves:** M14 - Reproductive Motivation, M5 - Status Monitoring  ·  evidence links: 17
 
 #### Wealth gaps (low to moderate in foragers)
 `EEA-SOC-14 · Social structure` - **tested many times**
@@ -299,7 +299,7 @@ What the environment used to supply, what it supplies now, and the gap you are a
 
 **The gap to work with:** The years between being able to reproduce and doing it grew from about four to about fifteen (US: menarche near 12, first birth near 27.5). Gluckman and Hanson argue that biological maturity now comes well before social maturity for the first time.
 
-**Serves:** M14 - Reproductive Motivation  ·  evidence links: 11
+**Serves:** M14 - Reproductive Motivation  ·  evidence links: 12
 
 #### Number of children and spacing
 `EEA-MATE-05 · Mating & reproduction` - **tested many times**
@@ -310,7 +310,7 @@ What the environment used to supply, what it supplies now, and the gap you are a
 
 **The gap to work with:** Fewer children, fewer pregnancies and far more menstrual cycles. Each birth lowered the relative risk of breast cancer by 7.0 percent and each 12 months of breastfeeding by a further 4.3 percent across 47 studies in 30 countries, and the authors estimate that the births and breastfeeding usual in developing countries until recently would cut the cumulative risk by age 70 in developed countries from 6.3 to 2.7 per 100 women (Collaborative Group on Hormonal Factors in Breast Cancer 2002). Women in the top quarter of lifetime ovulatory cycles had 1.81 times the odds of ovarian cancer of women in the bottom quarter (Pelucchi et al. 2007). Childlessness at 10 to 20% is high, but it is no new level for Europe. No forager source on the share of adults who never reproduce was found.
 
-**Serves:** M14 - Reproductive Motivation, M9 - Care / Alloparenting  ·  evidence links: 11
+**Serves:** M14 - Reproductive Motivation, M9 - Care / Alloparenting  ·  evidence links: 12
 
 #### What gets a person chosen, and how unequal men are
 `EEA-MATE-06 · Mating & reproduction` - **tested many times**
@@ -321,7 +321,7 @@ What the environment used to supply, what it supplies now, and the gap you are a
 
 **The gap to work with:** Choice used to run on skill and character seen over years in a small group. On apps it runs on photos and stated traits, and the sex differences in stated preferences barely show up in whom people like when they meet. Whether the rise in sexless young men comes from this shift is untested.
 
-**Serves:** M14 - Reproductive Motivation, M5 - Status Monitoring  ·  evidence links: 17
+**Serves:** M14 - Reproductive Motivation, M5 - Status Monitoring  ·  evidence links: 19
 
 #### Rivals and comparison
 `EEA-MATE-07 · Mating & reproduction` - **argued, not yet tested**
@@ -396,7 +396,7 @@ What the environment used to supply, what it supplies now, and the gap you are a
 
 **What actually has to be present (resolution unit):** Reliable, present caregiver supply - responsive caregivers actually and repeatedly available across time, including continuity of body contact - NOT a count of designated or genealogically-related caregivers. The naive reading (enough named caregivers exist) misleads; what regulates the infant is dependable presence.
 
-**Serves:** M15 - Touch, M3 - Social Bonding, M9 - Care / Alloparenting  ·  evidence links: 15
+**Serves:** M15 - Touch, M3 - Social Bonding, M9 - Care / Alloparenting  ·  evidence links: 18
 
 *Hold this loosely: the figure is illustrative (often a single forager population) and graded accordingly - do not treat it as a clinical target.*
 
@@ -657,7 +657,7 @@ What the environment used to supply, what it supplies now, and the gap you are a
 
 **What actually has to be present (resolution unit):** Calibrate to threat TEMPORALITY (episode duration and duty cycle with a terminating standdown), not threat magnitude or count. A single intense-but-resolved spike is ancestral-normal; a mild-but-unending engagement is the mismatch. The unit is 'does the activation episode end and the system return to baseline,' not 'how scary was it.'
 
-**Serves:** M1 - Threat Management, M8 - Immune Regulation  ·  evidence links: 9
+**Serves:** M1 - Threat Management, M8 - Immune Regulation  ·  evidence links: 10
 
 *Hold this loosely: the figure is illustrative (often a single forager population) and graded accordingly - do not treat it as a clinical target.*
 
