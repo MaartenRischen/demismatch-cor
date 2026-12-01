@@ -1,6 +1,6 @@
 {
   "meta": {
-    "built_at": "2026-12-01T09:01:45.978371+00:00",
+    "built_at": "2026-12-01T09:41:10.616099+00:00",
     "source": "Cor v2 Supabase (anon REST, build-time read)",
     "note": "Static decoupling layer. Page renders from this file, never a live query."
   },
@@ -9,7 +9,7 @@
     "mechanisms": 15,
     "convergences": 15,
     "domains": 23,
-    "gaps": 16,
+    "gaps": 17,
     "works": 4693,
     "extractions": 6634,
     "researchers": 84,
@@ -2293,6 +2293,16 @@
         "current_approach": "Open derivation question. Evaluate the theoretical spine first: Sng, Neuberg and Kenrick 2017 (resource competition and life-history, density-dependent life-history strategy) as candidate mechanism-level grounding, then test whether the Yong competition construct reduces to C9 plus C11 plus M5 plus DC2 or requires its own forcing convergence.",
         "priority": "medium",
         "created_at": "2026-07-10T07:10:05.861002+00:00"
+      },
+      {
+        "id": 18,
+        "code": "G17",
+        "name": "Is the urge to leave a place or group a signal with a function?",
+        "what_is_missing": "No study in Cor tests the urge to leave a place or a group as a motive. Hypothesis: leaving was how foragers ended conflict and escaped domination. What Cor holds: in a review of nomadic forager ethnographies, the typical response to conflict among mobile foragers is to walk away, and camps often split after serious conflict (ext 2642, thin); group fission or avoidance as a response to conflict recurs across nomadic forager societies (ext 2643, thin); in immediate-return hunter-gatherer societies people could move between camps at any time without economic penalty, and Woodburn names this freedom to leave as a levelling check on anyone who tried to dominate (ext 677, graded theoretical); Hadza camps moved every 4 to 8 weeks, usually in response to resource availability, and individuals moved freely between camps, so that only 21.9% of a person's campmates shared a camp with them the next survey year (ext 604). These records describe leaving as a forager practice. None measures the urge to leave or tests whether it ends conflict or domination.",
+        "why_it_matters": "Cor records forager mobility (EEA-SOC-05, EEA-SOC-07) but holds no reading of the motive to leave. Whether that urge is a signal with a function decides how a wish to quit a group or a place is read.",
+        "current_approach": "Open. Search for tests of leaving or the wish to leave as a response to conflict or domination, in forager societies and in modern groups, with the same bar both ways.",
+        "priority": "medium",
+        "created_at": "2026-12-01T09:40:46.835975+00:00"
       },
       {
         "id": 2,
@@ -242610,73 +242620,6 @@
         ]
       },
       {
-        "code": "EEA-SOC-05",
-        "domain": "social_structure",
-        "name": "Membership turnover (camp dissolves and reconstitutes; most campmates change between survey waves)",
-        "eea_baseline": "The residential group (camp) was a fission-fusion structure that continuously dissolved and reconstituted rather than a fixed-membership unit. Among the Hadza, entire camps relocated roughly every 4-8 weeks and individuals reshuffled across camps such that only a minority of campmates carried over from one survey wave to the next (Smith et al. 2018, Hadza waves 1 to 3 years apart: of all the people a person lived with at either of two successive waves, 12.1 percent lived with them at both, ext 602; 21.9 percent of a person's campmates were in the same camp with them at the next survey, ext 604). Crucially, despite this high residential churn, assortment on cooperation persisted (cooperators clustered together across reshuffles). Group composition was fluid.",
-        "eea_value": {
-          "source": "Smith et al. 2018, Current Biology, doi 10.1016/j.cub.2018.07.064 (Hadza; survey waves 2010, 2013, 2014, 2016); in Cor as core work 116",
-          "not_yet_in_cor": false,
-          "preprint_v1_proportion": 0.121,
-          "preprint_v2_proportion": 0.219,
-          "repeated_campmates_status": "UNVERIFIED: the published Current Biology text has not been read. The two preprint versions disagree because they define the measure differently: bioRxiv 313064v1 reports 12.1% (people lived with at both waves divided by all unique people lived with at either wave); v2 reports 21.9% (share of campmates at one wave still living with the person at the next). Waves are 1 to 3 years apart, so neither is an annual rate.",
-          "repeated_campmates_proportion": null,
-          "camp_relocation_interval_weeks": [
-            4,
-            8
-          ]
-        },
-        "modern_default": "Modern social environments invert the structure: the GROUP labels are stable and durable (a workplace, a school cohort, a neighborhood, a social-media platform or feed) while the actual dyadic relationships within them are shallow, interchangeable, and disposable. People remain nominal members of named, persistent groups, yet cycle through co-members with little individual reciprocal investment, and there is no institution analogous to a delayed-reciprocity partnership (e.g. hxaro) that conserves a specific bond once physical proximity ends. In a Dutch panel followed over seven years, a lack of opportunities to meet (in contexts such as work, family, sports clubs, voluntary associations and the neighbourhood) was an important reason why many relationships ended (Mollenhorst, Volker and Flap 2014, ext 2649).",
-        "gap_statement": "The ancestral and modern environments are inverted on which layer is stable. Ancestrally the GROUP churned (most campmates changed between survey waves). Modernity delivers the opposite: stable, durable group labels (workplace, cohort, feed) paired with shallow, disposable dyads and no mechanism (no hxaro-equivalent) for conserving a specific bond once proximity ends. The mismatch lies in where turnover lands: on the relationships, which evolved to persist, instead of on group membership, which evolved to be fluid. That leaves the co-regulating, reputation-tracking reciprocal dyad chronically unmet.",
-        "resolution_unit": "The durable reciprocal dyad - a specific, individually-known partner with whom reciprocity, co-regulation, and reputation are tracked over years. What needs conserving across membership turnover is not the group or the amount of contact but the persistence of particular bonded relationships; the bond, not the camp, is the conserved unit.",
-        "evidence_grade": "thin",
-        "contested": false,
-        "confidence_note": "Smith et al. 2018 (Hadza; ext 602). The preprint figures (12.1% in v1, 21.9% in v2) use different definitions, and the published figure has not been read. Survey waves are 1 to 3 years apart, so neither figure is an annual rate. Single Hadza population.",
-        "created_at": "2026-06-08T11:58:48.932676+00:00",
-        "updated_at": "2026-06-08T12:12:34.411614+00:00",
-        "mechanism_codes": [
-          "M11",
-          "M3"
-        ],
-        "evidence": [
-          {
-            "extraction_id": 602,
-            "evidence_role": "primary",
-            "author_quote": "Across the three intervals, the mean proportion of repeated campmates was 12.1%.",
-            "evidence_quality": "thin",
-            "content": "Across 6 years / 4 waves, Hadza camps continuously dissolve and reconstitute: of all the people a person lived with at either of two successive survey waves, only about 12% lived with them at both (waves 1 to 3 years apart), yet cooperative assortment persists."
-          },
-          {
-            "extraction_id": 604,
-            "evidence_role": "supporting",
-            "author_quote": "Every 4-8 weeks entire camps shift location usually in response to resource availability.",
-            "evidence_quality": "thin",
-            "content": "Camp membership is fission-fusion: camps merge or split and individuals freely relocate to new camps, so that only 21.9% of a person's campmates live in the same camp with them the next survey year, and the group as a unit does not persist. Entire camps shift location every 4 to "
-          },
-          {
-            "extraction_id": 684,
-            "evidence_role": "supporting",
-            "author_quote": "We suggest that while residential and foraging groups are often small, there is little evidence that these groups are drawn from small communities nested within small-scale societies. Most mobile hunter-gatherers live in groups dominated by links between non-relatives, where residential group membership is fluid and supports large-scale social networks of interaction",
-            "evidence_quality": "replicated",
-            "content": "Forager residential groups vary widely in size and composition, and people moved between many groups across a regional network, so a single fixed small camp is an oversimplification."
-          },
-          {
-            "extraction_id": 2649,
-            "evidence_role": "supporting",
-            "author_quote": "Notably, we found that a lack of meeting opportunities is an important reason why many personal relationships are discontinued, and that a path-dependent use of social contexts makes new relationships more likely to emerge in a specific context if existing network members are already met in that context.",
-            "evidence_quality": "thin",
-            "content": "In a Dutch panel followed over seven years, the average number of confidants and practical helpers people named changed only slightly, but the people filling those roles changed considerably. A lack of opportunities to meet (in contexts such as work, family, sports clubs, volunta"
-          },
-          {
-            "extraction_id": 5917,
-            "evidence_role": "supporting",
-            "author_quote": "We find little evidence that cooperative behavior within individuals is stable over time or that similarity in cooperation between dyads predicts their future cohabitation.",
-            "evidence_quality": "thin",
-            "content": "Among Hadza hunter-gatherers of Tanzania (published abstract: 56 camps, 383 people, 137 of them with data in two or more of the years 2010, 2013, 2014 and 2016), the published abstract reports little evidence that a person's cooperation in a public goods game stayed stable across"
-          }
-        ]
-      },
-      {
         "code": "EEA-INFO-01",
         "domain": "information_environment",
         "name": "Signal provenance and accountability (information from known, reputation-bearing, face-to-face sources)",
@@ -242723,6 +242666,73 @@
             "author_quote": "Even contemporary agrarian communities differ drastically from the foraging economies of our ancestors, and modern industrial societies are utterly exotic in Pleistocene perspective, with their vast scale, literacy and libraries, mass communication and media, ease of travel, general-purpose money, control of indoor climate, ubiquity of strangers, reliance on external institutions to accomplish heretofore familial responsibilities, availability of contraception, juxtaposition of great wealth with great poverty, and relatively low infant and child mortality rates.",
             "evidence_quality": "theoretical",
             "content": "In the chapter's abstract, Barkow lists features of modern industrial societies that are 'utterly exotic' from a Pleistocene perspective and could not have existed then: vast scale, literacy and libraries, mass communication and media, ease of travel, general-purpose money, contr"
+          }
+        ]
+      },
+      {
+        "code": "EEA-SOC-05",
+        "domain": "social_structure",
+        "name": "Membership turnover (camp dissolves and reconstitutes; most campmates change between survey waves)",
+        "eea_baseline": "The residential group (camp) was a fission-fusion structure that continuously dissolved and reconstituted rather than a fixed-membership unit. Among the Hadza, entire camps relocated roughly every 4-8 weeks and individuals reshuffled across camps such that only a minority of campmates carried over from one survey wave to the next (Smith et al. 2018, Hadza waves 1 to 3 years apart: of all the people a person lived with at either of two successive waves, 12.1 percent lived with them at both, ext 602; 21.9 percent of a person's campmates were in the same camp with them at the next survey, ext 604). Crucially, despite this high residential churn, assortment on cooperation persisted (cooperators clustered together across reshuffles). Group composition was fluid.",
+        "eea_value": {
+          "source": "Smith et al. 2018, Current Biology, doi 10.1016/j.cub.2018.07.064 (Hadza; survey waves 2010, 2013, 2014, 2016); in Cor as core work 116",
+          "not_yet_in_cor": false,
+          "preprint_v1_proportion": 0.121,
+          "preprint_v2_proportion": 0.219,
+          "repeated_campmates_status": "UNVERIFIED: the published Current Biology text has not been read. The two preprint versions disagree because they define the measure differently: bioRxiv 313064v1 reports 12.1% (people lived with at both waves divided by all unique people lived with at either wave); v2 reports 21.9% (share of campmates at one wave still living with the person at the next). Waves are 1 to 3 years apart, so neither is an annual rate.",
+          "repeated_campmates_proportion": null,
+          "camp_relocation_interval_weeks": [
+            4,
+            8
+          ]
+        },
+        "modern_default": "Modern social environments invert the structure: the GROUP labels are stable and durable (a workplace, a school cohort, a neighborhood, a social-media platform or feed) while the actual dyadic relationships within them are shallow, interchangeable, and disposable. People remain nominal members of named, persistent groups, yet cycle through co-members with little individual reciprocal investment, and there is no institution analogous to a delayed-reciprocity partnership (e.g. hxaro) that conserves a specific bond once physical proximity ends. In a Dutch panel followed over seven years, a lack of opportunities to meet (in contexts such as work, family, sports clubs, voluntary associations and the neighbourhood) was an important reason why many relationships ended (Mollenhorst, Volker and Flap 2014, ext 2649). Forager moves differed in kind. Hadza camps moved every 4 to 8 weeks, usually in response to resource availability, and individuals moved freely between camps (ext 604), and people lived within a wide circle they knew: Ache and Hadza adults typically interacted with more than three hundred same-sex adults over a lifetime, an estimated social universe of about a thousand people (ext 606), and Ache camp composition held for months but not years because of visiting and moving (ext 2210). The modern data on moving are thin and correlational, and none of them separates the move from the reasons for it. In a US cohort of 7,108 adults followed for 10 years, more childhood moves went with lower adult well-being among introverts, explained by a relative lack of close relationships, and not among extraverts; introverts who had moved often as children were also more likely to die during the follow-up (ext 2253). In a Danish register cohort of 1,475,030 people, moves across municipal boundaries in childhood went with raised risk of attempted suicide, violent crime, a psychiatric diagnosis in the hospital register, substance misuse and unnatural death, and of natural death for moves at some ages; the reasons for moving were not recorded (ext 2254). Among US movers, tangible favours and companionship fell with the distance moved and exchanges with kin fell after distant and recent moves, while emotional and financial support did not change with distance; people whose kin lived further away had more exchanges with non-kin, which the authors read as non-kin replacing kin, and longer time in the new place went with more social exchange (ext 4131).",
+        "gap_statement": "The ancestral and modern environments are inverted on which layer is stable. Ancestrally the GROUP churned (most campmates changed between survey waves). Modernity delivers the opposite: stable, durable group labels (workplace, cohort, feed) paired with shallow, disposable dyads and no mechanism (no hxaro-equivalent) for conserving a specific bond once proximity ends. The mismatch lies in where turnover lands: on the relationships, which evolved to persist, instead of on group membership, which evolved to be fluid. That leaves the co-regulating, reputation-tracking reciprocal dyad chronically unmet.",
+        "resolution_unit": "The durable reciprocal dyad - a specific, individually-known partner with whom reciprocity, co-regulation, and reputation are tracked over years. What needs conserving across membership turnover is not the group or the amount of contact but the persistence of particular bonded relationships; the bond, not the camp, is the conserved unit.",
+        "evidence_grade": "thin",
+        "contested": false,
+        "confidence_note": "Smith et al. 2018 (Hadza; ext 602). The preprint figures (12.1% in v1, 21.9% in v2) use different definitions, and the published figure has not been read. Survey waves are 1 to 3 years apart, so neither figure is an annual rate. Single Hadza population.",
+        "created_at": "2026-06-08T11:58:48.932676+00:00",
+        "updated_at": "2026-06-08T12:12:34.411614+00:00",
+        "mechanism_codes": [
+          "M11",
+          "M3"
+        ],
+        "evidence": [
+          {
+            "extraction_id": 602,
+            "evidence_role": "primary",
+            "author_quote": "Across the three intervals, the mean proportion of repeated campmates was 12.1%.",
+            "evidence_quality": "thin",
+            "content": "Across 6 years / 4 waves, Hadza camps continuously dissolve and reconstitute: of all the people a person lived with at either of two successive survey waves, only about 12% lived with them at both (waves 1 to 3 years apart), yet cooperative assortment persists."
+          },
+          {
+            "extraction_id": 604,
+            "evidence_role": "supporting",
+            "author_quote": "Every 4-8 weeks entire camps shift location usually in response to resource availability.",
+            "evidence_quality": "thin",
+            "content": "Camp membership is fission-fusion: camps merge or split and individuals freely relocate to new camps, so that only 21.9% of a person's campmates live in the same camp with them the next survey year, and the group as a unit does not persist. Entire camps shift location every 4 to "
+          },
+          {
+            "extraction_id": 684,
+            "evidence_role": "supporting",
+            "author_quote": "We suggest that while residential and foraging groups are often small, there is little evidence that these groups are drawn from small communities nested within small-scale societies. Most mobile hunter-gatherers live in groups dominated by links between non-relatives, where residential group membership is fluid and supports large-scale social networks of interaction",
+            "evidence_quality": "replicated",
+            "content": "Forager residential groups vary widely in size and composition, and people moved between many groups across a regional network, so a single fixed small camp is an oversimplification."
+          },
+          {
+            "extraction_id": 2649,
+            "evidence_role": "supporting",
+            "author_quote": "Notably, we found that a lack of meeting opportunities is an important reason why many personal relationships are discontinued, and that a path-dependent use of social contexts makes new relationships more likely to emerge in a specific context if existing network members are already met in that context.",
+            "evidence_quality": "thin",
+            "content": "In a Dutch panel followed over seven years, the average number of confidants and practical helpers people named changed only slightly, but the people filling those roles changed considerably. A lack of opportunities to meet (in contexts such as work, family, sports clubs, volunta"
+          },
+          {
+            "extraction_id": 5917,
+            "evidence_role": "supporting",
+            "author_quote": "We find little evidence that cooperative behavior within individuals is stable over time or that similarity in cooperation between dyads predicts their future cohabitation.",
+            "evidence_quality": "thin",
+            "content": "Among Hadza hunter-gatherers of Tanzania (published abstract: 56 camps, 383 people, 137 of them with data in two or more of the years 2010, 2013, 2014 and 2016), the published abstract reports little evidence that a person's cooperation in a public goods game stayed stable across"
           }
         ]
       },
@@ -243509,126 +243519,6 @@
             "author_quote": "We asked men, in particular, about masturbating before they were married or during the post-partum sex taboo and all indicated this did not occur.",
             "evidence_quality": "thin",
             "content": "Among the Aka foragers, the Hewletts found no word for masturbation or for same-sex relations, and Aka men and women had difficulty understanding either when it was described. Men asked about masturbating before marriage or during the post-partum sex taboo all said it did not occ"
-          }
-        ]
-      },
-      {
-        "code": "EEA-SOC-07",
-        "domain": "social_structure",
-        "name": "Relationship longevity & maintenance (durable dyads; maintenance institutions like hxaro conserve bonds across distance)",
-        "eea_baseline": "In ancestral foraging life the load-bearing social unit was the durable, reciprocal DYAD, not the group. Groups continuously reshuffled (entire camps shifted location every 4 to 8 weeks, with most campmates changing from one survey wave to the next). Ties to kin and community were kept across the churn: adult brothers and sisters often lived together across 32 forager societies (ext 2117); 87 percent of Pume women and 84 percent of men stayed with the community where they lived at their first marriage, also through later marriages, in census records spanning 25 years (ext 5919); and Martu women kept their same-sex kin in their groups after marriage (ext 5920). Among the Ju/'hoansi, hxaro was a formal delayed-reciprocity gift-partnership system with ties passed down across generations (ext 2272), spanning dispersed camps up to ~200 km apart; the average person spent 4.4 months a year living with hxaro partners (ext 752). Trivers's conditions for the evolution of reciprocal altruism describe exactly this regime: a long lifetime, low dispersal, and repeated interaction with the same small set of individuals, so that an investment in a specific partner reliably paid back over time.",
-        "eea_value": {
-          "_note": "The 200 km hxaro range and about 15 partners per adult come from Wiessner & Huang 2022 (ext 752; Ju/'hoansi, 1974). Partnerships passed down across generations: Wiessner & Huang 2022 (ext 2272). For turnover: no number is used; see campmate_turnover_status. Camps shift every ~4-8 weeks (Smith et al. 2018, core work 116).",
-          "campmate_turnover_status": "UNVERIFIED: see EEA-SOC-05. Smith et al. 2018 (Hadza; in Cor as core work 116) preprint v1 reports 12.1% repeated campmates and v2 reports 21.9%, under different definitions; survey waves are 1 to 3 years apart, so neither is an annual rate; the published figure was not read.",
-          "hxaro_partner_max_distance_km": 200,
-          "camp_relocation_interval_weeks": [
-            4,
-            8
-          ]
-        },
-        "modern_default": "The modern environment inverts the ancestral pattern: it supplies stable GROUP labels (a workplace, a school cohort, a social-media feed, a city) while the dyads inside them are shallow and disposable, and there is no institutional equivalent of hxaro that conserves a specific bond once physical proximity ends. When two people stop sharing a context, the relationship is simply allowed to decay; nothing structurally obligates either party to keep servicing it. Dunbar proposes that friendships require recurring face-to-face contact to avoid sliding down through the network layers and eventually dropping out of the personal network entirely, and that online media at best slows that decay rather than preventing it (ext 509). Sutcliffe and colleagues propose that trust is a function of the time invested in a relationship, and that the costs of maintaining a relationship (most obviously, time) are roughly linear with the number of relationships (ext 503, 505).",
-        "gap_statement": "The specific missing piece is a maintenance institution: the EEA had hxaro-type structures (formalized, inheritable, distance-spanning, long-term delayed reciprocity) that actively preserved a named dyad, whereas modernity has no hxaro-equivalent and instead relies on shared proximity/context as the only glue. When that proximity ends (job change, move, leaving school), the bond is not migrated to an institution that keeps it alive; it decays. The result is many stable-looking memberships sitting on top of disposable, shallow ties.",
-        "resolution_unit": "The durable, spatially-dispersed reciprocal DYAD plus the maintenance institutions that conserve it across distance and time, i.e., a specific named partner whose bond is actively serviced (face-to-face when possible, and via hxaro-type delayed-reciprocity exchange when apart) so the relationship persists and survives the reshuffling of any particular group. The resolution requires migrating a bond to an institution that keeps it alive once proximity ends, not merely accumulating more low-investment ties.",
-        "evidence_grade": "thin",
-        "contested": false,
-        "confidence_note": "Grade: tested once. Hxaro range and partner count: Wiessner & Huang 2022 (ext 752), Ju/'hoansi only. Camps move every 4 to 8 weeks (Smith et al. 2018, ext 604, Hadza), and no turnover number is used (see EEA-SOC-05). Modern side: Dunbar proposes that friendships decay without face-to-face meetings and that social media only slow the decay (Dunbar 2016, ext 509, 510; cross-sectional data). In the model of Sutcliffe et al. 2012, the time cost of keeping relationships grows in line with their number, and trust grows with time invested (ext 503, 505; theoretical). Trivers argues that reciprocity is favoured by a long lifetime, low dispersal and repeated interaction with the same few individuals (Trivers 1971, ext 479).",
-        "created_at": "2026-06-08T11:58:50.673795+00:00",
-        "updated_at": "2026-06-08T11:58:50.673795+00:00",
-        "mechanism_codes": [
-          "M11",
-          "M3"
-        ],
-        "evidence": [
-          {
-            "extraction_id": 509,
-            "evidence_role": "primary",
-            "author_quote": "it may be that face-to-face meetings are required from time to time to prevent friendships, in particular, sliding down through the network layers and eventually slipping over the edge of the 150 layer into the category of acquaintances.",
-            "evidence_quality": "theoretical",
-            "content": "Dunbar proposes that face-to-face meetings are needed from time to time to keep friendships from sliding down the network layers until they become mere acquaintances. On his reading, social media may slow this decay and cannot replace in-person contact. The data are cross-section"
-          },
-          {
-            "extraction_id": 510,
-            "evidence_role": "supporting",
-            "author_quote": "social media may function mainly to prevent friendships decaying over time in the absence of opportunities for face-to-face contact.",
-            "evidence_quality": "thin",
-            "content": "Age strongly predicts total network size (r=-0.972, p=0.006) with 18-24 year olds averaging 282 friends, but inner layers show minimal age variation (support clique: r=-0.837, p=0.077; sympathy group: r=-0.042, p=0.947). The cognitive/time constraint on intimate relationships is "
-          },
-          {
-            "extraction_id": 503,
-            "evidence_role": "supporting",
-            "author_quote": "At each layer, the benefits are asymptotic but the costs of maintaining a relationship at that level (most obviously, the time that has to be invested in servicing it) are roughly linear with the number of relationships.",
-            "evidence_quality": "theoretical",
-            "content": "At each social layer, the benefits of adding more relationships are asymptotic (diminishing returns), while the costs of maintenance - primarily time - are roughly linear with relationship count. The intersection of these curves creates natural breakpoints that generate the layer"
-          },
-          {
-            "extraction_id": 505,
-            "evidence_role": "supporting",
-            "author_quote": "psychologically, these trade-offs are related to the level of trust in a relationship, and that this is itself a function of the time invested in the relationship.",
-            "evidence_quality": "theoretical",
-            "content": "Trust is the proximal psychological mechanism mediating social layer structure. Trade-offs at each layer are related to the level of trust in a relationship, and trust is itself a function of time invested. Trust operates as a cognitive heuristic that calibrates relationship inve"
-          },
-          {
-            "extraction_id": 479,
-            "evidence_role": "supporting",
-            "author_quote": null,
-            "evidence_quality": "theoretical",
-            "content": "Trivers identifies conditions maximizing the chance reciprocal altruism will be selected for: (1) many altruistic situations in the lifetime of the altruists, (2) a given altruist repeatedly interacts with the same small set of individuals, and (3) pairs of altruists are exposed "
-          },
-          {
-            "extraction_id": 752,
-            "evidence_role": "supporting",
-            "author_quote": "In 1974, both men and women maintained an average of 15 partnerships with consanguineous kin who lived between 2 and 200 km away",
-            "evidence_quality": "thin",
-            "content": "In 1974, Ju/'hoansi men and women at /Kae/kae (Botswana) each kept on average 15 hxaro gift-exchange partnerships with kin living 2 to 200 km away. The average person spent 4.4 months a year living with hxaro partners, and 69% of possessions had been received as hxaro gifts. Abou"
-          },
-          {
-            "extraction_id": 604,
-            "evidence_role": "supporting",
-            "author_quote": "Every 4-8 weeks entire camps shift location usually in response to resource availability.",
-            "evidence_quality": "thin",
-            "content": "Camp membership is fission-fusion: camps merge or split and individuals freely relocate to new camps, so that only 21.9% of a person's campmates live in the same camp with them the next survey year, and the group as a unit does not persist. Entire camps shift location every 4 to "
-          },
-          {
-            "extraction_id": 2272,
-            "evidence_role": "supporting",
-            "author_quote": "Hxaro partnerships involved considerable long-term planning for storing in social relationships and anticipating delayed returns. Although initially established by close consanguineous ties, relatedness became diluted as ties were passed down across generations",
-            "evidence_quality": "thin",
-            "content": "Wiessner and Huang describe hxaro, the Ju/'hoansi gift-exchange partnership, from Wiessner's fieldwork at /Kae/kae, Botswana, in the 1970s: partners stored help in each other and planned for returns that came years later. Partnerships began with close blood kin, and relatedness t"
-          },
-          {
-            "extraction_id": 2117,
-            "evidence_role": "supporting",
-            "author_quote": "We found that hunter-gatherers display a unique social structure where (i) either sex may disperse or remain in their natal group, (ii) adult brothers and sisters often co-reside, and (iii) most individuals in residential groups are genetically unrelated.",
-            "evidence_quality": "replicated",
-            "content": "In the same 32 forager societies, either sex could leave or stay in the group it was born in, adult brothers and sisters often lived together, and most individuals in a residential camp were not genetic relatives of one another."
-          },
-          {
-            "extraction_id": 5918,
-            "evidence_role": "supporting",
-            "author_quote": "Most marriages in our sample are natolocal, both spouses remaining in the community where they grew up throughout their adult lives.",
-            "evidence_quality": "thin",
-            "content": "Among the Savanna Pume of the Venezuelan llanos (mobile foragers who move residential camp several times a year and add a little cultivated manioc), census and genealogical data from 1982 to 2007 for two villages of 164 people gave the postmarital residence of 105 married adults "
-          },
-          {
-            "extraction_id": 5919,
-            "evidence_role": "supporting",
-            "author_quote": "Although there is lability in group composition during temporary camps, visits or seasonal household reorganisation, primary village associations are remarkably stable.",
-            "evidence_quality": "thin",
-            "content": "In the same Pume census data spanning 25 years, 87 percent of women (n 54) and 84 percent of men (n 49) stayed affiliated with the community where they lived at their first marriage, also through later marriages; 32 percent of men and 22 percent of women had married more than onc"
-          },
-          {
-            "extraction_id": 5920,
-            "evidence_role": "supporting",
-            "author_quote": "Our results show that adult women had more same-sex kin and more closely related kin present than adult men, and they retained these links after marriage.",
-            "evidence_quality": "thin",
-            "content": "Using historic group composition data from Western Desert Martu Aborigines of Australia, Scelza and Bliege Bird report that adult women had more same-sex kin and more closely related kin in their groups than adult men, and kept these links after marriage. Married women lived with"
-          },
-          {
-            "extraction_id": 5931,
-            "evidence_role": "supporting",
-            "author_quote": "Additionally, CDN composition changed considerably. Only 800 respondents (32%) listed the same CDN in Waves 1 and 2. Contrarily, 544 respondents (21%) reported a completely new set of CDN members.",
-            "evidence_quality": "thin",
-            "content": "In the same panel, the people named changed a great deal between waves three to five years apart: only 800 respondents (32 percent) named the same core discussion network in both waves, 544 (21 percent) named a completely new set, and the other 47 percent named a mix of kept, los"
           }
         ]
       },
@@ -245132,6 +245022,126 @@
             "author_quote": "Prospectively, family meal frequency was inversely associated with all three weight-related outcomes (homogenous effect OR = 0.90, 95% CI 0.83, 0.98).",
             "evidence_quality": "thin",
             "content": "In the US Growing Up Today Study (children of nurses, more than 90 percent white), 4,262 girls aged 11 to 17 in 1998 who were not overweight and reported no purging or binge eating were followed through 2001. Girls who more often sat down with their family to eat dinner were less"
+          }
+        ]
+      },
+      {
+        "code": "EEA-SOC-07",
+        "domain": "social_structure",
+        "name": "Relationship longevity & maintenance (durable dyads; maintenance institutions like hxaro conserve bonds across distance)",
+        "eea_baseline": "In ancestral foraging life the load-bearing social unit was the durable, reciprocal DYAD, not the group. Groups continuously reshuffled (entire camps shifted location every 4 to 8 weeks, with most campmates changing from one survey wave to the next). Ties to kin and community were kept across the churn: adult brothers and sisters often lived together across 32 forager societies (ext 2117); 87 percent of Pume women and 84 percent of men stayed with the community where they lived at their first marriage, also through later marriages, in census records spanning 25 years (ext 5919); and Martu women kept their same-sex kin in their groups after marriage (ext 5920). Among the Ju/'hoansi, hxaro was a formal delayed-reciprocity gift-partnership system with ties passed down across generations (ext 2272), spanning dispersed camps up to ~200 km apart; the average person spent 4.4 months a year living with hxaro partners (ext 752). Trivers's conditions for the evolution of reciprocal altruism describe exactly this regime: a long lifetime, low dispersal, and repeated interaction with the same small set of individuals, so that an investment in a specific partner reliably paid back over time.",
+        "eea_value": {
+          "_note": "The 200 km hxaro range and about 15 partners per adult come from Wiessner & Huang 2022 (ext 752; Ju/'hoansi, 1974). Partnerships passed down across generations: Wiessner & Huang 2022 (ext 2272). For turnover: no number is used; see campmate_turnover_status. Camps shift every ~4-8 weeks (Smith et al. 2018, core work 116).",
+          "campmate_turnover_status": "UNVERIFIED: see EEA-SOC-05. Smith et al. 2018 (Hadza; in Cor as core work 116) preprint v1 reports 12.1% repeated campmates and v2 reports 21.9%, under different definitions; survey waves are 1 to 3 years apart, so neither is an annual rate; the published figure was not read.",
+          "hxaro_partner_max_distance_km": 200,
+          "camp_relocation_interval_weeks": [
+            4,
+            8
+          ]
+        },
+        "modern_default": "The modern environment inverts the ancestral pattern: it supplies stable GROUP labels (a workplace, a school cohort, a social-media feed, a city) while the dyads inside them are shallow and disposable, and there is no institutional equivalent of hxaro that conserves a specific bond once physical proximity ends. When two people stop sharing a context, the relationship is simply allowed to decay; nothing structurally obligates either party to keep servicing it. Dunbar proposes that friendships require recurring face-to-face contact to avoid sliding down through the network layers and eventually dropping out of the personal network entirely, and that online media at best slows that decay rather than preventing it (ext 509). Sutcliffe and colleagues propose that trust is a function of the time invested in a relationship, and that the costs of maintaining a relationship (most obviously, time) are roughly linear with the number of relationships (ext 503, 505). Forager moves went to people they knew: the yearly chance that two adults in different camps had talked, shared food or watched each other make tools was about 0.20 to 0.30 among the Ache and two to five times lower among the Hadza, whose interview period was a tethered one (ext 2211), and Ju/'hoansi adults kept on average 15 hxaro exchange partners among kin living 2 to 200 km away and spent 4.4 months a year living with them (ext 752). The modern data on moving are thin and correlational, and the reasons for moving are confounded with the move. Among US movers, tangible favours and companionship fell with the distance moved and exchanges with kin fell after distant and recent moves, while emotional and financial support did not change with distance (ext 4131). More childhood moves went with lower adult well-being among introverts, explained by a relative lack of close relationships, and not among extraverts (ext 2253); and childhood moves across municipal boundaries went with raised risk of all six adverse outcomes studied, from attempted suicide to unnatural death, in a Danish register cohort of 1,475,030 people (ext 2254).",
+        "gap_statement": "The specific missing piece is a maintenance institution: the EEA had hxaro-type structures (formalized, inheritable, distance-spanning, long-term delayed reciprocity) that actively preserved a named dyad, whereas modernity has no hxaro-equivalent and instead relies on shared proximity/context as the only glue. When that proximity ends (job change, move, leaving school), the bond is not migrated to an institution that keeps it alive; it decays. The result is many stable-looking memberships sitting on top of disposable, shallow ties.",
+        "resolution_unit": "The durable, spatially-dispersed reciprocal DYAD plus the maintenance institutions that conserve it across distance and time, i.e., a specific named partner whose bond is actively serviced (face-to-face when possible, and via hxaro-type delayed-reciprocity exchange when apart) so the relationship persists and survives the reshuffling of any particular group. The resolution requires migrating a bond to an institution that keeps it alive once proximity ends, not merely accumulating more low-investment ties.",
+        "evidence_grade": "thin",
+        "contested": false,
+        "confidence_note": "Grade: tested once. Hxaro range and partner count: Wiessner & Huang 2022 (ext 752), Ju/'hoansi only. Camps move every 4 to 8 weeks (Smith et al. 2018, ext 604, Hadza), and no turnover number is used (see EEA-SOC-05). Modern side: Dunbar proposes that friendships decay without face-to-face meetings and that social media only slow the decay (Dunbar 2016, ext 509, 510; cross-sectional data). In the model of Sutcliffe et al. 2012, the time cost of keeping relationships grows in line with their number, and trust grows with time invested (ext 503, 505; theoretical). Trivers argues that reciprocity is favoured by a long lifetime, low dispersal and repeated interaction with the same few individuals (Trivers 1971, ext 479).",
+        "created_at": "2026-06-08T11:58:50.673795+00:00",
+        "updated_at": "2026-06-08T11:58:50.673795+00:00",
+        "mechanism_codes": [
+          "M11",
+          "M3"
+        ],
+        "evidence": [
+          {
+            "extraction_id": 509,
+            "evidence_role": "primary",
+            "author_quote": "it may be that face-to-face meetings are required from time to time to prevent friendships, in particular, sliding down through the network layers and eventually slipping over the edge of the 150 layer into the category of acquaintances.",
+            "evidence_quality": "theoretical",
+            "content": "Dunbar proposes that face-to-face meetings are needed from time to time to keep friendships from sliding down the network layers until they become mere acquaintances. On his reading, social media may slow this decay and cannot replace in-person contact. The data are cross-section"
+          },
+          {
+            "extraction_id": 510,
+            "evidence_role": "supporting",
+            "author_quote": "social media may function mainly to prevent friendships decaying over time in the absence of opportunities for face-to-face contact.",
+            "evidence_quality": "thin",
+            "content": "Age strongly predicts total network size (r=-0.972, p=0.006) with 18-24 year olds averaging 282 friends, but inner layers show minimal age variation (support clique: r=-0.837, p=0.077; sympathy group: r=-0.042, p=0.947). The cognitive/time constraint on intimate relationships is "
+          },
+          {
+            "extraction_id": 503,
+            "evidence_role": "supporting",
+            "author_quote": "At each layer, the benefits are asymptotic but the costs of maintaining a relationship at that level (most obviously, the time that has to be invested in servicing it) are roughly linear with the number of relationships.",
+            "evidence_quality": "theoretical",
+            "content": "At each social layer, the benefits of adding more relationships are asymptotic (diminishing returns), while the costs of maintenance - primarily time - are roughly linear with relationship count. The intersection of these curves creates natural breakpoints that generate the layer"
+          },
+          {
+            "extraction_id": 505,
+            "evidence_role": "supporting",
+            "author_quote": "psychologically, these trade-offs are related to the level of trust in a relationship, and that this is itself a function of the time invested in the relationship.",
+            "evidence_quality": "theoretical",
+            "content": "Trust is the proximal psychological mechanism mediating social layer structure. Trade-offs at each layer are related to the level of trust in a relationship, and trust is itself a function of time invested. Trust operates as a cognitive heuristic that calibrates relationship inve"
+          },
+          {
+            "extraction_id": 479,
+            "evidence_role": "supporting",
+            "author_quote": null,
+            "evidence_quality": "theoretical",
+            "content": "Trivers identifies conditions maximizing the chance reciprocal altruism will be selected for: (1) many altruistic situations in the lifetime of the altruists, (2) a given altruist repeatedly interacts with the same small set of individuals, and (3) pairs of altruists are exposed "
+          },
+          {
+            "extraction_id": 752,
+            "evidence_role": "supporting",
+            "author_quote": "In 1974, both men and women maintained an average of 15 partnerships with consanguineous kin who lived between 2 and 200 km away",
+            "evidence_quality": "thin",
+            "content": "In 1974, Ju/'hoansi men and women at /Kae/kae (Botswana) each kept on average 15 hxaro gift-exchange partnerships with kin living 2 to 200 km away. The average person spent 4.4 months a year living with hxaro partners, and 69% of possessions had been received as hxaro gifts. Abou"
+          },
+          {
+            "extraction_id": 604,
+            "evidence_role": "supporting",
+            "author_quote": "Every 4-8 weeks entire camps shift location usually in response to resource availability.",
+            "evidence_quality": "thin",
+            "content": "Camp membership is fission-fusion: camps merge or split and individuals freely relocate to new camps, so that only 21.9% of a person's campmates live in the same camp with them the next survey year, and the group as a unit does not persist. Entire camps shift location every 4 to "
+          },
+          {
+            "extraction_id": 2272,
+            "evidence_role": "supporting",
+            "author_quote": "Hxaro partnerships involved considerable long-term planning for storing in social relationships and anticipating delayed returns. Although initially established by close consanguineous ties, relatedness became diluted as ties were passed down across generations",
+            "evidence_quality": "thin",
+            "content": "Wiessner and Huang describe hxaro, the Ju/'hoansi gift-exchange partnership, from Wiessner's fieldwork at /Kae/kae, Botswana, in the 1970s: partners stored help in each other and planned for returns that came years later. Partnerships began with close blood kin, and relatedness t"
+          },
+          {
+            "extraction_id": 2117,
+            "evidence_role": "supporting",
+            "author_quote": "We found that hunter-gatherers display a unique social structure where (i) either sex may disperse or remain in their natal group, (ii) adult brothers and sisters often co-reside, and (iii) most individuals in residential groups are genetically unrelated.",
+            "evidence_quality": "replicated",
+            "content": "In the same 32 forager societies, either sex could leave or stay in the group it was born in, adult brothers and sisters often lived together, and most individuals in a residential camp were not genetic relatives of one another."
+          },
+          {
+            "extraction_id": 5918,
+            "evidence_role": "supporting",
+            "author_quote": "Most marriages in our sample are natolocal, both spouses remaining in the community where they grew up throughout their adult lives.",
+            "evidence_quality": "thin",
+            "content": "Among the Savanna Pume of the Venezuelan llanos (mobile foragers who move residential camp several times a year and add a little cultivated manioc), census and genealogical data from 1982 to 2007 for two villages of 164 people gave the postmarital residence of 105 married adults "
+          },
+          {
+            "extraction_id": 5919,
+            "evidence_role": "supporting",
+            "author_quote": "Although there is lability in group composition during temporary camps, visits or seasonal household reorganisation, primary village associations are remarkably stable.",
+            "evidence_quality": "thin",
+            "content": "In the same Pume census data spanning 25 years, 87 percent of women (n 54) and 84 percent of men (n 49) stayed affiliated with the community where they lived at their first marriage, also through later marriages; 32 percent of men and 22 percent of women had married more than onc"
+          },
+          {
+            "extraction_id": 5920,
+            "evidence_role": "supporting",
+            "author_quote": "Our results show that adult women had more same-sex kin and more closely related kin present than adult men, and they retained these links after marriage.",
+            "evidence_quality": "thin",
+            "content": "Using historic group composition data from Western Desert Martu Aborigines of Australia, Scelza and Bliege Bird report that adult women had more same-sex kin and more closely related kin in their groups than adult men, and kept these links after marriage. Married women lived with"
+          },
+          {
+            "extraction_id": 5931,
+            "evidence_role": "supporting",
+            "author_quote": "Additionally, CDN composition changed considerably. Only 800 respondents (32%) listed the same CDN in Waves 1 and 2. Contrarily, 544 respondents (21%) reported a completely new set of CDN members.",
+            "evidence_quality": "thin",
+            "content": "In the same panel, the people named changed a great deal between waves three to five years apart: only 800 respondents (32 percent) named the same core discussion network in both waves, 544 (21 percent) named a completely new set, and the other 47 percent named a mix of kept, los"
           }
         ]
       },
@@ -253857,19 +253867,19 @@
         "EEA-SOC-06",
         "EEA-SOC-01",
         "EEA-SOC-08",
-        "EEA-SOC-05",
         "EEA-INFO-01",
+        "EEA-SOC-05",
         "EEA-SOC-16",
         "EEA-SOC-14",
         "EEA-SOC-19",
         "EEA-INFO-02",
-        "EEA-SOC-07",
         "EEA-MATE-01",
         "EEA-SOC-10",
         "EEA-SOC-12",
         "EEA-THREAT-04",
         "EEA-SOC-09",
-        "EEA-SOC-20"
+        "EEA-SOC-20",
+        "EEA-SOC-07"
       ],
       "M3": [
         "EEA-SOC-02",
@@ -253884,13 +253894,13 @@
         "EEA-TOUCH-02",
         "EEA-SOC-01",
         "EEA-SOC-08",
-        "EEA-SOC-05",
         "EEA-INFO-01",
+        "EEA-SOC-05",
         "EEA-SOC-16",
-        "EEA-SOC-07",
         "EEA-THREAT-03",
         "EEA-CARE-01",
         "EEA-SOC-20",
+        "EEA-SOC-07",
         "EEA-CARE-04",
         "EEA-CARE-02"
       ],
