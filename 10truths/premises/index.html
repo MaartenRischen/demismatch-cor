@@ -11,6 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500;1,600&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/cor.css">
+  <link rel="stylesheet" href="/chips.css">
   <style>
 :root { --page-bg: #f4f1e7; --sheet: var(--parchment); --body-ink: #241217; }
 html, body { background: var(--page-bg); }
@@ -85,6 +86,10 @@ h1 { font-family: var(--serif); font-weight: 600; font-size: clamp(2.1rem, 6vw, 
 .toc li.g { display: block; }
 .toc .gl { display: block; margin: 0.9rem 0 0.2rem; font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--teal); }
 .point .usual { font-style: italic; opacity: 0.78; margin-top: -0.2rem; }
+.point .pm-g { display: grid; grid-template-columns: 10.5em 1fr; align-items: center; gap: 4px 10px; margin: 0.35rem 0; }
+.point .pm-gl { font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--teal); }
+.point .stk-row a.stk { text-decoration: none; }
+@media (max-width: 560px) { .point .pm-g { grid-template-columns: 1fr; } }
 </style>
 <link rel="stylesheet" href="../doors.css"><!-- doors-css -->
 </head>
@@ -104,21 +109,22 @@ h1 { font-family: var(--serif); font-weight: 600; font-size: clamp(2.1rem, 6vw, 
           <li><span class="n">03</span><a href="#a3">Modern life departs from the conditions those systems were built for.</a></li>
           <li class="g"><span class="gl">What follows for humans</span></li>
           <li><span class="n">04</span><a href="#a4">The systems work.</a></li>
-          <li><span class="n">05</span><a href="#a5">How humans lived shows the needs. Nobody has to go back.</a></li>
-          <li><span class="n">06</span><a href="#a6">The modern average is no healthy baseline.</a></li>
-          <li><span class="n">07</span><a href="#a7">Quieting a feeling does not meet the need.</a></li>
-          <li><span class="n">08</span><a href="#a8">A change counts by what it supplies.</a></li>
+          <li><span class="n">05</span><a href="#a5">A feeling is as big as what was at stake.</a></li>
+          <li><span class="n">06</span><a href="#a6">How humans lived shows the needs. Nobody has to go back.</a></li>
+          <li><span class="n">07</span><a href="#a7">The modern average is no healthy baseline.</a></li>
+          <li><span class="n">08</span><a href="#a8">Quieting a feeling does not meet the need.</a></li>
+          <li><span class="n">09</span><a href="#a9">A change counts by what it supplies.</a></li>
           <li class="g"><span class="gl">What follows for disease and drugs</span></li>
-          <li><span class="n">09</span><a href="#a9">Only a clear physical defect is a disease.</a></li>
-          <li><span class="n">10</span><a href="#a10">A marker of sensitivity is no defect.</a></li>
-          <li><span class="n">11</span><a href="#a11">A drug that works shows what the drug does.</a></li>
-          <li><span class="n">12</span><a href="#a12">No trial has tested the medication line.</a></li>
-          <li><span class="n">13</span><a href="#a13">Low mood is the signal. Depression is low mood that stays.</a></li>
+          <li><span class="n">10</span><a href="#a10">Only a clear physical defect is a disease.</a></li>
+          <li><span class="n">11</span><a href="#a11">A marker of sensitivity is no defect.</a></li>
+          <li><span class="n">12</span><a href="#a12">A drug that works shows what the drug does.</a></li>
+          <li><span class="n">13</span><a href="#a13">No trial has tested the medication line.</a></li>
+          <li><span class="n">14</span><a href="#a14">Low mood is the signal. Depression is low mood that stays.</a></li>
           <li class="g"><span class="gl">How the evidence is weighed</span></li>
-          <li><span class="n">14</span><a href="#a14">A missing study is a gap.</a></li>
-          <li><span class="n">15</span><a href="#a15">The same bar holds both ways.</a></li>
-          <li><span class="n">16</span><a href="#a16">Whether a claim is true and whether it could be misused are separate questions.</a></li>
-          <li><span class="n">17</span><a href="#a17">Models chose the studies, in a system built to check them.</a></li>
+          <li><span class="n">15</span><a href="#a15">A missing study is a gap.</a></li>
+          <li><span class="n">16</span><a href="#a16">The same bar holds both ways.</a></li>
+          <li><span class="n">17</span><a href="#a17">Whether a claim is true and whether it could be misused are separate questions.</a></li>
+          <li><span class="n">18</span><a href="#a18">Models chose the studies, in a system built to check them.</a></li>
         </ol>
       </header>
       <p class="group">The three premises</p>
@@ -165,6 +171,20 @@ h1 { font-family: var(--serif); font-weight: 600; font-size: clamp(2.1rem, 6vw, 
       </section>
       <section class="point" id="a5">
         <span class="n">05</span>
+        <h2>A feeling is as big as what was at stake.</h2>
+        <p>How strongly a feeling fires tracks how much its topic counted for staying alive and raising children in the life humans evolved in. So the topics that set off the strongest feelings can be predicted. A reaction that looks too big is usually judged against today's stakes.</p>
+        <p class="pm-g"><span class="pm-gl">Your body</span><span class="stk-row"><a class="stk stk-also stk-g-body" href="https://whyyoufeelsobad.com/#what-humans-feel-strongest-about">Safety</a><a class="stk stk-also stk-g-body" href="https://whyyoufeelsobad.com/#what-humans-feel-strongest-about">Food</a><a class="stk stk-also stk-g-body" href="https://whyyoufeelsobad.com/#what-humans-feel-strongest-about">Health</a></span></p>
+        <p class="pm-g"><span class="pm-gl">Partner and family</span><span class="stk-row"><a class="stk stk-also stk-g-kin" href="https://whyyoufeelsobad.com/#what-humans-feel-strongest-about">Sex</a><a class="stk stk-also stk-g-kin" href="https://whyyoufeelsobad.com/#what-humans-feel-strongest-about">Partner</a><a class="stk stk-also stk-g-kin" href="https://whyyoufeelsobad.com/#what-humans-feel-strongest-about">Family</a></span></p>
+        <p class="pm-g"><span class="pm-gl">Your people</span><span class="stk-row"><a class="stk stk-also stk-g-ppl" href="https://whyyoufeelsobad.com/#what-humans-feel-strongest-about">Belonging</a><a class="stk stk-also stk-g-ppl" href="https://whyyoufeelsobad.com/#what-humans-feel-strongest-about">Standing</a><a class="stk stk-also stk-g-ppl" href="https://whyyoufeelsobad.com/#what-humans-feel-strongest-about">Reciprocity</a></span></p>
+        <p class="pm-g"><span class="pm-gl">What you have</span><span class="stk-row"><a class="stk stk-also stk-g-have" href="https://whyyoufeelsobad.com/#what-humans-feel-strongest-about">Resources</a><a class="stk stk-also stk-g-have" href="https://whyyoufeelsobad.com/#what-humans-feel-strongest-about">Home</a></span></p>
+        <p class="pm-g"><span class="pm-gl">What you know</span><span class="stk-row"><a class="stk stk-also stk-g-know" href="https://whyyoufeelsobad.com/#what-humans-feel-strongest-about">Information</a><a class="stk stk-also stk-g-know" href="https://whyyoufeelsobad.com/#what-humans-feel-strongest-about">Skills</a></span></p>
+        <ul class="sources">
+          <li class="lead">In Cor</li>
+          <li><a href="https://cor.demismatch.com/derivation.html#deriv-DA11">Cor DA11, Stake-Scaled Signals</a></li>
+        </ul>
+      </section>
+      <section class="point" id="a6">
+        <span class="n">06</span>
         <h2>How humans lived shows the needs. Nobody has to go back.</h2>
         <p class="usual">The usual view: &ldquo;Pointing at how humans lived means wanting to go back.&rdquo;</p>
         <p>In forager societies about half of all children died before fifteen, and nobody wants that back. How humans lived shows what the needs are. It does not dictate how to meet them. A video call with your family on the other side of the world meets some of the need. Technology is a tool like any other.</p>
@@ -175,8 +195,8 @@ h1 { font-family: var(--serif); font-weight: 600; font-size: clamp(2.1rem, 6vw, 
           <li><a href="https://cor.demismatch.com/derivation.html#deriv-DC3">Cor DC3, Environment as Primary Intervention Layer</a></li>
         </ul>
       </section>
-      <section class="point" id="a6">
-        <span class="n">06</span>
+      <section class="point" id="a7">
+        <span class="n">07</span>
         <h2>The modern average is no healthy baseline.</h2>
         <p class="usual">The usual view: &ldquo;The average modern person is the healthy baseline.&rdquo;</p>
         <p>Nearly everyone in a modern country lives in mismatch: among strangers, outside any group that gives and takes, indoors, under threats that never end. So the "healthy controls" in a study and the norms for normal sleep, normal anxiety and normal mood all describe people living in mismatch.</p>
@@ -188,8 +208,8 @@ h1 { font-family: var(--serif); font-weight: 600; font-size: clamp(2.1rem, 6vw, 
           <li><a href="https://cor.demismatch.com/the-gap.html">How humans lived, against how they live now</a></li>
         </ul>
       </section>
-      <section class="point" id="a7">
-        <span class="n">07</span>
+      <section class="point" id="a8">
+        <span class="n">08</span>
         <h2>Quieting a feeling does not meet the need.</h2>
         <p class="usual">The usual view: &ldquo;Feeling better means the need was met.&rdquo;</p>
         <p>A feeling is a signal about something. A painkiller, a pill, a technique for tolerating a feeling or a paid listener can make the signal quieter while the thing it reports stays the same.</p>
@@ -201,8 +221,8 @@ h1 { font-family: var(--serif); font-weight: 600; font-size: clamp(2.1rem, 6vw, 
           <li><a href="https://cor.demismatch.com/derivation.html#deriv-DC3">Cor DC3, Environment as Primary Intervention Layer</a></li>
         </ul>
       </section>
-      <section class="point" id="a8">
-        <span class="n">08</span>
+      <section class="point" id="a9">
+        <span class="n">09</span>
         <h2>A change counts by what it supplies.</h2>
         <p class="usual">The usual view: &ldquo;A job, money or housing counts by its name.&rdquo;</p>
         <p>A change counts by what it gives a person and in what setting. A job helps when it brings a role in a group that gives and takes. Money helps when it ends a threat that never ended. The same thing in excess, or among strangers, can leave a person as mismatched as before. So a study of "cash" or "housing" counts for or against Demismatch only by what it supplied.</p>
@@ -215,8 +235,8 @@ h1 { font-family: var(--serif); font-weight: 600; font-size: clamp(2.1rem, 6vw, 
         </ul>
       </section>
       <p class="group">What follows for disease and drugs</p>
-      <section class="point" id="a9">
-        <span class="n">09</span>
+      <section class="point" id="a10">
+        <span class="n">10</span>
         <h2>Only a clear physical defect is a disease.</h2>
         <p class="usual">The usual view: &ldquo;No test has found a defect yet, so the disease label stands until one is ruled out.&rdquo;</p>
         <p>A clear physical defect is a disease, found or not yet found. An infection, a tumour, a poisoning or antibodies attacking the brain make a person sick, and what they feel and do is a symptom. Demismatch holds that firmly.</p>
@@ -231,8 +251,8 @@ h1 { font-family: var(--serif); font-weight: 600; font-size: clamp(2.1rem, 6vw, 
           <li><a href="https://cor.demismatch.com/objections.html#obj-24">Objection OBJ-24: No test is not the same as no disease</a></li>
         </ul>
       </section>
-      <section class="point" id="a10">
-        <span class="n">10</span>
+      <section class="point" id="a11">
+        <span class="n">11</span>
         <h2>A marker of sensitivity is no defect.</h2>
         <p class="usual">The usual view: &ldquo;A gene or brain difference linked to a label is the defect.&rdquo;</p>
         <p>A gene variant, a receptor or a pattern on a scan can show how sensitive a person is: how easily a feeling is set off and how strong it gets. That is a measure of sensitivity. It is no defect and no cause, and activity in the brain can itself be the result of the mismatch.</p>
@@ -247,8 +267,8 @@ h1 { font-family: var(--serif); font-weight: 600; font-size: clamp(2.1rem, 6vw, 
           <li><a href="https://cor.demismatch.com/objections.html#obj-18">Objection OBJ-18: No known marker does not show there is no physical cause</a></li>
         </ul>
       </section>
-      <section class="point" id="a11">
-        <span class="n">11</span>
+      <section class="point" id="a12">
+        <span class="n">12</span>
         <h2>A drug that works shows what the drug does.</h2>
         <p class="usual">The usual view: &ldquo;If a drug prevents the suicides or the episodes, the condition was a disease.&rdquo;</p>
         <p>A drug that works tells you what the drug does. It does not tell you what was wrong.</p>
@@ -269,8 +289,8 @@ h1 { font-family: var(--serif); font-weight: 600; font-size: clamp(2.1rem, 6vw, 
           <li><span class="g">tested</span> <a href="https://cor.demismatch.com/corpus.html#e=6440">Ramli FF, Harmer CJ, Cowen PJ and others (2025). Lithium effects on impulsivity and emotional processing. Scientific Reports 15.</a></li>
         </ul>
       </section>
-      <section class="point" id="a12">
-        <span class="n">12</span>
+      <section class="point" id="a13">
+        <span class="n">13</span>
         <h2>No trial has tested the medication line.</h2>
         <p class="usual">The usual view: &ldquo;Trials of coming off a drug test the medication line.&rdquo;</p>
         <p>Demismatch's medication line puts the real thing in the drug's place: people who need you and give back. The trials of coming off a drug took the drug away and put nothing real in its place. A signal whose cause is still there comes back, slowly or quickly. So those trials test a different idea. No trial has yet tested the line itself.</p>
@@ -282,8 +302,8 @@ h1 { font-family: var(--serif); font-weight: 600; font-size: clamp(2.1rem, 6vw, 
           <li><a href="https://cor.demismatch.com/objections.html#obj-26">Objection OBJ-26: Trials show more relapse when people come off the drug</a></li>
         </ul>
       </section>
-      <section class="point" id="a13">
-        <span class="n">13</span>
+      <section class="point" id="a14">
+        <span class="n">14</span>
         <h2>Low mood is the signal. Depression is low mood that stays.</h2>
         <p class="usual">The usual view: &ldquo;Low mood among foragers shows that depression exists there too.&rdquo;</p>
         <p>Low mood exists in every human group. Depression is low mood that finds no answer and stays. A symptom score in a forager camp says nothing against the claim that depression, the low mood that never lifts, is rare where people live in a group that knows them and relies on each other.</p>
@@ -295,8 +315,8 @@ h1 { font-family: var(--serif); font-weight: 600; font-size: clamp(2.1rem, 6vw, 
         </ul>
       </section>
       <p class="group">How the evidence is weighed</p>
-      <section class="point" id="a14">
-        <span class="n">14</span>
+      <section class="point" id="a15">
+        <span class="n">15</span>
         <h2>A missing study is a gap.</h2>
         <p class="usual">The usual view: &ldquo;If no study has tested it, the claim is weak.&rdquo;</p>
         <p>A study missing from Cor is a gap in Cor. It goes on Cor's list of what is needed. It is no evidence against the claim, in the same way that it is no evidence for it.</p>
@@ -306,8 +326,8 @@ h1 { font-family: var(--serif); font-weight: 600; font-size: clamp(2.1rem, 6vw, 
           <li><a href="https://cor.demismatch.com/about.html#how-built">How Cor is built</a></li>
         </ul>
       </section>
-      <section class="point" id="a15">
-        <span class="n">15</span>
+      <section class="point" id="a16">
+        <span class="n">16</span>
         <h2>The same bar holds both ways.</h2>
         <p class="usual">The usual view: &ldquo;An argument against a claim is evidence against it.&rdquo;</p>
         <p>An argument with no data is no evidence for a claim and no evidence against it. Cor holds both sides to the same bar: a record counts against Cor only when it would be good enough to count for it. It has to be a test, not outweighed by a larger or better study, at least as strong as what it hits, and measuring the same thing. Rival arguments go on the objections page with Cor's answer.</p>
@@ -317,8 +337,8 @@ h1 { font-family: var(--serif); font-weight: 600; font-size: clamp(2.1rem, 6vw, 
           <li><a href="https://cor.demismatch.com/objections.html">The strongest attacks on Cor, and where it stands on each</a></li>
         </ul>
       </section>
-      <section class="point" id="a16">
-        <span class="n">16</span>
+      <section class="point" id="a17">
+        <span class="n">17</span>
         <h2>Whether a claim is true and whether it could be misused are separate questions.</h2>
         <p class="usual">The usual view: &ldquo;Saying it could harm someone counts against it.&rdquo;</p>
         <p>Whether a sentence could be misused is a question about how it is written. Whether it is true is a question about evidence. Demismatch keeps the two apart. Its positions travel whole, with their warnings, and a position that is true stays on the page.</p>
@@ -327,8 +347,8 @@ h1 { font-family: var(--serif); font-weight: 600; font-size: clamp(2.1rem, 6vw, 
           <li><a href="https://cor.demismatch.com/about.html#how-built">How Cor is built</a></li>
         </ul>
       </section>
-      <section class="point" id="a17">
-        <span class="n">17</span>
+      <section class="point" id="a18">
+        <span class="n">18</span>
         <h2>Models chose the studies, in a system built to check them.</h2>
         <p class="usual">The usual view: &ldquo;One person picked the studies, so it carries his bias.&rdquo;</p>
         <p>No person chose the studies, wrote the findings or set the grades. Frontier models from several companies did. The system is built so they check and attack each other's work, keep each other off their training data and hold each other to the evidence. A human can't be neutral about humans. A model isn't neutral either, so the whole system is built to make it as neutral as the research allows. A logged search for studies that disagree with the main claims is running. The re-run has started: models from other companies run Cor's method again, after every Cor update and with every new flagship model, and the updates and results go on the re-run page.</p>

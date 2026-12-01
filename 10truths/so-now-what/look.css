@@ -1,4 +1,4 @@
-/* look.css - the one look for every Demismatch site. Version 2026-11-27.7
+/* look.css - the one look for every Demismatch site. Version 2026-12-02.1
    The look of cor.demismatch.com and demismatch.com, taken from Cor's css/tokens.css.
    Maarten's pick of 19 Nov 2026: option A, "all Cor" (Open Brain thought 4948).
    Every public site loads this file before its own stylesheet. A site's own stylesheet
@@ -31,6 +31,13 @@
   --accent:var(--gold);             /* a side rule or a small mark */
   --good:#2d6b6b;                   /* a need that gets its answer: Cor's "resolves" */
   --bad:#8a2f2a;                    /* a need that gets none: Cor's "fires, no resolution" */
+  /* the 13 topics, five groups (stakes pillar, 2 Dec 2026, OB 6231): fill, text, border of a topic chip.
+     The same colours on every site and on the whyyoufeelsobad.com board. */
+  --g-body:#FAECE7;--g-body-ink:#712B13;--g-body-line:#993C1D;   /* Your body: Safety, Food, Health */
+  --g-kin:#FBEAF0;--g-kin-ink:#72243E;--g-kin-line:#993556;      /* Partner and family: Sex, Partner, Family */
+  --g-ppl:#EEEDFE;--g-ppl-ink:#3C3489;--g-ppl-line:#534AB7;      /* Your people: Belonging, Standing, Reciprocity */
+  --g-have:#FAEEDA;--g-have-ink:#633806;--g-have-line:#854F0B;   /* What you have: Resources, Home */
+  --g-know:#E1F5EE;--g-know-ink:#085041;--g-know-line:#0F6E56;   /* What you know: Information, Skills */
 
   /* typefaces: Spectral for all text and headlines, JetBrains Mono for small labels */
   --serif:"Spectral",Georgia,"Times New Roman",serif;
@@ -119,6 +126,25 @@ a:focus-visible{outline:2.5px solid var(--teal);outline-offset:3px;border-radius
 .cb-go{margin:0}
 .cb-btn{display:inline-block;background:var(--parchment-soft);color:var(--oxblood);font:500 var(--t-label)/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;margin-top:18px;padding:11px 16px 10px;border-radius:4px}
 .cb-btn:hover{background:var(--gold)}
+
+/* topic chips (stakes pillar, 2 Dec 2026, OB 6231). One chip = one of the 13 topics, coloured by its group.
+   Size marks the level: .stk-main large and bold, .stk-also normal, .stk-minor small with a dashed border and no fill.
+   .stk-st is a stand-in: no fill and a solid border at every level. .stk-off dims a chip (the board).
+   Pages that do not load this file use look/chips.css, the same rules with the colours written out. */
+.stk-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 7px}
+.stk-lab{font:400 var(--t-label)/1.3 var(--mono);letter-spacing:.04em;color:var(--dim);margin-right:2px}
+.stk{display:inline-block;border:1px solid;border-radius:999px;text-decoration:none;line-height:1.25;font:400 var(--t-meta)/1.25 var(--serif);padding:3px 10px;transition:opacity .25s,filter .25s}
+a.stk:hover{text-decoration:underline}
+.stk-main{font-size:var(--t-body);font-weight:600;padding:4px 13px}
+.stk-minor{font-size:var(--t-label);padding:2px 8px;border-style:dashed}
+.stk-g-body{background:var(--g-body);color:var(--g-body-ink);border-color:var(--g-body-line)}
+.stk-g-kin{background:var(--g-kin);color:var(--g-kin-ink);border-color:var(--g-kin-line)}
+.stk-g-ppl{background:var(--g-ppl);color:var(--g-ppl-ink);border-color:var(--g-ppl-line)}
+.stk-g-have{background:var(--g-have);color:var(--g-have-ink);border-color:var(--g-have-line)}
+.stk-g-know{background:var(--g-know);color:var(--g-know-ink);border-color:var(--g-know-line)}
+.stk.stk-minor,.stk.stk-st{background:none}
+.stk.stk-st{border-style:solid}
+.stk.stk-off{opacity:.28;filter:grayscale(.6)}
 
 /* the foot of every page */
 .ft{width:calc(100% - 2*var(--gut));max-width:calc(var(--max) - 2*var(--gut));margin:44px auto 0;padding:18px 0 44px;border-top:1px solid var(--rule);display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 20px;font:400 var(--t-meta)/1.6 var(--mono);letter-spacing:.01em;color:var(--dim)}
