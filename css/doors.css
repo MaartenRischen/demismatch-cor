@@ -1,0 +1,17 @@
+/* doors.css - the Demismatch bar at the top of every page, on every site.
+   The same rules as .doors in look.css (workspace look/look.css), with the colours written out,
+   for pages that do not load look.css: the demismatch.com pages and every Cor page (1 Dec 2026,
+   Maarten: "the nav bars are not consistent throughout all pages, and in core it's even fully missing").
+   Change look.css first, then copy the change here. */
+.doors{border-bottom:1px solid rgba(58,18,24,.2);background:#ece0c4;position:relative;z-index:5}
+.doors .d-in{box-sizing:border-box;max-width:1240px;margin:0 auto;padding:12px clamp(16px,3.2vw,46px) 11px;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;font:500 .72rem/1.35 "JetBrains Mono",ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:.14em;text-transform:uppercase}
+.doors a{color:rgba(58,18,24,.68);text-decoration:none;padding:3px 0 2px;border-bottom:2px solid transparent;background:none}
+.doors a:hover{color:#3a1218;border-color:#c4962c}
+.doors .dm{margin-right:auto;color:#3a1218}
+.doors a[aria-current]{color:#3a1218;border-color:#2d6b6b}
+.doors a:focus-visible{outline:2.5px solid #2d6b6b;outline-offset:3px;border-radius:2px}
+@media (max-width:719px){
+  .doors .d-in{gap:0 11px;padding:7px clamp(16px,3.2vw,46px) 6px;font-size:.6rem;letter-spacing:.03em}
+  .doors .dm{margin-right:0;letter-spacing:.08em}
+  .doors a{padding:2px 0 1px}
+}

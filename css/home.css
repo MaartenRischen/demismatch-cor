@@ -546,3 +546,43 @@ svg.markmap .markmap-link { opacity: .9; }
 }
 .cw-empty a { color: var(--teal-deep); }
 @media (max-width: 520px) { .cw-m { display: none; } }
+
+/* ---------------------------------------------------------- the Cor card ---
+   The oxblood block from the demismatch.com home page (.bd-source.pm-cor there),
+   as the opening of Cor's own home page (1 Dec 2026, Maarten: "the core homepage
+   doesn't have that. That's kind of odd."). */
+.cor-card {
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+  background: var(--oxblood);
+  background-image:
+    radial-gradient(circle at 22% 16%, rgba(45,107,107,0.18) 0%, transparent 46%),
+    radial-gradient(circle at 80% 92%, rgba(196,150,44,0.12) 0%, transparent 50%);
+  color: var(--parchment);
+  border-radius: var(--radius-sm);
+  padding: clamp(1.7rem, 2.8vw, 2.5rem) clamp(1.4rem, 2.4vw, 2.1rem) clamp(1.8rem, 2.8vw, 2.4rem);
+  box-shadow: 6px 6px 0 var(--teal), 12px 12px 0 var(--gold);
+  margin: 0 12px clamp(1.6rem, 3vw, 2.2rem) 0;
+}
+.cor-card-mark { width: clamp(116px, 15vw, 176px); height: auto; margin: 0 auto 0.9rem; display: block; }
+.cor-card-mark .rings circle { stroke: var(--parchment); stroke-width: 5; fill: none; }
+.cor-card-mark .dot { fill: var(--teal-bright); }
+.cor-card-mark .wm { fill: var(--parchment); font-family: var(--serif); font-weight: 500; }
+.cor-card-mark .wm text { font-size: 116px; text-anchor: middle; }
+.cor-card-h1 {
+  font-family: var(--serif); font-weight: 500; font-style: italic;
+  font-size: clamp(1.55rem, 2.6vw, 2.2rem); line-height: 1.12; letter-spacing: -0.015em;
+  color: var(--parchment); margin: 0 0 0.6rem; text-wrap: balance; max-width: 26ch;
+}
+.cor-card-sub { font-family: var(--serif); font-size: clamp(1rem, 1.3vw, 1.12rem); color: var(--gold); margin: 0 0 1.3rem; }
+.cor-card-stats {
+  width: 100%; margin: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.6rem 0.3rem;
+  padding-top: 1.1rem; border-top: 1px solid rgba(236,224,196,0.22);
+}
+.cor-card-stats .cc-stat { position: relative; text-align: center; }
+.cor-card-stats .cc-stat:not(:last-child)::after { content: ""; position: absolute; top: 16%; bottom: 16%; right: -0.15rem; width: 1px; background: rgba(236,224,196,0.16); }
+.cor-card-stats .n { font-family: var(--serif); font-weight: 500; font-size: clamp(1.5rem, 2.2vw, 1.95rem); line-height: 1; color: var(--gold); display: block; margin: 0 0 0.32rem; letter-spacing: -0.01em; }
+.cor-card-stats .l { font-family: var(--mono); font-size: 0.58rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--parchment-tan); display: block; line-height: 1.3; margin: 0; }
+@media (max-width: 560px) {
+  .cor-card-stats { grid-template-columns: repeat(2, 1fr); gap: 1.1rem 0.5rem; }
+  .cor-card-stats .cc-stat::after { display: none; }
+}

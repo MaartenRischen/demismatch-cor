@@ -325,6 +325,7 @@ export async function runContradictionGate({ dist, snap, repoRoot, fetchImpl } =
       ["Mechanisms", "mechanisms"],
       ["Convergences", "convergences"],
       ["Extractions", "extractions"],
+      ["Findings", "extractions"],   // the public word for an extraction (1 Dec 2026)
       ["Researchers", "researchers"],
       ["Works", "works"],
     ];
@@ -344,7 +345,7 @@ export async function runContradictionGate({ dist, snap, repoRoot, fetchImpl } =
         }
       }
       // The transparency line: "N extractions from M published works."
-      const prose = body.match(/(\d[\d,]*)\s+extractions from\s+(\d[\d,]*)\s+published\s+\w+/);
+      const prose = body.match(/(\d[\d,]*)\s+(?:extractions|findings) from\s+(\d[\d,]*)\s+published\s+\w+/);
       if (prose) {
         const ext = Number(prose[1].replace(/,/g, ""));
         const wks = Number(prose[2].replace(/,/g, ""));

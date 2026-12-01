@@ -37,7 +37,7 @@
     { key: "foundations",  label: "Foundations",  tier: "spec" },
     { key: "convergences", label: "Convergences", tier: "evidence" },
     { key: "works",        label: "Works cited",  tier: "evidence" },
-    { key: "extractions",  label: "Extractions",  tier: "evidence" },
+    { key: "extractions",  label: "Findings",     tier: "evidence" },
     { key: "researchers",  label: "Researchers",  tier: "evidence" },
   ];
 
