@@ -447,8 +447,8 @@ section .section-lede + .section-lede {
 }
 .prose p { font-family: var(--serif); font-size: 17px; line-height: 1.62; color: var(--ink); max-width: 760px; }
 .prose p + p { margin-top: 14px; }
-.prose a, .closing a { color: var(--teal); text-decoration: none; border-bottom: 1px solid rgba(45, 107, 107, 0.45); }
-.prose a:hover, .closing a:hover { color: var(--oxblood); border-bottom-color: var(--oxblood); }
+.hero .lede a, .hero .hero-body a, .prose a, .closing a { color: var(--teal); text-decoration: none; border-bottom: 1px solid rgba(45, 107, 107, 0.45); }
+.hero .lede a:hover, .hero .hero-body a:hover, .prose a:hover, .closing a:hover { color: var(--oxblood); border-bottom-color: var(--oxblood); }
 .st-part { max-width: 760px; padding: 0 0 26px; }
 .st-part + .st-part { border-top: 1px solid rgba(58, 18, 24, 0.14); padding-top: 24px; }
 .st-part h3 {
@@ -515,8 +515,10 @@ section .section-lede + .section-lede {
   <header class="hero">
     <span class="eyebrow">Opens soon</span>
     <h1>Decode Talk</h1>
-    <p class="lede">A private conversation about your own life. You say what is going on, Decode Talk asks a few questions about your ordinary days, and you get one complete decode: what is happening in you, why, the studies behind it, and what to do this week with the people in your life. Then the conversation ends.</p>
-      <p class="lede">Decode Talk works from Cor, the evidence atlas behind everything Demismatch makes. Cor took more than a year to build and holds over 5,000 findings, each checked against its study and graded. An AI asked without Cor answers from its training data, where pop psychology outnumbers research.</p>
+    <p class="lede">A private chat about your own life, answered from <a href="https://cor.demismatch.com/">Cor</a>, the evidence atlas behind everything Demismatch makes.</p>
+    <p class="hero-body">Cor took more than a year to build. It holds over 6,000 findings from more than 4,600 studies, and each finding was checked against its study and graded. Frontier AI models from several companies found the studies, wrote the findings, set the grades and checked each other's work. Every decode on <a href="https://whatreally.is/">whatreally.is</a>, the <a href="https://demismatch.com/manifesto/">manifesto</a> and every page on these sites were made from it.</p>
+    <p class="hero-body">Ask an AI about your life without Cor and it answers from its training data, where pop psychology outnumbers research. Decode Talk answers from Cor, with the same method that made every decode on whatreally.is. Each claim comes with its study, linked to its record in Cor, so you can check it yourself.</p>
+    <p class="hero-body">Decode Talk is closer to a librarian than a therapist. You get one complete decode and steps for this week with the people in your life. Then the conversation ends.</p>
     <p class="status"><strong>Decode Talk opens soon.</strong> Nothing can be bought here yet, and no payment is taken.</p>
   </header>
 
