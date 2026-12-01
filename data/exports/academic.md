@@ -3,7 +3,7 @@
 
 *For researchers and scholars. Full terminology, epistemic grades, evidence, and the complete derivation.*
 
-> Generated 2026-12-01 03:15 UTC, from the live Cor atlas snapshot built 2026-12-01 03:14 UTC. This printout reflects exactly what the Cor portal surfaces at the moment of download.
+> Generated 2026-12-01 03:35 UTC, from the live Cor atlas snapshot built 2026-12-01 03:35 UTC. This printout reflects exactly what the Cor portal surfaces at the moment of download.
 
 > **The atlas in numbers:** 15 mechanisms (15 with a derived proxy gradient), 18 foundations, 15 convergences, 4544 works, 6483 extractions, 84 researchers. Plus **The Gap**: 54 EEA baseline parameters across 9 domains (0 contested-flagged).
 
@@ -615,7 +615,7 @@ Cor is a mismatch framework; this is its quantitative edge. For each mechanism w
 #### Selection rule / "shuffle algorithm" (choice-driven; homophily + reciprocity)
 `EEA-SOC-06 · Social structure` - **tested once**
 
-**EEA baseline.** Who you lived alongside was produced by an ongoing, choice-driven assortment process operating across frequent residential reshuffling. In Hadza camps this "algorithm" had recurring structure: (1) homophily - in both the campmate and gift networks, social ties were more likely between people similar in age, height, weight, body fat, and handgrip strength; (2) strong reciprocity - in the campmate network an ego was roughly 37-51x (point ~44x) more likely to name an alter who named them; (3) cooperator assortment - cooperators clustered with cooperators, an association extending out to two degrees of separation in gift networks; plus transitivity and geographic decay. Cooperative assortment persisted across reshuffles (ext 602), but similarity in cooperation did not predict which pairs lived together later, while having shared a camp before did (Smith et al. 2018, ext 5917). Among Agta foragers in the Philippines, a sharing game found no sign of cooperators preferring cooperators: players gave more to kin, to campmates who had given to them and to people in need, and more often to less cooperative campmates (Smith et al. 2019, ext 3664).
+**EEA baseline.** Who you lived alongside was produced by an ongoing, choice-driven assortment process operating across frequent residential reshuffling. In Hadza camps this "algorithm" had recurring structure: (1) homophily - in both the campmate and gift networks, social ties were more likely between people similar in age, height, weight, body fat, and handgrip strength; (2) strong reciprocity - in the campmate network an ego was roughly 37-51x (point ~44x) more likely to name an alter who named them; (3) cooperator assortment - cooperators clustered with cooperators, an association extending out to two degrees of separation in gift networks; plus transitivity and geographic decay. Cooperative assortment persisted across reshuffles (ext 602), but similarity in cooperation did not predict which pairs lived together later, while having shared a camp before did (Smith et al. 2018, ext 5917). Among Agta foragers in the Philippines, sharing followed reciprocity and kinship: in a sharing game, players gave more often to campmates who had given to them, to kin and to people in need (Smith et al. 2019, ext 3664). What found no support there is sorting by a fixed cooperative type: high givers did not seek out other high givers, and players gave more often to less cooperative campmates.
 
 **EEA value** (illustrative, not constants):
 
@@ -1956,4 +1956,4 @@ Cor is a mismatch framework; this is its quantitative edge. For each mechanism w
 
 Human systems signal when their conditions are not met, and modern environments withhold those conditions at scale. Preferences are mechanism outputs, not ground truth. The load-bearing claim of every proxy gradient: the cue is identical at every level; only the resolving function changes, so a proxy can fire the cue without supplying what actually resolves it.
 
-*Cor is a living atlas, built toward the full specification. Every figure above is read from the baked snapshot built 2026-12-01 03:14 UTC; nothing is hand-entered. Some fields are finished and evidence-graded; some are still in progress. The structure is fixed; the filling-in is ongoing. This Full Academic edition was compiled 2026-12-01 03:15 UTC.*
+*Cor is a living atlas, built toward the full specification. Every figure above is read from the baked snapshot built 2026-12-01 03:35 UTC; nothing is hand-entered. Some fields are finished and evidence-graded; some are still in progress. The structure is fixed; the filling-in is ongoing. This Full Academic edition was compiled 2026-12-01 03:35 UTC.*
