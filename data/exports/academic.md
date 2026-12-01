@@ -3,9 +3,9 @@
 
 *For researchers and scholars. Full terminology, epistemic grades, evidence, and the complete derivation.*
 
-> Generated 2026-12-01 08:41 UTC, from the live Cor atlas snapshot built 2026-12-01 08:41 UTC. This printout reflects exactly what the Cor portal surfaces at the moment of download.
+> Generated 2026-12-01 09:02 UTC, from the live Cor atlas snapshot built 2026-12-01 09:01 UTC. This printout reflects exactly what the Cor portal surfaces at the moment of download.
 
-> **The atlas in numbers:** 15 mechanisms (15 with a derived proxy gradient), 18 foundations, 15 convergences, 4693 works, 6633 extractions, 84 researchers. Plus **The Gap**: 54 EEA baseline parameters across 9 domains (0 contested-flagged).
+> **The atlas in numbers:** 15 mechanisms (15 with a derived proxy gradient), 18 foundations, 15 convergences, 4693 works, 6634 extractions, 84 researchers. Plus **The Gap**: 54 EEA baseline parameters across 9 domains (0 contested-flagged).
 
 ---
 ## How to read this document
@@ -1297,7 +1297,7 @@ Cor is a mismatch framework; this is its quantitative edge. For each mechanism w
 - ext#380 · argued, not yet tested · supporting: "'Cooperative breeding' refers to any species with alloparental assistance in both the care and provisioning of young."
 - (+29 more linked extraction(s))
 
-*Confidence note: Grade, rubric v2 (6 Nov 2026): tested many times. Shared infant care is observed in many forager populations by separate field teams (Hadza, Efe, Aka, !Kung, Agta, Pume); the share of care varies. The 'cooperative breeder' reading and the calorie argument stay Hrdy's interpretation. In 15,696 UK infants, care by kin (odds ratio 0.61) and formal daycare (0.68) as the main weekday care went with lower odds of developmental delay at 9 months, and an infant whose mother had none of the six kinds of help and company measured (care by kin in working hours, seeing her own mother, time with friends, other mothers to talk to, family she could count on for money, people at the birth) had about eight times the odds of delay of one whose mother had the most of all six (Waynforth 2024).*
+*Confidence note: Grade, rubric v2 (6 Nov 2026): tested many times. Shared infant care is observed in many forager populations by separate field teams (Hadza, Efe, Aka, !Kung, Agta, Pume); the share of care varies. The 'cooperative breeder' reading and the calorie argument stay Hrdy's interpretation. In 15,696 UK infants, care by kin (odds ratio 0.61) as the main weekday care went with lower odds of developmental delay at 9 months, and an infant whose mother had none of the six kinds of help and company measured (care by kin in working hours, seeing her own mother, time with friends, other mothers to talk to, family she could count on for money, people at the birth) had about eight times the odds of delay of one whose mother had the most of all six (Waynforth 2024).*
 
 #### Caregiver continuity and reliability (present, not merely countable)
 `EEA-CARE-02 · Care & development` - **argued, not yet tested**
@@ -1956,4 +1956,4 @@ Cor is a mismatch framework; this is its quantitative edge. For each mechanism w
 
 Human systems signal when their conditions are not met, and modern environments withhold those conditions at scale. Preferences are mechanism outputs, not ground truth. The load-bearing claim of every proxy gradient: the cue is identical at every level; only the resolving function changes, so a proxy can fire the cue without supplying what actually resolves it.
 
-*Cor is a living atlas, built toward the full specification. Every figure above is read from the baked snapshot built 2026-12-01 08:41 UTC; nothing is hand-entered. Some fields are finished and evidence-graded; some are still in progress. The structure is fixed; the filling-in is ongoing. This Full Academic edition was compiled 2026-12-01 08:41 UTC.*
+*Cor is a living atlas, built toward the full specification. Every figure above is read from the baked snapshot built 2026-12-01 09:01 UTC; nothing is hand-entered. Some fields are finished and evidence-graded; some are still in progress. The structure is fixed; the filling-in is ongoing. This Full Academic edition was compiled 2026-12-01 09:02 UTC.*

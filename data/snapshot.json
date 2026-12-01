@@ -1,6 +1,6 @@
 {
   "meta": {
-    "built_at": "2026-12-01T08:41:30.723148+00:00",
+    "built_at": "2026-12-01T09:01:45.978371+00:00",
     "source": "Cor v2 Supabase (anon REST, build-time read)",
     "note": "Static decoupling layer. Page renders from this file, never a live query."
   },
@@ -11,9 +11,9 @@
     "domains": 23,
     "gaps": 16,
     "works": 4693,
-    "extractions": 6633,
+    "extractions": 6634,
     "researchers": 84,
-    "mechanism_evidence": 6973,
+    "mechanism_evidence": 6974,
     "empirical_demonstrations": 9,
     "applications": 8,
     "bridge_theses": 1,
@@ -158030,6 +158030,21 @@
         "url": "corpus.html#e=3819"
       },
       {
+        "id": 6705,
+        "work_id": 3275,
+        "mechanism_codes": [
+          "M9"
+        ],
+        "foundation_codes": [
+          "DA2"
+        ],
+        "evidence_quality": "thin",
+        "source_type": "primary",
+        "tier": "core",
+        "grade": "tested once",
+        "url": "corpus.html#e=6705"
+      },
+      {
         "id": 3836,
         "work_id": 2362,
         "mechanism_codes": [
@@ -158147,6 +158162,19 @@
         "tier": "core",
         "grade": "tested once",
         "url": "corpus.html#e=3827"
+      },
+      {
+        "id": 5040,
+        "work_id": 3275,
+        "mechanism_codes": [],
+        "foundation_codes": [
+          "DA2"
+        ],
+        "evidence_quality": "thin",
+        "source_type": "primary",
+        "tier": "core",
+        "grade": "tested once",
+        "url": "corpus.html#e=5040"
       },
       {
         "id": 3829,
@@ -178461,19 +178489,6 @@
         "url": "corpus.html#e=5042"
       },
       {
-        "id": 5040,
-        "work_id": 3275,
-        "mechanism_codes": [],
-        "foundation_codes": [
-          "DA2"
-        ],
-        "evidence_quality": "thin",
-        "source_type": "primary",
-        "tier": "core",
-        "grade": "tested once",
-        "url": "corpus.html#e=5040"
-      },
-      {
         "id": 5044,
         "work_id": 3278,
         "mechanism_codes": [
@@ -197487,6 +197502,12 @@
         "id": 4720,
         "mechanism_code": "M3",
         "extraction_id": 4119,
+        "evidence_role": "primary"
+      },
+      {
+        "id": 7071,
+        "mechanism_code": "M9",
+        "extraction_id": 6705,
         "evidence_role": "primary"
       },
       {
@@ -244570,6 +244591,283 @@
         ]
       },
       {
+        "code": "EEA-CARE-01",
+        "domain": "care_development",
+        "name": "Alloparental care supply (a village, not a dyad)",
+        "eea_baseline": "Ancestral human infants were not raised by a mother alone but by a network of allomothers - fathers, grandmothers, older siblings, and trusted non-kin - who shared both direct care (holding, carrying, soothing) and provisioning (food). Hrdy argues that humans are a cooperatively breeding ape (ext 22): unlike other African apes, whose mothers nurture infants essentially on their own, hominin mothers relied on groupmates to protect, care for, and provision their unusually slow-maturing, costly young. A human child requires on the order of 13 million calories from birth to independence, and humans breed faster (every 3-4 years) than chimpanzees and orangutans (about every 5.5 and 7.7 years; gorillas breed about every 3.8 years, Galdikas and Wood 1990, ext 3519) while producing larger, slower-maturing babies - a life-history paradox Hrdy argues is solvable only by shared provisioning (ext 401). Across foraging ethnography, infants were handled by people other than the mother from shortly after birth: among the Hadza, the mother does roughly 69% of the time children aged four and under were held (ext 2128) and allomothers the rest; !Kung infants have the mother's entire social world available with intense face-to-face interactions from girls; among the Trobriand Islanders, who are horticulturalists, infants are suckled by lactating allomothers. The infant's evolved expectation is a reliable surround of multiple invested caregivers, not a single isolated dyad.",
+        "eea_value": {
+          "note": "Specific aggregate 'alloparent count ~4+' and a generic '40-50% of care delivered by allomothers' figure are NOT verbatim-grounded in Cor's extractions; the Hadza ~69/31 mother/allomother holding split, the 57/43 split of an infant's direct care between mothers and other people in one study of Savanna Pume hunter-gatherers and one Yucatec Maya farming village (ext 811), and the qualitative multi-caregiver pattern are. Numbers given are the extraction-supported anchors, not an asserted universal mean.",
+          "unit": "qualitative_plus_anchors",
+          "hadza_mother_hold_pct": 69,
+          "hadza_allomother_hold_pct": 31,
+          "calories_to_rear_child_millions": 13,
+          "human_interbirth_interval_years": [
+            3,
+            4
+          ],
+          "pume_maya_mother_direct_care_pct": 57,
+          "pume_maya_others_direct_care_pct": 43,
+          "other_ape_interbirth_interval_years": {
+            "source": "median birth intervals in the wild, Galdikas and Wood 1990, ext 3519",
+            "gorilla": 3.8,
+            "orangutan": 7.7,
+            "chimpanzee": 5.5
+          }
+        },
+        "modern_default": "Hrdy argues that the idealized breadwinner-father / homemaker-mother / biological-children unit is a historical aberration roughly a century old (Victorian at most; the 1950s template in the US), departing from the extended-kin allomaternal norm that held for the vast majority of human history (ext 403). Care that was distributed across many hands is now concentrated on one or two.",
+        "gap_statement": "The mismatch is between the reliable, present, multi-caregiver surround the infant's attachment and the mother's reproductive psychology evolved to expect, and the thin one- or two-adult household the modern environment supplies. Hrdy argues that maternal commitment is conditional on perceived alloparental support (M9, ext 402). This is a supply mismatch, not a parental-competence failure.",
+        "resolution_unit": "Reliable, present alloparental supply - care plus provisioning actually delivered by invested caregivers - NOT bare kin count or genealogical presence. Four relatives who live far away and do not share the daily load do not satisfy the parameter; what the infant and mother expect is dependable, hands-on, repeated care from a stable surround.",
+        "evidence_grade": "replicated",
+        "contested": false,
+        "confidence_note": "Grade, rubric v2 (6 Nov 2026): tested many times. Shared infant care is observed in many forager populations by separate field teams (Hadza, Efe, Aka, !Kung, Agta, Pume); the share of care varies. The 'cooperative breeder' reading and the calorie argument stay Hrdy's interpretation. In 15,696 UK infants, care by kin (odds ratio 0.61) as the main weekday care went with lower odds of developmental delay at 9 months, and an infant whose mother had none of the six kinds of help and company measured (care by kin in working hours, seeing her own mother, time with friends, other mothers to talk to, family she could count on for money, people at the birth) had about eight times the odds of delay of one whose mother had the most of all six (Waynforth 2024).",
+        "created_at": "2026-06-08T12:32:33.92802+00:00",
+        "updated_at": "2026-06-08T12:32:33.92802+00:00",
+        "mechanism_codes": [
+          "M3",
+          "M9"
+        ],
+        "evidence": [
+          {
+            "extraction_id": 382,
+            "evidence_role": "primary",
+            "author_quote": "A quick survey of available ethnography indicates how widespread shared care is among foraging peoples.",
+            "evidence_quality": "replicated",
+            "content": "Ethnographic survey of shared care: among foragers, !Kung San babies have available the mother's entire social world with intense face-to-face interactions from girls. Among the Trobriand Islanders, who are horticulturalists, infants are routinely shared and suckled by lactating "
+          },
+          {
+            "extraction_id": 401,
+            "evidence_role": "primary",
+            "author_quote": "One widely accepted tenet of life history theory is that, across species, those with bigger babies relative to the mother's body size will also tend to exhibit longer intervals between births because the more babies cost the mother to produce, the longer she will need to recoup before reproducing again. Yet humans - like marmosets - provide a paradoxical exception to this rule.",
+            "evidence_quality": "theoretical",
+            "content": "Humans produce the largest, slowest-maturing, most costly babies of any ape yet breed the fastest (every 3-4 years vs. 6-8 years for other apes). This paradox requires approximately 13 million calories per child from birth to independence. The only way this is possible is through"
+          },
+          {
+            "extraction_id": 22,
+            "evidence_role": "primary",
+            "author_quote": "these early hominin mothers relied on groupmates to help protect, care for, and provision their unusually slow-maturing children",
+            "evidence_quality": "theoretical",
+            "content": "Mothers and Others is about the emergence of a particular mode of childrearing known as 'cooperative breeding' and its psychological implications for apes in the line leading to Homo sapiens. Cooperative breeding refers to any species with alloparental assistance in both the care"
+          },
+          {
+            "extraction_id": 271,
+            "evidence_role": "supporting",
+            "author_quote": "Among humans living in foraging societies, a helpful mate and/or alloparents were usually essential for a mother to rear any infant at all. In a surprisingly broad range of creatures, indispensable alloparents provide many of the same forms of care a mother might, protecting and provisioning, even suckling another female's infant in cases where the alloparent is",
+            "evidence_quality": "theoretical",
+            "content": "Hrdy's core allomothering thesis: Among humans living in foraging societies, a helpful mate and/or alloparents were usually essential for a mother to rear any infant at all. Indispensable alloparents provide many of the same forms of care a mother might - protecting, provisioning"
+          },
+          {
+            "extraction_id": 380,
+            "evidence_role": "supporting",
+            "author_quote": "'Cooperative breeding' refers to any species with alloparental assistance in both the care and provisioning of young.",
+            "evidence_quality": "theoretical",
+            "content": "Cooperative breeding refers to any species with alloparental assistance in both care and provisioning of young. Unlike mothers among other African apes who nurtured infants alone, early hominin mothers relied on groupmates to protect, care for, and provision their slow-maturing c"
+          },
+          {
+            "extraction_id": 403,
+            "evidence_role": "supporting",
+            "author_quote": "When politicians lament the 'decline of the family,' they have in mind departures from the nuclear family: a man, his wife, and their biological children. However, the template for this kind of family dates back only a century or so, at most to Victorian times.",
+            "evidence_quality": "theoretical",
+            "content": "The idealized nuclear family (breadwinner father, homemaker mother, biological children) dates back only about a century, to Victorian times at most. In American contexts, it became the template only in the 1950s. This family structure is a historical aberration - for the vast ma"
+          },
+          {
+            "extraction_id": 274,
+            "evidence_role": "supporting",
+            "author_quote": "alloparenting is particularly well developed and played a special role in the evolution of our own large-brained, slow-growing, and extraordinarily inventive species.",
+            "evidence_quality": "theoretical",
+            "content": "Hrdy's alloparenting role in human evolution: alloparenting is particularly well developed and played a special role in the evolution of our own large-brained, slow-growing, and extraordinarily inventive species. This links the cross-species cooperative-breeding finding to the sp"
+          },
+          {
+            "extraction_id": 699,
+            "evidence_role": "supporting",
+            "author_quote": "hold their infants, keep them close, feed them more frequently (2.2 vs. 4.0 times per hour) and longer, and soothe them just as long as Ngandu care providers do, even though Aka infants fuss or cry half as much as Ngandu infants.",
+            "evidence_quality": "thin",
+            "content": "Among Aka foragers and neighbouring Ngandu farmers of the Central African Republic (20 Aka and 21 Ngandu infants aged 3 to 4 months, 20 and 20 aged 9 to 10 months, each observed 3 hours on each of 4 days to cover all 12 daylight hours), Aka infants were held almost all the time. "
+          },
+          {
+            "extraction_id": 700,
+            "evidence_role": "supporting",
+            "author_quote": null,
+            "evidence_quality": "thin",
+            "content": "From birth through at least the first 18 weeks, Efe forager infants were cared for by many people besides the mother, including women who suckled them."
+          },
+          {
+            "extraction_id": 701,
+            "evidence_role": "supporting",
+            "author_quote": null,
+            "evidence_quality": "thin",
+            "content": "Among the !Kung, infant crying got a fast response, usually from the mother but often from other caregivers too, and crying bouts were short."
+          },
+          {
+            "extraction_id": 703,
+            "evidence_role": "supporting",
+            "author_quote": "maternal grandmothers improved child survival in 69% of cases (nine of 13 studies)",
+            "evidence_quality": "meta_analysis",
+            "content": "Sear and Mace reviewed 45 populations (mostly natural-fertility populations with little or no modern medical care, historical and contemporary, across a wide geographic range) in which the effect of at least one kind of kin on child mortality had been tested. In almost all, at le"
+          },
+          {
+            "extraction_id": 704,
+            "evidence_role": "supporting",
+            "author_quote": null,
+            "evidence_quality": "contested",
+            "content": "Help that human mothers get from others in raising children, cooperative breeding in the broad sense, helps explain why humans reproduce faster and keep more children alive than closely related species."
+          },
+          {
+            "extraction_id": 749,
+            "evidence_role": "supporting",
+            "author_quote": null,
+            "evidence_quality": "replicated",
+            "content": "Forager infancy, as documented among the !Kung and other groups, involved near-constant carrying and body contact, frequent nursing and quick response to crying."
+          },
+          {
+            "extraction_id": 750,
+            "evidence_role": "supporting",
+            "author_quote": null,
+            "evidence_quality": "thin",
+            "content": "Among the Hadza, people other than the mother spent time holding infants and toddlers, with closer kin holding them most and unrelated helpers of all ages also providing a substantial amount of care."
+          },
+          {
+            "extraction_id": 811,
+            "evidence_role": "supporting",
+            "author_quote": "Cross culturally we find that other than mothers, siblings spend the most time caretaking infants",
+            "evidence_quality": "thin",
+            "content": "In one study of Savanna Pume hunter-gatherers and one Yucatec Maya farming village sampled in 1992 and 2011 (27 mother-infant pairs), mothers gave on average 57 percent of an infant's direct care and other people 43 percent, with siblings the main helpers after mothers."
+          },
+          {
+            "extraction_id": 821,
+            "evidence_role": "supporting",
+            "author_quote": null,
+            "evidence_quality": "thin",
+            "content": "Agta children had on average 8.9 non-kin carers, and child playgroups stood in for mothers; the link to fertility is untested."
+          },
+          {
+            "extraction_id": 823,
+            "evidence_role": "supporting",
+            "author_quote": "We exploit a major German reform generating large temporal and spatial variation in child care coverage for children under the age of three",
+            "evidence_quality": "thin",
+            "content": "In Germany, a 10 percentage point rise in public childcare coverage for children under three raised the county birth rate by about 2.8 percent the following year."
+          },
+          {
+            "extraction_id": 842,
+            "evidence_role": "supporting",
+            "author_quote": null,
+            "evidence_quality": "thin",
+            "content": "Aka forager fathers give more direct care and stay near their infants more than fathers in any other population studied; earlier work credited the net hunt, which takes women and children along with men. Yet fathers give at least four times as much care in camp as out of it, and "
+          },
+          {
+            "extraction_id": 847,
+            "evidence_role": "supporting",
+            "author_quote": "parents and grandparents consisted of less than 1% of playgroup members",
+            "evidence_quality": "thin",
+            "content": "Among Agta foragers (78 children aged 0-6 observed in 2014), children aged 2-6 spent about 13 percent of observations in children-only playgroups, where most care partners were children aged 6-11, with sisters more common than brothers, and playgroups were linked to less maternal"
+          },
+          {
+            "extraction_id": 3519,
+            "evidence_role": "supporting",
+            "author_quote": "According to this analysis, the estimated median birth interval (when the offspring whose birth opens the interval does not die within the interval) is 43.3 +/- 1.0 months for the Gainj, 45.5 +/- 1.2 months for gorillas, 66.6 +/- 1.3 months for chimpanzees, and 92.6 +/- 2.4 months for orangutans.",
+            "evidence_quality": "thin",
+            "content": "Using a survival analysis built for censored, small-sample birth-interval data, the authors estimate the median birth interval (when the child opening the interval survives it) at 43.3 months among the Gainj of highland Papua New Guinea, 45.5 months for wild mountain gorillas (Go"
+          },
+          {
+            "extraction_id": 2128,
+            "evidence_role": "supporting",
+            "author_quote": "Of the total time Hadza children were held, 69% of the time they were held by their mother and 31% by allomothers",
+            "evidence_quality": "thin",
+            "content": "Among the Hadza of Tanzania (42,031 person scans of 470 people in ten camps over 17 months; 68 children aged four and under), 69% of the total time children were held was by their mother and 31% by allomothers, who ranged in age from 1.5 to 79 years. Unrelated people accounted fo"
+          },
+          {
+            "extraction_id": 2084,
+            "evidence_role": "supporting",
+            "author_quote": "Our results show that caregivers (largely grandmothers) significantly reduce mothers' work EE by as much 216 kcal across a 9-hour observation period, while fathers and juveniles appear to increase maternal EE.",
+            "evidence_quality": "thin",
+            "content": "Among 28 Aka forager mothers with children under 35 months, behavioural observation with energy expenditure data found that caregivers, largely grandmothers, lowered mothers' work energy expenditure by as much as 216 kcal over a 9-hour observation period, while the presence of fa"
+          },
+          {
+            "extraction_id": 3088,
+            "evidence_role": "supporting",
+            "author_quote": "The results show that Tsimane' parents and grandparents are economically productive and provide net economic contributions to kin into the seventh decade of life.",
+            "evidence_quality": "thin",
+            "content": "Among Tsimane forager-horticulturalists in lowland Bolivia, production-and-sharing interviews with 1,254 people in 8 communities (2005 to 2010, mean 14 months) showed net food flowing down the generations. Grandmothers gave a mean net of 117 kcal a day to their grandchildren, pea"
+          },
+          {
+            "extraction_id": 402,
+            "evidence_role": "supporting",
+            "author_quote": "for their pronounced ambivalence toward newborns and their extremely contingent maternal commitment. Infants have adapted, as we will see later, with special traits for attracting the attention of potential caretakers.",
+            "evidence_quality": "theoretical",
+            "content": "Humans display pronounced ambivalence toward newborns and extremely contingent maternal commitment. Unlike the steady investment other great ape mothers show, human mothers assess whether conditions support successful rearing before committing fully. Infants have adapted with spe"
+          },
+          {
+            "extraction_id": 5039,
+            "evidence_role": "supporting",
+            "author_quote": "Using the regression model results for all support variables together, an infant with a mother with no family or social support had around an eight times increased odds of developmental delay when compared with a mother with the maximum possible level of family and social support.",
+            "evidence_quality": "thin",
+            "content": "In the UK Millennium Cohort (15,696 infants born 2000 to 2001, mothers interviewed at about 9 months), developmental delay was scored from 12 parent-reported motor and cognitive milestones and set at 2 SD below the age-adjusted mean. The six support measures were how often the mo"
+          },
+          {
+            "extraction_id": 3524,
+            "evidence_role": "supporting",
+            "author_quote": "The social partners for infants in traditional farming villages are multiple, reflecting the distribution of responsibilities in large multigenerational households.",
+            "evidence_quality": "thin",
+            "content": "Reviewing her group's and others' cross-cultural studies, Keller describes infant care in Western middle-class families as mainly by the mother, with some help from the father and occasionally a grandmother or babysitter, built on one-to-one face-to-face exchanges. In rural subsi"
+          },
+          {
+            "extraction_id": 6095,
+            "evidence_role": "supporting",
+            "author_quote": "Overall, allomaternal child-holding was observed at lower rates in the !Xun than in the Baka, occurring in 9% of observed intervals among the !Xun and 15% among the Baka across observations of children up to 59 months of age.",
+            "evidence_quality": "thin",
+            "content": "Among the !Xun of Namibia (17 children observed in 2004) and the Baka of Cameroon (23 children observed from February to July 2023; all children aged 0 to 4 in each village), focal follows of children aged 1 to 59 months (136 and 368 hours, coded every 30 seconds) found that for "
+          },
+          {
+            "extraction_id": 6096,
+            "evidence_role": "supporting",
+            "author_quote": "In contrast, allomaternal breastfeeding was observed among the Baka, involving infants aged 1, 2, and 6 months. The allomaternal caregivers included the focal child's maternal aunt, maternal grandmother, paternal grandmother, and a nonkin caregiver (the wife of the paternal grandfather's younger brother).",
+            "evidence_quality": "thin",
+            "content": "Among the Baka of Cameroon, women other than the mother were seen breastfeeding infants aged 1, 2 and 6 months during focal follows; the nursing women were the child's maternal aunt, maternal grandmother, paternal grandmother and one non-kin woman (the wife of the paternal grandf"
+          },
+          {
+            "extraction_id": 6097,
+            "evidence_role": "supporting",
+            "author_quote": "In both populations unrelated campmates and siblings stand out, each were responsible for ~30% of the time children spend in close proximity to others. Their combined aggregate involvement in the networks is more than three timese the combined aggregate involvement of fathers and grandmothers.",
+            "evidence_quality": "thin",
+            "content": "Among Agta (Philippines) and BaYaka (Republic of Congo) hunter-gatherers in 2014, every camp member wore a radio sensor for 5 to 9 days that logged who was within 3 metres of whom every 2 minutes, with records kept from 05:00 to 20:00. In children under 4 (46 to 49 children), rel"
+          },
+          {
+            "extraction_id": 6625,
+            "evidence_role": "supporting",
+            "author_quote": "Two explanatory variables related to kin influence significantly increase the odds of a female having a second birth: i) having relatives who provide childcare and ii) having a larger number of frequently contacted and emotionally close relatives.",
+            "evidence_quality": "thin",
+            "content": "In the British Household Panel Study (1992 to 2003), 594 women who had had a first birth contributed 1,115 spells, and a second birth was counted 9 to 27 months after each interview. With socio-economic controls, having relatives who provided childcare (named among up to three ch"
+          },
+          {
+            "extraction_id": 6628,
+            "evidence_role": "supporting",
+            "author_quote": "I observe a strong and positive effect of regular grandparental childcare on women’s likelihood of having a second birth.",
+            "evidence_quality": "thin",
+            "content": "Using the first five waves of the UK Millennium Cohort Study and an instrumental variable approach, the author reports a strong positive effect of regular grandparental childcare on women's likelihood of having a second birth, which remained strong and positive net of women's par"
+          },
+          {
+            "extraction_id": 6633,
+            "evidence_role": "supporting",
+            "author_quote": "Being helped by grandparents increases the chance of childbearing when existing grandchildren are not too young.",
+            "evidence_quality": "thin",
+            "content": "Using SHARE data for eleven European countries, and taking into account siblings' fertility and how grandparents' childcare time is shared among siblings, the authors found that being helped by grandparents increased the chance of having a child when existing grandchildren were n"
+          },
+          {
+            "extraction_id": 6635,
+            "evidence_role": "supporting",
+            "author_quote": "In Spain, private childcare significantly increases birth likelihood, whereas in Italy, father’s greater childcare share increases the likelihood, particularly among employed women.",
+            "evidence_quality": "thin",
+            "content": "European Community Household Panel data from 1994 to 2000 on 582 Italian and 504 Spanish married couples with one child, the wife under 43 (1,983 and 1,396 couple-years after missing data), were used to model the likelihood of a second birth. Each hour of the wife's paid work low"
+          },
+          {
+            "extraction_id": 6593,
+            "evidence_role": "supporting",
+            "author_quote": "Fathers' active involvement in childcare during infancy may promote young children's development, partially by reducing maternal parenting stress.",
+            "evidence_quality": "thin",
+            "content": "In Japan's national birth cohort (JECS, 28,050 children), high involvement of fathers in childcare at 6 months was associated with a lower risk of developmental delay at age 3 (Ages and Stages Questionnaire) than low involvement, after adjustment, for example a risk ratio of 0.76"
+          }
+        ]
+      },
+      {
         "code": "EEA-MATE-02",
         "domain": "mating_reproduction",
         "name": "The pool of possible partners",
@@ -245119,283 +245417,6 @@
             "author_quote": "Stronger associations were found with increased frequency and severity and longer duration of being bullied. We performed a meta-analysis on seven population-based studies, yielding unadjusted and adjusted odds ratios (ORs) of 2.7 [95% confidence interval (CI) 2.1-3.6] and 2.3 (95% CI 1.5-3.4) respectively.",
             "evidence_quality": "meta_analysis",
             "content": "A systematic review found 4 clinical and 10 general-population studies of being bullied in childhood and later psychotic symptoms; results from the clinical studies were mixed. In a meta-analysis of 7 population-based studies, being bullied was associated with non-clinical psycho"
-          }
-        ]
-      },
-      {
-        "code": "EEA-CARE-01",
-        "domain": "care_development",
-        "name": "Alloparental care supply (a village, not a dyad)",
-        "eea_baseline": "Ancestral human infants were not raised by a mother alone but by a network of allomothers - fathers, grandmothers, older siblings, and trusted non-kin - who shared both direct care (holding, carrying, soothing) and provisioning (food). Hrdy argues that humans are a cooperatively breeding ape (ext 22): unlike other African apes, whose mothers nurture infants essentially on their own, hominin mothers relied on groupmates to protect, care for, and provision their unusually slow-maturing, costly young. A human child requires on the order of 13 million calories from birth to independence, and humans breed faster (every 3-4 years) than chimpanzees and orangutans (about every 5.5 and 7.7 years; gorillas breed about every 3.8 years, Galdikas and Wood 1990, ext 3519) while producing larger, slower-maturing babies - a life-history paradox Hrdy argues is solvable only by shared provisioning (ext 401). Across foraging ethnography, infants were handled by people other than the mother from shortly after birth: among the Hadza, the mother does roughly 69% of the time children aged four and under were held (ext 2128) and allomothers the rest; !Kung infants have the mother's entire social world available with intense face-to-face interactions from girls; among the Trobriand Islanders, who are horticulturalists, infants are suckled by lactating allomothers. The infant's evolved expectation is a reliable surround of multiple invested caregivers, not a single isolated dyad.",
-        "eea_value": {
-          "note": "Specific aggregate 'alloparent count ~4+' and a generic '40-50% of care delivered by allomothers' figure are NOT verbatim-grounded in Cor's extractions; the Hadza ~69/31 mother/allomother holding split, the 57/43 split of an infant's direct care between mothers and other people in one study of Savanna Pume hunter-gatherers and one Yucatec Maya farming village (ext 811), and the qualitative multi-caregiver pattern are. Numbers given are the extraction-supported anchors, not an asserted universal mean.",
-          "unit": "qualitative_plus_anchors",
-          "hadza_mother_hold_pct": 69,
-          "hadza_allomother_hold_pct": 31,
-          "calories_to_rear_child_millions": 13,
-          "human_interbirth_interval_years": [
-            3,
-            4
-          ],
-          "pume_maya_mother_direct_care_pct": 57,
-          "pume_maya_others_direct_care_pct": 43,
-          "other_ape_interbirth_interval_years": {
-            "source": "median birth intervals in the wild, Galdikas and Wood 1990, ext 3519",
-            "gorilla": 3.8,
-            "orangutan": 7.7,
-            "chimpanzee": 5.5
-          }
-        },
-        "modern_default": "Hrdy argues that the idealized breadwinner-father / homemaker-mother / biological-children unit is a historical aberration roughly a century old (Victorian at most; the 1950s template in the US), departing from the extended-kin allomaternal norm that held for the vast majority of human history (ext 403). Care that was distributed across many hands is now concentrated on one or two.",
-        "gap_statement": "The mismatch is between the reliable, present, multi-caregiver surround the infant's attachment and the mother's reproductive psychology evolved to expect, and the thin one- or two-adult household the modern environment supplies. Hrdy argues that maternal commitment is conditional on perceived alloparental support (M9, ext 402). This is a supply mismatch, not a parental-competence failure.",
-        "resolution_unit": "Reliable, present alloparental supply - care plus provisioning actually delivered by invested caregivers - NOT bare kin count or genealogical presence. Four relatives who live far away and do not share the daily load do not satisfy the parameter; what the infant and mother expect is dependable, hands-on, repeated care from a stable surround.",
-        "evidence_grade": "replicated",
-        "contested": false,
-        "confidence_note": "Grade, rubric v2 (6 Nov 2026): tested many times. Shared infant care is observed in many forager populations by separate field teams (Hadza, Efe, Aka, !Kung, Agta, Pume); the share of care varies. The 'cooperative breeder' reading and the calorie argument stay Hrdy's interpretation. In 15,696 UK infants, care by kin (odds ratio 0.61) and formal daycare (0.68) as the main weekday care went with lower odds of developmental delay at 9 months, and an infant whose mother had none of the six kinds of help and company measured (care by kin in working hours, seeing her own mother, time with friends, other mothers to talk to, family she could count on for money, people at the birth) had about eight times the odds of delay of one whose mother had the most of all six (Waynforth 2024).",
-        "created_at": "2026-06-08T12:32:33.92802+00:00",
-        "updated_at": "2026-06-08T12:32:33.92802+00:00",
-        "mechanism_codes": [
-          "M3",
-          "M9"
-        ],
-        "evidence": [
-          {
-            "extraction_id": 382,
-            "evidence_role": "primary",
-            "author_quote": "A quick survey of available ethnography indicates how widespread shared care is among foraging peoples.",
-            "evidence_quality": "replicated",
-            "content": "Ethnographic survey of shared care: among foragers, !Kung San babies have available the mother's entire social world with intense face-to-face interactions from girls. Among the Trobriand Islanders, who are horticulturalists, infants are routinely shared and suckled by lactating "
-          },
-          {
-            "extraction_id": 401,
-            "evidence_role": "primary",
-            "author_quote": "One widely accepted tenet of life history theory is that, across species, those with bigger babies relative to the mother's body size will also tend to exhibit longer intervals between births because the more babies cost the mother to produce, the longer she will need to recoup before reproducing again. Yet humans - like marmosets - provide a paradoxical exception to this rule.",
-            "evidence_quality": "theoretical",
-            "content": "Humans produce the largest, slowest-maturing, most costly babies of any ape yet breed the fastest (every 3-4 years vs. 6-8 years for other apes). This paradox requires approximately 13 million calories per child from birth to independence. The only way this is possible is through"
-          },
-          {
-            "extraction_id": 22,
-            "evidence_role": "primary",
-            "author_quote": "these early hominin mothers relied on groupmates to help protect, care for, and provision their unusually slow-maturing children",
-            "evidence_quality": "theoretical",
-            "content": "Mothers and Others is about the emergence of a particular mode of childrearing known as 'cooperative breeding' and its psychological implications for apes in the line leading to Homo sapiens. Cooperative breeding refers to any species with alloparental assistance in both the care"
-          },
-          {
-            "extraction_id": 271,
-            "evidence_role": "supporting",
-            "author_quote": "Among humans living in foraging societies, a helpful mate and/or alloparents were usually essential for a mother to rear any infant at all. In a surprisingly broad range of creatures, indispensable alloparents provide many of the same forms of care a mother might, protecting and provisioning, even suckling another female's infant in cases where the alloparent is",
-            "evidence_quality": "theoretical",
-            "content": "Hrdy's core allomothering thesis: Among humans living in foraging societies, a helpful mate and/or alloparents were usually essential for a mother to rear any infant at all. Indispensable alloparents provide many of the same forms of care a mother might - protecting, provisioning"
-          },
-          {
-            "extraction_id": 380,
-            "evidence_role": "supporting",
-            "author_quote": "'Cooperative breeding' refers to any species with alloparental assistance in both the care and provisioning of young.",
-            "evidence_quality": "theoretical",
-            "content": "Cooperative breeding refers to any species with alloparental assistance in both care and provisioning of young. Unlike mothers among other African apes who nurtured infants alone, early hominin mothers relied on groupmates to protect, care for, and provision their slow-maturing c"
-          },
-          {
-            "extraction_id": 403,
-            "evidence_role": "supporting",
-            "author_quote": "When politicians lament the 'decline of the family,' they have in mind departures from the nuclear family: a man, his wife, and their biological children. However, the template for this kind of family dates back only a century or so, at most to Victorian times.",
-            "evidence_quality": "theoretical",
-            "content": "The idealized nuclear family (breadwinner father, homemaker mother, biological children) dates back only about a century, to Victorian times at most. In American contexts, it became the template only in the 1950s. This family structure is a historical aberration - for the vast ma"
-          },
-          {
-            "extraction_id": 274,
-            "evidence_role": "supporting",
-            "author_quote": "alloparenting is particularly well developed and played a special role in the evolution of our own large-brained, slow-growing, and extraordinarily inventive species.",
-            "evidence_quality": "theoretical",
-            "content": "Hrdy's alloparenting role in human evolution: alloparenting is particularly well developed and played a special role in the evolution of our own large-brained, slow-growing, and extraordinarily inventive species. This links the cross-species cooperative-breeding finding to the sp"
-          },
-          {
-            "extraction_id": 699,
-            "evidence_role": "supporting",
-            "author_quote": "hold their infants, keep them close, feed them more frequently (2.2 vs. 4.0 times per hour) and longer, and soothe them just as long as Ngandu care providers do, even though Aka infants fuss or cry half as much as Ngandu infants.",
-            "evidence_quality": "thin",
-            "content": "Among Aka foragers and neighbouring Ngandu farmers of the Central African Republic (20 Aka and 21 Ngandu infants aged 3 to 4 months, 20 and 20 aged 9 to 10 months, each observed 3 hours on each of 4 days to cover all 12 daylight hours), Aka infants were held almost all the time. "
-          },
-          {
-            "extraction_id": 700,
-            "evidence_role": "supporting",
-            "author_quote": null,
-            "evidence_quality": "thin",
-            "content": "From birth through at least the first 18 weeks, Efe forager infants were cared for by many people besides the mother, including women who suckled them."
-          },
-          {
-            "extraction_id": 701,
-            "evidence_role": "supporting",
-            "author_quote": null,
-            "evidence_quality": "thin",
-            "content": "Among the !Kung, infant crying got a fast response, usually from the mother but often from other caregivers too, and crying bouts were short."
-          },
-          {
-            "extraction_id": 703,
-            "evidence_role": "supporting",
-            "author_quote": "maternal grandmothers improved child survival in 69% of cases (nine of 13 studies)",
-            "evidence_quality": "meta_analysis",
-            "content": "Sear and Mace reviewed 45 populations (mostly natural-fertility populations with little or no modern medical care, historical and contemporary, across a wide geographic range) in which the effect of at least one kind of kin on child mortality had been tested. In almost all, at le"
-          },
-          {
-            "extraction_id": 704,
-            "evidence_role": "supporting",
-            "author_quote": null,
-            "evidence_quality": "contested",
-            "content": "Help that human mothers get from others in raising children, cooperative breeding in the broad sense, helps explain why humans reproduce faster and keep more children alive than closely related species."
-          },
-          {
-            "extraction_id": 749,
-            "evidence_role": "supporting",
-            "author_quote": null,
-            "evidence_quality": "replicated",
-            "content": "Forager infancy, as documented among the !Kung and other groups, involved near-constant carrying and body contact, frequent nursing and quick response to crying."
-          },
-          {
-            "extraction_id": 750,
-            "evidence_role": "supporting",
-            "author_quote": null,
-            "evidence_quality": "thin",
-            "content": "Among the Hadza, people other than the mother spent time holding infants and toddlers, with closer kin holding them most and unrelated helpers of all ages also providing a substantial amount of care."
-          },
-          {
-            "extraction_id": 811,
-            "evidence_role": "supporting",
-            "author_quote": "Cross culturally we find that other than mothers, siblings spend the most time caretaking infants",
-            "evidence_quality": "thin",
-            "content": "In one study of Savanna Pume hunter-gatherers and one Yucatec Maya farming village sampled in 1992 and 2011 (27 mother-infant pairs), mothers gave on average 57 percent of an infant's direct care and other people 43 percent, with siblings the main helpers after mothers."
-          },
-          {
-            "extraction_id": 821,
-            "evidence_role": "supporting",
-            "author_quote": null,
-            "evidence_quality": "thin",
-            "content": "Agta children had on average 8.9 non-kin carers, and child playgroups stood in for mothers; the link to fertility is untested."
-          },
-          {
-            "extraction_id": 823,
-            "evidence_role": "supporting",
-            "author_quote": "We exploit a major German reform generating large temporal and spatial variation in child care coverage for children under the age of three",
-            "evidence_quality": "thin",
-            "content": "In Germany, a 10 percentage point rise in public childcare coverage for children under three raised the county birth rate by about 2.8 percent the following year."
-          },
-          {
-            "extraction_id": 842,
-            "evidence_role": "supporting",
-            "author_quote": null,
-            "evidence_quality": "thin",
-            "content": "Aka forager fathers give more direct care and stay near their infants more than fathers in any other population studied; earlier work credited the net hunt, which takes women and children along with men. Yet fathers give at least four times as much care in camp as out of it, and "
-          },
-          {
-            "extraction_id": 847,
-            "evidence_role": "supporting",
-            "author_quote": "parents and grandparents consisted of less than 1% of playgroup members",
-            "evidence_quality": "thin",
-            "content": "Among Agta foragers (78 children aged 0-6 observed in 2014), children aged 2-6 spent about 13 percent of observations in children-only playgroups, where most care partners were children aged 6-11, with sisters more common than brothers, and playgroups were linked to less maternal"
-          },
-          {
-            "extraction_id": 3519,
-            "evidence_role": "supporting",
-            "author_quote": "According to this analysis, the estimated median birth interval (when the offspring whose birth opens the interval does not die within the interval) is 43.3 +/- 1.0 months for the Gainj, 45.5 +/- 1.2 months for gorillas, 66.6 +/- 1.3 months for chimpanzees, and 92.6 +/- 2.4 months for orangutans.",
-            "evidence_quality": "thin",
-            "content": "Using a survival analysis built for censored, small-sample birth-interval data, the authors estimate the median birth interval (when the child opening the interval survives it) at 43.3 months among the Gainj of highland Papua New Guinea, 45.5 months for wild mountain gorillas (Go"
-          },
-          {
-            "extraction_id": 2128,
-            "evidence_role": "supporting",
-            "author_quote": "Of the total time Hadza children were held, 69% of the time they were held by their mother and 31% by allomothers",
-            "evidence_quality": "thin",
-            "content": "Among the Hadza of Tanzania (42,031 person scans of 470 people in ten camps over 17 months; 68 children aged four and under), 69% of the total time children were held was by their mother and 31% by allomothers, who ranged in age from 1.5 to 79 years. Unrelated people accounted fo"
-          },
-          {
-            "extraction_id": 2084,
-            "evidence_role": "supporting",
-            "author_quote": "Our results show that caregivers (largely grandmothers) significantly reduce mothers' work EE by as much 216 kcal across a 9-hour observation period, while fathers and juveniles appear to increase maternal EE.",
-            "evidence_quality": "thin",
-            "content": "Among 28 Aka forager mothers with children under 35 months, behavioural observation with energy expenditure data found that caregivers, largely grandmothers, lowered mothers' work energy expenditure by as much as 216 kcal over a 9-hour observation period, while the presence of fa"
-          },
-          {
-            "extraction_id": 3088,
-            "evidence_role": "supporting",
-            "author_quote": "The results show that Tsimane' parents and grandparents are economically productive and provide net economic contributions to kin into the seventh decade of life.",
-            "evidence_quality": "thin",
-            "content": "Among Tsimane forager-horticulturalists in lowland Bolivia, production-and-sharing interviews with 1,254 people in 8 communities (2005 to 2010, mean 14 months) showed net food flowing down the generations. Grandmothers gave a mean net of 117 kcal a day to their grandchildren, pea"
-          },
-          {
-            "extraction_id": 402,
-            "evidence_role": "supporting",
-            "author_quote": "for their pronounced ambivalence toward newborns and their extremely contingent maternal commitment. Infants have adapted, as we will see later, with special traits for attracting the attention of potential caretakers.",
-            "evidence_quality": "theoretical",
-            "content": "Humans display pronounced ambivalence toward newborns and extremely contingent maternal commitment. Unlike the steady investment other great ape mothers show, human mothers assess whether conditions support successful rearing before committing fully. Infants have adapted with spe"
-          },
-          {
-            "extraction_id": 5039,
-            "evidence_role": "supporting",
-            "author_quote": "Using the regression model results for all support variables together, an infant with a mother with no family or social support had around an eight times increased odds of developmental delay when compared with a mother with the maximum possible level of family and social support.",
-            "evidence_quality": "thin",
-            "content": "In the UK Millennium Cohort (15,696 infants born 2000 to 2001, mothers interviewed at about 9 months), developmental delay was scored from 12 parent-reported motor and cognitive milestones and set at 2 SD below the age-adjusted mean. The six support measures were how often the mo"
-          },
-          {
-            "extraction_id": 3524,
-            "evidence_role": "supporting",
-            "author_quote": "The social partners for infants in traditional farming villages are multiple, reflecting the distribution of responsibilities in large multigenerational households.",
-            "evidence_quality": "thin",
-            "content": "Reviewing her group's and others' cross-cultural studies, Keller describes infant care in Western middle-class families as mainly by the mother, with some help from the father and occasionally a grandmother or babysitter, built on one-to-one face-to-face exchanges. In rural subsi"
-          },
-          {
-            "extraction_id": 6095,
-            "evidence_role": "supporting",
-            "author_quote": "Overall, allomaternal child-holding was observed at lower rates in the !Xun than in the Baka, occurring in 9% of observed intervals among the !Xun and 15% among the Baka across observations of children up to 59 months of age.",
-            "evidence_quality": "thin",
-            "content": "Among the !Xun of Namibia (17 children observed in 2004) and the Baka of Cameroon (23 children observed from February to July 2023; all children aged 0 to 4 in each village), focal follows of children aged 1 to 59 months (136 and 368 hours, coded every 30 seconds) found that for "
-          },
-          {
-            "extraction_id": 6096,
-            "evidence_role": "supporting",
-            "author_quote": "In contrast, allomaternal breastfeeding was observed among the Baka, involving infants aged 1, 2, and 6 months. The allomaternal caregivers included the focal child's maternal aunt, maternal grandmother, paternal grandmother, and a nonkin caregiver (the wife of the paternal grandfather's younger brother).",
-            "evidence_quality": "thin",
-            "content": "Among the Baka of Cameroon, women other than the mother were seen breastfeeding infants aged 1, 2 and 6 months during focal follows; the nursing women were the child's maternal aunt, maternal grandmother, paternal grandmother and one non-kin woman (the wife of the paternal grandf"
-          },
-          {
-            "extraction_id": 6097,
-            "evidence_role": "supporting",
-            "author_quote": "In both populations unrelated campmates and siblings stand out, each were responsible for ~30% of the time children spend in close proximity to others. Their combined aggregate involvement in the networks is more than three timese the combined aggregate involvement of fathers and grandmothers.",
-            "evidence_quality": "thin",
-            "content": "Among Agta (Philippines) and BaYaka (Republic of Congo) hunter-gatherers in 2014, every camp member wore a radio sensor for 5 to 9 days that logged who was within 3 metres of whom every 2 minutes, with records kept from 05:00 to 20:00. In children under 4 (46 to 49 children), rel"
-          },
-          {
-            "extraction_id": 6625,
-            "evidence_role": "supporting",
-            "author_quote": "Two explanatory variables related to kin influence significantly increase the odds of a female having a second birth: i) having relatives who provide childcare and ii) having a larger number of frequently contacted and emotionally close relatives.",
-            "evidence_quality": "thin",
-            "content": "In the British Household Panel Study (1992 to 2003), 594 women who had had a first birth contributed 1,115 spells, and a second birth was counted 9 to 27 months after each interview. With socio-economic controls, having relatives who provided childcare (named among up to three ch"
-          },
-          {
-            "extraction_id": 6628,
-            "evidence_role": "supporting",
-            "author_quote": "I observe a strong and positive effect of regular grandparental childcare on women’s likelihood of having a second birth.",
-            "evidence_quality": "thin",
-            "content": "Using the first five waves of the UK Millennium Cohort Study and an instrumental variable approach, the author reports a strong positive effect of regular grandparental childcare on women's likelihood of having a second birth, which remained strong and positive net of women's par"
-          },
-          {
-            "extraction_id": 6633,
-            "evidence_role": "supporting",
-            "author_quote": "Being helped by grandparents increases the chance of childbearing when existing grandchildren are not too young.",
-            "evidence_quality": "thin",
-            "content": "Using SHARE data for eleven European countries, and taking into account siblings' fertility and how grandparents' childcare time is shared among siblings, the authors found that being helped by grandparents increased the chance of having a child when existing grandchildren were n"
-          },
-          {
-            "extraction_id": 6635,
-            "evidence_role": "supporting",
-            "author_quote": "In Spain, private childcare significantly increases birth likelihood, whereas in Italy, father’s greater childcare share increases the likelihood, particularly among employed women.",
-            "evidence_quality": "thin",
-            "content": "European Community Household Panel data from 1994 to 2000 on 582 Italian and 504 Spanish married couples with one child, the wife under 43 (1,983 and 1,396 couple-years after missing data), were used to model the likelihood of a second birth. Each hour of the wife's paid work low"
-          },
-          {
-            "extraction_id": 6593,
-            "evidence_role": "supporting",
-            "author_quote": "Fathers' active involvement in childcare during infancy may promote young children's development, partially by reducing maternal parenting stress.",
-            "evidence_quality": "thin",
-            "content": "In Japan's national birth cohort (JECS, 28,050 children), high involvement of fathers in childcare at 6 months was associated with a lower risk of developmental delay at age 3 (Ages and Stages Questionnaire) than low involvement, after adjustment, for example a risk ratio of 0.76"
           }
         ]
       },
@@ -253794,7 +253815,7 @@
       "M2": 723,
       "M3": 1401,
       "M4": 223,
-      "M9": 437,
+      "M9": 438,
       "M14": 633,
       "M11": 821,
       "M5": 633,
@@ -253868,8 +253889,8 @@
         "EEA-SOC-16",
         "EEA-SOC-07",
         "EEA-THREAT-03",
-        "EEA-SOC-20",
         "EEA-CARE-01",
+        "EEA-SOC-20",
         "EEA-CARE-04",
         "EEA-CARE-02"
       ],
