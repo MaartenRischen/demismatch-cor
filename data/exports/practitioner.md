@@ -3,9 +3,9 @@
 
 *For clinicians, therapists, and coaches. What each mechanism looks like in a person, and what to change.*
 
-> Generated 2026-12-01 03:35 UTC, from the live Cor atlas snapshot built 2026-12-01 03:35 UTC. This printout reflects exactly what the Cor portal surfaces at the moment of download.
+> Generated 2026-12-01 07:07 UTC, from the live Cor atlas snapshot built 2026-12-01 07:06 UTC. This printout reflects exactly what the Cor portal surfaces at the moment of download.
 
-> **The atlas in numbers:** 15 mechanisms (15 with a derived proxy gradient), 18 foundations, 15 convergences, 4544 works, 6483 extractions, 84 researchers. Plus **The Gap**: 54 EEA baseline parameters across 9 domains (0 contested-flagged).
+> **The atlas in numbers:** 15 mechanisms (15 with a derived proxy gradient), 18 foundations, 15 convergences, 4693 works, 6633 extractions, 84 researchers. Plus **The Gap**: 54 EEA baseline parameters across 9 domains (0 contested-flagged).
 
 ---
 ## How to read this document
@@ -687,7 +687,7 @@ What the environment used to supply, what it supplies now, and the gap you are a
 
 **What actually has to be present (resolution unit):** The durable, reputationally-tracked reciprocal dyad: ancestrally every new face was evaluated against a finite web of known, vouched-for relationships, and it was that web of bonds - not the count of strangers per se - that gave novelty its diagnostic and protective meaning. The mismatch resolves only insofar as new encounters can be anchored back into durable, accountable relationships rather than left as anonymous one-off contacts.
 
-**Serves:** M1 - Threat Management, M11 - Cooperation / Alliance, M3 - Social Bonding  ·  evidence links: 10
+**Serves:** M1 - Threat Management, M11 - Cooperation / Alliance, M3 - Social Bonding  ·  evidence links: 12
 
 *Hold this loosely: the figure is illustrative (often a single forager population) and graded accordingly - do not treat it as a clinical target.*
 
@@ -700,7 +700,7 @@ What the environment used to supply, what it supplies now, and the gap you are a
 
 **The gap to work with:** The ancestral environment delivered embodied, hard-to-fake, single-identity behavioral observability inside a reference group whose members knew one's history and held real enforcement power. The modern environment delivers visibility that is mediated, curated, gameable, fragmented across exitable contexts, padded with non-accountable weak ties, and largely stripped of peer-enforced consequences. The reputation-tracking machinery (M11) and status-position monitoring (M5) evolved to run on dense, durable, accountable observation now operate on thin, performative, low-accountability signals, producing both reputational impunity for defection among strangers and chronic exposure of curated personas to vast unfamiliar audiences with no reciprocal knowledge of the person behind them.
 
-**Serves:** M11 - Cooperation / Alliance, M5 - Status Monitoring  ·  evidence links: 11
+**Serves:** M11 - Cooperation / Alliance, M5 - Status Monitoring  ·  evidence links: 12
 
 *Hold this loosely: the figure is illustrative (often a single forager population) and graded accordingly - do not treat it as a clinical target.*
 
@@ -809,7 +809,7 @@ What the environment used to supply, what it supplies now, and the gap you are a
 
 **The gap to work with:** The alliance-sorting system now runs on labels, with no shared life and no repeated contact, and media reward posts about 'them' (Rathje et al. 2021, eight datasets). Whether moralised posts in general spread more is contested: Brady et al. 2017 found it in 563,312 tweets, and a re-test on six other Twitter corpora gave inconsistent results (Burton, Cruz and Hahn 2021).
 
-**Serves:** M11 - Cooperation / Alliance, M5 - Status Monitoring  ·  evidence links: 21
+**Serves:** M11 - Cooperation / Alliance, M5 - Status Monitoring  ·  evidence links: 26
 
 #### Food shared and eaten in company
 `EEA-SOC-20 · Social structure` - **tested once**
@@ -820,7 +820,7 @@ What the environment used to supply, what it supplies now, and the gap you are a
 
 **The gap to work with:** A forager ate food that others in the camp had caught, carried or cooked, and others ate theirs, among people who knew who gave what. A person who eats alone from a shop gets the calories without the giving and receiving. Project position: the missing exchange is what lowers mood. Among 37,193 older Japanese adults followed for three years, men living alone who usually ate alone had 2.36 times the rate of new depressive symptoms of men living alone who ate with others, after adjustment for income, health, nutrition and other factors (ext 3684); in a cross-sectional study, people who lived with their families yet ate alone had the highest odds of depressive symptoms (ext 3583).
 
-**Serves:** M11 - Cooperation / Alliance, M3 - Social Bonding  ·  evidence links: 21
+**Serves:** M11 - Cooperation / Alliance, M3 - Social Bonding  ·  evidence links: 22
 
 *Hold this loosely: the figure is illustrative (often a single forager population) and graded accordingly - do not treat it as a clinical target.*
 
@@ -957,7 +957,7 @@ What the environment used to supply, what it supplies now, and the gap you are a
 
 **What actually has to be present (resolution unit):** Reliable, present alloparental supply - care plus provisioning actually delivered by invested caregivers - NOT bare kin count or genealogical presence. Four relatives who live far away and do not share the daily load do not satisfy the parameter; what the infant and mother expect is dependable, hands-on, repeated care from a stable surround.
 
-**Serves:** M3 - Social Bonding, M9 - Care / Alloparenting  ·  evidence links: 30
+**Serves:** M3 - Social Bonding, M9 - Care / Alloparenting  ·  evidence links: 35
 
 #### Caregiver continuity and reliability (present, not merely countable)
 `EEA-CARE-02 · Care & development` - **argued, not yet tested**
@@ -998,7 +998,7 @@ What the environment used to supply, what it supplies now, and the gap you are a
 
 **What actually has to be present (resolution unit):** Older relatives present and inside the family's daily giving and getting: giving care, food or knowledge where they can, and being provided for. NOT mere grandparental existence or living-relative count. A surviving grandmother several time zones away does not fill the place a camp of several generations gave her.
 
-**Serves:** M3 - Social Bonding, M9 - Care / Alloparenting  ·  evidence links: 25
+**Serves:** M3 - Social Bonding, M9 - Care / Alloparenting  ·  evidence links: 28
 
 
 ### Touch & contact
@@ -1305,11 +1305,11 @@ What the environment used to supply, what it supplies now, and the gap you are a
 
 **What actually has to be present (resolution unit):** Reputation/norm narrative circulating within a bounded group where subjects and audience are mutually known and can reciprocally sanction - NOT raw volume of social content consumed. Doomscrolling celebrity gossip is high-volume but supplies almost no actionable, reciprocal reputational signal.
 
-**Serves:** M11 - Cooperation / Alliance, M5 - Status Monitoring  ·  evidence links: 10
+**Serves:** M11 - Cooperation / Alliance, M5 - Status Monitoring  ·  evidence links: 17
 ---
 
 ## About this framework
 
 Human systems signal when their conditions are not met, and modern environments withhold those conditions at scale. Preferences are mechanism outputs, not ground truth. The load-bearing claim of every proxy gradient: the cue is identical at every level; only the resolving function changes, so a proxy can fire the cue without supplying what actually resolves it.
 
-*Cor is a living atlas, built toward the full specification. Every figure above is read from the baked snapshot built 2026-12-01 03:35 UTC; nothing is hand-entered. Some fields are finished and evidence-graded; some are still in progress. The structure is fixed; the filling-in is ongoing. This Practitioner / Applied edition was compiled 2026-12-01 03:35 UTC.*
+*Cor is a living atlas, built toward the full specification. Every figure above is read from the baked snapshot built 2026-12-01 07:06 UTC; nothing is hand-entered. Some fields are finished and evidence-graded; some are still in progress. The structure is fixed; the filling-in is ongoing. This Practitioner / Applied edition was compiled 2026-12-01 07:07 UTC.*

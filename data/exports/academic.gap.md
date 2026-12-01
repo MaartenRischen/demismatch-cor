@@ -236,14 +236,14 @@ Cor is a mismatch framework; this is its quantitative edge. For each mechanism w
 
 **Serves mechanisms:** M1 - Threat Management, M11 - Cooperation / Alliance, M3 - Social Bonding
 
-**Evidence (10 links):**
+**Evidence (12 links):**
 
 - ext#490 · tested many times · supporting: "the various human groups that can be identified in any society seem to cluster rather tightly around a series of values (5, 12, 35, 150, 500, and 2,000) with virtually no overlap in the variance around these characteristic values."
 - ext#485 · argued, not yet tested · supporting: "the number of neocortical neurons limits the organism's information-processing capacity and that this then limits the number of relationships that an individual can monitor simultaneously."
 - ext#383 · seen in animals · supporting: "Attacks from conspecifics (both infanticide and deaths due to lethal raids by bands of males from neighboring groups) are major sources of mortality."
 - ext#671 · seen in animals · supporting: "males were the most frequent attackers (92% of participants) and victims (73%); most killings (66%) involved intercommunity attacks; and attackers greatly outnumbered their victims (median 8:1 ratio)."
 - ext#672 · tested once · supporting: Killing between groups of nomadic hunter-gatherers tends to fit the chimpanzee pattern of surprise attacks when one side greatly outnumbers the other. Humans also form peaceful ties and alliances between groups, which chimpanzees do not.
-- (+5 more linked extraction(s))
+- (+7 more linked extraction(s))
 
 *Confidence note: Grade: argued, not yet tested. No study measures how often ancestral humans met strangers. The premise is a bounded pool of personally known people in nested layers of about 5, 12, 35 and 150 (Dunbar 1998, ext 490). For the stranger-as-threat side: in chimpanzees, attacks from conspecifics, including lethal raids by males from neighbouring groups, are major sources of mortality (Hrdy 2009, ext 383), and across 18 communities most killings were by males and of members of other communities (Wilson et al. 2014, ext 671). This is animal evidence. Ambush killing between groups is documented in several nomadic forager societies, and how often it happened is disputed (Wrangham & Glowacki 2012, ext 672; Bowles 2009, ext 673). Infants show wariness toward an approaching stranger in lab studies (Waters et al. 1975, ext 676). In 21 mobile forager groups most recorded killings were homicides, a few were feuds and a minority were war (Fry & Söderberg 2013, ext 674), and Tomasello describes cooperation with in-group strangers (Tomasello 2014, ext 238, 250). Bowlby's claim that strangers are an innate fear cue (ext 574) comes from a book that was not read directly and is not linked as evidence.*
 
@@ -265,14 +265,14 @@ Cor is a mismatch framework; this is its quantitative edge. For each mechanism w
 
 **Serves mechanisms:** M11 - Cooperation / Alliance, M5 - Status Monitoring
 
-**Evidence (11 links):**
+**Evidence (12 links):**
 
 - ext#373 · tested many times · primary: "In effect, the band keeps a dossier on every individual, noting positive and negative points. Group members exercise the right to take action if a deviant begins to intimidate other group members individually - or threatens the social equilibrium of the group or its very ability to function."
 - ext#375 · argued, not yet tested · primary: "those who have things of value but do not give are subject to social control through gossip, ridicule or ostracism."
 - ext#239 · argued, not yet tested · supporting: "In the hypothesis of Tomasello et al. (2012), obligate collaborative foraging became an evolutionarily stable strategy for early humans because of two interrelated processes: interdependence and social selection. The first and most basic point is that humans began a lifestyle in which individuals could not procure their daily sustenance alone but instead were interdependent with others in their foraging activities - which meant that individuals needed to develop the skills and motivations to forage collaboratively or else starve. There was thus direct and immediate selective pressure for skills and motivations for joint collaborative activity (joint intentionality). The second point is that as a natural outcome of this interdependence, individuals began to make evaluative judgments about others as potential collaborative partners: they began to be socially selective, since choosing a poor partner meant less food. Cheaters and laggards were thus selected against, and bullies lost their power to bully."
 - ext#508 · tested once · primary: "On average, respondents in Sample 1 considered that only 27.6% of their Facebook friends could be considered 'genuine' (i.e. close) friends, with a strong modal value between 0 and 10%."
 - ext#509 · argued, not yet tested · primary: "it may be that face-to-face meetings are required from time to time to prevent friendships, in particular, sliding down through the network layers and eventually slipping over the edge of the 150 layer into the category of acquaintances."
-- (+6 more linked extraction(s))
+- (+7 more linked extraction(s))
 
 *Confidence note: Grade: argued, not yet tested. Forager camps track reputation through gossip, ridicule and ostracism (Boehm 1999, ext 373, 375), and Tomasello argues that partners evaluate each other (Tomasello 2014, ext 239). The threat of gossip made people more generous in experiments (Feinberg et al. 2012, ext 719), and in 15 small-scale communities shame tracked how much the community would devalue an act (Sznycer et al. 2018, ext 722). Modern side: respondents counted only 27.6% of their Facebook friends as genuine (Dunbar 2016, ext 508), and Dunbar proposes that ties decay without face-to-face meetings (ext 509; cross-sectional data). Two meta-analyses found no evidence that artificial surveillance cues, such as images of watching eyes, raise generosity (Northover et al. 2017, ext 829). No study compares ancestral and modern observability directly. The comparison is the framework's reading.*
 
@@ -508,14 +508,14 @@ Cor is a mismatch framework; this is its quantitative edge. For each mechanism w
 
 **Serves mechanisms:** M11 - Cooperation / Alliance, M5 - Status Monitoring
 
-**Evidence (21 links):**
+**Evidence (26 links):**
 
 - ext#1051 · tested many times · primary: "when cues of coalitional affiliation no longer track or correspond to race, subjects markedly reduce the extent to which they categorize others by race, and indeed may cease doing so entirely"
 - ext#1054 · tested many times · primary: "We did not, however, find support for the thesis that the encoding of race is entirely erased in a coalitional context."
 - ext#1053 · tested once · supporting: "Common enemies are not necessary to erase important social boundaries; peaceful cooperation can have the same effect."
 - ext#1052 · argued, not yet tested · supporting: "ancestral hunter-gatherers traveled primarily by foot and, consequently, residential moves of greater than 40 miles would have been rare"
 - ext#1055 · tested many times · supporting: "the clearest effect on the distribution of rewards was due to the subjects' attempt to achieve a maximum difference between the ingroup and the outgroup"
-- (+16 more linked extraction(s))
+- (+21 more linked extraction(s))
 
 *Confidence note: Grade, rubric v2 (11 Nov 2026): tested many times for 'us and them are drawn from alliance cues and can be redrawn' (Kurzban et al. 2001; Voorspoels et al. 2014 preregistered replication; Pietraszewski et al. 2014; Balliet et al. 2014 meta-analysis). Every sample is modern, mostly students; which cues foragers used is argued (Kurzban et al. 2001), not tested. Modern side: US affective polarization tested many times (Iyengar et al. 2019) and not general across countries (ext 682); out-group sharing tested once (Rathje et al. 2021); moral contagion contested; exposure to the other side moved US Republicans further right in one field experiment (Bail et al. 2018), measured as ideology.*
 
@@ -538,14 +538,14 @@ Cor is a mismatch framework; this is its quantitative edge. For each mechanism w
 
 **Serves mechanisms:** M11 - Cooperation / Alliance, M3 - Social Bonding
 
-**Evidence (21 links):**
+**Evidence (22 links):**
 
 - ext#1586 · tested once · primary: "If it is assumed that the amount of stew remaining in the pot after sharing is same as a portion served to another woman, only 20% of stew cooked by the woman was eaten by her and her children. As much as 75% of the stew the woman ate was cooked by the other women."
 - ext#1592 · contested · primary: "At least 90% (usually more) of the meat of large prey goes outside the hunter's household."
 - ext#1577 · tested many times · primary: "Many groups, however, do not engage in bandwide sharing of meat items, and instead restrict initial sharing to the task group or extended family, with only subsequent sharing with other group members"
 - ext#1589 · tested once · supporting: "In the late afternoon, families gathered at their own fires for the evening meal. After dinner and dark, the harsher mood of the day mellowed and people who were in the mood gathered around single fires to talk, make music, or dance."
 - ext#1597 · tested once · supporting: "The meal is a family one, partaken by a man and his wife and children. The bachelors cook and eat their own meal, and the unmarried women also eat by themselves."
-- (+16 more linked extraction(s))
+- (+17 more linked extraction(s))
 
 *Confidence note: Grade, rubric v2 (19 Nov 2026): tested once for the row as a whole. That food reaches other households is tested many times: it is reported in every one of the 45 small-scale groups in Gurven's review (ext 1577). Who ate whose cooked food has been counted once. Strongest study: Kitanishi 1998 (ext 1586), 103 days of counts in two Aka camps; main weakness: one ethnographer in one region, and the 20% and 75% figures rest on his estimate of what stayed in the pot. Modern side: the US time-use series (De Neve et al. 2025, ext 1603); main weakness: one country, in a report chapter without journal review. The links between shared meals and life ratings (ext 1602, 1604) are cross-sectional and both sources leave the direction open. Sharing was also unequal and sometimes followed a demand; none of this goes against the row, since the food still moved between households among people who knew who gave what. Producers often kept more than an equal share (ext 1578), Hadza hunters' households were favoured in later data (ext 828), and Peterson argues that much sharing follows a demand (ext 709, 1580); Altman, who reports most sharing within the household, gives no counts (ext 1581), and among the Aka people avoided asking (ext 1588).*
 
@@ -840,14 +840,14 @@ Cor is a mismatch framework; this is its quantitative edge. For each mechanism w
 
 **Serves mechanisms:** M3 - Social Bonding, M9 - Care / Alloparenting
 
-**Evidence (30 links):**
+**Evidence (35 links):**
 
 - ext#382 · tested many times · primary: "A quick survey of available ethnography indicates how widespread shared care is among foraging peoples."
 - ext#401 · argued, not yet tested · primary: "One widely accepted tenet of life history theory is that, across species, those with bigger babies relative to the mother's body size will also tend to exhibit longer intervals between births because the more babies cost the mother to produce, the longer she will need to recoup before reproducing again. Yet humans - like marmosets - provide a paradoxical exception to this rule."
 - ext#22 · argued, not yet tested · primary: "these early hominin mothers relied on groupmates to help protect, care for, and provision their unusually slow-maturing children"
 - ext#271 · argued, not yet tested · supporting: "Among humans living in foraging societies, a helpful mate and/or alloparents were usually essential for a mother to rear any infant at all. In a surprisingly broad range of creatures, indispensable alloparents provide many of the same forms of care a mother might, protecting and provisioning, even suckling another female's infant in cases where the alloparent is"
 - ext#380 · argued, not yet tested · supporting: "'Cooperative breeding' refers to any species with alloparental assistance in both the care and provisioning of young."
-- (+25 more linked extraction(s))
+- (+30 more linked extraction(s))
 
 *Confidence note: Grade, rubric v2 (6 Nov 2026): tested many times. Shared infant care is observed in many forager populations by separate field teams (Hadza, Efe, Aka, !Kung, Agta, Pume); the share of care varies. The 'cooperative breeder' reading and the calorie argument stay Hrdy's interpretation. In 15,696 UK infants, care by kin (odds ratio 0.61) and formal daycare (0.68) as the main weekday care went with lower odds of developmental delay at 9 months, and an infant whose mother had none of the six kinds of help and company measured (care by kin in working hours, seeing her own mother, time with friends, other mothers to talk to, family she could count on for money, people at the birth) had about eight times the odds of delay of one whose mother had the most of all six (Waynforth 2024).*
 
@@ -912,14 +912,14 @@ Cor is a mismatch framework; this is its quantitative edge. For each mechanism w
 
 **Serves mechanisms:** M3 - Social Bonding, M9 - Care / Alloparenting
 
-**Evidence (25 links):**
+**Evidence (28 links):**
 
 - ext#203 · argued, not yet tested · primary: "In order to elucidate the links between exercise and aging, I propose a corollary to the grandmother hypothesis, which I call the active grandparent hypothesis. According to this idea, human longevity was not only selected for but also made possible by having to work moderately during old age to help as many children, grandchildren, and other younger relatives as possible to survive and thrive. That is, while there might have been selection for genes (as yet unidentified) that help humans live past the age of fifty, there was also selection for genes that repair and maintain our bodies when we are physically active. As a result, many of the mechanisms that slow aging and extend life are turned on by physical activity, especially as we get older. Human health and longevity are thus extended both by and for physical activity."
 - ext#401 · argued, not yet tested · supporting: "One widely accepted tenet of life history theory is that, across species, those with bigger babies relative to the mother's body size will also tend to exhibit longer intervals between births because the more babies cost the mother to produce, the longer she will need to recoup before reproducing again. Yet humans - like marmosets - provide a paradoxical exception to this rule."
 - ext#274 · argued, not yet tested · supporting: "alloparenting is particularly well developed and played a special role in the evolution of our own large-brained, slow-growing, and extraordinarily inventive species."
 - ext#403 · argued, not yet tested · supporting: "When politicians lament the 'decline of the family,' they have in mind departures from the nuclear family: a man, his wife, and their biological children. However, the template for this kind of family dates back only a century or so, at most to Victorian times."
 - ext#703 · tested many times · supporting: "maternal grandmothers improved child survival in 69% of cases (nine of 13 studies)"
-- (+20 more linked extraction(s))
+- (+23 more linked extraction(s))
 
 *Confidence note: Grade, rubric v2 (22 Nov 2026): tested many times for what the row claims, that older people were present and inside the giving and getting. Post-reproductive survival is common across foragers (Gurven and Kaplan 2007, ext 723), and food and care from older people were measured by separate teams among the Tsimane (ext 3088) and the Aka (ext 2084); main weakness: each flow is measured in one population, and among the Ache and Hiwi older women did not ease the deficits of middle-aged couples (ext 2301). The grandmother hypothesis in the baseline is an evolutionary reading, which the label does not cover; on child survival, across 17 studies in patrilineal populations surviving maternal grandparents went with lower child mortality and paternal grandparents did not (Strassmann and Garrard 2011, ext 3536). On child growth, among 127 Aka children grandmothers were the allomother most linked to better nutritional status, clearest from 9 months to 3 years (Meehan, Helfrecht and Quinlan 2014). On food the row states a project position (21 Nov 2026): a grandmother who gave for a lifetime need not feed anyone to hold her place. Measured flows differ by group: down the generations among the Tsimane (ext 3088); Hadza grandmothers foraged more when grandchildren were youngest (ext 2063); among the Ache and Hiwi older women did not ease the deficits of middle-aged couples (ext 2301).*
 
@@ -1492,13 +1492,13 @@ Cor is a mismatch framework; this is its quantitative edge. For each mechanism w
 
 **Serves mechanisms:** M11 - Cooperation / Alliance, M5 - Status Monitoring
 
-**Evidence (10 links):**
+**Evidence (17 links):**
 
 - ext#373 · tested many times · primary: "In effect, the band keeps a dossier on every individual, noting positive and negative points. Group members exercise the right to take action if a deviant begins to intimidate other group members individually - or threatens the social equilibrium of the group or its very ability to function."
 - ext#375 · argued, not yet tested · primary: "those who have things of value but do not give are subject to social control through gossip, ridicule or ostracism."
 - ext#121 · argued, not yet tested · supporting: "cultural evolution initiated a process of self-domestication, driving genetic evolution to make us prosocial, docile, rule followers who expect a world governed by social norms monitored and enforced by communities."
 - ext#717 · tested many times · supporting: "Most of these exchanges involve information about the speaker or third parties, and very few involve critical comments or the soliciting or giving of advice."
 - ext#718 · tested once · supporting: "Gossip tended to be neutral, rather than positive or negative, and about social information"
-- (+5 more linked extraction(s))
+- (+12 more linked extraction(s))
 
 *Confidence note: Grade, rubric v2 (6 Nov 2026): tested many times. Gossip, ridicule and ostracism as norm enforcement are documented across forager ethnography (Boehm 1993, 1999; Wiessner 2014) and gossip deters selfishness in experiments (Feinberg et al. 2012). That modern channels weaken this function is the framework's reading, untested.*

@@ -36,6 +36,7 @@ ROOT_FILES=(
   "faq.html"
   "objections.html"
   "rerun.html"
+  "search-logs.html"     # the both-ways search logs (site batch sweep 1, 1 Dec 2026)
   # redirect stubs for cut/legacy URLs (see CUTS.md in Cor Portal v2)
   "how-to-read.html"
   "premises.html"
@@ -69,6 +70,7 @@ PUBLIC_DIRS=(
   "assets"
   "operationalization"   # holds the M3 redirect stub
   "preview"              # unlinked noindex previews for Maarten (not in sitemap)
+  "search-logs"          # one page per search log, built by cor-needs/counter-search/publish_logs.py
 )
 
 rm -rf "$DIST"
