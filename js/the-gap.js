@@ -77,10 +77,11 @@
     var pl = PLAIN[p.code];
     if (!pl) return "";
     var l = label(p.evidence_grade);
+    var lab = l ? '<b class="pv-lab pv-lab--' + esc(GRADE_TIER[l] || "neutral") + '">' + esc(l.charAt(0).toUpperCase() + l.slice(1)) + ".</b> " : "";
     var says = pl.says.map(function (t) { return esc(t); }).join(" ");
     return '<div class="pv-plain">' +
       '<p class="pv-says">' + says + "</p>" +
-      '<p class="pv-why"><b class="pv-lab pv-lab--' + esc(GRADE_TIER[l] || "neutral") + '">' + esc(l.charAt(0).toUpperCase() + l.slice(1)) + ".</b> " + esc(pl.why) + "</p>" +
+      '<p class="pv-why">' + lab + esc(pl.why) + "</p>" +
       '<p class="pv-how">' + esc(HOW_TO_READ) + "</p>" +
       "</div>" +
       '<p class="pv-detail-h">The detail</p>';
@@ -88,6 +89,7 @@
 
   function gradeBadge(grade) {
     var l = label(grade);
+    if (!l) return "";  // an empty grade shows nothing (blank labels, 1 Dec 2026)
     var tier = GRADE_TIER[l] || "neutral";
     return '<span class="gap-grade gap-grade--' + esc(tier) + '" title="how well tested (Cor evidence label)">' + clean(l) + "</span>";
   }
