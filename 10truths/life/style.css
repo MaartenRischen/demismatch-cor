@@ -56,3 +56,15 @@ ul{padding:0;list-style:none}
 @media (min-width:720px){
   .lad-l li{grid-template-columns:118px minmax(0,1fr);gap:16px;align-items:baseline}
 }
+
+/* "So now what?" (1 Dec 2026): numbered step lists, the touch-grass line, "Where this leads", notes under a rule */
+.list{max-width:calc(var(--read) + 50px);margin:0;padding:6px 16px 6px 40px;background:var(--card);border:1px solid var(--card-line);border-radius:var(--radius);counter-reset:none}
+.list li{font:400 var(--t-body)/1.55 var(--serif);padding:10px 0;border-bottom:1px solid var(--rule)}
+.list li:last-child{border-bottom:0}
+.list li::marker{font:500 var(--t-label)/1 var(--mono);color:var(--teal)}
+.list li a{display:inline-block;margin-left:6px;font:400 var(--t-meta)/1.4 var(--mono);color:var(--link);text-decoration-thickness:1px;text-underline-offset:3px}
+.tg{max-width:calc(var(--read) + 50px);margin:14px 0 0;font:italic 400 var(--t-body)/1.55 var(--serif);color:var(--oxblood-warm)}
+.leads{max-width:calc(var(--read) + 50px);margin:10px 0 0;font:500 var(--t-label)/1.35 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--teal)}
+.r .note{margin:12px 0 0;font:400 var(--t-body)/1.5 var(--serif);color:var(--oxblood-warm)}
+.dmp-wrap{margin-top:48px}
+@media (min-width:720px){.list{padding:8px 26px 8px 52px}}
