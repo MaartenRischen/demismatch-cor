@@ -1,19 +1,19 @@
 {
   "meta": {
-    "built_at": "2026-12-01T09:41:10.616099+00:00",
+    "built_at": "2026-12-01T22:09:55.672117+00:00",
     "source": "Cor v2 Supabase (anon REST, build-time read)",
     "note": "Static decoupling layer. Page renders from this file, never a live query."
   },
   "counts": {
-    "foundations": 18,
+    "foundations": 19,
     "mechanisms": 15,
     "convergences": 15,
     "domains": 23,
-    "gaps": 17,
-    "works": 4693,
-    "extractions": 6634,
+    "gaps": 23,
+    "works": 4700,
+    "extractions": 6640,
     "researchers": 84,
-    "mechanism_evidence": 6974,
+    "mechanism_evidence": 6978,
     "empirical_demonstrations": 9,
     "applications": 8,
     "bridge_theses": 1,
@@ -223,6 +223,17 @@
         "epistemic_grade": "forced",
         "scope_notes": "A whole system such as hunger or sex has no single age, and which system holds down which depends on the state the organism is in: in the Minnesota starvation experiment sexual interest collapsed almost at once when semi-starvation began (ext 646). The brain parts: lesions of higher areas do not diminish the emotional responses from lower areas, while damage to lower areas can compromise emotional actions generated from higher areas (ext 518); the basic emotional systems are concentrated in ancient subcortical midline regions that are similar in all mammals (ext 516, 9, 10), and stimulating them produces coherent emotional behaviour in all mammals tested (ext 517); fear responses can be learned and set off when backward masking keeps the image from higher cortical processing (ext 14); in rats the ventral medial prefrontal cortex inhibits the brainstem's stress response when a stressor is controllable (ext 2154); uncontrollable stress impairs prefrontal function and switches the control of behaviour and emotion to more primitive brain circuits (ext 3101); chronic stress shrinks prefrontal dendrites while amygdala dendrites expand, and the prefrontal changes gradually reverse when the stress stops (ext 3102, 339); chronic stress shrank the medial prefrontal cortex and shifted rats' behaviour toward habit (ext 5086). Grade: forced, checked on 26 Nov 2026 against the brain-part findings alone. Strongest: Panksepp's stimulation and lesion work across mammals, with the fear-module masking experiments and the stress work of Arnsten, Sapolsky and Dias-Ferreira as independent lines. Main weakness: the prefrontal hold on the brainstem rests on rat experiments (ext 2154).",
         "created_at": "2026-04-04T17:25:29.196006+00:00"
+      },
+      {
+        "id": 22,
+        "code": "DA11",
+        "layer": "property",
+        "name": "Stake-Scaled Signals",
+        "statement": "How strongly a feeling, urge or want fires tracks how much its topic counted for inclusive fitness in the life humans evolved in. The topics that set off the strongest feelings can be predicted: safety, food, health, sex, a partner, family, belonging, standing, fairness, resources, home, information and skills. A strong feeling aimed at one of these topics, or at a stand-in for one (DA4), is the architecture working as built.",
+        "derivation": "P1 (inclusive fitness, Hamilton's one measure) + P2 (mechanisms fitted to the adaptive problems they solve; Tooby and Cosmides, ext 4) + DA5 (response size set by the cost of a miss; Nesse, ext 6) + OF2 (signal by default). The topic list follows Aunger and Curtis 2013, who deduced 15 human motives from the human niche (14 held up in a factor analysis, Aunger, Foster and Curtis 2021), checked against the fundamental social motives of Neel, Kenrick, White and Neuberg 2016 and the five social domains of Bugental 2000.",
+        "epistemic_grade": "forced",
+        "scope_notes": "The size of a feeling is set against the stakes of the life humans evolved in, never against today's. Losing a home today can usually be recovered from; losing shelter in that life could kill. A reaction called \"out of proportion\" is usually judged against today's stakes. Which topic leads shifts with the organism's state and life stage, and the shift is predictable: in the Minnesota starvation experiment sexual interest collapsed almost at once when semi-starvation began (ext 646, under DA8). Where nothing answers a feeling, its size keeps rising (DA1); its topic stays the same. Within a topic, size follows the stake: grief was stronger the more closely related the dead person was (ext 6582, 6581); jealousy over a friend was stronger the more the friendship was worth (ext 4127); fear was stronger the stronger the opponent (ext 6580); losing a job and finding one moved how people felt (ext 6557). The shape of low mood follows its topic: losing a person brought sadness, loss of pleasure and appetite loss, while chronic stress and failure brought fatigue and oversleeping (Keller, Neale and Kendler 2007, under DA1). In 474 accounts of suicide from 53 small-scale societies, a threat to the person's survival or reproduction was present in most cultures (ext 3669, 3670). The topics fall in five groups that name areas of a life: your body (safety, food, health), partner and family (sex, partner, family), your people (belonging, standing, fairness), what you have (resources, home), what you know (information, skills). Inclusive fitness is one measure, and the groups never split survival from reproduction. Sleep, light, movement, touch and control over one's days are inputs through which these are met, not topics of their own. The topic list and its groups are Cor's position and carry no grade. No study in Cor compares the size of reactions across topics.",
+        "created_at": "2026-12-01T22:09:15.896823+00:00"
       }
     ],
     "mechanisms": [
@@ -2195,6 +2206,16 @@
         "created_at": "2026-04-04T19:32:21.883117+00:00"
       },
       {
+        "id": 21,
+        "code": "G20",
+        "name": "No system for Information",
+        "what_is_missing": "No mechanism in Cor has Information, curiosity and knowing what goes on, as its own subject. Curiosity sits inside M2 (pursuit and exploration), and information appears in baseline rows EEA-INFO-01, EEA-INFO-02 and EEA-SUBS-03.",
+        "why_it_matters": "Information is one of the thirteen topics of DA11. The pull of news and short video has no node of its own to point at, and gossip has a baseline row (EEA-INFO-02) but no system.",
+        "current_approach": "Open. Decide whether curiosity is a system of its own or stays inside M2, and search for tests of the motive to know.",
+        "priority": "medium",
+        "created_at": "2026-12-01T22:09:17.406176+00:00"
+      },
+      {
         "id": 1,
         "code": "G1",
         "name": "DC2 empirical depth beyond Schüll and Moss",
@@ -2205,6 +2226,16 @@
         "created_at": "2026-04-04T19:32:21.883117+00:00"
       },
       {
+        "id": 22,
+        "code": "G21",
+        "name": "Adult skill learning has no node",
+        "what_is_missing": "Skills rests on M4 (play), which covers children's play only, and on M2 (pursuit and exploration), which names skill building among the outcomes it resolves through. Adult learning, mastery and a craft have no system or baseline row of their own.",
+        "why_it_matters": "Skills is one of the thirteen topics of DA11. Strong feelings about getting better at something, or failing to, have no node of their own to point at.",
+        "current_approach": "Open. Search for forager records on adult skill learning and for tests of a mastery motive in adults.",
+        "priority": "medium",
+        "created_at": "2026-12-01T22:09:17.406176+00:00"
+      },
+      {
         "id": 8,
         "code": "G8",
         "name": "M14 ladder of stand-ins: outcome studies by level",
@@ -2213,6 +2244,16 @@
         "current_approach": "The ladder is the project's position and is used to place stand-ins. Sex with a partner already beats masturbation on satisfaction and on the body's satisfaction hormone (Brody and Costa 2009, ext 6037; ext 4946). Next: studies that compare the steps themselves, porn included.",
         "priority": "medium",
         "created_at": "2026-04-04T19:32:21.883117+00:00"
+      },
+      {
+        "id": 23,
+        "code": "G22",
+        "name": "No baseline row for disgust (M12)",
+        "what_is_missing": "No baseline row in Cor carries M12 (contamination avoidance), so disgust has no baseline row describing the conditions it was built for.",
+        "why_it_matters": "Without a baseline row, M12's mismatch prediction has no record of the ancestral setting to measure a modern one against.",
+        "current_approach": "Open. Search for forager and cross-cultural records on pathogen exposure and contamination avoidance.",
+        "priority": "low",
+        "created_at": "2026-12-01T22:09:17.406176+00:00"
       },
       {
         "id": 13,
@@ -2233,6 +2274,16 @@
         "current_approach": "Next: the tests the two rival frameworks name (ext 1122, ext 1118).",
         "priority": "medium",
         "created_at": "2026-04-04T19:32:21.883117+00:00"
+      },
+      {
+        "id": 24,
+        "code": "G23",
+        "name": "No study compares reaction size across topics",
+        "what_is_missing": "No study in Cor compares how strongly people react across different topics against an independent weight of each topic for inclusive fitness. Cor holds tests within one topic only: grief was stronger the more closely related the dead person was (ext 6582) and the more certain the kinship and the healthier the child (ext 6581); jealousy over a friend was stronger the more the friendship was worth (ext 4127); fear was stronger the stronger the opponent (ext 6580); people who lost a job and found a new one reported less distress (ext 6557); in rhesus monkeys the value placed on early information about a gamble rose with the stakes (ext 2550).",
+        "why_it_matters": "DA11 states that the size of a feeling tracks how much its topic counted for inclusive fitness. The tests in Cor hold the topic fixed; none ranks topics against each other.",
+        "current_approach": "Open. Logged search both ways for a design that compares reaction size across topics against a fitness weight.",
+        "priority": "medium",
+        "created_at": "2026-12-01T22:09:17.406176+00:00"
       },
       {
         "id": 14,
@@ -2313,6 +2364,26 @@
         "current_approach": "Next: read the larger tests of cycle shifts in mate preference into Cor.",
         "priority": "medium",
         "created_at": "2026-04-04T19:32:21.883117+00:00"
+      },
+      {
+        "id": 19,
+        "code": "G18",
+        "name": "No system or baseline row for Home",
+        "what_is_missing": "No mechanism in Cor covers Home, a safe place and ground of one's own, and no baseline row describes it. The nearest records are two rows on temperature (EEA-CIRC-03, EEA-CIRC-04), a house-size figure inside EEA-SOC-14 (wealth gaps), and two open gaps: restorative environments (G15) and the urge to leave a place (G17).",
+        "why_it_matters": "Home is one of the thirteen topics of DA11 (Stake-Scaled Signals). Without a system or a baseline row, a strong feeling about losing a home (eviction, a leaking roof) can only be pointed at findings, never at a node of its own.",
+        "current_approach": "Open. Search for forager and cross-cultural records on shelter and dwelling, and for tests of what losing a home does, then decide whether Home needs a baseline row, a system, or both.",
+        "priority": "high",
+        "created_at": "2026-12-01T22:09:17.406176+00:00"
+      },
+      {
+        "id": 20,
+        "code": "G19",
+        "name": "No system for Resources",
+        "what_is_missing": "No mechanism in Cor has Resources, the gathering and keeping of stores, as its own subject; M2 (pursuit and exploration) names resource acquisition among the outcomes it resolves through. Resources appear only as one part of baseline rows about other things (EEA-SOC-14 wealth gaps, EEA-SOC-20 shared food, EEA-SUBS-02 and EEA-SUBS-04 work). The nearest motive in Aunger and Curtis is Hoard (Aunger, Foster and Curtis 2021).",
+        "why_it_matters": "Resources is one of the thirteen topics of DA11. Strong feelings about money, debt and possessions have no node of their own to point at.",
+        "current_approach": "Open. Search for tests of a hoarding or storing motive and for forager records on stores and possessions.",
+        "priority": "medium",
+        "created_at": "2026-12-01T22:09:17.406176+00:00"
       }
     ],
     "works": [
@@ -67396,6 +67467,27 @@
         "web_url": null
       },
       {
+        "id": 4709,
+        "title": "Psychological Distance Moderates the Amplification of Shared Experience",
+        "authors": "Boothby EJ, Smith LK, Clark MS, Bargh JA",
+        "year": 2016,
+        "work_type": "paper",
+        "importance": "supporting",
+        "primary_researcher_id": null,
+        "doi": "10.1177/0146167216662869",
+        "pmid": "27562770",
+        "isbn": null,
+        "url": "corpus.html#w=4709",
+        "in_physical_collection": false,
+        "tier": "core",
+        "journal": "Personality and Social Psychology Bulletin",
+        "container": null,
+        "volume": "42",
+        "issue": "10",
+        "pages": "1431-1444",
+        "web_url": null
+      },
+      {
         "id": 3043,
         "title": "Differential susceptibility to the environment: an evolutionary-neurodevelopmental theory",
         "authors": "Ellis BJ, Boyce WT, Belsky J, Bakermans-Kranenburg MJ, van IJzendoorn MH",
@@ -67456,6 +67548,27 @@
         "volume": "19",
         "issue": "1",
         "pages": null,
+        "web_url": null
+      },
+      {
+        "id": 4710,
+        "title": "Wanting without enjoying: The social value of sharing experiences",
+        "authors": "Jolly E, Tamir DI, Burum B, Mitchell JP",
+        "year": 2019,
+        "work_type": "paper",
+        "importance": "supporting",
+        "primary_researcher_id": null,
+        "doi": "10.1371/journal.pone.0215318",
+        "pmid": "30998766",
+        "isbn": null,
+        "url": "corpus.html#w=4710",
+        "in_physical_collection": false,
+        "tier": "core",
+        "journal": "PLOS ONE",
+        "container": null,
+        "volume": "14",
+        "issue": "4",
+        "pages": "e0215318",
         "web_url": null
       },
       {
@@ -68110,6 +68223,27 @@
         "web_url": null
       },
       {
+        "id": 4711,
+        "title": "Relationship influences on exploration in adulthood: the characteristics and function of a secure base",
+        "authors": "Feeney BC, Thrush RL",
+        "year": 2010,
+        "work_type": "paper",
+        "importance": "supporting",
+        "primary_researcher_id": null,
+        "doi": "10.1037/a0016961",
+        "pmid": "20053031",
+        "isbn": null,
+        "url": "corpus.html#w=4711",
+        "in_physical_collection": false,
+        "tier": "core",
+        "journal": "Journal of Personality and Social Psychology",
+        "container": null,
+        "volume": "98",
+        "issue": "1",
+        "pages": "57-76",
+        "web_url": null
+      },
+      {
         "id": 3084,
         "title": "Depression and sensitization to stressors among young women as a function of childhood adversity",
         "authors": "Hammen C, Henry R, Daley SE",
@@ -68401,6 +68535,27 @@
         "volume": "45",
         "issue": "4",
         "pages": "549-563",
+        "web_url": null
+      },
+      {
+        "id": 4712,
+        "title": "The Anatomy of Motivation: An Evolutionary-Ecological Approach",
+        "authors": "Aunger R, Curtis V",
+        "year": 2013,
+        "work_type": "paper",
+        "importance": "key",
+        "primary_researcher_id": null,
+        "doi": "10.1007/s13752-013-0101-7",
+        "pmid": null,
+        "isbn": null,
+        "url": "corpus.html#w=4712",
+        "in_physical_collection": false,
+        "tier": "core",
+        "journal": "Biological Theory",
+        "container": null,
+        "volume": "8",
+        "issue": "1",
+        "pages": "49-63",
         "web_url": null
       },
       {
@@ -68719,6 +68874,27 @@
         "web_url": null
       },
       {
+        "id": 4713,
+        "title": "Psychometric Analysis of a Postulated Set of Evolved Human Motives",
+        "authors": "Aunger R, Foster D, Curtis V",
+        "year": 2021,
+        "work_type": "paper",
+        "importance": "key",
+        "primary_researcher_id": null,
+        "doi": "10.3389/fpsyg.2021.680229",
+        "pmid": "34393907",
+        "isbn": null,
+        "url": "corpus.html#w=4713",
+        "in_physical_collection": false,
+        "tier": "core",
+        "journal": "Frontiers in Psychology",
+        "container": null,
+        "volume": "12",
+        "issue": null,
+        "pages": null,
+        "web_url": null
+      },
+      {
         "id": 3086,
         "title": "Childhood adversity, adult stressful life events, and risk of past-year psychiatric disorder: a test of the stress sensitization hypothesis in a population-based sample of adults",
         "authors": "McLaughlin KA, Conron KJ, Koenen KC, Gilman SE",
@@ -69013,6 +69189,27 @@
         "web_url": null
       },
       {
+        "id": 4714,
+        "title": "Individual differences in fundamental social motives",
+        "authors": "Neel R, Kenrick DT, White AE, Neuberg SL",
+        "year": 2016,
+        "work_type": "paper",
+        "importance": "supporting",
+        "primary_researcher_id": null,
+        "doi": "10.1037/pspp0000068",
+        "pmid": "26371400",
+        "isbn": null,
+        "url": "corpus.html#w=4714",
+        "in_physical_collection": false,
+        "tier": "core",
+        "journal": "Journal of Personality and Social Psychology",
+        "container": null,
+        "volume": "110",
+        "issue": "6",
+        "pages": "887-907",
+        "web_url": null
+      },
+      {
         "id": 3087,
         "title": "Alcohol consumption induces endogenous opioid release in the human orbitofrontal cortex and nucleus accumbens",
         "authors": "Mitchell JM, O'Neil JP, Janabi M, Marks SM, Jagust WJ, Fields HL",
@@ -69263,6 +69460,27 @@
         "issue": null,
         "pages": null,
         "web_url": "https://about.commonsensemedia.org/research/reports/common-sense-census-media-use-tweens-and-teens-2019"
+      },
+      {
+        "id": 4715,
+        "title": "Acquisition of the algorithms of social life: A domain-based approach",
+        "authors": "Bugental DB",
+        "year": 2000,
+        "work_type": "review",
+        "importance": "supporting",
+        "primary_researcher_id": null,
+        "doi": "10.1037/0033-2909.126.2.187",
+        "pmid": "10748640",
+        "isbn": null,
+        "url": "corpus.html#w=4715",
+        "in_physical_collection": false,
+        "tier": "core",
+        "journal": "Psychological Bulletin",
+        "container": null,
+        "volume": "126",
+        "issue": "2",
+        "pages": "187-219",
+        "web_url": null
       },
       {
         "id": 3088,
@@ -158229,6 +158447,21 @@
         "url": "corpus.html#e=3847"
       },
       {
+        "id": 6706,
+        "work_id": 4709,
+        "mechanism_codes": [
+          "M3"
+        ],
+        "foundation_codes": [
+          "DA2"
+        ],
+        "evidence_quality": "thin",
+        "source_type": "primary",
+        "tier": "core",
+        "grade": "tested once",
+        "url": "corpus.html#e=6706"
+      },
+      {
         "id": 3832,
         "work_id": 2359,
         "mechanism_codes": [
@@ -158528,6 +158761,21 @@
         "tier": "core",
         "grade": "tested once",
         "url": "corpus.html#e=3853"
+      },
+      {
+        "id": 6707,
+        "work_id": 4710,
+        "mechanism_codes": [
+          "M3"
+        ],
+        "foundation_codes": [
+          "DA2"
+        ],
+        "evidence_quality": "thin",
+        "source_type": "primary",
+        "tier": "core",
+        "grade": "tested once",
+        "url": "corpus.html#e=6707"
       },
       {
         "id": 3862,
@@ -159085,6 +159333,22 @@
         "url": "corpus.html#e=3895"
       },
       {
+        "id": 6708,
+        "work_id": 4711,
+        "mechanism_codes": [
+          "M3",
+          "M2"
+        ],
+        "foundation_codes": [
+          "DA2"
+        ],
+        "evidence_quality": "thin",
+        "source_type": "primary",
+        "tier": "core",
+        "grade": "tested once",
+        "url": "corpus.html#e=6708"
+      },
+      {
         "id": 3896,
         "work_id": 2406,
         "mechanism_codes": [],
@@ -159298,6 +159562,19 @@
         "tier": "core",
         "grade": "tested many times",
         "url": "corpus.html#e=1312"
+      },
+      {
+        "id": 6710,
+        "work_id": 4714,
+        "mechanism_codes": [],
+        "foundation_codes": [
+          "DA11"
+        ],
+        "evidence_quality": "thin",
+        "source_type": "primary",
+        "tier": "core",
+        "grade": "tested once",
+        "url": "corpus.html#e=6710"
       },
       {
         "id": 3913,
@@ -159885,6 +160162,19 @@
         "url": "corpus.html#e=3933"
       },
       {
+        "id": 6709,
+        "work_id": 4713,
+        "mechanism_codes": [],
+        "foundation_codes": [
+          "DA11"
+        ],
+        "evidence_quality": "thin",
+        "source_type": "primary",
+        "tier": "core",
+        "grade": "tested once",
+        "url": "corpus.html#e=6709"
+      },
+      {
         "id": 3935,
         "work_id": 2433,
         "mechanism_codes": [
@@ -160072,6 +160362,19 @@
         "tier": "core",
         "grade": "tested once",
         "url": "corpus.html#e=3949"
+      },
+      {
+        "id": 6711,
+        "work_id": 4715,
+        "mechanism_codes": [],
+        "foundation_codes": [
+          "DA11"
+        ],
+        "evidence_quality": "theoretical",
+        "source_type": "primary",
+        "tier": "core",
+        "grade": "argued, not yet tested",
+        "url": "corpus.html#e=6711"
       },
       {
         "id": 3951,
@@ -198733,6 +199036,12 @@
         "evidence_role": "supporting"
       },
       {
+        "id": 7072,
+        "mechanism_code": "M3",
+        "extraction_id": 6706,
+        "evidence_role": "primary"
+      },
+      {
         "id": 1630,
         "mechanism_code": "M11",
         "extraction_id": 1257,
@@ -199421,6 +199730,12 @@
         "mechanism_code": "M5",
         "extraction_id": 893,
         "evidence_role": "supporting"
+      },
+      {
+        "id": 7073,
+        "mechanism_code": "M3",
+        "extraction_id": 6707,
+        "evidence_role": "primary"
       },
       {
         "id": 1540,
@@ -200455,6 +200770,12 @@
         "evidence_role": "primary"
       },
       {
+        "id": 7074,
+        "mechanism_code": "M3",
+        "extraction_id": 6708,
+        "evidence_role": "primary"
+      },
+      {
         "id": 1885,
         "mechanism_code": "M3",
         "extraction_id": 1603,
@@ -200956,6 +201277,12 @@
         "id": 1706,
         "mechanism_code": "M2",
         "extraction_id": 1376,
+        "evidence_role": "primary"
+      },
+      {
+        "id": 7075,
+        "mechanism_code": "M2",
+        "extraction_id": 6708,
         "evidence_role": "primary"
       },
       {
@@ -253822,8 +254149,8 @@
   "derived": {
     "evidence_counts_by_mechanism": {
       "M1": 752,
-      "M2": 723,
-      "M3": 1401,
+      "M2": 724,
+      "M3": 1404,
       "M4": 223,
       "M9": 438,
       "M14": 633,
