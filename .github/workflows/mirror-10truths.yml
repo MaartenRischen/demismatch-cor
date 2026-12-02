@@ -6,6 +6,10 @@ on:
       - main
     paths:
       - '10truths/**'
+      # Cor's counts on demismatch.com come from the snapshot (OB 6383): a new snapshot re-mirrors with new numbers
+      - 'data/snapshot.json'
+      - 'objections.html'
+      - 'scripts/corcounts.py'
   workflow_dispatch:
 
 jobs:
@@ -25,6 +29,9 @@ jobs:
           token: ${{ secrets.MIRROR_PAT }}
           path: dest
           fetch-depth: 0
+
+      - name: Fill Cor's counts from the snapshot (scripts/corcounts.py, OB 6383)
+        run: python3 source/scripts/corcounts.py source/10truths
 
       - name: Sync 10truths/ to destination root
         run: |

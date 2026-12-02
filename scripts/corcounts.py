@@ -1,0 +1,123 @@
+"""Every count of Cor itself on the Demismatch sites, from one source (OB 6383, 2 Dec 2026).
+
+A page never types a count of Cor. It marks the number:
+    <span data-cor="findings">6,797</span>
+and this script fills it from Cor's snapshot (data/snapshot.json, the file the Cor site is built from). Keys:
+    findings      core extractions (counts.extractions, as get_dashboard "extractions" and the strip under the bar)
+    works         studies and books (counts.works)
+    foundations, mechanisms, convergences, researchers, gaps   (counts.<key>)
+    baseline      records of how humans lived (counts.eea_parameters)
+    challenges    records Cor counts against itself (counts.challenges)
+    objections    entries on the objections page (article.obj-item in objections.html)
+Formats (data-cor-fmt): "comma" (default, 6,797), "plain" (6797), "thousands" (rounded down: 6,000, for "over 6,000"),
+"words" (fifteen; up to 99, else digits).
+An attribute cannot hold a span: a tag with data-cor-in="findings works" gets the numbers in its content="..." filled
+in that order (a meta description).
+
+Runs: scripts/build-public.sh on dist/ (cor.demismatch.com), .github/workflows/mirror-10truths.yml on 10truths/
+(demismatch.com). whatreally.is fills the same markers in whatreally/builders/corstats.py at its deploy. A count inside
+a dated record (a changelog line, a search log, an "as of" line) is not marked and stays as written.
+
+    python3 scripts/corcounts.py <folder or file>...        fill in place from this repo's data/snapshot.json
+    python3 scripts/corcounts.py --show                      print the counts
+"""
+import glob
+import json
+import os
+import re
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+IN = re.compile(r'<[^>]*\bdata-cor-in="([\w ]+)"[^>]*>')
+NUMTOK = re.compile(r'\b\d{1,3}(?:,\d{3})+\b|\b\d{2,}\b')
+ONES = 'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split()
+TENS = 'twenty thirty forty fifty sixty seventy eighty ninety'.split()
+MARK = re.compile(r'(<(\w+)\b[^>]*?\bdata-cor="(\w+)"[^>]*>)([^<]*)(</\2>)')
+FMT = re.compile(r'\bdata-cor-fmt="(\w+)"')
+SNAP_KEYS = ('works', 'foundations', 'mechanisms', 'convergences', 'researchers', 'gaps')
+
+
+def counts(snapshot=None, objections_html=None):
+    snap = snapshot if isinstance(snapshot, dict) else json.load(open(snapshot or os.path.join(ROOT, 'data', 'snapshot.json'), encoding='utf-8'))
+    c = snap['counts']
+    out = {'findings': int(c['extractions'])}
+    for k in SNAP_KEYS:
+        out[k] = int(c[k])
+    out['baseline'] = int(c['eea_parameters'])
+    out['challenges'] = int(c['challenges'])
+    oh = objections_html if objections_html is not None else os.path.join(ROOT, 'objections.html')
+    if oh and os.path.exists(oh):
+        n = len(re.findall(r'<article class="obj-item\b', open(oh, encoding='utf-8').read()))
+        if n:
+            out['objections'] = n
+    return out
+
+
+def fmt(n, f):
+    if f == 'plain':
+        return str(n)
+    if f == 'thousands':
+        return '{:,}'.format(n // 1000 * 1000)
+    if f == 'words':
+        if n < 20:
+            return ONES[n]
+        if n < 100:
+            return TENS[n // 10 - 2] + ('-' + ONES[n % 10] if n % 10 else '')
+        return '{:,}'.format(n)
+    return '{:,}'.format(n)
+
+
+def fill(s, c):
+    """Fill every marked count in a text. Raises on a key this script does not know."""
+    def one(m):
+        open_tag, key = m.group(1), m.group(3)
+        if key not in c:
+            raise SystemExit('corcounts: unknown count "%s"' % key)
+        f = FMT.search(open_tag)
+        return open_tag + fmt(c[key], f.group(1) if f else 'comma') + m.group(5)
+    s = MARK.sub(one, s)
+
+    def attr(m):
+        tag, keys = m.group(0), m.group(1).split()
+        a = re.search(r'\bcontent="([^"]*)"', tag)
+        if not a:
+            return tag
+        vals = iter(keys)
+
+        def num(t):
+            k = next(vals, None)
+            if k is None:
+                return t.group(0)
+            if k not in c:
+                raise SystemExit('corcounts: unknown count "%s"' % k)
+            return fmt(c[k], 'comma')
+        return tag[:a.start(1)] + NUMTOK.sub(num, a.group(1)) + tag[a.end(1):]
+    return IN.sub(attr, s)
+
+
+def fill_paths(paths, c):
+    files = []
+    for p in paths:
+        if os.path.isdir(p):
+            files += [f for f in glob.glob(os.path.join(p, '**', '*.html'), recursive=True) if '/node_modules/' not in f]
+        else:
+            files.append(p)
+    changed = 0
+    for f in files:
+        s = open(f, encoding='utf-8').read()
+        if 'data-cor' not in s:
+            continue
+        t = fill(s, c)
+        if t != s:
+            open(f, 'w', encoding='utf-8').write(t)
+            changed += 1
+    return changed
+
+
+if __name__ == '__main__':
+    c = counts()
+    if sys.argv[1:] == ['--show']:
+        print(json.dumps(c))
+        sys.exit(0)
+    n = fill_paths(sys.argv[1:], c)
+    print('  Cor counts filled: %s; %d page(s) changed' % (', '.join('%s %s' % (k, '{:,}'.format(v)) for k, v in c.items()), n))
