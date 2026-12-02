@@ -78,13 +78,32 @@ a:focus-visible{outline:2.5px solid var(--teal);outline-offset:3px;border-radius
 .lk-meta{font:400 var(--t-meta)/1.5 var(--mono);letter-spacing:.01em}
 .lk-card{background:var(--card);border:1px solid var(--card-line);border-radius:var(--radius)}
 
-/* the bar at the top of every site */
-.doors{border-bottom:1px solid var(--rule)}
-.d-in{max-width:var(--max);margin:0 auto;padding:12px var(--gut) 11px;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;font:500 var(--t-label)/1.35 var(--mono);letter-spacing:.14em;text-transform:uppercase}
-.doors a{color:var(--dim);text-decoration:none;padding:3px 0 2px;border-bottom:2px solid transparent}
-.doors a:hover{color:var(--ink);border-color:var(--gold)}
-.doors .dm{margin-right:auto;color:var(--ink)}
-.doors a[aria-current]{color:var(--ink);border-color:var(--teal)}
+/* the bar at the top of every site: folder tabs (Maarten, 2 Dec 2026: "I like folder tabs. Make that").
+   A dark band. Demismatch and Try Decode Talk sit on its top line; the sites hang from its foot as tabs. The tab of
+   the site you are on takes the page colour and joins the page. On a narrow screen the tabs scroll sideways and the
+   current tab stays in view at the edge. A strip of the page colour runs under the tabs, so the band never runs
+   into a dark block below it (the Cor banner). Same markup as before: nav.doors > .d-in > a (a.dm first, Decode Talk last).
+   The same block sits in look.css and doors.css; workspace look/bar-folder-tabs.css is its source. */
+nav.doors{--dg:clamp(16px,3.2vw,46px);--dl:max(var(--dg),calc((100% - 1240px)/2 + var(--dg)));position:relative;z-index:5;margin:0;padding:54px 0 0;background:#3a1218;border:0;border-bottom:5px solid var(--bg,#ece0c4)}
+nav.doors .d-in{box-sizing:border-box;max-width:1240px;margin:0 auto;padding:0 var(--dg);display:flex;flex-wrap:nowrap;align-items:flex-end;gap:5px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;font:500 15px/1 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;letter-spacing:0;text-transform:none}
+nav.doors .d-in::-webkit-scrollbar{display:none}
+nav.doors a{flex:none;box-sizing:border-box;display:flex;align-items:center;height:40px;padding:0 16px;border:0;border-radius:9px 9px 0 0;background:#5a2a32;color:#ecdcc0;text-decoration:none;white-space:nowrap}
+nav.doors a:hover{background:#6e3740;color:#fff6e3}
+nav.doors a[aria-current]{position:sticky;left:0;right:0;z-index:1;height:46px;background:var(--bg,#ece0c4);color:#3a1218;font-weight:600}
+nav.doors a.dm,nav.doors a.dm[aria-current]{position:absolute;z-index:2;top:0;left:var(--dl);height:54px;padding:0;border-radius:0;background:none;color:#f2e8cf;font:700 22px/1 Spectral,Georgia,"Times New Roman",serif;letter-spacing:-.005em}
+nav.doors a.dm:hover{color:#e2b54a;background:none}
+nav.doors a[href*="decode-talk"]{position:absolute;z-index:2;top:11px;right:var(--dl);height:34px;padding:0 14px;border-radius:7px;background:#c4962c;color:#2a0c11;font-weight:600}
+nav.doors a[href*="decode-talk"]:hover{background:#d8ab42;color:#2a0c11}
+nav.doors a b{font-weight:inherit}
+nav.doors a:focus-visible{outline:2.5px solid #e2b54a;outline-offset:-3px}
+@media (max-width:719px){
+  nav.doors{padding-top:50px}
+  nav.doors .d-in{gap:4px;font-size:14px}
+  nav.doors a{height:36px;padding:0 12px}
+  nav.doors a[aria-current]{height:41px}
+  nav.doors a.dm,nav.doors a.dm[aria-current]{height:50px;font-size:19px}
+  nav.doors a[href*="decode-talk"]{top:9px;height:32px;padding:0 11px;font-size:13px}
+}
 
 /* the Cor banner. A dark strip across the page, so it reads as a notice and never as the page's
    headline. It is a <details>: shut it shows the headline, the text under it and a "See details +"
@@ -152,12 +171,9 @@ a.stk:hover{text-decoration:underline}
 .ft .nmd{font-weight:500;color:var(--ink)}
 
 /* phones (27 Nov 2026, Maarten: the bar looked unfinished and the banner was far too big).
-   The bar: one run of small labels, two lines at most (Maarten, 27 Nov 2026, 18:23).
+   (The bar's phone rules now sit with the bar above: folder tabs, 2 Dec 2026.)
    The banner shut: smaller type, one sentence under the headline, a smaller button. */
 @media (max-width:719px){
-  .d-in{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 11px;padding:7px var(--gut) 6px;font-size:.6rem;letter-spacing:.03em}   /* 27 Nov 2026, 18:23: two lines at most */
-  .doors .dm{margin-right:0;letter-spacing:.08em}
-  .doors a{padding:2px 0 1px}
   .cb-in{padding:12px var(--gut) 14px}
   .cb-in[open]{padding-bottom:20px}
   .cb-h{gap:9px;font-size:17px;line-height:1.25}
