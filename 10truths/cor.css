@@ -3821,9 +3821,12 @@ code, pre {
     padding: 0.6rem;
   }
 
-  /* the Demismatch bar runs edge to edge over that padding (folder tabs, 2 Dec 2026) */
+  /* the Demismatch bar and the strip under it run edge to edge over that padding (option 11, 2 Dec 2026) */
   body > nav.doors {
-    margin: -0.6rem -0.6rem 0.6rem;
+    margin: -0.6rem -0.6rem 0;
+  }
+  body > details.dstrip {
+    margin: 0 -0.6rem 0.6rem;
   }
 
   body > header,

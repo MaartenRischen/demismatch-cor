@@ -102,6 +102,23 @@ open(page, "w", encoding="utf-8").write(t)
 print("  home counts stamped:", vals)
 PYSTAMP
 
+# --- The strip under the bar (option 11, 2 Dec 2026, OB 6368; workspace look/bar.py): "Human science. {N} findings
+# from published studies, checked and graded." N is Cor's core finding count, stamped here into every page from the
+# baked snapshot, so a Cor write never leaves the Cor site showing an old number.
+python3 - "$DIST" "$DIST/data/snapshot.json" <<'PYSTRIP'
+import glob, json, os, re, sys
+dist, snap = sys.argv[1], json.load(open(sys.argv[2], encoding="utf-8"))
+n = int(snap["counts"]["extractions"])
+pat = re.compile(r"Human science\. [\d,]+ findings from published studies")
+done = 0
+for f in glob.glob(os.path.join(dist, "**", "*.html"), recursive=True):
+    t = open(f, encoding="utf-8").read()
+    u = pat.sub("Human science. {:,} findings from published studies".format(n), t)
+    if u != t:
+        open(f, "w", encoding="utf-8").write(u); done += 1
+print("  strip count stamped:", "{:,}".format(n), "on", done, "pages")
+PYSTRIP
+
 # --- Downloads off (Maarten, 26 Nov 2026, Open Brain 5757: "just delete this feature for now. No downloads"). The
 # generator and the old texts stay in the repo (data/exports/, js/exports*.js, Cor Portal v2/scripts); none is published.
 # An old address of a text gets the 404 page with its list of entry points; downloads.html is a stub to about.html.
