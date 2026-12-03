@@ -497,7 +497,8 @@
         html = '<p class="ref-ch-lead">Cor keeps <a href="#ref-challenges">' + (ch.rows || []).length + " studies</a> that count against it. " +
           "A study counts against Cor only if it would be good enough to count for it: a real test whose result could have gone either way, not outweighed by a bigger or better study of the same question, and at least as strong as the evidence behind the sentence it goes against. " +
           'Cor corrected <a href="#ref-ch-changed">' + n.changed + " of its own sentences</a> that said more than the evidence carried, each shown with the old wording, the new wording and the study behind it. " +
-          'It marked down <a href="#ref-ch-knocked">' + n.knocked_down + " findings</a> that did not hold in a stronger test, and shows all " +
+          'It marked down <a href="#ref-ch-knocked">' + n.knocked_down + " findings</a> that did not hold in a stronger test and " +
+          '<a href="#ref-ch-weaker">' + n.weaker + " that a larger test found weaker</a>, and shows all " +
           '<a href="#ref-ch-aside">' + n.set_aside + " objections it set aside</a>, each with its reason.</p>" + html;
         html += '<div class="ref-sub ref-ch-block" id="ref-ch-changed"><h3 class="ref-ch-h">Sentences Cor corrected because they said more than the evidence carried (' + n.changed + ")</h3>" +
           '<ol class="ref-ch-list">' + (cr.changed || []).map(function (c) {
