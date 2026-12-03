@@ -223,6 +223,8 @@
         'environment design are all built on it. ' +
         '<a href="https://demismatch.com/premises/">The premises, and the evidence for each</a>: ' +
         'what Demismatch rests on.</p>' +
+      // the one plain Decode Talk link in every footer (OB 6464, 3 Dec 2026); Decode Talk is out of the bar
+      '<p class="ft-dt"><a href="https://demismatch.com/decode-talk/">Decode Talk</a></p>' +
       '<div class="foot-signature">' +
         '<span>Cor</span><span class="sep">/</span>' +
         '<span>a living atlas, built toward the specification</span>' +

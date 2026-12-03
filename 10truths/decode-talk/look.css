@@ -79,10 +79,10 @@ a:focus-visible{outline:2.5px solid var(--teal);outline-offset:3px;border-radius
 .lk-card{background:var(--card);border:1px solid var(--card-line);border-radius:var(--radius)}
 
 /* the bar at the top of every site: option 11 (Maarten, 2 Dec 2026, 16:51: "11 is the one"; OB 6368).
-   Row 1, oxblood: "Demismatch" left, an outlined "Decode Talk" right. Row 2, light: the four sites (the current one
+   Row 1, oxblood: "Demismatch" left (Decode Talk left the bar on 3 Dec 2026, OB 6464; it is a footer link now). Row 2, light: the four sites (the current one
    bold and underlined), then a boxed "Cor atlas" on the right. Under the bar, one light strip replaces the big Cor
    banner: one line with Cor's count and a "Details +" button that opens the rest. No scrolling, no wrapping.
-   Markup: nav.doors > .d1 > .d-in > (a.dm, a.dt) ; nav.doors > .d2 > .d-in > (a x4, a.cor) ; details.dstrip.
+   Markup: nav.doors > .d1 > .d-in > a.dm ; nav.doors > .d2 > .d-in > (a x4, a.cor) ; details.dstrip.
    The same block sits in look.css and doors.css; workspace look/bar-11.css is its source, look/bar.py writes the markup. */
 nav.doors{--dg:14px;position:relative;z-index:5;display:block;margin:0;padding:0;border:0;background:none;font-size:16px;line-height:1;letter-spacing:0;text-transform:none}
 nav.doors .d-in,.dstrip .ds-in,.dstrip summary{box-sizing:border-box;max-width:1240px;margin:0 auto;padding:0 var(--dg)}
@@ -91,8 +91,6 @@ nav.doors .d1 .d-in{height:44px;display:flex;align-items:center;justify-content:
 nav.doors a{text-decoration:none;white-space:nowrap;box-sizing:border-box}
 nav.doors a.dm{font:700 21px/1 Spectral,Georgia,"Times New Roman",serif;color:#efe5cf}
 nav.doors a.dm:hover{color:#fff6e3}
-nav.doors a.dt{font:400 11px/1 "JetBrains Mono",ui-monospace,"SF Mono",Menlo,monospace;color:#efe5cf;background:transparent;border:1px solid #8a6c5e;border-radius:3px;padding:8px 9px}
-nav.doors a.dt:hover{border-color:#efe5cf}
 nav.doors .d2{background:#f3ead8;border-bottom:1px solid #d8ccb4}
 nav.doors .d2 .d-in{height:38px;display:flex;flex-wrap:nowrap;align-items:stretch;gap:13px;overflow:hidden}
 nav.doors .d2 a{flex:none;display:flex;align-items:center;font:400 12.5px/1 Spectral,Georgia,"Times New Roman",serif;color:#3b1418;border-bottom:2px solid transparent;padding-top:2px}
