@@ -63,6 +63,23 @@ const MANIFEST = [
     waitFor: ["#switcher .mech-btn", "#view .ident-code"],
   },
   {
+    // Paper pages (3 Dec 2026): bake the live snapshot strip and the mechanism
+    // table, so a no-JS reader (crawler, AI) never sees "Loading ...".
+    file: "bridge-paper.html",
+    waitFor: ["#bp-mech-tbody .lr-mech-name", "#bp-live-counts b"],
+    mounts: ["#bp-snapshot-date", "#bp-live-counts", "#bp-mech-tbody"],
+  },
+  {
+    file: "programme.html",
+    waitFor: ["#pg-live-counts b"],
+    mounts: ["#pg-snapshot-date", "#pg-live-counts"],
+  },
+  {
+    file: "constitutional.html",
+    waitFor: ["#cn-live-counts b"],
+    mounts: ["#cn-snapshot-date", "#cn-asof", "#cn-live-counts"],
+  },
+  {
     file: "mindmap.html",
     type: "mindmap",
     waitFor: [], // the SVG stays client-side; we only need window.COR_MINDMAP_MD.
