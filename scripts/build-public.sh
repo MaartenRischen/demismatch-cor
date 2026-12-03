@@ -69,7 +69,6 @@ PUBLIC_DIRS=(
   "vendor"
   "assets"
   "operationalization"   # holds the M3 redirect stub
-  "preview"              # unlinked noindex previews for Maarten (not in sitemap)
   "search-logs"          # one page per search log, built by cor-needs/counter-search/publish_logs.py
 )
 
