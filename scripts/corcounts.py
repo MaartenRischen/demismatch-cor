@@ -8,6 +8,8 @@ and this script fills it from Cor's snapshot (data/snapshot.json, the file the C
     foundations, mechanisms, convergences, researchers, gaps   (counts.<key>)
     baseline      records of how humans lived (counts.eea_parameters)
     challenges    records Cor counts against itself (counts.challenges)
+    changed, knocked_down, set_aside   criticism.counts.<key>: Cor's sentences changed, findings that did not hold,
+                  records set aside with their reason (OB 6408)
     objections    entries on the objections page (article.obj-item in objections.html)
 Formats (data-cor-fmt): "comma" (default, 6,797), "plain" (6797), "thousands" (rounded down: 6,000, for "over 6,000"),
 "words" (fifteen; up to 99, else digits).
@@ -45,6 +47,10 @@ def counts(snapshot=None, objections_html=None):
         out[k] = int(c[k])
     out['baseline'] = int(c['eea_parameters'])
     out['challenges'] = int(c['challenges'])
+    cr = (snap.get('criticism') or {}).get('counts') or {}
+    for k in ('changed', 'knocked_down', 'set_aside'):
+        if k in cr:
+            out[k] = int(cr[k])
     oh = objections_html if objections_html is not None else os.path.join(ROOT, 'objections.html')
     if oh and os.path.exists(oh):
         n = len(re.findall(r'<article class="obj-item\b', open(oh, encoding='utf-8').read()))

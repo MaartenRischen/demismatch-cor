@@ -25,7 +25,6 @@
     var n = cr && cr.counts ? cr.counts : {};
     set("pv-chg-count", n.changed);
     set("pv-kd-count", n.knocked_down);
-    set("pv-wk-count", n.weaker);
     set("pv-sa-count", n.set_aside);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", run);

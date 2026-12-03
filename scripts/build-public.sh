@@ -91,7 +91,7 @@ import json, re, sys
 page, snap = sys.argv[1], json.load(open(sys.argv[2], encoding="utf-8"))
 cr = (snap.get("criticism") or {}).get("counts") or {}
 vals = {"pv-ch-count": len(snap["tables"].get("challenges") or []), "pv-chg-count": cr.get("changed"),
-        "pv-kd-count": cr.get("knocked_down"), "pv-wk-count": cr.get("weaker"), "pv-sa-count": cr.get("set_aside")}
+        "pv-kd-count": cr.get("knocked_down"), "pv-sa-count": cr.get("set_aside")}
 t = open(page, encoding="utf-8").read()
 for k, v in vals.items():
     if not v: raise SystemExit(f"home count {k} missing from snapshot")
