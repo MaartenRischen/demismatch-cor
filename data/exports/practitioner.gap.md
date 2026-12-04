@@ -582,7 +582,7 @@ What the environment used to supply, what it supplies now, and the gap you are a
 
 **The gap to work with:** The defensible mismatch is in the STRUCTURE of work-time (externally clocked, continuous, boundary-less vs. intermittent, self-paced, contingent), not in any claimed reduction or increase in daily hours.
 
-**Serves:** M10 - Movement, M2 - Pursuit / Exploration, M6 - Controllability / Agency  ·  evidence links: 8
+**Serves:** M10 - Movement, M2 - Pursuit / Exploration, M6 - Controllability / Agency  ·  evidence links: 36
 
 *Hold this loosely: the figure is illustrative (often a single forager population) and graded accordingly - do not treat it as a clinical target.*
 
