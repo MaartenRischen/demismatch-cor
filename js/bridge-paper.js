@@ -114,7 +114,7 @@
       var groundCell = isForced
         ? '<span class="lr-tier-t1">forced</span>'
         : '<span class="lr-tier-t2">associated</span>';
-      return "<tr>" +
+      return '<tr id="' + esc(code) + '">' +
         "<td>" + chip(code) + "</td>" +
         '<td class="lr-mech-name">' + name + "</td>" +
         "<td>" + findingsCell(m) + "</td>" +

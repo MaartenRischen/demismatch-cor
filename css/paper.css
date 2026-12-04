@@ -582,3 +582,7 @@
   .lr-core-grid,
   .lr-fals-grid { grid-template-columns: 1fr; }
 }
+
+/* 4 Dec 2026: one anchor per node (bridge-paper.html#OF2 etc.), so public pages can link to the exact spot. */
+.lr-body li[id], .lr-body tr[id] { scroll-margin-top: 4rem; }
+.lr-body li[id]:target, .lr-body tr[id]:target { background: rgba(0, 128, 128, .10); outline: 2px solid rgba(0, 128, 128, .35); outline-offset: 4px; border-radius: 2px; }
