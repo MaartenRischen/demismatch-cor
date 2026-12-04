@@ -58,6 +58,7 @@ ROOT_FILES=(
   "CNAME"
   "robots.txt"
   "llms.txt"           # the section for AI systems first (Maarten, 30 Nov 2026)
+  "6b1cdbf5bd38838d51b5fb49935db281.txt"   # IndexNow key: lets the site tell Bing and others which pages changed (4 Dec 2026)
   "sitemap.xml"
 )
 
