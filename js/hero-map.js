@@ -21,19 +21,16 @@
   opts.initialExpandLevel = 2;
   opts.zoom = false;     // don't hijack wheel scroll on the landing page
   opts.pan = true;       // drag to explore
-  opts.fitRatio = 0.9;   // a hair of breathing room inside the frame
+  opts.fitRatio = 0.94;  // a hair of breathing room inside the frame
   // A markmap grows rightward without bound; in this narrow hero column an
   // expanded branch would overflow the frame and be clipped out of sight. autoFit
   // re-frames the whole tree to the SVG on EVERY render (the vendored renderData
   // ends with `autoFit && this.fit()`), so the visible tree always fits the window
   // no matter how deep it is expanded.
   opts.autoFit = true;
-  opts.maxInitialScale = 1.9;  // headroom so the wider window enlarges the tree, not blows it up
-  // The window is now as tall as the copy column (down to the paper callout's
-  // foot). The tree is width-bound, so without help it would clump in the middle
-  // with dead space above and below; spread the sections vertically so the tree
-  // fills the tall frame top-to-bottom instead.
-  opts.spacingVertical = 26;
+  opts.maxInitialScale = 2.2;  // headroom so the window enlarges the tree cleanly
+  // Spread sections cleanly inside the compact hero frame beside the Cor card.
+  opts.spacingVertical = 14;
 
   var mm = M.Markmap.create(svg, opts, result.root);
 

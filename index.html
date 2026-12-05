@@ -33,6 +33,8 @@
   <link rel="stylesheet" href="css/portal.css">
   <link rel="stylesheet" href="css/home.css">
   <style>
+    .hero-copy .cor-card { margin-bottom: 12px; }
+    #hero-markmap { min-height: 340px; }
     .cor-intro-grid {
       display: grid;
       grid-template-columns: 1.15fr 0.85fr;
@@ -49,8 +51,12 @@
     }
     .cor-intro-card .pv-sec-h:first-child { margin-top: 0; }
     .cor-intro-card .pv-first { margin-top: 0; }
+    .pv-runs-grid { grid-template-columns: repeat(2, 1fr); }
     @media (max-width: 900px) {
       .cor-intro-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 720px) {
+      .pv-runs-grid { grid-template-columns: 1fr; }
     }
   </style>
   <script type="application/ld+json">
