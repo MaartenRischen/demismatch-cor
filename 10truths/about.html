@@ -411,6 +411,15 @@ section .section-lede + .section-lede {
   letter-spacing: 0.2em;
   text-transform: uppercase;
   font-weight: 500;
+  color: var(--teal);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(45, 107, 107, 0.45);
+  transition: color 140ms ease, border-color 140ms ease;
+}
+.essay-cta a:hover,
+.essay-cta a:focus-visible {
+  color: var(--oxblood);
+  border-bottom-color: var(--oxblood);
 }
 .essay-cta .cta-note {
   font-family: var(--serif);
@@ -611,48 +620,36 @@ section .section-lede + .section-lede {
   </div>
 
   <section id="what-this-is">
-    <h1>Humans need a world that fits humans.</h1>
-    <p class="section-lede">Where no physical cause is found, modern distress is accurate signaling about a world that no longer fits you. Loneliness, anxiety, the pull of the feed: these are old systems doing their job, firing because something real is missing and the world keeps handing you a convincing fake instead. You are not broken. Your surroundings are.</p>
-    <p class="section-lede">The science of what a human is built to need already exists, scattered across a century of research and never assembled. Cor assembles it. Once it is in one place, you can hold any environment or technology up against what a human actually requires, and build the ones that fit.</p>
+    <h1>The project and the atlas</h1>
+    <p class="section-lede">Demismatch is an open, independent research project built on Cor, an evidence atlas of what humans need. Compiled over more than a year from a century of scattered research, the atlas holds thousands of graded findings, with open questions marked as open. Every decode, page and Decode Talk conversation is made from Cor. An AI asked without it answers from training data, where pop psychology outnumbers research.</p>
+    <p class="essay-cta"><a href="https://cor.demismatch.com/about.html">About Cor &rarr;</a><span class="cta-note">what it is, how it was built, how far to trust it</span></p>
+    <p class="essay-cta"><a href="https://cor.demismatch.com/">Open the atlas &rarr;</a><span class="cta-note">live counts and the full map</span></p>
   </section>
 
-  <section id="conclusions">
-    <div class="simple-grid two-col">
-      <div class="surface">
-        <h3>Align AI to what humans need, not what they click.</h3>
-        <p>What you want right now comes out of machinery that evolved for a different world. In this one those wants get hijacked: the food, the feed, the slot machine. Train an AI on revealed preference and you optimise the hijack. Cor maps the machinery underneath, so there is something to aim at besides the click.</p>
-        <p class="essay-cta"><a href="https://cor.demismatch.com/bridge-paper.html">The Optimizer Without a Target &rarr;</a><span class="cta-note">the paper</span></p>
-      </div>
-      <div class="surface">
-        <h3>Fix the environment first. Upgrade the human second.</h3>
-        <p>Anxiety, exhaustion and craving are not faults. They are accurate readings from working hardware in conditions it was never built for. Enhance the human before you fix the conditions and all you do is make the mismatch bigger.</p>
-      </div>
-    </div>
+  <section id="what-it-shows">
+    <h2>What the atlas shows</h2>
+    <p class="section-lede">Cor maps the brain and body systems behind what humans want, feel, fear and chase, what each system requires, and which modern substitutes set off the signal without meeting the need. Holding environments and technologies against those requirements makes it possible to design surroundings that fit humans. Attempting to enhance humans before fixing those conditions only widens the mismatch.</p>
   </section>
 
-  <section id="cor">
-    <span class="eyebrow">The source</span>
-    <h2>Everything here is built on Cor.</h2>
-    <p class="section-lede">Cor is an evidence atlas of what humans need. It maps the systems behind what people want, feel, fear and chase, what each of those systems is asking for, and which modern substitutes set off the signal and deliver nothing. Every decode, page and Decode Talk conversation is made from it, and so is the alignment work for machines. Cor took more than a year to build and holds over <span data-cor="findings" data-cor-fmt="thousands">6,000</span> findings, each checked against its study and graded. An AI asked without Cor answers from its training data, where pop psychology outnumbers research.</p>
-    <div class="simple-grid two-col">
-      <div class="surface">
-        <h3>See how we know</h3>
-        <p>The atlas is public. Every claim has its evidence attached, and the open questions are marked as open. Read what it is and how far to trust it, or open the live map.</p>
-        <p class="essay-cta"><a href="https://cor.demismatch.com/about.html">About Cor &rarr;</a><span class="cta-note">what it is, how it was built, how far to trust it</span></p>
-        <p class="essay-cta"><a href="https://cor.demismatch.com/">Open the atlas &rarr;</a><span class="cta-note">live counts and the full map</span></p>
-      </div>
-      <div class="surface">
-        <h3>What it is not</h3>
-        <p>It is an atlas; the finished specification is still being built. It uses the research of psychiatry, psychology and medicine, and rejects one reading of it: that the trouble is inside the person, and a label or a pill names it. Where a fault in the body is the cause, found or not yet found, that is a disease. Nothing here treats or cures anyone. The fault is never in the person. The fault is in the gap between the world a human is built for and the world a human lives in.</p>
-      </div>
-    </div>
+  <section id="how-built">
+    <h2>How it is built and checked</h2>
+    <p class="section-lede">To keep out both human bias and the bias models pick up in training, no person selected the studies, wrote the findings or set the grades. Frontier models from several companies did that work, checking and challenging one another against the source texts to keep each other tied to the evidence. The method is published, every claim opens onto its source, and an outside review of the entire atlas is planned, free to change, downgrade or delete anything that does not hold up.</p>
   </section>
 
-  <section id="who">
-    <span class="eyebrow">Who's behind it</span>
-    <h2>Models built the atlas, inside a system built to check them. The method is public so you can check it.</h2>
-    <p class="section-lede">Demismatch is an open, independent research project. People troubled by much of what they saw around them noticed one pattern under it: humans living in a world they were not built for. They did not want their own bias, or the mistakes every human makes, to shape the research. AI has biases of its own, picked up from its training data, so they did not simply hand the work over. They built a system around both problems. No person chose the studies, wrote the findings or set the grades. Frontier models from several companies did, and the system is built so they check and attack each other's work, keep each other off their training data and hold each other to the evidence. The method is published, and every claim opens onto its source.</p>
-    <p class="section-lede">Next step is an outside review of the whole atlas, free to change, downgrade or delete anything that does not hold up.</p>
+  <section id="disease">
+    <h2>The position on disease</h2>
+    <p class="section-lede">A disease is a fault in the body, in structure, chemistry or regulation, found or not yet found, and whoever claims one has to show it. Where no fault is the cause, distress such as loneliness, anxiety, exhaustion and craving is a working signal about conditions humans were not built for. Demismatch draws on research from psychiatry, psychology and medicine, and rejects the reading that such distress is a disorder inside the person. Psychiatry's labels are its own names for symptoms often seen together. Where medication is involved, the drug is replaced by the real thing, such as people who need you and give back, and the dose comes down as the real thing comes in. Certain drugs, and alcohol, must never be stopped suddenly; come off them with a doctor.</p>
+  </section>
+
+  <section id="ai-alignment">
+    <h2>AI alignment</h2>
+    <p class="section-lede">Aligning AI is one application of the atlas. Human wants come from machinery shaped for a different world, which food, feeds and slot machines can exploit. Training an AI on revealed preference, on what people click, optimizes that exploitation. Mapping what sits underneath gives AI alignment a target grounded in what humans need.</p>
+    <p class="essay-cta"><a href="https://cor.demismatch.com/bridge-paper.html">The Optimizer Without a Target &rarr;</a><span class="cta-note">the paper</span></p>
+  </section>
+
+  <section id="scope">
+    <h2>Scope</h2>
+    <p class="section-lede">This work is an atlas, and the finished specification is still being built. Nothing in this project treats or cures anyone.</p>
   </section>
 
   <section id="more">
