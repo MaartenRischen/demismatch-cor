@@ -1657,6 +1657,70 @@
   }
   </script>
 <link rel="stylesheet" href="doors.css?v=3"><!-- doors-css -->
+<style>
+  .fq-hero {
+    display: grid;
+    grid-template-columns: 1.25fr 0.85fr;
+    gap: clamp(1.2rem, 2.8vw, 2.2rem);
+    align-items: center;
+  }
+  .fq-hero h1 {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: clamp(2rem, 4vw, 3.1rem);
+    line-height: 1.05;
+    letter-spacing: -0.025em;
+    color: var(--oxblood);
+    margin: 0 0 0.7rem;
+  }
+  .fq-hero p {
+    font-family: var(--serif);
+    font-size: clamp(1rem, 1.25vw, 1.12rem);
+    line-height: 1.52;
+    color: var(--oxblood-ink);
+    margin: 0 0 1rem;
+  }
+  .fq-quick-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.1rem;
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  .fq-quick-links a {
+    color: var(--teal);
+    text-decoration: none;
+    border-bottom: 1.5px solid rgba(45,107,107,0.45);
+    padding-bottom: 2px;
+  }
+  .fq-quick-links a:hover { color: var(--oxblood); border-bottom-color: var(--oxblood); }
+  .fq-cor-card {
+    background: var(--parchment-soft);
+    border: 1px solid rgba(58, 18, 24, 0.35);
+    border-radius: var(--radius-sm);
+    padding: 1.2rem 1.35rem;
+    box-shadow: 4px 4px 0 var(--teal);
+  }
+  .fq-cor-card .faq-col-head { margin-bottom: 0.65rem; justify-content: flex-start; }
+  .fq-cor-card .faq-a { margin: 0; font-size: 0.96rem; line-height: 1.5; }
+  .faq-cols { grid-template-columns: 1fr !important; margin-top: 0 !important; }
+  .faq-col-cor { display: none; }
+  .faq-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem 1.4rem;
+    align-items: start;
+  }
+  .faq-group-label {
+    grid-column: 1 / -1;
+    margin-top: 0.9rem;
+  }
+  @media (max-width: 860px) {
+    .fq-hero, .faq-list { grid-template-columns: 1fr; }
+  }
+</style>
 </head>
 <body data-page="home">
 <nav class="doors" aria-label="Demismatch"><div class="d1"><div class="d-in"><a class="dm" href="https://demismatch.com">Demismatch</a></div></div><div class="d2"><div class="d-in"><a href="https://demismatch.com/mismatch/">Mismatch</a><a href="https://demismatch.com/so-now-what/">What to do</a><a href="https://demismatch.com/decodes/">Decodes</a><a href="https://demismatch.com/for-ai/">For AI</a><a class="cor" href="https://cor.demismatch.com/"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><circle cx="12" cy="12" r="11"/><circle cx="13.2" cy="13.2" r="7.6"/><circle cx="14.4" cy="14.4" r="4.4"/><circle class="dot" cx="15.4" cy="15.4" r="2.1"/></svg>Cor atlas</a></div></div></nav>
@@ -1664,18 +1728,27 @@
 
   <main class="cover">
 
-    <!-- Panel 1 - the cover: thesis, claim, skeleton, proof -->
+    <!-- Panel 1 - Broadside FAQ header + Cor FAQ card -->
     <section class="panel reveal d1">
-
-      <!-- Quiet corner link to the about page -->
-      <nav class="bd-corner-nav" aria-label="Secondary">
-        <a class="bd-corner-link" href="index.html">Home</a>
-        <a class="bd-corner-link" href="about.html">About</a>
-      </nav>
-
-      <!-- Stage: hero + map, over the dystopia↔eden mannequin backdrop -->
-
-
+      <div class="fq-hero">
+        <div>
+          <h1>Frequently asked questions</h1>
+          <p>Plain answers on what Demismatch is, why distress is treated as a working signal rather than a disease without a shown fault, and how Cor is built and checked.</p>
+          <div class="fq-quick-links">
+            <a href="index.html">Home &#8594;</a>
+            <a href="about.html">About Demismatch &#8594;</a>
+            <a href="premises/">The premises &#8594;</a>
+            <a href="manifesto/">Key findings &#8594;</a>
+          </div>
+        </div>
+        <div class="fq-cor-card">
+          <span class="bd-eyebrow faq-col-head faq-col-head-cor">
+            <span class="cor-seal" aria-hidden="true"><svg viewBox="120 50 560 560" role="img" fill="none"><g stroke="currentColor" stroke-width="14" fill="none"><circle cx="399.5" cy="329" r="271"/><circle cx="446.5" cy="376.5" r="200"/><circle cx="488" cy="418" r="129"/></g><circle class="dot" cx="523" cy="453" r="59"/></svg></span>
+            <span>Frequently asked about Cor</span>
+          </span>
+          <p class="faq-a">How Cor was built, how a study gets in, how findings are graded and where the data is: <a href="https://cor.demismatch.com/faq.html">Cor&#x27;s own FAQ &#8594;</a></p>
+        </div>
+      </div>
     </section>
 
 
@@ -2037,6 +2110,37 @@
   <script src="scroll-fx.js?v=9" onerror="document.documentElement.classList.remove('sfx-armed')"></script>
 
 
-<footer class="ft-dt-own" style="box-sizing:border-box;width:100%;max-width:1240px;margin:0 auto;padding:28px 16px 40px;font:400 14px/1.5 Spectral,Georgia,serif;text-align:left"><p class="ft-dt"><a style="color:inherit;text-decoration:underline" href="https://demismatch.com/decode-talk/">Decode Talk</a></p></footer>
+<footer class="mo-site-footer" aria-label="Site directory" style="box-sizing:border-box;width:100%;max-width:1480px;margin:0 auto;padding:24px clamp(1rem,4vw,2rem) 48px">
+  <div style="background:var(--parchment);border-radius:16px;padding:clamp(1.4rem,3vw,2.2rem) clamp(1.4rem,4vw,3rem);box-shadow:0 1px 2px rgba(26,6,8,0.06),0 10px 28px rgba(26,6,8,0.05);display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1.4rem 2rem;font-family:var(--serif);color:var(--oxblood-ink)">
+    <div>
+      <p style="margin:0 0 0.55rem;font-family:var(--mono);font-size:0.68rem;letter-spacing:0.2em;text-transform:uppercase;font-weight:600;color:var(--teal)">Demismatch</p>
+      <ul style="list-style:none;margin:0;padding:0;display:grid;gap:0.32rem;font-size:0.95rem">
+        <li><a href="index.html" style="color:var(--oxblood);text-decoration:none;border-bottom:1px solid rgba(58,18,24,0.28)">Home</a></li>
+        <li><a href="about.html" style="color:var(--oxblood);text-decoration:none;border-bottom:1px solid rgba(58,18,24,0.28)">About Demismatch</a></li>
+        <li><a href="manifesto/" style="color:var(--oxblood);text-decoration:none;border-bottom:1px solid rgba(58,18,24,0.28)">Key findings</a></li>
+        <li><a href="premises/" style="color:var(--oxblood);text-decoration:none;border-bottom:1px solid rgba(58,18,24,0.28)">The premises</a></li>
+        <li><a href="evolutionary-psychology/" style="color:var(--oxblood);text-decoration:none;border-bottom:1px solid rgba(58,18,24,0.28)">Evolutionary psychology</a></li>
+      </ul>
+    </div>
+    <div>
+      <p style="margin:0 0 0.55rem;font-family:var(--mono);font-size:0.68rem;letter-spacing:0.2em;text-transform:uppercase;font-weight:600;color:var(--teal)">Explore &amp; Apply</p>
+      <ul style="list-style:none;margin:0;padding:0;display:grid;gap:0.32rem;font-size:0.95rem">
+        <li><a href="https://demismatch.com/mismatch/" style="color:var(--oxblood);text-decoration:none;border-bottom:1px solid rgba(58,18,24,0.28)">Mismatch</a></li>
+        <li><a href="https://demismatch.com/so-now-what/" style="color:var(--oxblood);text-decoration:none;border-bottom:1px solid rgba(58,18,24,0.28)">So now what?</a></li>
+        <li><a href="https://demismatch.com/decodes/" style="color:var(--oxblood);text-decoration:none;border-bottom:1px solid rgba(58,18,24,0.28)">Decodes</a></li>
+        <li><a href="https://demismatch.com/decode-talk/" style="color:var(--oxblood);text-decoration:none;border-bottom:1px solid rgba(58,18,24,0.28)">Decode Talk</a></li>
+      </ul>
+    </div>
+    <div>
+      <p style="margin:0 0 0.55rem;font-family:var(--mono);font-size:0.68rem;letter-spacing:0.2em;text-transform:uppercase;font-weight:600;color:var(--teal)">Cor &amp; AI</p>
+      <ul style="list-style:none;margin:0;padding:0;display:grid;gap:0.32rem;font-size:0.95rem">
+        <li><a href="https://cor.demismatch.com/" style="color:var(--oxblood);text-decoration:none;border-bottom:1px solid rgba(58,18,24,0.28)">Cor atlas</a></li>
+        <li><a href="https://cor.demismatch.com/about.html" style="color:var(--oxblood);text-decoration:none;border-bottom:1px solid rgba(58,18,24,0.28)">About Cor</a></li>
+        <li><a href="https://demismatch.com/for-ai/" style="color:var(--oxblood);text-decoration:none;border-bottom:1px solid rgba(58,18,24,0.28)">For AI</a></li>
+        <li><a href="llms.txt" style="color:var(--oxblood);text-decoration:none;border-bottom:1px solid rgba(58,18,24,0.28)">Plain text (llms.txt)</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
 </body>
 </html>

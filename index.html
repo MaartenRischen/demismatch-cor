@@ -32,6 +32,27 @@
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/portal.css">
   <link rel="stylesheet" href="css/home.css">
+  <style>
+    .cor-intro-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: clamp(1rem, 2.4vw, 1.8rem);
+      margin-top: clamp(1.4rem, 2.8vw, 2.2rem);
+      align-items: start;
+    }
+    .cor-intro-card {
+      background: var(--parchment-soft, #f5efe0);
+      border: 1px solid var(--border, rgba(58,18,24,0.22));
+      border-radius: var(--radius-sm, 6px);
+      padding: clamp(1.1rem, 2.2vw, 1.65rem);
+      box-shadow: 3px 3px 0 rgba(45, 107, 107, 0.14);
+    }
+    .cor-intro-card .pv-sec-h:first-child { margin-top: 0; }
+    .cor-intro-card .pv-first { margin-top: 0; }
+    @media (max-width: 900px) {
+      .cor-intro-grid { grid-template-columns: 1fr; }
+    }
+  </style>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -94,22 +115,6 @@
             <div class="cc-stat"><dt class="n" id="cc-researchers" data-cor="researchers" data-cor-fmt="plain">84</dt><dd class="l">Researchers</dd></div>
           </dl>
         </div>
-        <h2 class="pv-sec-h">What Cor is</h2>
-        <p class="pv-checked pv-core">Cor is the core of Demismatch. Every decode, page and Decode Talk conversation is made from it. The atlas holds <span id="pv-find-count" data-cor="findings" data-cor-fmt="plain">6938</span> findings, each checked against its study and graded. An AI asked without Cor answers from training data, where pop psychology outnumbers research.</p>
-        <h2 class="pv-sec-h">How findings are graded and checked</h2>
-        <p class="pv-checked">Every finding is traced to its source study and graded by how hard it was tested. Each new or changed grade names the strongest study behind it and that study's main weakness. Grades are never raised to help a page, and findings that failed to replicate are marked down however widely they are cited.</p>
-        <p class="pv-checked">Cor keeps <a href="reference.html#ref-challenges"><span id="pv-ch-count"></span> studies</a> that count against it. A study counts against Cor only if it meets the bar it would need to count for it: a real test whose result could have gone either way, not outweighed by a larger or better study of the same question, and at least as strong as the evidence behind the sentence it challenges.</p>
-        <p class="pv-checked">The atlas shows <a href="reference.html#ref-ch-changed"><span id="pv-chg-count"></span> of its own sentences</a> that it corrected for saying more than the evidence carried, each with the old wording, the new wording and the study behind the change. It marked down <a href="reference.html#ref-ch-knocked"><span id="pv-kd-count"></span> findings</a> that did not hold in a stronger test and <a href="reference.html#ref-ch-weaker"><span id="pv-wk-count"></span> that a larger test found weaker</a>, and lists <a href="reference.html#ref-ch-aside"><span id="pv-sa-count"></span> objections it set aside</a>, each with its reason. It publishes <a href="objections.html">the strongest challenges to its own work</a> and names <a href="programme.html#falsification">six results that would disprove it</a>.</p>
-
-        <nav class="pv-first" aria-labelledby="pv-first-h">
-          <h2 class="pv-first-h" id="pv-first-h">Read these first</h2>
-          <ol class="pv-first-list">
-            <li><a href="about.html#how-built"><span class="pv-t">How Cor was built and checked</span><span class="pv-d">Where every finding comes from, the rules a source has to pass, and how each finding is graded.</span></a></li>
-            <li><a href="objections.html"><span class="pv-t">The strongest attacks on Cor</span><span class="pv-d">Each attack in its author's own words, what it hits, and where Cor stands on it.</span></a></li>
-            <li><a href="mechanisms.html"><span class="pv-t">The mechanisms</span><span class="pv-d">The <b id="pv-mech-count" data-cor="mechanisms" data-cor-fmt="plain">15</b> systems behind what humans feel, each with what it needs.</span></a></li>
-            <li><a href="the-gap.html"><span class="pv-t">How humans lived, against how they live now</span><span class="pv-d"><span id="pv-eea-count" data-cor="baseline" data-cor-fmt="plain">54</span> records, each setting one condition of the world humans evolved in next to the same condition today.</span></a></li>
-          </ol>
-        </nav>
         </div><!-- /.hero-copy -->
 
         <!-- The whole spec at a glance: an interactive map (generated from the
@@ -130,6 +135,29 @@
           </figure>
           <a class="hero-map-link" href="mindmap.html">Open the full map<span class="ar" aria-hidden="true">-&gt;</span></a>
         </aside>
+      </section>
+
+      <section class="cor-intro-grid" aria-label="What Cor is and where to start">
+        <div class="cor-intro-card">
+        <h2 class="pv-sec-h">What Cor is</h2>
+        <p class="pv-checked pv-core">Cor is the core of Demismatch. Every decode, page and Decode Talk conversation is made from it. The atlas holds <span id="pv-find-count" data-cor="findings" data-cor-fmt="plain">6938</span> findings, each checked against its study and graded. An AI asked without Cor answers from training data, where pop psychology outnumbers research.</p>
+        <h2 class="pv-sec-h">How findings are graded and checked</h2>
+        <p class="pv-checked">Every finding is traced to its source study and graded by how hard it was tested. Each new or changed grade names the strongest study behind it and that study's main weakness. Grades are never raised to help a page, and findings that failed to replicate are marked down however widely they are cited.</p>
+        <p class="pv-checked">Cor keeps <a href="reference.html#ref-challenges"><span id="pv-ch-count"></span> studies</a> that count against it. A study counts against Cor only if it meets the bar it would need to count for it: a real test whose result could have gone either way, not outweighed by a larger or better study of the same question, and at least as strong as the evidence behind the sentence it challenges.</p>
+        <p class="pv-checked">The atlas shows <a href="reference.html#ref-ch-changed"><span id="pv-chg-count"></span> of its own sentences</a> that it corrected for saying more than the evidence carried, each with the old wording, the new wording and the study behind the change. It marked down <a href="reference.html#ref-ch-knocked"><span id="pv-kd-count"></span> findings</a> that did not hold in a stronger test and <a href="reference.html#ref-ch-weaker"><span id="pv-wk-count"></span> that a larger test found weaker</a>, and lists <a href="reference.html#ref-ch-aside"><span id="pv-sa-count"></span> objections it set aside</a>, each with its reason. It publishes <a href="objections.html">the strongest challenges to its own work</a> and names <a href="programme.html#falsification">six results that would disprove it</a>.</p>
+        </div>
+
+        <div class="cor-intro-card">
+        <nav class="pv-first" aria-labelledby="pv-first-h">
+          <h2 class="pv-first-h" id="pv-first-h">Read these first</h2>
+          <ol class="pv-first-list">
+            <li><a href="about.html#how-built"><span class="pv-t">How Cor was built and checked</span><span class="pv-d">Where every finding comes from, the rules a source has to pass, and how each finding is graded.</span></a></li>
+            <li><a href="objections.html"><span class="pv-t">The strongest attacks on Cor</span><span class="pv-d">Each attack in its author's own words, what it hits, and where Cor stands on it.</span></a></li>
+            <li><a href="mechanisms.html"><span class="pv-t">The mechanisms</span><span class="pv-d">The <b id="pv-mech-count" data-cor="mechanisms" data-cor-fmt="plain">15</b> systems behind what humans feel, each with what it needs.</span></a></li>
+            <li><a href="the-gap.html"><span class="pv-t">How humans lived, against how they live now</span><span class="pv-d"><span id="pv-eea-count" data-cor="baseline" data-cor-fmt="plain">54</span> records, each setting one condition of the world humans evolved in next to the same condition today.</span></a></li>
+          </ol>
+        </nav>
+        </div>
       </section>
 
 

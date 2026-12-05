@@ -39,74 +39,70 @@
   --mono: 'JetBrains Mono', 'Courier New', monospace;
 }
 body {
-  background: var(--oxblood-deep);
+  background:
+    radial-gradient(circle at 16% 4%, rgba(58, 18, 24, 0.03) 0%, transparent 46%),
+    radial-gradient(circle at 88% 104%, rgba(45, 107, 107, 0.035) 0%, transparent 52%),
+    #f4f1e7;
   font-family: var(--serif);
-  color: var(--parchment);
+  color: var(--ink);
   min-height: 100vh;
-  margin: 0;
-  padding: 24px 16px;
-}
-a { color: inherit; }
-
-/* ── Cross-site navbar ── */
-.xsite-nav {
-  background: var(--oxblood-deep);
-  border-bottom: 1px solid var(--teal);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 1rem;
-  padding: 0.5rem clamp(0.9rem, 3vw, 2.5rem);
-  margin: -24px -16px 40px;
-  line-height: 1.2;
-}
-.xsite-nav-links {
-  list-style: none;
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
   margin: 0;
   padding: 0;
 }
-.xsite-nav-links a {
-  font-family: var(--mono);
-  font-size: 0.555rem;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--parchment);
-  text-decoration: none;
-  transition: color 140ms ease;
-}
-.xsite-nav-links a:hover { color: var(--teal-bright); }
-.xsite-nav-links a[aria-current="page"] {
-  color: var(--teal-bright);
-  font-weight: 500;
-}
-.xsite-nav-sep {
-  color: var(--muted-warm);
-  font-family: var(--mono);
-  font-size: 0.555rem;
-  opacity: 0.7;
-}
-@media (max-width: 560px) {
-  .xsite-nav { padding: 0.45rem 0.9rem; gap: 0.6rem; margin: -12px -6px 32px; }
-  .xsite-nav-links { gap: 0.4rem; }
-  .xsite-nav-links a { font-size: 0.455rem; letter-spacing: 0.15em; }
-}
+a { color: inherit; }
 
-/* ── Parchment page ── */
+/* ── Parchment broadside page ── */
 .page {
-  width: 100%;
-  max-width: 960px;
-  margin: 0 auto;
+  width: calc(100% - clamp(1.4rem, 4vw, 3rem));
+  max-width: 1120px;
+  margin: clamp(1.2rem, 3vw, 2.2rem) auto 0;
   background: var(--parchment);
   color: var(--ink);
-  padding: 56px clamp(28px, 5vw, 72px) 64px;
-  border-radius: 14px;
-  box-shadow: 0 40px 120px rgba(0,0,0,0.8), 0 10px 30px rgba(0,0,0,0.5);
-  background-image:
-    radial-gradient(circle at 20% 20%, rgba(58, 18, 24, 0.04) 0%, transparent 50%),
-    radial-gradient(circle at 80% 80%, rgba(45, 107, 107, 0.04) 0%, transparent 50%);
+  padding: clamp(28px, 4.5vw, 56px) clamp(20px, 4.5vw, 56px) clamp(32px, 5vw, 56px);
+  border-radius: 16px;
+  box-shadow: 0 1px 2px rgba(26, 6, 8, 0.06), 0 18px 44px rgba(26, 6, 8, 0.06);
+}
+.ab-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: clamp(1rem, 2.2vw, 1.5rem);
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+}
+.ab-card {
+  background: #f5efe0;
+  border: 1px solid rgba(58, 18, 24, 0.22);
+  border-radius: 6px;
+  padding: clamp(1.2rem, 2.4vw, 1.7rem);
+  box-shadow: 3px 3px 0 rgba(45, 107, 107, 0.16);
+  margin-bottom: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.ab-card h2 {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-style: normal;
+  font-size: clamp(1.25rem, 2vw, 1.55rem);
+  line-height: 1.15;
+  color: var(--oxblood);
+  margin-bottom: 0.75rem;
+}
+.ab-card .section-lede {
+  font-size: clamp(0.96rem, 1.15vw, 1.05rem);
+  line-height: 1.55;
+  color: var(--ink);
+  margin-bottom: 0;
+}
+.ab-card .essay-cta { margin-top: 1rem; }
+.ab-split-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(1rem, 2.2vw, 1.5rem);
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+}
+@media (max-width: 780px) {
+  .ab-grid, .ab-split-row { grid-template-columns: 1fr; }
 }
 
 .masthead {
@@ -626,31 +622,56 @@ section .section-lede + .section-lede {
     <p class="essay-cta"><a href="https://cor.demismatch.com/">Open the atlas &rarr;</a><span class="cta-note">live counts and the full map</span></p>
   </section>
 
-  <section id="what-it-shows">
-    <h2>What the atlas shows</h2>
-    <p class="section-lede">Cor maps the brain and body systems behind what humans want, feel, fear and chase, what each system requires, and which modern substitutes set off the signal without meeting the need. Holding environments and technologies against those requirements makes it possible to design surroundings that fit humans. Attempting to enhance humans before fixing those conditions only widens the mismatch.</p>
+  <div class="ab-grid">
+  <section class="ab-card" id="what-it-shows">
+    <div>
+      <h2>What the atlas shows</h2>
+      <p class="section-lede">Cor maps the brain and body systems behind what humans want, feel, fear and chase, what each system requires, and which modern substitutes set off the signal without meeting the need. Holding environments and technologies against those requirements makes it possible to design surroundings that fit humans. Attempting to enhance humans before fixing those conditions only widens the mismatch.</p>
+    </div>
   </section>
 
-  <section id="how-built">
-    <h2>How it is built and checked</h2>
-    <p class="section-lede">To keep out both human bias and the bias models pick up in training, no person selected the studies, wrote the findings or set the grades. Frontier models from several companies did that work, checking and challenging one another against the source texts to keep each other tied to the evidence. The method is published, every claim opens onto its source, and an outside review of the entire atlas is planned, free to change, downgrade or delete anything that does not hold up.</p>
+  <section class="ab-card" id="how-built">
+    <div>
+      <h2>How it is built and checked</h2>
+      <p class="section-lede">To keep out both human bias and the bias models pick up in training, no person selected the studies, wrote the findings or set the grades. Frontier models from several companies did that work, checking and challenging one another against the source texts to keep each other tied to the evidence. The method is published, every claim opens onto its source, and an outside review of the entire atlas is planned, free to change, downgrade or delete anything that does not hold up.</p>
+    </div>
   </section>
 
-  <section id="disease">
-    <h2>The position on disease</h2>
-    <p class="section-lede">A disease is a fault in the body, in structure, chemistry or regulation, found or not yet found, and whoever claims one has to show it. Where no fault is the cause, distress such as loneliness, anxiety, exhaustion and craving is a working signal about conditions humans were not built for. Demismatch draws on research from psychiatry, psychology and medicine, and rejects the reading that such distress is a disorder inside the person. Psychiatry's labels are its own names for symptoms often seen together. Where medication is involved, the drug is replaced by the real thing, such as people who need you and give back, and the dose comes down as the real thing comes in. Certain drugs, and alcohol, must never be stopped suddenly; come off them with a doctor.</p>
+  <section class="ab-card" id="disease">
+    <div>
+      <h2>The position on disease</h2>
+      <p class="section-lede">A disease is a fault in the body, in structure, chemistry or regulation, found or not yet found, and whoever claims one has to show it. Where no fault is the cause, distress such as loneliness, anxiety, exhaustion and craving is a working signal about conditions humans were not built for. Demismatch draws on research from psychiatry, psychology and medicine, and rejects the reading that such distress is a disorder inside the person. Psychiatry's labels are its own names for symptoms often seen together. Where medication is involved, the drug is replaced by the real thing, such as people who need you and give back, and the dose comes down as the real thing comes in. Certain drugs, and alcohol, must never be stopped suddenly; come off them with a doctor.</p>
+    </div>
   </section>
 
-  <section id="ai-alignment">
-    <h2>AI alignment</h2>
-    <p class="section-lede">Aligning AI is one application of the atlas. Human wants come from machinery shaped for a different world, which food, feeds and slot machines can exploit. Training an AI on revealed preference, on what people click, optimizes that exploitation. Mapping what sits underneath gives AI alignment a target grounded in what humans need.</p>
+  <section class="ab-card" id="ai-alignment">
+    <div>
+      <h2>AI alignment</h2>
+      <p class="section-lede">Aligning AI is one application of the atlas. Human wants come from machinery shaped for a different world, which food, feeds and slot machines can exploit. Training an AI on revealed preference, on what people click, optimizes that exploitation. Mapping what sits underneath gives AI alignment a target grounded in what humans need.</p>
+    </div>
     <p class="essay-cta"><a href="https://cor.demismatch.com/bridge-paper.html">The Optimizer Without a Target &rarr;</a><span class="cta-note">the paper</span></p>
   </section>
+  </div>
 
-  <section id="scope">
-    <h2>Scope</h2>
-    <p class="section-lede">This work is an atlas, and the finished specification is still being built. Nothing in this project treats or cures anyone.</p>
+  <div class="ab-split-row">
+  <section class="ab-card" id="scope">
+    <div>
+      <h2>Scope</h2>
+      <p class="section-lede">This work is an atlas, and the finished specification is still being built. Nothing in this project treats or cures anyone.</p>
+    </div>
   </section>
+
+  <section class="ab-card" id="contact">
+    <div>
+      <span class="eyebrow">Contact</span>
+      <h2>Write to Demismatch.</h2>
+      <div class="contact-surface">
+        <p><a href="mailto:info@demismatch.com">info@demismatch.com</a></p>
+        <p>Researchers, corrections, anything else. Every message gets read.</p>
+      </div>
+    </div>
+  </section>
+  </div>
 
   <section id="more">
     <span class="eyebrow">Watch and read</span>
@@ -675,37 +696,43 @@ section .section-lede + .section-lede {
     </div>
   </section>
 
-  <section id="contact">
-    <span class="eyebrow">Contact</span>
-    <h2>Write to Demismatch.</h2>
-    <div class="surface contact-surface">
-      <p><a href="mailto:info@demismatch.com">info@demismatch.com</a></p>
-      <p>Researchers, corrections, anything else. Every message gets read.</p>
-    </div>
-  </section>
-
-  <div class="xsite-footer">
-    <ul class="xsite-cols" aria-label="Demismatch network">
-      <li><a href="https://demismatch.com/">
-        <span class="xsite-col-head">DEMISMATCH</span>
-        <span class="xsite-col-desc">the front door</span>
-        <span class="xsite-col-url">demismatch.com</span>
-      </a></li>
-      <li><a href="https://cor.demismatch.com/">
-        <span class="xsite-col-head">COR</span>
-        <span class="xsite-col-desc">the atlas</span>
-        <span class="xsite-col-url">cor.demismatch.com</span>
-      </a></li>
-    </ul>
-  </div>
-
   <div class="page-footer">
     <p class="motto"><em>Demismatch</em> the world &nbsp;·&nbsp; <em>then</em> augment</p>
     <div class="folio">demismatch.com / about</div>
   </div>
 </div>
 
-
-<footer class="ft-dt-own" style="box-sizing:border-box;width:100%;max-width:1240px;margin:0 auto;padding:28px 16px 40px;font:400 14px/1.5 Spectral,Georgia,serif;text-align:left"><p class="ft-dt"><a style="color:inherit;text-decoration:underline" href="https://demismatch.com/decode-talk/">Decode Talk</a></p></footer>
+<footer class="mo-site-footer" aria-label="Site directory" style="box-sizing:border-box;width:calc(100% - clamp(1.4rem,4vw,3rem));max-width:1120px;margin:20px auto 48px">
+  <div style="background:var(--parchment);border-radius:16px;padding:clamp(1.4rem,3vw,2.2rem) clamp(1.4rem,4vw,3rem);box-shadow:0 1px 2px rgba(26,6,8,0.06),0 10px 28px rgba(26,6,8,0.05);display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1.4rem 2rem;font-family:var(--serif);color:var(--ink)">
+    <div>
+      <p style="margin:0 0 0.55rem;font-family:var(--mono);font-size:0.68rem;letter-spacing:0.2em;text-transform:uppercase;font-weight:600;color:var(--teal)">Demismatch</p>
+      <ul style="list-style:none;margin:0;padding:0;display:grid;gap:0.32rem;font-size:0.95rem">
+        <li><a href="https://demismatch.com/" style="color:var(--oxblood);text-decoration:none;border-bottom:1px solid rgba(58,18,24,0.28)">Home</a></li>
+        <li><a href="faq.html" style="color:var(--oxblood);text-decoration:none;border-bottom:1px solid rgba(58,18,24,0.28)">FAQ</a></li>
+        <li><a href="manifesto/" style="color:var(--oxblood);text-decoration:none;border-bottom:1px solid rgba(58,18,24,0.28)">Key findings</a></li>
+        <li><a href="premises/" style="color:var(--oxblood);text-decoration:none;border-bottom:1px solid rgba(58,18,24,0.28)">The premises</a></li>
+        <li><a href="evolutionary-psychology/" style="color:var(--oxblood);text-decoration:none;border-bottom:1px solid rgba(58,18,24,0.28)">Evolutionary psychology</a></li>
+      </ul>
+    </div>
+    <div>
+      <p style="margin:0 0 0.55rem;font-family:var(--mono);font-size:0.68rem;letter-spacing:0.2em;text-transform:uppercase;font-weight:600;color:var(--teal)">Explore &amp; Apply</p>
+      <ul style="list-style:none;margin:0;padding:0;display:grid;gap:0.32rem;font-size:0.95rem">
+        <li><a href="https://demismatch.com/mismatch/" style="color:var(--oxblood);text-decoration:none;border-bottom:1px solid rgba(58,18,24,0.28)">Mismatch</a></li>
+        <li><a href="https://demismatch.com/so-now-what/" style="color:var(--oxblood);text-decoration:none;border-bottom:1px solid rgba(58,18,24,0.28)">So now what?</a></li>
+        <li><a href="https://demismatch.com/decodes/" style="color:var(--oxblood);text-decoration:none;border-bottom:1px solid rgba(58,18,24,0.28)">Decodes</a></li>
+        <li><a href="https://demismatch.com/decode-talk/" style="color:var(--oxblood);text-decoration:none;border-bottom:1px solid rgba(58,18,24,0.28)">Decode Talk</a></li>
+      </ul>
+    </div>
+    <div>
+      <p style="margin:0 0 0.55rem;font-family:var(--mono);font-size:0.68rem;letter-spacing:0.2em;text-transform:uppercase;font-weight:600;color:var(--teal)">Cor &amp; AI</p>
+      <ul style="list-style:none;margin:0;padding:0;display:grid;gap:0.32rem;font-size:0.95rem">
+        <li><a href="https://cor.demismatch.com/" style="color:var(--oxblood);text-decoration:none;border-bottom:1px solid rgba(58,18,24,0.28)">Cor atlas</a></li>
+        <li><a href="https://cor.demismatch.com/about.html" style="color:var(--oxblood);text-decoration:none;border-bottom:1px solid rgba(58,18,24,0.28)">About Cor</a></li>
+        <li><a href="https://demismatch.com/for-ai/" style="color:var(--oxblood);text-decoration:none;border-bottom:1px solid rgba(58,18,24,0.28)">For AI</a></li>
+        <li><a href="llms.txt" style="color:var(--oxblood);text-decoration:none;border-bottom:1px solid rgba(58,18,24,0.28)">Plain text (llms.txt)</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
 </body>
 </html>
