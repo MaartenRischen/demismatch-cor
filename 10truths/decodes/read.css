@@ -1,0 +1,170 @@
+/* The reading design of the phenomenon pages (Maarten, 18 Nov 2026: design F of the reading mock-ups,
+   "F. Update the entire website"). The live styles (style.css and each page's own block) sit in a
+   layer called base. This file has no layer, so every rule here wins over them. The markup it styles
+   is made by builders/reading.py: short paragraphs (.pg), folded sources (details.srcs), the second
+   paragraph folded behind its first sentence (details.more), and four tabs (.tabs, .tab-p, .tab-next). */
+
+/* sources folded behind a line that names them (Maarten, 23 Nov 2026, option A; Open Brain 5315):
+   "11 sources: Nesse 2019; ...; 3 more; 4 Cor records. Full list +". The words come from look/srcline.py. */
+details.srcs{margin:8px 0 0}
+details.srcs>summary{display:block;box-sizing:border-box;min-height:44px;padding:11px 0;cursor:pointer;list-style:none;font:400 var(--t-meta)/1.4 var(--serif);color:var(--dim);text-align:left}
+details.srcs>summary::-webkit-details-marker,details.more>summary::-webkit-details-marker{display:none}
+details.srcs>summary .sl-n{font-weight:600;color:var(--ink)}
+details.srcs>summary .sl-c{font:500 var(--t-meta)/1.4 var(--mono);color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;white-space:nowrap}
+details.srcs>summary .sl-c::after{content:"+";display:inline-block;margin-left:4px;font-weight:600;text-decoration:none}
+details.srcs[open]>summary .sl-c::after{content:"\2212"}
+details.srcs>summary .sl-x,details.srcs[open]>summary .sl-o{display:none}
+details.srcs[open]>summary .sl-x{display:inline}
+details.srcs>summary:focus-visible,details.more>summary:focus-visible{outline:2px solid var(--teal);outline-offset:3px;border-radius:3px}
+details.srcs .rfs{margin-top:0;gap:0}
+details.srcs .rf{padding:7px 0}
+details.srcs .rf+.rf{border-top:1px solid var(--rule)}
+.ph-link details.srcs{grid-column:2/-1}
+.ph-tree li .rf{display:block}
+
+/* a paragraph folded behind its first sentence and a text control under it: "Learn more", "Close" when open
+   (Maarten, 23 Nov 2026, Open Brain 5325 and 5326). Same type as the source line's control, no plus or minus. */
+.pg{display:block}
+details.more>summary{cursor:pointer;list-style:none;display:block;box-sizing:border-box;min-height:44px}
+details.more>summary .more-c{display:block;margin-top:6px;font:500 var(--t-meta)/1.4 var(--mono);color:var(--ink);text-align:left;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;white-space:nowrap}
+details.more>summary .mo-x,details.more[open]>summary .mo-o{display:none}
+details.more[open]>summary .mo-x{display:inline}
+details.more>.more-r{margin-top:.6em}
+
+/* the look: colours, typefaces, sizes, the top bar, the Cor banner and the foot are look.css's (19 Nov 2026, Open Brain 4948).
+   This file keeps layout and uses look.css's names. */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--teal)}
+
+.ph-hd{padding:18px 0 0}
+.ph-wri{font-size:var(--t-h3);margin-bottom:4px}
+.ph-hd h1{font-size:var(--t-h1)!important;line-height:1}
+.ph-wrap h2{font-size:var(--t-h3);margin-bottom:12px}
+.ph-tg{width:19px;height:19px;line-height:16px;font-size:var(--t-body);opacity:.4;margin-left:7px}
+
+.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:16px -16px 0;background:var(--teal);padding:5px 5px 0}
+.tab-b{display:block;text-align:center;text-decoration:none;border:0;background:none;color:var(--parchment-soft);font:500 var(--t-label)/1.12 var(--mono);padding:9px 4px 10px;cursor:pointer;text-wrap:balance;border-radius:5px 5px 0 0;opacity:.85;letter-spacing:.14em;text-transform:uppercase}
+.tab-b[aria-selected="true"]{background:var(--bg);color:var(--ink);opacity:1}
+.tab-b:focus-visible,.tab-next:focus-visible{outline:2px solid var(--parchment-soft);outline-offset:-3px}
+.tab-p{padding-top:20px}
+.tab-next{display:block;box-sizing:border-box;text-decoration:none;width:100%;margin:30px 0 0;padding:15px 14px;border:0;border-radius:4px;background:var(--teal);color:var(--parchment-soft);font:600 var(--t-body)/1.15 var(--serif);text-align:left;cursor:pointer}
+.tab-next span{display:block;font:500 var(--t-meta)/1 var(--mono);opacity:.8;margin-bottom:4px;letter-spacing:0}
+
+.ph-verdict{background:none;color:var(--ink);box-shadow:none;border:0;border-radius:0;padding:0}
+.ph-verdict .ph-lab{display:none}
+.ph-big{font-size:var(--t-h2);line-height:1.01;margin-bottom:14px}
+.ph-rest{font:400 var(--t-body)/1.52 var(--serif)}
+.ph-rest .pg{margin:0 0 .7em}
+.pow{background:linear-gradient(transparent 58%,color-mix(in srgb,var(--gold) 45%,transparent) 58%)}
+.mk-para{font:400 var(--t-body)/1.52 var(--serif);margin:14px 0 0;padding:12px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.mk-para summary{font:600 var(--t-body)/1.38 var(--serif)}
+.ph-verdict details.srcs>summary,.ph-verdict .rf,.ph-verdict .rf a{color:var(--ink)}
+/* 25 Nov 2026 (Maarten: "make the count line under the hero slightly larger and bolder") */
+.ph-verdict>details.srcs>summary{font-size:calc(var(--t-meta)*1.16);font-weight:500}
+.ph-verdict>details.srcs>summary .sl-n{font-weight:700}
+.ph-verdict>details.srcs>summary .sl-c{font-size:var(--t-meta)}
+/* 25 Nov 2026 (Maarten): reference numbers in the text. A tap opens the references under the sentence. */
+a.fn{position:relative;top:-.5em;font:600 var(--t-label)/0 var(--mono);vertical-align:baseline;margin:0 1px;padding:0 3px;border-radius:3px;color:var(--teal);text-decoration:none;background:none}
+a.fn::after{content:"";position:absolute;inset:-12px -9px}
+a.fn[aria-expanded="true"]{background:var(--teal);color:var(--parchment-soft);padding-top:.65em;padding-bottom:.65em}
+a.fn:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.fn-box{display:block;margin:8px 0 12px;padding:4px 12px;border-left:3px solid var(--teal);background:var(--card);font:400 var(--t-meta)/1.4 var(--serif);color:var(--ink);text-align:left}
+.fn-box[hidden]{display:none}
+.fn-box .rf{display:block;padding:7px 0}
+.fn-box .rf+.rf{border-top:1px solid var(--rule)}
+.ph-verdict .rf a{text-decoration-color:rgba(58,18,24,.32)}.ph-verdict .rf .gl{color:var(--teal)}
+
+.mk-isnt{margin-top:30px;background:none;border:0;border-top:2px solid var(--ink);border-radius:0;box-shadow:none;padding:14px 0 0}
+.mk-isnt>.ph-lab{font:var(--w-head) var(--t-h3)/1.1 var(--serif);letter-spacing:-.012em;text-transform:none;color:var(--ink);margin-bottom:6px}
+.mk-myth{padding:10px 32px 10px 0}
+.mk-myth .t{font-size:var(--t-h3)}
+.mk-myth .w{font-size:var(--t-body);line-height:1.5}
+.mk-myth::after{width:21px;height:21px;line-height:18px;font-size:var(--t-body);top:10px}
+.ph-line{margin-top:30px}
+
+.ph-chain{padding-top:4px}
+.ph-chain .ph-link{grid-template-columns:32px minmax(0,1fr) 54px;column-gap:11px;padding-bottom:22px}
+.ph-link::before{left:15px;top:32px;background:var(--teal)}
+.ph-n{width:32px;height:32px;font-size:var(--t-h3);line-height:32px;background:var(--teal);color:var(--parchment-soft)}
+.ph-so{width:32px;top:-20px;font-size:var(--t-body);background:var(--bg)}
+.ph-chain .ph-s{font-size:var(--t-lead);line-height:1.2;margin-top:4px}
+.ph-g{width:54px;height:54px}
+.ph-loop{font-size:var(--t-label);margin-top:7px}
+details.ph-cor{grid-column:2/-1;margin-top:4px}
+details.ph-cor summary{font-size:var(--t-label)}
+details.ph-cor[open]{margin-top:8px;padding:5px 12px 10px;background:var(--card)}
+.mk-full{font:600 var(--t-body)/1.35 var(--serif)}
+.ph-says{font:400 var(--t-body)/1.5 var(--serif)}
+.ph-link details.srcs{margin-top:0}
+
+.mk-sec,.ph-cases{padding-top:30px}
+.ph-now{padding-top:4px}
+.mk-sell b{font-size:var(--t-body)}.mk-sell .p{font:400 var(--t-body)/1.45 var(--serif)}
+.ph-sub{font-size:var(--t-body);line-height:1.35}
+.ph-case blockquote{font-size:var(--t-lead);padding:12px 14px}
+.ph-now li{font:400 var(--t-body)/1.48 var(--serif);letter-spacing:0;padding:12px 0 12px 42px}
+.ph-now li::before{width:29px;height:29px;line-height:29px;font-size:var(--t-body);top:12px}
+.ph-now li .sn:first-child{display:block;font:600 var(--t-body)/1.28 var(--serif);margin-bottom:3px}
+.mk-not{font:400 var(--t-body)/1.5 var(--serif);margin-top:14px;padding:11px 13px;background:var(--card);border-left:3px solid var(--bad)}
+.mk-not .sn:first-child{font-weight:600}
+.mk-send{font-size:var(--t-h3)}
+.mk-sendsec{padding-top:22px}
+
+.ph-cor2{margin-top:0}
+.ph-bw{margin-top:0;border-top:0;padding-top:0}
+.ph-bw h2,.sys h2,.how h2{font-size:var(--t-h3)}
+.ph-tree{background:var(--card)}
+.how{margin-top:30px}
+.sys .dek,.ph-against p,.mx p{font-size:var(--t-body);line-height:1.5}
+.sys .why{font:500 var(--t-body)/1.45 var(--serif)}
+.ph-wrong{box-shadow:none;background:var(--card);padding:15px}
+.ph-test{font-size:var(--t-body);line-height:1.45}
+.ph-obj{font:400 var(--t-body)/1.5 var(--serif)}
+.s-next{padding-top:34px}
+
+/* the numbers, then and now: the big figures fit their half of the box (a long word ran into the other half) */
+.mk-nums{padding-top:30px}
+.mk-num b{font-size:var(--t-h3);line-height:1.1;overflow-wrap:break-word}
+.mk-num details.srcs>summary b{display:inline;font:inherit;font-weight:600;letter-spacing:0;color:inherit}
+/* the grade word in an open list: the box's own rule for big figures (.mk-num b) blew it up to headline size (23 Nov 2026) */
+.mk-num .rf b.gl{display:inline;font:500 var(--t-label)/1.4 var(--mono);letter-spacing:.14em}
+/* 25 Nov 2026: the cost-benefit analysis (decode method version 22) */
+.ph-cba{padding-top:30px}
+.ph-cba .cb-t{font:400 var(--t-body)/1.48 var(--serif);letter-spacing:0;margin:0 0 18px}
+.cb-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(4,auto);gap:0 10px;margin:0 0 14px}
+.cb-g.cb-n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.cb-r{display:grid;grid-row:span 4;grid-template-rows:subgrid;background:var(--card);border:1px solid var(--card-line);border-radius:var(--radius);padding:13px 12px 11px}
+.cb-r.pick{border:2px solid var(--oxblood);padding:12px 11px 10px}
+.cb-n{font:var(--w-head) var(--t-lead)/1.15 var(--serif);color:var(--ink);margin:0 0 12px}
+.cb-b{margin:0 0 12px}
+.cb-b .cb-l{font:500 var(--t-label)/1.2 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin:0 0 4px}
+.cb-v{font:400 var(--t-body)/1.3 var(--serif);letter-spacing:0;color:var(--ink);margin:0 0 3px}
+.cb-pk{align-self:end;margin:0;min-height:1px}
+.cb-pk .wtag{margin-left:0;letter-spacing:.06em;line-height:1.3}
+@media (max-width:420px){.cb-g.cb-n3{grid-template-columns:minmax(0,1fr);grid-template-rows:none}.cb-g.cb-n3 .cb-r{grid-row:auto;grid-template-rows:none;margin-bottom:10px}}
+
+/* "Which system wins" fold (decode method v33, 3 Dec 2026) */
+.ph-bwf{margin:4px 0 0}
+.ph-bwf>summary{cursor:pointer;font:600 var(--t-meta)/1.45 var(--mono);color:var(--teal)}
+.ph-bwf .ph-tree{margin-top:14px}
+.ph-bwf .ph-dr{margin:16px 0 0}
+.ph-bwf .ph-12h{margin:16px 0 0;font:600 var(--t-meta)/1.45 var(--mono)}
+.ph-bwf .ph-12{margin:6px 0 0;padding-left:32px;font:400 var(--t-meta)/1.45 var(--mono)}
+
+/* the link under the top paragraph (decode method v34, 3 Dec 2026) */
+.ph-rest .ph-past{font:500 var(--t-meta)/1.45 var(--mono)}
+.ph-rest .ph-past a{color:var(--teal);text-decoration-thickness:1px;text-underline-offset:2px}
+
+/* decode method v37 (4 Dec 2026): What the brain is after, How the brain weighs it now, In an ideal world, Realistically for you, Which system wins in How tab */
+.ph-after,.ph-weigh{margin-top:30px;padding-top:16px;border-top:2px solid var(--ink)}
+.ph-after .ph-af-p,.ph-weigh .ph-wg-p{font:400 var(--t-body)/1.52 var(--serif);margin:0 0 .85em}
+.ph-weigh .ph-wg-cb{margin:0 0 14px}
+.ph-weigh .cb-t{font:500 var(--t-body)/1.45 var(--serif);letter-spacing:0;margin:0 0 14px}
+.ph-ideal{padding-top:4px}
+.ph-ideal .id-sub{font:italic 400 var(--t-meta)/1.4 var(--serif);color:var(--dim);margin:-6px 0 14px}
+.ph-ideal .id-p{font:400 var(--t-body)/1.52 var(--serif);margin:0 0 .85em}
+.ph-ideal .id-go{font-weight:500}
+.ph-real{padding-top:30px}
+.ph-snw{font:400 var(--t-body)/1.5 var(--serif);margin:18px 0 0}
+.ph-snw a{color:var(--teal);text-decoration-thickness:1px;text-underline-offset:2px}
+.tab-p#how .ph-bw{padding-top:30px;margin-top:0;border-top:0}
+#know>.ph-cor2:first-child .how{margin-top:0}

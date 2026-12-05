@@ -1,0 +1,113 @@
+/* loops.css - a loop from the loop library of whyyoufeelsobad.com on a decode page (trial, 1 Dec 2026; builders/loops.py).
+   The rules of the loop are those of whyyoufeelsobad.com's page.css, every selector scoped to .wl and the keyframes
+   renamed wl-*, so nothing here reaches the rest of the page. It uses look.css names only. Loaded last, with no layer. The page column is narrow
+   at every width, so the loop stays stacked: name, drawing, readout. */
+.wl{margin:14px 0 22px;padding:0;max-width:none}
+.wl figure,.wl p,.wl dl,.wl dd{margin:0}
+.wl .dg{display:block;max-width:520px;padding-top:12px;border-top:1px solid var(--rule)}
+.wl .lc:empty{display:none}
+.wl .wl-src{margin:8px 0 0;font:400 var(--t-meta)/1.5 var(--mono);letter-spacing:.01em;color:var(--dim)}
+.wl .wl-src a{color:inherit;text-decoration-thickness:1px;text-underline-offset:3px}
+.wl .dg{cursor:pointer}
+.wl .dg{min-width:0;max-width:520px;padding-top:14px;border-top:1px solid var(--rule)}
+.wl .dg svg{display:block;width:100%;height:auto;overflow:visible}
+.wl .dg svg svg{overflow:hidden}
+.wl .chg{display:block;width:fit-content;margin:0 0 8px;padding:5px 8px 4px;border-radius:4px;background:var(--oxblood);color:var(--parchment-soft);font:500 var(--t-label)/1.35 var(--mono);letter-spacing:.14em;text-transform:uppercase}
+.wl .fsay{display:block;font-style:italic;color:var(--teal-deep);margin-top:2px}
+.wl .dw{min-width:0}
+.wl .lb{display:grid;justify-items:start;margin:-12px 0 0;font:600 var(--t-lead)/1.2 var(--serif);letter-spacing:.005em}
+.wl .lb span{grid-area:1/1;white-space:nowrap}
+.wl .lb-b{color:var(--bad)}
+.wl .lb-g{color:var(--good)}
+.wl .lb-i{color:var(--ink)}
+.wl .lf{opacity:0}
+.wl .d{stroke-dasharray:1 1}
+.wl .f{color:var(--cr,var(--ink))}
+.wl .m{transform:var(--tr,none)}
+.wl .v,.wl .d,.wl .m,.wl .f,.wl .cap li{transition-property:opacity,stroke-dashoffset,transform,color;transition-duration:.28s,.55s,.6s,.3s;transition-timing-function:ease,ease,cubic-bezier(.4,0,.2,1),ease}
+.wl .dg:not([data-b]) .v:not(.r){opacity:0}
+.wl .dg:not([data-b]) .d:not(.r){stroke-dashoffset:1}
+.wl.moving .cap li{grid-area:1/1;opacity:0}
+.wl.moving .dg:not([data-b]) .cap li.r{opacity:1}
+.wl .dg.snap .m{transition:none!important}
+.wl .g0,.wl .gc,.wl .gp{transform-box:fill-box;transform-origin:center}
+.wl .g0{transition-property:opacity,transform;transition-duration:.5s,.8s;transition-timing-function:ease,cubic-bezier(.2,.8,.3,1)}
+.wl .gp,.wl .fl{opacity:0}
+.wl .dg[data-b] .g0{transform:scale(.3)}
+.wl .dg[data-b] .gc{animation:wl-pulse 1.15s ease-in-out infinite}
+.wl .dg[data-b] .gp{animation:wl-wave 1.15s ease-out infinite}
+.wl .dg[data-b] .gc.ink,.wl .dg[data-b] .gp.ink{animation-duration:1.7s}
+.wl .dg[data-b] .gc.good,.wl .dg[data-b] .gp.good{animation-duration:2.6s}
+@keyframes wl-pulse{0%,100%{transform:scale(.9);opacity:.78}45%{transform:scale(1.06);opacity:1}}
+@keyframes wl-wave{0%{transform:scale(.35);opacity:0}30%{opacity:.9}100%{transform:scale(1.42);opacity:0}}
+@keyframes wl-flash{0%{opacity:0}18%,52%{opacity:1}100%{opacity:0}}
+@keyframes wl-dip{0%{opacity:1}18%,52%{opacity:0}100%{opacity:1}}
+@keyframes wl-lflash{0%{opacity:0}12%,62%{opacity:1}82%,100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.wl .v,.wl .d,.wl .m,.wl .f,.wl .g0,.wl .cap li{transition:none!important}
+.wl .gc,.wl .gp,.wl .fl,.wl .fd,.wl .lf{animation:none!important}
+}
+.wl .dg[data-b] .v{opacity:0}
+.wl .dg[data-b="0"] .v.b0,.wl .dg[data-b="1"] .v.b1,.wl .dg[data-b="2"] .v.b2,.wl .dg[data-b="3"] .v.b3,.wl .dg[data-b="4"] .v.b4,.wl .dg[data-b="5"] .v.b5,.wl .dg[data-b="6"] .v.b6,.wl .dg[data-b="7"] .v.b7{opacity:1;transition-delay:var(--dl,0s)}
+.wl .dg[data-b] .d{stroke-dashoffset:1}
+.wl .dg[data-b="0"] .d.b0,.wl .dg[data-b="1"] .d.b1,.wl .dg[data-b="2"] .d.b2,.wl .dg[data-b="3"] .d.b3,.wl .dg[data-b="4"] .d.b4,.wl .dg[data-b="5"] .d.b5,.wl .dg[data-b="6"] .d.b6,.wl .dg[data-b="7"] .d.b7{stroke-dashoffset:0;transition-delay:var(--dl,0s)}
+.wl .dg[data-b="0"] .m{transform:var(--t0)}
+.wl .dg[data-b="0"] .f{color:var(--c0)}
+.wl .dg[data-b="1"] .m{transform:var(--t1)}
+.wl .dg[data-b="1"] .f{color:var(--c1)}
+.wl .dg[data-b="2"] .m{transform:var(--t2)}
+.wl .dg[data-b="2"] .f{color:var(--c2)}
+.wl .dg[data-b="3"] .m{transform:var(--t3)}
+.wl .dg[data-b="3"] .f{color:var(--c3)}
+.wl .dg[data-b="4"] .m{transform:var(--t4)}
+.wl .dg[data-b="4"] .f{color:var(--c4)}
+.wl .dg[data-b="5"] .m{transform:var(--t5)}
+.wl .dg[data-b="5"] .f{color:var(--c5)}
+.wl .dg[data-b="6"] .m{transform:var(--t6)}
+.wl .dg[data-b="6"] .f{color:var(--c6)}
+.wl .dg[data-b="7"] .m{transform:var(--t7)}
+.wl .dg[data-b="7"] .f{color:var(--c7)}
+.wl .dg[data-b="1"] .g0.b1,.wl .dg[data-b="2"] .g0.b2,.wl .dg[data-b="3"] .g0.b3,.wl .dg[data-b="4"] .g0.b4,.wl .dg[data-b="5"] .g0.b5,.wl .dg[data-b="6"] .g0.b6,.wl .dg[data-b="7"] .g0.b7{transform:none}
+.wl .dg[data-b="1"] .fl.fb1,.wl .dg[data-b="2"] .fl.fb2,.wl .dg[data-b="3"] .fl.fb3,.wl .dg[data-b="4"] .fl.fb4,.wl .dg[data-b="5"] .fl.fb5,.wl .dg[data-b="6"] .fl.fb6,.wl .dg[data-b="7"] .fl.fb7{animation:wl-flash 1.6s ease both}
+.wl .dg[data-b="1"] .fd.fb1,.wl .dg[data-b="2"] .fd.fb2,.wl .dg[data-b="3"] .fd.fb3,.wl .dg[data-b="4"] .fd.fb4,.wl .dg[data-b="5"] .fd.fb5,.wl .dg[data-b="6"] .fd.fb6,.wl .dg[data-b="7"] .fd.fb7{animation:wl-dip 1.6s ease both}
+.wl .dg[data-b="1"] .lf.fb1,.wl .dg[data-b="2"] .lf.fb2,.wl .dg[data-b="3"] .lf.fb3,.wl .dg[data-b="4"] .lf.fb4,.wl .dg[data-b="5"] .lf.fb5,.wl .dg[data-b="6"] .lf.fb6,.wl .dg[data-b="7"] .lf.fb7{animation:wl-lflash 1.6s ease both}
+.wl.moving .dg[data-b="0"] .cap li.b0,.wl.moving .dg[data-b="1"] .cap li.b1,.wl.moving .dg[data-b="2"] .cap li.b2,.wl.moving .dg[data-b="3"] .cap li.b3,.wl.moving .dg[data-b="4"] .cap li.b4,.wl.moving .dg[data-b="5"] .cap li.b5,.wl.moving .dg[data-b="6"] .cap li.b6,.wl.moving .dg[data-b="7"] .cap li.b7{opacity:1}
+.wl .dgrid.loops{grid-template-columns:minmax(0,1fr);gap:34px 40px}
+.wl .dgrid.loops .dg{display:block;max-width:520px;padding-top:14px}
+.wl .dgrid.loops .dg .dw{align-self:auto}
+.wl .lt{font:var(--w-head) var(--t-h3)/1.2 var(--serif);letter-spacing:-.012em;margin:0}
+.wl .lw{display:grid;justify-items:start;align-items:center;margin:6px 0 4px}
+.wl .lw span{grid-area:1/1}
+.wl .lw .chg{margin:0}
+.wl .wa{padding:4px 8px 3px;border:1px solid var(--card-line);border-radius:4px;color:var(--dim);font:500 var(--t-label)/1.35 var(--mono);letter-spacing:.14em;text-transform:uppercase}
+.wl .lc{font:500 var(--t-lead)/1.3 var(--serif);margin:10px 0 0}
+.wl .ls{font:400 var(--t-meta)/1.5 var(--mono);letter-spacing:.01em;color:var(--dim);margin:8px 0 0}
+.wl .lone .cap{margin-top:10px}
+.wl .ro{display:grid;gap:1px;width:fit-content;min-width:min(100%,12.5em);max-width:100%;margin:2px 0 0;padding:6px 9px 5px;border:1px solid var(--card-line);border-left:3px solid var(--oxblood);border-radius:3px;background:var(--card)}
+.wl .ro div{display:grid;grid-template-columns:4.1em minmax(0,1fr);column-gap:8px;align-items:baseline}
+.wl .ro dt{font:500 var(--t-label)/1.5 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.wl .ro dd{margin:0;display:grid;font:600 var(--t-body)/1.3 var(--serif)}
+.wl .ro dd span{grid-area:1/1;white-space:nowrap}
+.wl .ro-d{color:var(--dim);font-weight:500}
+.wl .o{opacity:var(--or,1);transition:opacity .45s ease}
+.wl .drop{transition-property:opacity,transform;transition-duration:.1s,.26s;transition-timing-function:ease,cubic-bezier(.6,0,1,.5)}
+.wl .pop{transition-property:opacity,transform;transition-duration:.22s,.55s;transition-timing-function:ease,cubic-bezier(.2,.9,.3,1.15)}
+.wl .roll{transition-property:opacity,transform;transition-duration:.12s,.6s;transition-timing-function:ease,cubic-bezier(.2,.7,.3,1)}
+.wl .rise{transition-property:opacity,transform;transition-duration:.1s,.3s;transition-timing-function:ease,cubic-bezier(.3,0,.3,1)}
+.wl .dg[data-b] .drop{transform:translateY(-150px)}
+.wl .dg[data-b] .pop{transform:scale(.3)}
+.wl .dg[data-b] .roll{transform:translateX(120px)}
+.wl .dg[data-b] .rise{transform:scaleY(0)}
+.wl .dg[data-b="0"] .o{opacity:var(--o0,1)}
+.wl .dg[data-b="1"] .o{opacity:var(--o1,1)}
+.wl .dg[data-b="2"] .o{opacity:var(--o2,1)}
+.wl .dg[data-b="3"] .o{opacity:var(--o3,1)}
+.wl .dg[data-b="4"] .o{opacity:var(--o4,1)}
+.wl .dg[data-b="5"] .o{opacity:var(--o5,1)}
+.wl .dg[data-b="6"] .o{opacity:var(--o6,1)}
+.wl .dg[data-b="7"] .o{opacity:var(--o7,1)}
+.wl .dg[data-b="0"] .drop.b0,.wl .dg[data-b="1"] .drop.b1,.wl .dg[data-b="2"] .drop.b2,.wl .dg[data-b="3"] .drop.b3,.wl .dg[data-b="4"] .drop.b4,.wl .dg[data-b="5"] .drop.b5,.wl .dg[data-b="6"] .drop.b6,.wl .dg[data-b="7"] .drop.b7{transform:none}
+.wl .dg[data-b="0"] .pop.b0,.wl .dg[data-b="1"] .pop.b1,.wl .dg[data-b="2"] .pop.b2,.wl .dg[data-b="3"] .pop.b3,.wl .dg[data-b="4"] .pop.b4,.wl .dg[data-b="5"] .pop.b5,.wl .dg[data-b="6"] .pop.b6,.wl .dg[data-b="7"] .pop.b7{transform:none}
+.wl .dg[data-b="0"] .roll.b0,.wl .dg[data-b="1"] .roll.b1,.wl .dg[data-b="2"] .roll.b2,.wl .dg[data-b="3"] .roll.b3,.wl .dg[data-b="4"] .roll.b4,.wl .dg[data-b="5"] .roll.b5,.wl .dg[data-b="6"] .roll.b6,.wl .dg[data-b="7"] .roll.b7{transform:none}
+.wl .dg[data-b="0"] .rise.b0,.wl .dg[data-b="1"] .rise.b1,.wl .dg[data-b="2"] .rise.b2,.wl .dg[data-b="3"] .rise.b3,.wl .dg[data-b="4"] .rise.b4,.wl .dg[data-b="5"] .rise.b5,.wl .dg[data-b="6"] .rise.b6,.wl .dg[data-b="7"] .rise.b7{transform:none}
+@media (prefers-reduced-motion:reduce){.wl .o,.wl .drop,.wl .pop,.wl .roll,.wl .rise{transition:none!important}
+}

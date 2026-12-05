@@ -23,6 +23,7 @@ a dated record (a changelog line, a search log, an "as of" line) is not marked a
     python3 scripts/corcounts.py <folder or file>...        fill in place from this repo's data/snapshot.json
     python3 scripts/corcounts.py --show                      print the counts
 """
+import collections
 import glob
 import json
 import os
@@ -56,6 +57,14 @@ def counts(snapshot=None, objections_html=None):
         n = len(re.findall(r'<article class="obj-item\b', open(oh, encoding='utf-8').read()))
         if n:
             out['objections'] = n
+    tables = snap.get('tables') or {}
+    if 'extractions' in tables and 'mechanism_evidence' in tables:
+        ext = {e['id'] for e in tables['extractions']}
+        per = collections.defaultdict(set)
+        for r in tables['mechanism_evidence']:
+            if r['extraction_id'] in ext:
+                per[r['mechanism_code']].add(r['extraction_id'])
+        out['_systems'] = {k: len(v) for k, v in per.items()}
     return out
 
 
@@ -98,7 +107,26 @@ def fill(s, c):
                 raise SystemExit('corcounts: unknown count "%s"' % k)
             return fmt(c[k], 'comma')
         return tag[:a.start(1)] + NUMTOK.sub(num, a.group(1)) + tag[a.end(1):]
-    return IN.sub(attr, s)
+    s = IN.sub(attr, s)
+    # Decode-page counts (moved from whatthisreallyis deploy / corstats.py on 5 Dec 2026)
+    F, W = c['findings'], c['works']
+    for pat, new in (
+        (r'<dt>\d+</dt><dd>graded findings in Cor</dd>', f'<dt>{F}</dt><dd>graded findings in Cor</dd>'),
+        (r'<dt>\d+</dt><dd>studies and books</dd>', f'<dt>{W}</dt><dd>studies and books</dd>'),
+        (r'All \d+ works</a>', f'All {W} works</a>'),
+        (r'[\d,]+ findings, [\d,]+ studies and books', f'{F:,} findings, {W:,} studies and books'),
+        (r'<b>[\d,]+</b><span>findings, each tied to its source', f'<b>{F:,}</b><span>findings, each tied to its source'),
+        (r'<b>[\d,]+</b><span>studies and books', f'<b>{W:,}</b><span>studies and books'),
+        (r'Human science\. [\d,]+ findings from published studies', f'Human science. {F:,} findings from published studies'),
+    ):
+        s = re.sub(pat, new, s)
+    systems = c.get('_systems') or {}
+    if systems and 'graded findings)' in s or (systems and 'graded findings' in s):
+        def sysn(m):
+            k = m.group(2)
+            return f'{m.group(1)}{systems[k]}{m.group(3)}' if k in systems else m.group(0)
+        s = re.sub(r'(Cor (M\d+), [^<:]{1,80}: )\d+( graded findings)', sysn, s)
+    return s
 
 
 def fill_paths(paths, c):
@@ -111,7 +139,7 @@ def fill_paths(paths, c):
     changed = 0
     for f in files:
         s = open(f, encoding='utf-8').read()
-        if 'data-cor' not in s:
+        if not any(k in s for k in ('data-cor', 'graded findings', 'studies and books', 'works</a>', 'Human science.')):
             continue
         t = fill(s, c)
         if t != s:
@@ -123,7 +151,7 @@ def fill_paths(paths, c):
 if __name__ == '__main__':
     c = counts()
     if sys.argv[1:] == ['--show']:
-        print(json.dumps(c))
+        print(json.dumps({k: v for k, v in c.items() if not k.startswith('_')}))
         sys.exit(0)
     n = fill_paths(sys.argv[1:], c)
-    print('  Cor counts filled: %s; %d page(s) changed' % (', '.join('%s %s' % (k, '{:,}'.format(v)) for k, v in c.items()), n))
+    print('  Cor counts filled: %s; %d page(s) changed' % (', '.join('%s %s' % (k, '{:,}'.format(v)) for k, v in c.items() if not k.startswith('_')), n))

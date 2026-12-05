@@ -3,7 +3,7 @@
 mainstream form, a generic change used as evidence, and the other entries of the list. It is a RATCHET: every hit that
 exists today is recorded in baseline.json and has to be worked off; any NEW hit stops the work (exit 1).
 
-Usage:  python3 harness/check.py all | pages | cor | briefs | traits | site   (named sets; 'site' runs inside a site repo)
+Usage:  python3 harness/check.py all | pages | cor | briefs | traits | sources | site   (named sets; 'site' runs inside a site repo)
         python3 harness/check.py path <file> [<file> ...] --scope page|cor|brief
         python3 harness/check.py --text "..." --scope page
         add --update-baseline to record the current hits; add --list to print every hit, old and new
@@ -84,7 +84,7 @@ def strip_html(t):
     t = re.sub(r'(?is)<span class="rf(?: more)?">.*?</span>', " ", t)
     t = re.sub(r"(?i)</(p|div|li|h[1-6]|tr|td|section|article|br)\s*>|<br\s*/?>", "\n", t)
     t = html.unescape(re.sub(r"<[^>]+>", " ", t))
-    return re.sub(r"(?i)\bwhatreally\.is/[a-z0-9-]+", " ", t)
+    return re.sub(r"(?i)\b(?:whatreally\.is|demismatch\.com/decodes)/[a-z0-9-]+", " ", t)
 
 def json_strings(o):
     if isinstance(o, str): yield o
@@ -119,9 +119,11 @@ def targets(name, root):
     if name == 'site':
         return [('page', f) for f in G('*.html', '10truths/*.html', '*/index.html')]
     if name == 'pages':
-        return [('page', f) for f in G('DEMISMATCH COR WEBSITE/*.html', 'DEMISMATCH COR WEBSITE/10truths/*.html', 'whatreally-site/*/index.html', 'whatreally-site/index.html',
-                                       'whatreally/pages/*.json', 'whatreally/working-copy/index.html', 'howyoushouldliveyourlife/*.html', 'howyoushouldliveyourlife/**/index.html',
-                                       'realalign/index.html', 'manifesto/manifesto-draft.md')]
+        return [('page', f) for f in G('DEMISMATCH COR WEBSITE/*.html', 'DEMISMATCH COR WEBSITE/10truths/*.html',
+                                       'DEMISMATCH COR WEBSITE/10truths/decodes/*/index.html', 'DEMISMATCH COR WEBSITE/10truths/decodes/index.html',
+                                       'DEMISMATCH COR WEBSITE/10truths/for-ai/index.html',
+                                       'whatreally/pages/*.json', 'whatreally/working-copy/index.html',
+                                       'manifesto/manifesto-draft.md')]
     if name == 'briefs':
         return [('brief', f) for f in G('CLAUDE.md', '*/CLAUDE.md', 'PROJECT_BIBLE.md', 'GRADING-RUBRIC-v2.md', 'cor-needs/*.md', 'cor-needs/growth/*.md', 'cor-needs/objections/*.md',
                                         'cor-needs/objections/triage/RULES.md', 'cor-needs/objections/triage/BRIEF.md', 'cor-app/tier2/_work/*/BRIEF.md', 'cor-app/tier2/GATE.md',
@@ -178,6 +180,61 @@ def trait_hits(root):
         res.append((rel, {'concept': 'trait-payoff', 'sentence': why, 'why': TRAIT_WHY, 'ask': TRAIT_ASK}))
     return res
 
+# Sources before the angle (decode method version 27, 30 Nov 2026). An angle built from memory comes from the model's
+# training data, which carries the mainstream reading. A page made with version 27 or later (field  method  in its page
+# data) has  whatreally/ledgers/<slug>/sources.md  with at least four instance links and two lines:
+#   Saved: 2026-11-29T15:14+07:00          when the instances were saved
+#   Angle given: 2026-11-29T15:40+07:00    when the angle was given to Maarten
+# The angle must come after the save. A true exception is marked in that file with  harness-ok: <reason> .
+SOURCES_FROM = 27
+SOURCES_WHY = ("Decode method version 27: the instances are real, saved in a sources file before any angle is given, "
+               "and the angle comes after the save (Maarten, 30 Nov 2026: \"the fact that you did that even once diluted the entire project\").")
+SOURCES_ASK = ("Save the instances in whatreally/ledgers/<slug>/sources.md with their links, a 'Saved:' line and an 'Angle given:' "
+               "line (date, time and offset), the angle after the save. Never write the times after the fact to pass the check.")
+SRC_LINK = re.compile(r"https?://\S+")
+SRC_SAVED = re.compile(r"(?im)^[ \t>*-]*saved[ \t]*:[ \t]*(\S+)")
+SRC_ANGLE = re.compile(r"(?im)^[ \t>*-]*angle given[ \t]*:[ \t]*(\S+)")
+
+def _when(x):
+    import datetime
+    try: d = datetime.datetime.fromisoformat(x.strip().rstrip('.').replace('Z', '+00:00'))
+    except ValueError: return None
+    return d if d.tzinfo is not None else None
+
+def method_pages(root):
+    """[(slug, rel of the page data, method version as int)] for the decode pages that print a method version."""
+    out = []
+    for f in sorted(glob.glob(os.path.join(root, 'whatreally', 'pages', '*.json'))):
+        try: d = json.load(open(f))
+        except Exception: continue
+        if not isinstance(d, dict): continue
+        m = re.match(r'\s*(\d+)', str(d.get('method') or ''))
+        if m: out.append((d.get('slug') or os.path.basename(f)[:-5], os.path.relpath(f, root), int(m.group(1))))
+    return out
+
+def sources_hits(root):
+    """[(rel, hit)]: a page made with version 27 or later whose sources file is missing, has fewer than four links, or does
+    not show the angle given after the save. No-op where whatreally/ is absent (the copy in the Cor site)."""
+    res = []
+    for slug, rel, v in method_pages(root):
+        if v < SOURCES_FROM: continue
+        f = os.path.join(root, 'whatreally', 'ledgers', slug, 'sources.md')
+        probs = []
+        if not os.path.exists(f): probs.append('no sources file whatreally/ledgers/%s/sources.md' % slug)
+        else:
+            t = open(f, errors='ignore').read()
+            if 'harness-ok' in t: continue
+            n = len(set(SRC_LINK.findall(t)))
+            if n < 4: probs.append('%d instance link(s) in the sources file; a decode needs at least 4' % n)
+            ms, ma = SRC_SAVED.search(t), SRC_ANGLE.search(t)
+            sa, aa = (_when(ms.group(1)) if ms else None), (_when(ma.group(1)) if ma else None)
+            if sa is None: probs.append("no 'Saved:' line with a date, time and offset")
+            if aa is None: probs.append("no 'Angle given:' line with a date, time and offset")
+            if sa is not None and aa is not None and not sa < aa: probs.append('the angle (%s) is not later than the save (%s)' % (ma.group(1), ms.group(1)))
+        for pr in probs:
+            res.append((rel, {'concept': 'sources-before-angle', 'sentence': '%s (method %d): %s' % (slug, v, pr), 'why': SOURCES_WHY, 'ask': SOURCES_ASK}))
+    return res
+
 def key(rel, h): return hashlib.sha1((rel + '|' + h['concept'] + '|' + re.sub(r'\s+', ' ', h['sentence'])[:200]).encode()).hexdigest()[:16]
 
 def main():
@@ -190,10 +247,11 @@ def main():
     elif a and a[0] == 'path':
         for f in [x for x in a[1:] if not x.startswith('--') and x not in (scope, basef, root)]: items.append((scope, os.path.relpath(os.path.abspath(f), root), read(f)))
     else:
-        names = ['pages', 'cor', 'briefs', 'traits'] if (not a or a[0] == 'all') else [a[0]]
+        names = ['pages', 'cor', 'briefs', 'traits', 'sources'] if (not a or a[0] == 'all') else [a[0]]
         for n in names:
             if n == 'cor': items += [('cor', lab, t) for lab, t in cor_texts(root)]
             elif n == 'traits': extra += trait_hits(root)
+            elif n == 'sources': extra += sources_hits(root)
             else: items += [(sc, os.path.relpath(f, root), read(f)) for sc, f in targets(n, root)]
     base = json.load(open(basef)) if os.path.exists(basef) else {}
     found, new, newk = {}, [], set()

@@ -1,0 +1,40 @@
+/* whyyoufeelsobad.com - this page's own layout. Colours, typefaces, text sizes, the top bar,
+   the Cor banner and the foot come from look.css, the one look for every Demismatch site. */
+h1,h2,h3,p,ul{margin:0}
+ul{padding:0;list-style:none}
+
+.hd{max-width:var(--max);margin:0 auto;padding:34px var(--gut) 0}
+.q{font:500 var(--t-label)/1.35 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--teal);margin:0 0 12px}
+.sum{font:var(--w-head) var(--t-card)/1.2 var(--serif);letter-spacing:-.012em;margin:16px 0 0}
+.lead{max-width:62ch;font:400 var(--t-lead)/1.5 var(--serif);margin:18px 0 0}
+.lead b{font-weight:600}
+
+.grid{max-width:var(--max);margin:0 auto;padding:30px var(--gut) 0;display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.t{background:var(--card);border:1px solid var(--card-line);border-radius:var(--radius);padding:18px 16px 16px}
+.say{font:italic 400 var(--t-body)/1.35 var(--serif);color:var(--teal-deep)}
+.t h2{font-size:var(--t-card);line-height:1.16;margin:8px 0 0}
+.t .b{font:400 var(--t-body)/1.55 var(--serif);margin:11px 0 0}
+.t .more{margin-top:13px;display:flex;flex-wrap:wrap;gap:4px 18px;font:400 var(--t-meta)/1.4 var(--mono);letter-spacing:.01em}
+.t .more a{color:var(--link);text-decoration-thickness:1px;text-underline-offset:3px}
+
+.snw{max-width:var(--max);margin:0 auto;padding:48px var(--gut) 0}
+.snw ul{margin-top:12px;max-width:var(--read)}
+.snw li{font:400 var(--t-lead)/1.45 var(--serif);padding:12px 0 11px;border-bottom:1px solid var(--rule)}
+
+.next{max-width:var(--max);margin:0 auto;padding:48px var(--gut) 0}
+.tiles{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-top:18px}
+.tile{display:flex;flex-direction:column;gap:7px;background:var(--card);border:1px solid var(--card-line);border-radius:var(--radius);padding:16px 16px 15px;text-decoration:none}
+.tile:hover{border-color:var(--teal)}
+.t-n{font:var(--w-head) var(--t-card)/1.12 var(--serif);letter-spacing:-.012em}
+.t-a{flex:1;font:400 var(--t-body)/1.45 var(--serif)}
+.t-go{margin-top:5px;font:500 var(--t-label)/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--teal)}
+
+@media (min-width:720px){
+  .hd{padding-top:48px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .t{padding:22px 22px 20px}
+  .tiles{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (min-width:1080px){
+  .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}

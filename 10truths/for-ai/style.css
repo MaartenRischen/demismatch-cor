@@ -1,0 +1,70 @@
+/* realalign.ai - this page's own layout. Colours, typefaces, text sizes, the top bar,
+   the Cor banner and the foot come from look.css, the one look for every Demismatch site. */
+h1,h2,h3,p,ul{margin:0}
+ul{padding:0;list-style:none}
+
+/* the top of the page */
+.hd{max-width:var(--max);margin:0 auto;padding:34px var(--gut) 0}
+.q{font:500 var(--t-label)/1.35 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--teal);margin:0 0 12px}
+.sum{max-width:var(--read);font:var(--w-head) var(--t-card)/1.2 var(--serif);letter-spacing:-.012em;margin:16px 0 0}
+.toc{margin:24px 0 0;padding:0;list-style:none;counter-reset:toc;max-width:var(--read);border-top:1px solid var(--rule)}
+.toc li{counter-increment:toc;border-bottom:1px solid var(--rule)}
+.toc a{display:flex;align-items:baseline;gap:12px;padding:10px 0 9px;font:500 var(--t-body)/1.35 var(--serif);text-decoration:none}
+.toc a::before{content:counter(toc);flex:none;width:1.2em;font:500 var(--t-label)/1 var(--mono);letter-spacing:.14em;color:var(--teal)}
+.toc a:hover{color:var(--teal)}
+
+/* the sections */
+.sec{max-width:var(--max);margin:0 auto;padding:48px var(--gut) 0;scroll-margin-top:8px}
+.sec h2{max-width:22ch}
+.tx{max-width:var(--read);font:400 var(--t-body)/1.55 var(--serif);margin:14px 0 0}
+.tx a{color:var(--link);text-decoration-thickness:1px;text-underline-offset:3px}
+.qt{max-width:var(--read);margin:18px 0 4px;padding:2px 0 2px 14px;border-left:2px solid var(--accent)}
+.qt p{font:400 var(--t-lead)/1.45 var(--serif)}
+.qt p+p{margin-top:10px}
+.qt footer,.src{margin:10px 0 0;font:400 var(--t-meta)/1.4 var(--mono);letter-spacing:.01em}
+.qt footer a,.src a{color:var(--link);text-decoration-thickness:1px;text-underline-offset:3px}
+
+/* the cards: A1's three patterns and the two manifesto points */
+.cards{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-top:18px}
+.r{max-width:calc(var(--read) + 50px);background:var(--card);border:1px solid var(--card-line);border-radius:var(--radius);padding:18px 16px 16px}
+.r .n{font:500 var(--t-label)/1 var(--mono);letter-spacing:.14em;color:var(--teal)}
+.r h3{font-size:var(--t-card);line-height:1.16;margin:9px 0 0}
+.r .b{font:400 var(--t-body)/1.55 var(--serif);margin:11px 0 0}
+.r .then{font:400 var(--t-body)/1.55 var(--serif);color:var(--oxblood-warm);margin:12px 0 0;padding:1px 0 1px 13px;border-left:2px solid var(--accent)}
+.r .more{margin-top:13px;display:flex;flex-wrap:wrap;gap:4px 18px;font:400 var(--t-meta)/1.4 var(--mono);letter-spacing:.01em}
+.r .more a{color:var(--link);text-decoration-thickness:1px;text-underline-offset:3px}
+
+/* three ways to build on Cor */
+.ways{max-width:var(--read);margin:12px 0 0;padding:0;list-style:none;counter-reset:w;border-top:1px solid var(--rule)}
+.ways li{counter-increment:w;display:flex;align-items:baseline;gap:12px;padding:12px 0 11px;border-bottom:1px solid var(--rule);font:400 var(--t-lead)/1.45 var(--serif)}
+.ways li::before{content:counter(w);flex:none;width:1.2em;font:500 var(--t-label)/1 var(--mono);letter-spacing:.14em;color:var(--teal)}
+
+/* the files */
+.files{max-width:var(--read);margin:20px 0 0;border-top:1px solid var(--rule)}
+.files li{padding:12px 0 11px;border-bottom:1px solid var(--rule)}
+.files a{display:block;font:500 var(--t-meta)/1.4 var(--mono);letter-spacing:.01em;color:var(--link);overflow-wrap:anywhere;text-decoration-thickness:1px;text-underline-offset:3px}
+.files span{display:block;margin-top:4px;font:400 var(--t-body)/1.5 var(--serif)}
+
+/* tiles: the two papers and the other sites */
+.next{max-width:var(--max);margin:0 auto;padding:48px var(--gut) 0}
+.tiles{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-top:18px}
+.sec .tiles{max-width:calc(var(--read) + 140px)}
+.tile{display:flex;flex-direction:column;gap:7px;background:var(--card);border:1px solid var(--card-line);border-radius:var(--radius);padding:16px 16px 15px;text-decoration:none}
+.tile:hover{border-color:var(--teal)}
+.t-n{font:var(--w-head) var(--t-card)/1.12 var(--serif);letter-spacing:-.012em}
+.t-a{flex:1;font:400 var(--t-body)/1.45 var(--serif)}
+.t-go{margin-top:5px;font:500 var(--t-label)/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--teal)}
+.sec+.cor-ban{margin-top:48px}
+
+@media (min-width:720px){
+  .hd{padding-top:48px}
+  .sec{padding-top:64px}
+  .qt{padding-left:18px}
+  .r{padding:24px 26px 22px}
+  .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (min-width:1080px){
+  .cards:not(.one){grid-template-columns:repeat(3,minmax(0,1fr))}
+  .cards:not(.one) .r{max-width:none}
+  .next .tiles{grid-template-columns:repeat(5,minmax(0,1fr))}
+}
