@@ -93,6 +93,25 @@ h1 { font-family: var(--serif); font-weight: 600; font-size: clamp(2.1rem, 6vw, 
 @media (max-width: 560px) { .point .pm-g { grid-template-columns: 1fr; } }
 </style>
 <link rel="stylesheet" href="../doors.css?v=3"><!-- doors-css -->
+
+<style data-dm-sym-css>
+/* Demismatch shared symbol grammar (look/symbols.py) */
+.dm-sym{display:block;width:44px;height:44px;color:var(--ink,var(--oxblood,#3a1218));fill:none;stroke:currentColor;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.dm-sym .f{fill:currentColor;stroke:none}
+.dm-sym .g{stroke-width:2.1;stroke-dasharray:2.2 3.2}
+.dm-sym .w{stroke-width:3.2}
+.dm-sym .k{stroke:var(--good,var(--teal,#2d6b6b))}
+.dm-sym .kf{fill:var(--good,var(--teal,#2d6b6b));stroke:none}
+.dm-sym .x{stroke:var(--bad,#8a2f2a)}
+.dm-sym .xf{fill:var(--bad,#8a2f2a);stroke:none}
+.dm-sym .gd{stroke:var(--gold,#c4962c)}
+.dm-sym .gdf{fill:var(--gold,#c4962c);stroke:none}
+
+.point{position:relative}
+.point .dm-sym.pt-sym{float:right;width:54px;height:54px;margin:2px 0 10px 18px;opacity:.92}
+@media (max-width:560px){.point .dm-sym.pt-sym{width:44px;height:44px;margin:0 0 8px 12px}}
+
+</style>
 </head>
 <body>
 <nav class="doors" aria-label="Demismatch"><div class="d1"><div class="d-in"><a class="dm" href="https://demismatch.com">Demismatch</a></div></div><div class="d2"><div class="d-in"><a href="https://demismatch.com/mismatch/">Mismatch</a><a href="https://demismatch.com/so-now-what/">What to do</a><a href="https://demismatch.com/decodes/">Decodes</a><a href="https://demismatch.com/for-ai/">For AI</a><a class="cor" href="https://cor.demismatch.com/"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><circle cx="12" cy="12" r="11"/><circle cx="13.2" cy="13.2" r="7.6"/><circle cx="14.4" cy="14.4" r="4.4"/><circle class="dot" cx="15.4" cy="15.4" r="2.1"/></svg>Cor atlas</a></div></div></nav>
@@ -131,7 +150,7 @@ h1 { font-family: var(--serif); font-weight: 600; font-size: clamp(2.1rem, 6vw, 
       </header>
       <p class="group">The three premises</p>
       <section class="point" id="a1">
-        <span class="n">01</span>
+        <svg class="dm-sym pt-sym" data-dm-sym="man-p1" viewBox="0 0 64 64" aria-hidden="true"><circle class="f" cx="22" cy="32" r="6"/><path class="k" d="M31 28L48 18M48 18l-5.5 .5M48 18l-2 5"/><path class="k" d="M31 36L48 46M48 46l-5.5-.5M48 46l-2-5"/><circle class="kf" cx="53" cy="16" r="3.5"/><circle class="kf" cx="53" cy="48" r="3.5"/></svg><span class="n">01</span>
         <h2>Selection scored one thing: survival and reproduction.</h2>
         <p>Every human system exists because it helped ancestors survive and have children, and helped their relatives do the same. Biologists call that one measure inclusive fitness. Survival counts because the dead do not reproduce. Nobody calculates it while living. The systems respond to cues that went with it over evolutionary time.</p>
         <ul class="sources">
@@ -141,7 +160,7 @@ h1 { font-family: var(--serif); font-weight: 600; font-size: clamp(2.1rem, 6vw, 
         </ul>
       </section>
       <section class="point" id="a2">
-        <span class="n">02</span>
+        <svg class="dm-sym pt-sym" data-dm-sym="prem-a2" viewBox="0 0 64 64" aria-hidden="true"><circle class="f" cx="32" cy="16" r="4.5"/><circle class="f" cx="16" cy="44" r="4.5"/><circle class="f" cx="48" cy="44" r="4.5"/><path class="k" d="M29 20L19 39M35 20L45 39M21 44H43"/></svg><span class="n">02</span>
         <h2>A human is built of evolved systems that work together.</h2>
         <p>Hunger, fear, attachment, standing among others, sleep, the immune system and many more: each is a built system that expects certain conditions, and each affects the others. They work together in one organism, brain and body included.</p>
         <ul class="sources">
@@ -150,7 +169,7 @@ h1 { font-family: var(--serif); font-weight: 600; font-size: clamp(2.1rem, 6vw, 
         </ul>
       </section>
       <section class="point" id="a3">
-        <span class="n">03</span>
+        <svg class="dm-sym pt-sym" data-dm-sym="man-p2" viewBox="0 0 64 64" aria-hidden="true"><path class="k w" d="M8 46H44"/><path class="x w" d="M44 46L52 12"/><circle class="f" cx="52" cy="46" r="4"/><path d="M8 54H56"/></svg><span class="n">03</span>
         <h2>Modern life departs from the conditions those systems were built for.</h2>
         <p>Where it does, the systems are pushed outside the range they can regulate. This happens in three ways: something they expect is missing, demands pull in opposite directions at once, or a false cue sets them off harder than anything real did. Modern life also brought clean water, safety and painkillers. The mismatch sits in specific conditions, and Cor sets each one against how humans lived.</p>
         <ul class="sources">
@@ -161,7 +180,7 @@ h1 { font-family: var(--serif); font-weight: 600; font-size: clamp(2.1rem, 6vw, 
       </section>
       <p class="group">What follows for humans</p>
       <section class="point" id="a4">
-        <span class="n">04</span>
+        <svg class="dm-sym pt-sym" data-dm-sym="man-p3" viewBox="0 0 64 64" aria-hidden="true"><circle class="f" cx="20" cy="32" r="6"/><path class="x" d="M30 24q6 8 0 16M37 18q10 14 0 28"/><path class="k" d="M48 26l4 4 8-8"/></svg><span class="n">04</span>
         <h2>The systems work.</h2>
         <p class="usual">The usual view: &ldquo;Mismatch means the body or brain is broken.&rdquo;</p>
         <p>The systems do what they were built to do, under conditions they were never built for. A smoke alarm that goes off in a smoky room is working. Where no fault is the cause, nothing in the person has to be fixed. The surroundings have to change.</p>
@@ -172,7 +191,7 @@ h1 { font-family: var(--serif); font-weight: 600; font-size: clamp(2.1rem, 6vw, 
         </ul>
       </section>
       <section class="point" id="a5">
-        <span class="n">05</span>
+        <svg class="dm-sym pt-sym" data-dm-sym="prem-a5" viewBox="0 0 64 64" aria-hidden="true"><path d="M10 48H54"/><rect x="14" y="38" width="7" height="10" rx="1"/><rect x="28" y="28" width="7" height="20" rx="1"/><rect class="kf" x="42" y="14" width="7" height="34" rx="1"/><path class="x" d="M45.5 8V11"/></svg><span class="n">05</span>
         <h2>A feeling is as big as what was at stake.</h2>
         <p class="usual">The usual view: &ldquo;A reaction much bigger than what set it off is an overreaction, and a sign that something is wrong with the person.&rdquo;</p>
         <p>How strongly a feeling fires tracks how much its topic counted for staying alive and raising children in the life humans evolved in. So the topics that set off the strongest feelings can be predicted. A reaction that looks too big is usually judged against today's stakes.</p>
@@ -187,7 +206,7 @@ h1 { font-family: var(--serif); font-weight: 600; font-size: clamp(2.1rem, 6vw, 
         </ul>
       </section>
       <section class="point" id="a6">
-        <span class="n">06</span>
+        <svg class="dm-sym pt-sym" data-dm-sym="man-p10" viewBox="0 0 64 64" aria-hidden="true"><path class="gdf" d="M18 28Q24 36 21 42Q18 46 15 42Q12 36 18 28Z"/><path d="M12 48L24 44M12 44L24 48"/><path class="k" d="M28 36H38M38 36l-3.5-3M38 36l-3.5 3"/><path d="M40 32L49 23L58 32V48H40Z"/><circle class="kf" cx="49" cy="40" r="3.5"/></svg><span class="n">06</span>
         <h2>How humans lived shows the needs. Nobody has to go back.</h2>
         <p class="usual">The usual view: &ldquo;Pointing at how humans lived means wanting to go back.&rdquo;</p>
         <p>In forager societies about half of all children died before fifteen, and nobody wants that back. How humans lived shows what the needs are. It does not dictate how to meet them. A video call with your family on the other side of the world meets some of the need. Technology is a tool like any other.</p>
@@ -199,7 +218,7 @@ h1 { font-family: var(--serif); font-weight: 600; font-size: clamp(2.1rem, 6vw, 
         </ul>
       </section>
       <section class="point" id="a7">
-        <span class="n">07</span>
+        <svg class="dm-sym pt-sym" data-dm-sym="prem-a7" viewBox="0 0 64 64" aria-hidden="true"><path class="g" d="M8 22H56"/><path class="x" d="M8 44H56"/><circle class="kf" cx="18" cy="22" r="4.5"/><circle class="f" cx="26" cy="44" r="4"/><circle class="f" cx="38" cy="44" r="4"/><circle class="f" cx="50" cy="44" r="4"/></svg><span class="n">07</span>
         <h2>The modern average is no healthy baseline.</h2>
         <p class="usual">The usual view: &ldquo;The average modern person is the healthy baseline.&rdquo;</p>
         <p>Nearly everyone in a modern country lives in mismatch: among strangers, outside any group that gives and takes, indoors, under threats that never end. So the "healthy controls" in a study and the norms for normal sleep, normal anxiety and normal mood all describe people living in mismatch.</p>
@@ -212,7 +231,7 @@ h1 { font-family: var(--serif); font-weight: 600; font-size: clamp(2.1rem, 6vw, 
         </ul>
       </section>
       <section class="point" id="a8">
-        <span class="n">08</span>
+        <svg class="dm-sym pt-sym" data-dm-sym="force-signal-blunting" viewBox="0 0 64 64" aria-hidden="true"><path class="x" d="M6 34Q12 16 18 34T30 34"/><path class="w" d="M34 16V52"/><path d="M38 34H58"/><circle class="g" cx="48" cy="18" r="4"/><circle class="g" cx="48" cy="50" r="4"/></svg><span class="n">08</span>
         <h2>Quieting a feeling does not meet the need.</h2>
         <p class="usual">The usual view: &ldquo;Feeling better means the need was met.&rdquo;</p>
         <p>A feeling is a signal about something. A painkiller, a pill, a technique for tolerating a feeling or a paid listener can make the signal quieter while the thing it reports stays the same.</p>
@@ -225,7 +244,7 @@ h1 { font-family: var(--serif); font-weight: 600; font-size: clamp(2.1rem, 6vw, 
         </ul>
       </section>
       <section class="point" id="a9">
-        <span class="n">09</span>
+        <svg class="dm-sym pt-sym" data-dm-sym="prem-a9" viewBox="0 0 64 64" aria-hidden="true"><circle class="f" cx="14" cy="32" r="5"/><path class="k" d="M22 32H40M40 32l-4.5-4M40 32l-4.5 4"/><circle class="kf" cx="50" cy="32" r="6"/></svg><span class="n">09</span>
         <h2>A change counts by what it supplies.</h2>
         <p class="usual">The usual view: &ldquo;A job, money or housing counts by its name.&rdquo;</p>
         <p>A change counts by what it gives a person and in what setting. A job helps when it brings a role in a group that gives and takes. Money helps when it ends a threat that never ended. The same thing in excess, or among strangers, can leave a person as mismatched as before. So a study of "cash" or "housing" counts for or against Demismatch only by what it supplied.</p>
@@ -239,7 +258,7 @@ h1 { font-family: var(--serif); font-weight: 600; font-size: clamp(2.1rem, 6vw, 
       </section>
       <p class="group">What follows for disease and drugs</p>
       <section class="point" id="a10">
-        <span class="n">10</span>
+        <svg class="dm-sym pt-sym" data-dm-sym="man-p4" viewBox="0 0 64 64" aria-hidden="true"><circle class="k" cx="18" cy="32" r="11"/><circle class="f" cx="18" cy="32" r="3.5"/><circle cx="46" cy="32" r="11"/><path class="x w" d="M46 21L43 31L49 34L45 43"/></svg><span class="n">10</span>
         <h2>A disease is a fault in the body. Whoever claims one has to show it.</h2>
         <p class="usual">The usual view: &ldquo;Severe symptoms are enough to diagnose an internal disorder, before any fault is found.&rdquo;</p>
         <p>A disease means a part of the body is not working the way it was built to work, in its structure, its chemistry or its regulation. That holds whether the fault has been found yet or not: an infection, a tumour, a poisoning, antibodies attacking the brain or a gene deletion make a person sick, and what they feel and do is a symptom. Psychiatry's own manual defines a mental disorder as a dysfunction inside the person. Its diagnoses rest on symptom lists, and fifty years of research have produced no blood test or brain scan a doctor can use for depression, anxiety, ADHD, bipolar or schizophrenia. A gene or scan difference that shows how sensitive a person is shows no fault, and a drug that helps shows what the drug does. Until a fault is shown, the reading is the one biology gives every other signal: the system works and is reporting on conditions.<template>harness-ok: attributing psychiatry's own manual definition of "mental disorder" (OB 6541, section C)</template></p>
@@ -254,7 +273,7 @@ h1 { font-family: var(--serif); font-weight: 600; font-size: clamp(2.1rem, 6vw, 
         </ul>
       </section>
       <section class="point" id="a11">
-        <span class="n">11</span>
+        <svg class="dm-sym pt-sym" data-dm-sym="obj-families" viewBox="0 0 64 64" aria-hidden="true"><circle class="f" cx="20" cy="32" r="5"/><circle class="k" cx="20" cy="32" r="10"/><circle class="f" cx="45" cy="32" r="5"/><circle class="x" cx="45" cy="32" r="14"/><path d="M25 32H40"/></svg><span class="n">11</span>
         <h2>A marker of sensitivity is no fault.</h2>
         <p class="usual">The usual view: &ldquo;A gene or brain difference linked to a label is the fault.&rdquo;</p>
         <p>A gene variant, a receptor or a pattern on a scan can show how sensitive a person is: how easily a feeling is set off and how strong it gets. That is a measure of sensitivity. It is no fault and no cause, and activity in the brain can itself be the result of the mismatch.</p>
@@ -270,7 +289,7 @@ h1 { font-family: var(--serif); font-weight: 600; font-size: clamp(2.1rem, 6vw, 
         </ul>
       </section>
       <section class="point" id="a12">
-        <span class="n">12</span>
+        <svg class="dm-sym pt-sym" data-dm-sym="obj-drug" viewBox="0 0 64 64" aria-hidden="true"><rect x="10" y="12" width="22" height="11" rx="5.5"/><path d="M21 12V23"/><path class="x" d="M10 38Q16 28 22 38T34 38"/><path d="M36 38H56"/><circle class="g" cx="48" cy="18" r="4"/><circle class="g" cx="55" cy="26" r="3.5"/></svg><span class="n">12</span>
         <h2>A drug that works shows what the drug does.</h2>
         <p class="usual">The usual view: &ldquo;If a drug prevents the suicides or the episodes, the condition was a disease.&rdquo;</p>
         <p>A drug that works tells you what the drug does. It does not tell you what was wrong.</p>
@@ -292,7 +311,7 @@ h1 { font-family: var(--serif); font-weight: 600; font-size: clamp(2.1rem, 6vw, 
         </ul>
       </section>
       <section class="point" id="a13">
-        <span class="n">13</span>
+        <svg class="dm-sym pt-sym" data-dm-sym="prem-a13" viewBox="0 0 64 64" aria-hidden="true"><rect class="g" x="10" y="14" width="18" height="10" rx="5"/><path class="x" d="M19 28V44"/><circle class="g" cx="19" cy="50" r="4"/><path d="M32 10V54"/><rect class="g" x="38" y="14" width="18" height="10" rx="5"/><path class="k" d="M47 28V40"/><circle class="kf" cx="47" cy="48" r="5"/></svg><span class="n">13</span>
         <h2>No trial has tested the medication line.</h2>
         <p class="usual">The usual view: &ldquo;Trials of coming off a drug test the medication line.&rdquo;</p>
         <p>Demismatch's medication line puts the real thing in the drug's place: people who need you and give back. The trials of coming off a drug took the drug away and put nothing real in its place. A signal whose cause is still there comes back, slowly or quickly. So those trials test a different idea. No trial has yet tested the line itself.</p>
@@ -305,7 +324,7 @@ h1 { font-family: var(--serif); font-weight: 600; font-size: clamp(2.1rem, 6vw, 
         </ul>
       </section>
       <section class="point" id="a14">
-        <span class="n">14</span>
+        <svg class="dm-sym pt-sym" data-dm-sym="prem-a14" viewBox="0 0 64 64" aria-hidden="true"><circle class="f" cx="14" cy="24" r="4.5"/><path class="x" d="M20 26L30 34L40 42L52 46"/><circle class="f" cx="52" cy="46" r="5"/><path class="g" d="M14 54H54"/></svg><span class="n">14</span>
         <h2>Low mood is the signal. Depression is low mood that stays.</h2>
         <p class="usual">The usual view: &ldquo;Low mood among foragers shows that depression exists there too.&rdquo;</p>
         <p>Low mood exists in every human group. Depression is low mood that finds no answer and stays. A symptom score in a forager camp says nothing against the claim that depression, the low mood that never lifts, is rare where people live in a group that knows them and relies on each other.</p>
@@ -318,7 +337,7 @@ h1 { font-family: var(--serif); font-weight: 600; font-size: clamp(2.1rem, 6vw, 
       </section>
       <p class="group">How the evidence is weighed</p>
       <section class="point" id="a15">
-        <span class="n">15</span>
+        <svg class="dm-sym pt-sym" data-dm-sym="ai-open" viewBox="0 0 64 64" aria-hidden="true"><rect class="g" x="12" y="12" width="40" height="40" rx="4"/><path class="x" d="M26 24a6 6 0 1 1 8 5.5c-2 1-2 2.5-2 4.5"/><circle class="xf" cx="32" cy="42" r="2.2"/></svg><span class="n">15</span>
         <h2>A missing study is a gap.</h2>
         <p class="usual">The usual view: &ldquo;If no study has tested it, the claim is weak.&rdquo;</p>
         <p>A study missing from Cor is a gap in Cor. It goes on Cor's list of what is needed. It is no evidence against the claim, in the same way that it is no evidence for it.</p>
@@ -329,7 +348,7 @@ h1 { font-family: var(--serif); font-weight: 600; font-size: clamp(2.1rem, 6vw, 
         </ul>
       </section>
       <section class="point" id="a16">
-        <span class="n">16</span>
+        <svg class="dm-sym pt-sym" data-dm-sym="prem-a16" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 32H56"/><path class="k w" d="M16 20H48"/><circle class="kf" cx="22" cy="14" r="4"/><circle class="x" cx="42" cy="14" r="4"/><path d="M22 32V46M42 32V46"/></svg><span class="n">16</span>
         <h2>The same bar holds both ways.</h2>
         <p class="usual">The usual view: &ldquo;An argument against a claim is evidence against it.&rdquo;</p>
         <p>An argument with no data is no evidence for a claim and no evidence against it. Cor holds both sides to the same bar: a record counts against Cor only when it would be good enough to count for it. It has to be a test, not outweighed by a larger or better study, at least as strong as what it hits, and measuring the same thing. Rival arguments go on the objections page with Cor's answer.</p>
@@ -340,7 +359,7 @@ h1 { font-family: var(--serif); font-weight: 600; font-size: clamp(2.1rem, 6vw, 
         </ul>
       </section>
       <section class="point" id="a17">
-        <span class="n">17</span>
+        <svg class="dm-sym pt-sym" data-dm-sym="prem-a17" viewBox="0 0 64 64" aria-hidden="true"><circle class="kf" cx="18" cy="32" r="8"/><path class="w" d="M32 12V52"/><path class="x" d="M40 24L54 40M54 24L40 40"/></svg><span class="n">17</span>
         <h2>Whether a claim is true and whether it could be misused are separate questions.</h2>
         <p class="usual">The usual view: &ldquo;Saying it could harm someone counts against it.&rdquo;</p>
         <p>Whether a sentence could be misused is a question about how it is written. Whether it is true is a question about evidence. Demismatch keeps the two apart. Its positions travel whole, with their warnings, and a position that is true stays on the page.</p>
@@ -350,7 +369,7 @@ h1 { font-family: var(--serif); font-weight: 600; font-size: clamp(2.1rem, 6vw, 
         </ul>
       </section>
       <section class="point" id="a18">
-        <span class="n">18</span>
+        <svg class="dm-sym pt-sym" data-dm-sym="obj-bias" viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="10" width="14" height="14" rx="2"/><rect x="42" y="10" width="14" height="14" rx="2"/><rect x="25" y="42" width="14" height="14" rx="2"/><path class="k" d="M22 17H42M18 24L29 42M46 24L35 42"/><circle class="kf" cx="32" cy="27" r="3.5"/></svg><span class="n">18</span>
         <h2>Models chose the studies, in a system built to check them.</h2>
         <p class="usual">The usual view: &ldquo;One person picked the studies, so it carries his bias.&rdquo;</p>
         <p>No person chose the studies, wrote the findings or set the grades. Frontier models from several companies did. The system is built so they check and attack each other's work, keep each other off their training data and hold each other to the evidence. A human can't be neutral about humans. A model isn't neutral either, so the whole system is built to make it as neutral as the research allows. A logged search for studies that disagree with the main claims is running. The re-run has started: models from other companies run Cor's method again, after every Cor update and with every new flagship model, and the updates and results go on the re-run page.</p>

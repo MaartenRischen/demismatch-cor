@@ -84,6 +84,28 @@
   }
   </script>
 <link rel="stylesheet" href="css/doors.css?v=3"><!-- doors-css -->
+
+<style data-dm-sym-css>
+/* Demismatch shared symbol grammar (look/symbols.py) */
+.dm-sym{display:block;width:44px;height:44px;color:var(--ink,var(--oxblood,#3a1218));fill:none;stroke:currentColor;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.dm-sym .f{fill:currentColor;stroke:none}
+.dm-sym .g{stroke-width:2.1;stroke-dasharray:2.2 3.2}
+.dm-sym .w{stroke-width:3.2}
+.dm-sym .k{stroke:var(--good,var(--teal,#2d6b6b))}
+.dm-sym .kf{fill:var(--good,var(--teal,#2d6b6b));stroke:none}
+.dm-sym .x{stroke:var(--bad,#8a2f2a)}
+.dm-sym .xf{fill:var(--bad,#8a2f2a);stroke:none}
+.dm-sym .gd{stroke:var(--gold,#c4962c)}
+.dm-sym .gdf{fill:var(--gold,#c4962c);stroke:none}
+
+.door .dm-sym.door-sym{position:absolute;top:20px;right:22px;width:54px;height:54px;opacity:.9}
+.door-b .dm-sym.door-sym{color:var(--parchment,#ece0c4)}
+.door-b .dm-sym.door-sym .k{stroke:var(--gold,#c4962c)}
+.door-b .dm-sym.door-sym .kf{fill:var(--gold,#c4962c)}
+.door-b .dm-sym.door-sym .x{stroke:#e49a8d}
+@media (max-width:560px){.door .dm-sym.door-sym{width:42px;height:42px;top:16px;right:16px}}
+
+</style>
 </head>
 <body data-page="home">
   <a class="skip" href="#main">Skip to content</a>
@@ -277,7 +299,7 @@
         <div class="door-grid">
 
           <a class="door door-a" href="mechanisms.html">
-            <span class="door-idx" aria-hidden="true">A</span>
+            <svg class="dm-sym door-sym" data-dm-sym="cor-mechanisms" viewBox="0 0 64 64" aria-hidden="true"><circle class="f" cx="16" cy="20" r="4.5"/><circle class="f" cx="48" cy="20" r="4.5"/><circle class="f" cx="16" cy="44" r="4.5"/><circle class="f" cx="48" cy="44" r="4.5"/><path class="k" d="M21 20H43M21 44H43M16 25V39M48 25V39"/><circle class="kf" cx="32" cy="32" r="5"/></svg><span class="door-idx" aria-hidden="true">A</span>
             <span class="door-kicker">Reason about the organism</span>
             <span class="door-title">The systems themselves</span>
             <span class="door-desc">
@@ -289,7 +311,7 @@
           </a>
 
           <a class="door door-b" href="derivation.html">
-            <span class="door-idx" aria-hidden="true">B</span>
+            <svg class="dm-sym door-sym" data-dm-sym="route-premises" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 52H56"/><rect x="11" y="38" width="12" height="14" rx="1.5"/><rect x="26" y="38" width="12" height="14" rx="1.5"/><rect x="41" y="38" width="12" height="14" rx="1.5"/><path class="k w" d="M11 32H53"/><path d="M17 32V20H47V32"/><circle class="kf" cx="32" cy="20" r="4"/></svg><span class="door-idx" aria-hidden="true">B</span>
             <span class="door-kicker">See how it's built</span>
             <span class="door-title">See how it's built</span>
             <span class="door-desc">

@@ -2263,6 +2263,28 @@
   }
   </script>
 <link rel="stylesheet" href="doors.css?v=3"><!-- doors-css -->
+
+<style data-dm-sym-css>
+/* Demismatch shared symbol grammar (look/symbols.py) */
+.dm-sym{display:block;width:44px;height:44px;color:var(--ink,var(--oxblood,#3a1218));fill:none;stroke:currentColor;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.dm-sym .f{fill:currentColor;stroke:none}
+.dm-sym .g{stroke-width:2.1;stroke-dasharray:2.2 3.2}
+.dm-sym .w{stroke-width:3.2}
+.dm-sym .k{stroke:var(--good,var(--teal,#2d6b6b))}
+.dm-sym .kf{fill:var(--good,var(--teal,#2d6b6b));stroke:none}
+.dm-sym .x{stroke:var(--bad,#8a2f2a)}
+.dm-sym .xf{fill:var(--bad,#8a2f2a);stroke:none}
+.dm-sym .gd{stroke:var(--gold,#c4962c)}
+.dm-sym .gdf{fill:var(--gold,#c4962c);stroke:none}
+
+.mo-tile{position:relative}
+.mo-tile-top{align-items:center;gap:10px}
+.mo-tile .dm-sym.tile-sym{width:40px;height:40px;margin-bottom:8px;opacity:.92;transition:transform .18s ease}
+.mo-tile:hover .dm-sym.tile-sym{transform:translateY(-2px)}
+.mo-exp-card .dm-sym{width:46px;height:46px;margin:0 0 12px}
+.mo-obj-card .dm-sym{width:40px;height:40px;margin:0 0 10px}
+
+</style>
 </head>
 <body data-page="home">
 <nav class="doors" aria-label="Demismatch"><div class="d1"><div class="d-in"><a class="dm" href="https://demismatch.com">Demismatch</a></div></div><div class="d2"><div class="d-in"><a href="https://demismatch.com/mismatch/">Mismatch</a><a href="https://demismatch.com/so-now-what/">What to do</a><a href="https://demismatch.com/decodes/">Decodes</a><a href="https://demismatch.com/for-ai/">For AI</a><a class="cor" href="https://cor.demismatch.com/"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><circle cx="12" cy="12" r="11"/><circle cx="13.2" cy="13.2" r="7.6"/><circle cx="14.4" cy="14.4" r="4.4"/><circle class="dot" cx="15.4" cy="15.4" r="2.1"/></svg>Cor atlas</a></div></div></nav>
@@ -2334,32 +2356,32 @@
           </div>
           <div class="mo-tile-grid">
             <a class="mo-tile mo-tile-start" href="https://demismatch.com/mismatch/">
-              <span class="mo-tile-top"><span class="mo-tile-title">Mismatch</span><span class="mo-badge">Start here</span></span>
+              <svg class="dm-sym tile-sym" data-dm-sym="route-mismatch" viewBox="0 0 64 64" aria-hidden="true"><circle class="f" cx="15" cy="32" r="5.5"/><path class="x" d="M23 26Q31 20 38 26M38 26l-5-1M38 26l-2-5"/><path class="w" d="M41 12V52"/><circle class="g" cx="52" cy="24" r="4"/><circle class="g" cx="52" cy="40" r="4"/><path class="g" d="M38 40Q30 46 22 40"/></svg><span class="mo-tile-top"><span class="mo-tile-title">Mismatch</span><span class="mo-badge">Start here</span></span>
               <span class="mo-tile-desc">You live in a world that isn&#x27;t built for humans.</span>
               <span class="mo-tile-arw">Read &#8594;</span>
             </a>
             <a class="mo-tile" href="https://demismatch.com/so-now-what/">
-              <span class="mo-tile-top"><span class="mo-tile-title">So now what?</span></span>
+              <svg class="dm-sym tile-sym" data-dm-sym="route-so-now-what" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 52H22V40H36V28H50"/><circle class="f" cx="15" cy="44" r="4.5"/><path class="k" d="M22 33L34 22M34 22l-5.5 1M34 22l-1 5.5"/><circle class="kf" cx="46" cy="18" r="4.5"/><circle class="kf" cx="56" cy="22" r="3.5"/></svg><span class="mo-tile-top"><span class="mo-tile-title">So now what?</span></span>
               <span class="mo-tile-desc">Small steps from where you are, and where they lead.</span>
               <span class="mo-tile-arw">Read &#8594;</span>
             </a>
             <a class="mo-tile" href="https://demismatch.com/decodes/">
-              <span class="mo-tile-top"><span class="mo-tile-title">Decodes</span></span>
+              <svg class="dm-sym tile-sym" data-dm-sym="route-decodes" viewBox="0 0 64 64" aria-hidden="true"><circle cx="27" cy="27" r="15"/><path class="w" d="M38.5 38.5L54 54"/><circle class="g" cx="27" cy="27" r="9"/><circle class="kf" cx="27" cy="27" r="4"/><path class="x" d="M18 18L36 36"/></svg><span class="mo-tile-top"><span class="mo-tile-title">Decodes</span></span>
               <span class="mo-tile-desc">What depression, anxiety, status, insomnia, work and feeds really are.</span>
               <span class="mo-tile-arw">Browse &#8594;</span>
             </a>
             <a class="mo-tile" href="manifesto/">
-              <span class="mo-tile-top"><span class="mo-tile-title">Key findings</span></span>
+              <svg class="dm-sym tile-sym" data-dm-sym="route-manifesto" viewBox="0 0 64 64" aria-hidden="true"><rect x="12" y="8" width="40" height="48" rx="3"/><circle class="f" cx="22" cy="20" r="3"/><path d="M29 20H44"/><circle class="kf" cx="22" cy="32" r="3"/><path class="k" d="M29 32H44"/><circle class="f" cx="22" cy="44" r="3"/><path d="M29 44H40"/></svg><span class="mo-tile-top"><span class="mo-tile-title">Key findings</span></span>
               <span class="mo-tile-desc">Fourteen points.</span>
               <span class="mo-tile-arw">Read &#8594;</span>
             </a>
             <a class="mo-tile" href="premises/">
-              <span class="mo-tile-top"><span class="mo-tile-title">The premises</span></span>
+              <svg class="dm-sym tile-sym" data-dm-sym="route-premises" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 52H56"/><rect x="11" y="38" width="12" height="14" rx="1.5"/><rect x="26" y="38" width="12" height="14" rx="1.5"/><rect x="41" y="38" width="12" height="14" rx="1.5"/><path class="k w" d="M11 32H53"/><path d="M17 32V20H47V32"/><circle class="kf" cx="32" cy="20" r="4"/></svg><span class="mo-tile-top"><span class="mo-tile-title">The premises</span></span>
               <span class="mo-tile-desc">What Demismatch rests on, and the evidence for each.</span>
               <span class="mo-tile-arw">Read &#8594;</span>
             </a>
             <a class="mo-tile" href="evolutionary-psychology/">
-              <span class="mo-tile-top"><span class="mo-tile-title">Evolutionary psychology</span></span>
+              <svg class="dm-sym tile-sym" data-dm-sym="route-evpsych" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 46H56"/><circle class="kf" cx="15" cy="34" r="5"/><path class="k" d="M20 34Q32 14 44 34"/><circle class="f" cx="49" cy="34" r="5"/><path class="x" d="M32 14V24M28 19H36"/></svg><span class="mo-tile-top"><span class="mo-tile-title">Evolutionary psychology</span></span>
               <span class="mo-tile-desc">Standard objections answered with the studies in Cor.</span>
               <span class="mo-tile-arw">Read &#8594;</span>
             </a>
@@ -2397,15 +2419,15 @@
       <section class="mo-explainer" aria-label="About the atlas and research">
         <div class="mo-exp-grid">
           <article class="mo-exp-card">
-            <h2 class="mo-exp-head">The atlas</h2>
+            <svg class="dm-sym" data-dm-sym="exp-atlas" viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="10" width="48" height="44" rx="3"/><path d="M32 10V54"/><circle cx="20" cy="24" r="6"/><circle class="kf" cx="21" cy="25" r="2.2"/><path d="M14 38H26M14 44H24"/><path class="k" d="M38 20H50M38 28H48"/><path d="M38 36H50M38 44H46"/></svg><h2 class="mo-exp-head">The atlas</h2>
             <p class="mo-exp-body">Cor holds <span data-cor="findings">6,938</span> findings from <span data-cor="works">4,985</span> published works, each claim traceable to a DOI or PMID and graded against its source study. An AI asked without it answers from training data, where pop psychology outnumbers research. <a href="https://cor.demismatch.com/">Open Cor &#8594;</a></p>
           </article>
           <article class="mo-exp-card">
-            <h2 class="mo-exp-head">What the research shows</h2>
+            <svg class="dm-sym" data-dm-sym="exp-research" viewBox="0 0 64 64" aria-hidden="true"><circle class="f" cx="32" cy="32" r="6"/><path class="k" d="M32 23V13M32 41V51M23 32H13M41 32H51"/><circle class="kf" cx="32" cy="9" r="3.5"/><circle class="kf" cx="32" cy="55" r="3.5"/><circle class="kf" cx="9" cy="32" r="3.5"/><circle class="kf" cx="55" cy="32" r="3.5"/></svg><h2 class="mo-exp-head">What the research shows</h2>
             <p class="mo-exp-body">Emotional systems react most strongly to what kept humans alive, including safety, food, a partner, family, belonging and home. Feelings dismissed as out of proportion are usually being judged against today&#x27;s stakes, while those responses evolved for older ones. Resolving those signals requires changing the conditions. AI and immersive technologies now design more and more of those conditions, and in some cases become them.</p>
           </article>
           <article class="mo-exp-card">
-            <h2 class="mo-exp-head">How the work is divided</h2>
+            <svg class="dm-sym" data-dm-sym="exp-division" viewBox="0 0 64 64" aria-hidden="true"><circle class="f" cx="14" cy="20" r="4.5"/><circle class="f" cx="14" cy="44" r="4.5"/><path d="M21 20H30M21 44H30"/><rect x="33" y="13" width="12" height="14" rx="2"/><rect x="33" y="37" width="12" height="14" rx="2"/><path class="k" d="M39 27V37"/><path class="k" d="M45 20L54 32L45 44"/><circle class="kf" cx="56" cy="32" r="3.5"/></svg><h2 class="mo-exp-head">How the work is divided</h2>
             <p class="mo-exp-body">Published studies and books by human researchers form the entire evidence base. Frontier AI models selected the works, wrote the findings, set the grades and checked one another. AI also built the site, the decode pages and the graphics.</p>
           </article>
         </div>
@@ -2490,27 +2512,27 @@
         </div>
         <div class="mo-obj-grid">
           <article class="mo-obj-card">
-            <h3>&ldquo;Models chose the studies, so the atlas carries their bias.&rdquo;</h3>
+            <svg class="dm-sym" data-dm-sym="obj-bias" viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="10" width="14" height="14" rx="2"/><rect x="42" y="10" width="14" height="14" rx="2"/><rect x="25" y="42" width="14" height="14" rx="2"/><path class="k" d="M22 17H42M18 24L29 42M46 24L35 42"/><circle class="kf" cx="32" cy="27" r="3.5"/></svg><h3>&ldquo;Models chose the studies, so the atlas carries their bias.&rdquo;</h3>
             <p>No selector is neutral, so the checks are fixed: every finding is tied to a DOI or PMID, checked against the study&#x27;s own text, and graded with its strongest study and that study&#x27;s main weakness named, and the evidence against Cor is shown beside the evidence for it. Models from other companies are now re-running the whole method, with the results published. <a href="https://demismatch.com/premises/#a18">How Cor is built and checked &#8594;</a> <a href="https://cor.demismatch.com/rerun.html">The re-run &#8594;</a></p>
           </article>
           <article class="mo-obj-card">
-            <h3>&ldquo;No test found is not the same as no disease.&rdquo;</h3>
+            <svg class="dm-sym" data-dm-sym="obj-burden" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 10V52M18 52H46"/><path d="M12 22H52"/><path d="M12 22L8 34H20L16 22"/><path class="g" d="M48 22L44 34H56L52 22"/><circle class="f" cx="14" cy="30" r="3"/></svg><h3>&ldquo;No test found is not the same as no disease.&rdquo;</h3>
             <p>Demismatch agrees: a fault counts as a disease whether it has been found or not. The burden of proof sits with whoever calls something a disease. <a href="https://demismatch.com/premises/#a10">What counts as a disease &#8594;</a></p>
           </article>
           <article class="mo-obj-card">
-            <h3>&ldquo;Depression and schizophrenia run in families.&rdquo;</h3>
+            <svg class="dm-sym" data-dm-sym="obj-families" viewBox="0 0 64 64" aria-hidden="true"><circle class="f" cx="20" cy="32" r="5"/><circle class="k" cx="20" cy="32" r="10"/><circle class="f" cx="45" cy="32" r="5"/><circle class="x" cx="45" cy="32" r="14"/><path d="M25 32H40"/></svg><h3>&ldquo;Depression and schizophrenia run in families.&rdquo;</h3>
             <p>Genes and receptors set how easily a person is triggered and how strongly they react, and that sensitivity runs in families as variation. A real fault, such as the 22q11.2 deletion, counts as a disease. <a href="https://demismatch.com/premises/#a11">Why a marker of sensitivity is no fault &#8594;</a></p>
           </article>
           <article class="mo-obj-card">
-            <h3>&ldquo;The drug prevents relapse and suicide, so the condition was a disease.&rdquo;</h3>
+            <svg class="dm-sym" data-dm-sym="obj-drug" viewBox="0 0 64 64" aria-hidden="true"><rect x="10" y="12" width="22" height="11" rx="5.5"/><path d="M21 12V23"/><path class="x" d="M10 38Q16 28 22 38T34 38"/><path d="M36 38H56"/><circle class="g" cx="48" cy="18" r="4"/><circle class="g" cx="55" cy="26" r="3.5"/></svg><h3>&ldquo;The drug prevents relapse and suicide, so the condition was a disease.&rdquo;</h3>
             <p>Demismatch accepts the trial results. A drug that works shows what it does to the body: lithium weakens the urge to act on feelings, and the reason behind the urge is still there. <a href="https://demismatch.com/premises/#a12">What a working drug shows &#8594;</a></p>
           </article>
           <article class="mo-obj-card">
-            <h3>&ldquo;This steers people off their medication.&rdquo;</h3>
+            <svg class="dm-sym" data-dm-sym="obj-meds" viewBox="0 0 64 64" aria-hidden="true"><rect class="g" x="8" y="26" width="18" height="10" rx="5"/><path class="k" d="M30 31H40M40 31l-4-3.5M40 31l-4 3.5"/><circle class="kf" cx="48" cy="22" r="4.5"/><circle class="kf" cx="55" cy="33" r="4.5"/><circle class="kf" cx="48" cy="44" r="4.5"/></svg><h3>&ldquo;This steers people off their medication.&rdquo;</h3>
             <p>The medication line puts the real thing in the drug&#x27;s place: people who need you and give back. The dose comes down while that comes in, with a doctor, and some drugs must never be stopped suddenly. The trials of coming off a drug took it away and put nothing in its place, so they test a different idea. <a href="https://demismatch.com/premises/#a13">The medication line and the trials &#8594;</a></p>
           </article>
           <article class="mo-obj-card">
-            <h3>&ldquo;Evolutionary explanations are just-so stories.&rdquo;</h3>
+            <svg class="dm-sym" data-dm-sym="obj-justso" viewBox="0 0 64 64" aria-hidden="true"><circle class="f" cx="12" cy="32" r="4.5"/><path d="M17 32H32"/><path class="w" d="M32 12V52"/><path class="k" d="M40 22l4 4 9-9"/><path class="x" d="M41 39l10 10M51 39L41 49"/></svg><h3>&ldquo;Evolutionary explanations are just-so stories.&rdquo;</h3>
             <p>Cor marks an evolutionary reading &ldquo;argued, not yet tested&rdquo; until its prediction about modern life has been tested, and grades down findings that failed to replicate. It publishes the strongest attacks on its own framework and the results that would prove it wrong. <a href="https://cor.demismatch.com/programme.html#falsification">What would prove Cor wrong &#8594;</a> <a href="https://demismatch.com/evolutionary-psychology/">The objections to evolutionary psychology &#8594;</a></p>
           </article>
         </div>

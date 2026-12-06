@@ -251,16 +251,14 @@ details.ph-cor[open]{margin-top:8px;padding:5px 12px 10px;background:var(--card)
   main.ph-wrap .ph-after>:not(h2){grid-column:2}
 
   main.ph-wrap .ph-weigh{
-    display:grid;
-    grid-template-columns:minmax(0,320px) minmax(0,1fr);
-    column-gap:52px;
-    align-items:start;
+    display:block;
     margin-top:42px;
     padding-top:24px;
   }
-  main.ph-wrap .ph-weigh>h2{grid-column:1;grid-row:1 / span 4;font-size:clamp(1.35rem,2vw,1.65rem);margin:0}
-  main.ph-wrap .ph-weigh>.ph-wg-p,main.ph-wrap .ph-weigh>.cb-t,main.ph-wrap .ph-weigh>details.srcs{grid-column:2}
-  main.ph-wrap .ph-weigh>.ph-wg-cb{grid-column:1 / -1;margin:20px 0 12px}
+  main.ph-wrap .ph-weigh>h2{font-size:clamp(1.35rem,2vw,1.65rem);margin:0 0 14px}
+  main.ph-wrap .ph-weigh>.ph-wg-cb{margin:0 0 16px}
+  main.ph-wrap .ph-weigh>.ph-wg-p{max-width:var(--read)}
+  main.ph-wrap .ph-weigh>.cb-t{max-width:var(--read)}
 
   /* Tab 2: causal chain - sticky loop diagram left when present, or h2 left rail */
   main.ph-wrap .ph-chain:not(.is-shut):has(>.wl){
@@ -307,10 +305,36 @@ details.ph-cor[open]{margin-top:8px;padding:5px 12px 10px;background:var(--card)
   main.ph-wrap .ph-wrong:not(.is-shut){
     display:grid;
     grid-template-columns:minmax(0,300px) minmax(0,1fr);
+    grid-template-rows:auto auto minmax(0,1fr);
     column-gap:48px;
     align-items:start;
     padding:26px 30px;
   }
-  main.ph-wrap .ph-wrong>h2{grid-column:1;grid-row:1 / span 6;font-size:clamp(1.35rem,2vw,1.65rem);margin:0}
-  main.ph-wrap .ph-wrong>:not(h2){grid-column:2}
+  main.ph-wrap .ph-wrong>h2{grid-column:1;grid-row:1;font-size:clamp(1.35rem,2vw,1.65rem);margin:0}
+  main.ph-wrap .ph-wrong>.dm-sym.dec-rail-sym{grid-column:1;grid-row:2;width:56px;height:56px;margin-top:14px}
+  main.ph-wrap .ph-wrong>.ph-test{grid-column:2;grid-row:1 / span 2}
+  main.ph-wrap .ph-wrong>:not(h2):not(.dm-sym):not(.ph-test){grid-column:2}
+}
+
+/* ---- Decode text-only section symbols (look/symbols.py) ---- */
+.dm-sym{display:block;width:44px;height:44px;color:var(--ink,var(--oxblood,#3a1218));fill:none;stroke:currentColor;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.dm-sym .f{fill:currentColor;stroke:none}
+.dm-sym .g{stroke-width:2.1;stroke-dasharray:2.2 3.2}
+.dm-sym .w{stroke-width:3.2}
+.dm-sym .k{stroke:var(--good,var(--teal,#2d6b6b))}
+.dm-sym .kf{fill:var(--good,var(--teal,#2d6b6b));stroke:none}
+.dm-sym .x{stroke:var(--bad,#8a2f2a)}
+.dm-sym .xf{fill:var(--bad,#8a2f2a);stroke:none}
+.dm-sym .gd{stroke:var(--gold,#c4962c)}
+.dm-sym .gdf{fill:var(--gold,#c4962c);stroke:none}
+main.ph-wrap .dm-sym.dec-rail-sym{width:46px;height:46px;margin:0 0 10px}
+main.ph-wrap .dm-sym.dec-ideal-sym{width:50px;height:50px;margin:0 0 12px}
+main.ph-wrap .dec-hd-with-sym{display:flex;align-items:center;gap:12px}
+main.ph-wrap .dec-hd-with-sym .dm-sym.dec-hd-sym{width:36px;height:36px}
+@media (min-width:960px){
+  main.ph-wrap .ph-after{grid-template-rows:auto auto minmax(0,1fr)}
+  main.ph-wrap .ph-after>h2{grid-column:1;grid-row:1}
+  main.ph-wrap .ph-after>.dm-sym.dec-rail-sym{grid-column:1;grid-row:2;width:56px;height:56px;margin:14px 0 0}
+  main.ph-wrap .ph-after>.ph-af-p:first-of-type{grid-column:2;grid-row:1 / span 3}
+  main.ph-wrap .ph-after>:not(h2):not(.dm-sym):not(.ph-af-p:first-of-type){grid-column:2}
 }
