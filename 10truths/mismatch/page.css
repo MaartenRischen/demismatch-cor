@@ -198,11 +198,10 @@ ol,ul{padding:0;list-style:none}
 @media (min-width:720px){
   .sec{padding-top:40px;padding-bottom:42px}
   .sec.flow{padding-top:14px;padding-bottom:18px}
-  .sec.top{padding-top:48px}
+  .sec.top{padding-top:48px;padding-bottom:28px;border-bottom:1px solid var(--rule)}
   .sec.band{padding-top:34px;padding-bottom:36px}
-  /* wide screens (Open Brain 5013): one left edge for the top bar, the Cor banner, the text and the
-     drawings. The text keeps its reading width; pairs, the grid, the wall and the tiles use the page width. */
-  .sec{padding-left:max(var(--gut),calc((100% - var(--max))/2 + var(--gut)));padding-right:max(var(--gut),calc((100% - var(--max))/2 + var(--gut)))}
+  /* desktop/tablet: one unified centered column (--page on mismatch, full --max on library) */
+  .sec{padding-left:max(var(--gut),calc((100% - var(--page,calc(var(--max) - 2 * var(--gut))))/2));padding-right:max(var(--gut),calc((100% - var(--page,calc(var(--max) - 2 * var(--gut))))/2))}
   .sec > *{margin-left:0;margin-right:0}
   .sec > .dpair,.sec > .dgrid,.sec > .tiles,.sec > .wall{max-width:none}
   /* the two parts of a pair side by side, with heading, drawing and captions on shared rows */
@@ -242,26 +241,16 @@ ol,ul{padding:0;list-style:none}
   .sec .dgrid .lb{font-size:var(--t-lead)}
 }
 
-/* ---- desktop broadside (1000px+): one unified full-width container (--max), zero skinny left strip.
-   Hero and chapter sections use a 5fr / 7fr editorial split (headline left, comfortable body measure right);
+/* ---- desktop (1000px+): straight top-to-bottom reading order in one unified column;
    framed animation cards sit on the left with their static explanation on the right. ---- */
 @media (min-width:1000px){
-  .sec.top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:56px;align-items:end;padding-bottom:32px;border-bottom:1px solid var(--rule)}
-  .sec.top > h1{grid-column:1;grid-row:1/5;align-self:start;margin:0}
-  .sec.top > :not(h1){grid-column:2;margin-top:0}
-  .sec.top > :not(h1) + :not(h1){margin-top:14px}
-  .sec:has(> .hb + p){display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:56px;align-items:start}
-  .sec:has(> .hb + p) > .hb{grid-column:1;grid-row:1/12;margin:0}
-  .sec:has(> .hb + p) > p:not(.hb),.sec.talk:has(> .hb + p) > .hb + .tp{grid-column:2;margin-top:0}
-  .sec:has(> .hb + p) > p:not(.hb) + p{margin-top:16px}
   .dgrid.loops{grid-template-columns:repeat(3,minmax(0,1fr))}
   .dgrid.loops .dg{display:block;max-width:none;padding-top:14px}
   .dgrid.loops .lc{font-size:var(--t-body)}
   .sec > .dpair.lone{max-width:none}
-  .lone .dg{display:grid;grid-template-columns:minmax(0,620px) minmax(0,1fr);grid-template-rows:auto;align-items:center;column-gap:48px;max-width:none;padding-top:0}
-  .lone .dg .dw{grid-column:1;grid-row:1;align-self:start}
+  .lone .dg{display:grid;grid-template-columns:minmax(0,560px) minmax(0,1fr);grid-template-rows:auto;align-items:center;column-gap:40px;max-width:none;padding-top:0}
+  .lone .dg .dw{grid-column:1;grid-row:1;align-self:start;padding:16px 20px 16px}
   .lone .dg .dw .fsay{margin:8px 0 0}
   .lone .dg > :not(.dw){grid-column:2;grid-row:1}
   .lone .lc,.lone .cap{margin-top:0}
-  .wall{columns:3;column-gap:36px}
 }
