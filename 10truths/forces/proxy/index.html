@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proxy - Mismatch forces - Demismatch</title>
+<meta name="description" content="A proxy triggers a biological system - seeking, belonging, status, foraging - without delivering the real outcome that turns the urge off. Markets converge on proxies because a satisfied human stops buying.">
+<link rel="canonical" href="https://demismatch.com/forces/proxy/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Demismatch">
+<meta property="og:title" content="Proxy - Mismatch forces - Demismatch">
+<meta property="og:description" content="A proxy triggers a biological system - seeking, belonging, status, foraging - without delivering the real outcome that turns the urge off. Markets converge on proxies because a satisfied human stops buying.">
+<meta property="og:url" content="https://demismatch.com/forces/proxy/">
+<meta property="og:image" content="https://demismatch.com/og-demismatch.jpg">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="stylesheet" href="../look.css?v=15">
+<style>
+.wrap {
+  width: 100%;
+  max-width: 52rem;
+  margin: 0 auto;
+  padding: clamp(1.4rem, 4vw, 2.6rem) clamp(1rem, 3.6vw, 1.6rem) clamp(3rem, 6vw, 4.5rem);
+}
+.sheet {
+  background: var(--parchment-soft);
+  border: 1px solid var(--card-line);
+  border-radius: 14px;
+  padding: clamp(1.5rem, 4.8vw, 3.2rem) clamp(1.15rem, 4.6vw, 3rem) clamp(2rem, 5vw, 3.4rem);
+  box-shadow: 0 1px 2px rgba(26, 6, 8, 0.05), 0 14px 36px rgba(26, 6, 8, 0.06);
+}
+.crumb {
+  margin: 0 0 1rem;
+  font: 500 var(--t-label)/1.4 var(--mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--teal);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+.crumb a {
+  color: var(--teal);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(45, 107, 107, 0.35);
+}
+.crumb a:hover { color: var(--oxblood); border-bottom-color: var(--oxblood); }
+.crumb .sep { color: var(--dim); }
+
+.head {
+  margin: 0 0 clamp(1.6rem, 3.5vw, 2.3rem);
+  padding-bottom: clamp(1.2rem, 2.8vw, 1.8rem);
+  border-bottom: 1px solid var(--rule);
+}
+.kicker {
+  margin: 0 0 0.6rem;
+  font: 500 var(--t-label)/1.35 var(--mono);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--teal);
+}
+.sheet h1 {
+  margin: 0;
+  font-weight: 600;
+  font-size: clamp(2rem, 5vw, 3.1rem);
+  line-height: 1.06;
+  letter-spacing: -0.025em;
+  color: var(--oxblood);
+}
+.lead {
+  margin: 0.95rem 0 0;
+  font-size: var(--t-lead);
+  line-height: 1.55;
+  color: var(--ink);
+  max-width: 42rem;
+}
+.lead + .lead { margin-top: 0.75rem; }
+
+.anchor-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 1.15rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.anchor-pill {
+  display: inline-block;
+  font: 500 0.72rem/1.25 var(--mono);
+  letter-spacing: 0.04em;
+  padding: 4px 9px;
+  border-radius: 4px;
+  border: 1px solid var(--card-line);
+  background: var(--parchment);
+  color: var(--oxblood);
+  text-decoration: none;
+}
+.anchor-pill:hover {
+  border-color: var(--teal);
+  color: var(--teal-deep);
+}
+.anchor-pill .code { color: var(--teal-deep); font-weight: 600; margin-right: 4px; }
+
+/* Hub 8-force grid */
+.force-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.force-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 18px 18px 16px;
+  background: var(--parchment);
+  border: 1px solid var(--card-line);
+  border-left: 4px solid var(--teal);
+  border-radius: var(--radius);
+  text-decoration: none;
+  transition: border-color 0.15s ease, transform 0.12s ease;
+}
+.force-card:hover {
+  border-color: var(--oxblood);
+  transform: translateY(-1px);
+}
+.fc-num {
+  font: 500 0.7rem/1.2 var(--mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--teal);
+}
+.fc-name {
+  margin: 6px 0 0;
+  font: 600 clamp(1.25rem, 2.2vw, 1.5rem)/1.18 var(--serif);
+  color: var(--oxblood);
+}
+.fc-short {
+  margin: 8px 0 0;
+  font: 400 0.96rem/1.5 var(--serif);
+  color: var(--ink);
+}
+.fc-meta {
+  margin: 12px 0 0;
+  padding-top: 10px;
+  border-top: 1px solid var(--rule);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font: 500 0.7rem/1.3 var(--mono);
+  color: var(--dim);
+}
+.fc-go {
+  color: var(--teal-deep);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  white-space: nowrap;
+}
+
+/* Body sections */
+.sec-block {
+  margin: clamp(1.8rem, 4vw, 2.6rem) 0 0;
+  scroll-margin-top: 1rem;
+}
+.sec-block h2 {
+  margin: 0 0 0.85rem;
+  font-weight: 600;
+  font-size: clamp(1.4rem, 3vw, 1.9rem);
+  line-height: 1.15;
+  color: var(--oxblood);
+}
+.sec-block h3 {
+  margin: 1.35rem 0 0.5rem;
+  font-weight: 600;
+  font-size: clamp(1.12rem, 2vw, 1.32rem);
+  line-height: 1.25;
+  color: var(--oxblood);
+}
+.sec-block p {
+  margin: 0 0 0.95rem;
+  font-size: 1.05rem;
+  line-height: 1.68;
+  max-width: 42rem;
+  text-wrap: pretty;
+}
+.sec-block p:last-child { margin-bottom: 0; }
+.sec-block p a {
+  color: var(--teal-deep);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* Before vs Now table/cards */
+.bvn-list {
+  display: grid;
+  gap: 12px;
+  margin-top: 0.6rem;
+}
+.bvn-row {
+  background: var(--parchment);
+  border: 1px solid var(--card-line);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+}
+.bvn-dim {
+  margin: 0 0 10px;
+  font: 600 0.76rem/1.3 var(--mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--oxblood);
+}
+.bvn-cols {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.bvn-col {
+  padding-left: 12px;
+  border-left: 3px solid var(--good);
+}
+.bvn-col.now {
+  border-left-color: var(--bad);
+}
+.bvn-tag {
+  display: block;
+  margin: 0 0 4px;
+  font: 500 0.68rem/1.2 var(--mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--good);
+}
+.bvn-col.now .bvn-tag { color: var(--bad); }
+.bvn-col p {
+  margin: 0;
+  font-size: 0.96rem;
+  line-height: 1.52;
+}
+
+/* Callout box (DA8/DA9/DC1 on hub & hyperstimulus; Safety box on signal-blunting) */
+.callout {
+  margin: clamp(2rem, 4.2vw, 2.8rem) 0 0;
+  padding: clamp(1.2rem, 3.2vw, 1.8rem);
+  background: var(--parchment);
+  border: 1px solid var(--card-line);
+  border-left: 4px solid var(--gold);
+  border-radius: var(--radius);
+}
+.callout.deep {
+  border-left-color: var(--teal);
+}
+.callout.safety {
+  border-left-color: var(--bad);
+  background: #f5e6dc;
+}
+.callout .kicker { margin-bottom: 0.45rem; }
+.callout h2 {
+  margin: 0 0 0.9rem;
+  font-weight: 600;
+  font-size: clamp(1.38rem, 2.9vw, 1.85rem);
+  line-height: 1.15;
+  color: var(--oxblood);
+}
+.callout h3 {
+  margin: 1.2rem 0 0.4rem;
+  font-weight: 600;
+  font-size: 1.14rem;
+  color: var(--oxblood);
+}
+.callout p {
+  margin: 0 0 0.85rem;
+  font-size: 1.02rem;
+  line-height: 1.65;
+  max-width: 42rem;
+}
+.callout p:last-child { margin-bottom: 0; }
+
+/* Everyday examples */
+.ex-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0.6rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.ex-card {
+  padding: 15px 16px;
+  background: var(--parchment);
+  border: 1px solid var(--card-line);
+  border-radius: var(--radius);
+}
+.ex-card h3 {
+  margin: 0 0 6px;
+  font: 600 1.04rem/1.25 var(--serif);
+  color: var(--oxblood);
+}
+.ex-card p {
+  margin: 0;
+  font-size: 0.94rem;
+  line-height: 1.52;
+}
+
+/* Related decodes */
+.dec-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0.6rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.dec-card {
+  display: block;
+  padding: 13px 15px;
+  background: var(--parchment);
+  border: 1px solid var(--card-line);
+  border-radius: var(--radius);
+  text-decoration: none;
+}
+.dec-card:hover { border-color: var(--teal); }
+.dec-name {
+  display: block;
+  font: 600 1.04rem/1.25 var(--serif);
+  color: var(--oxblood);
+}
+.dec-big {
+  display: block;
+  margin-top: 5px;
+  font: 400 0.88rem/1.45 var(--serif);
+  color: var(--dim);
+}
+
+/* Expandable Cor sources */
+details.cor-src {
+  margin: clamp(2rem, 4vw, 2.8rem) 0 0;
+  padding: 14px 16px;
+  background: var(--parchment);
+  border: 1px solid var(--card-line);
+  border-radius: var(--radius);
+}
+details.cor-src > summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  font: 500 0.78rem/1.35 var(--mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--teal-deep);
+}
+details.cor-src > summary::-webkit-details-marker { display: none; }
+details.cor-src > summary::after { content: "Show +"; font-weight: 600; white-space: nowrap; }
+details.cor-src[open] > summary::after { content: "Hide"; }
+.src-list {
+  margin: 14px 0 0;
+  padding: 12px 0 0;
+  border-top: 1px solid var(--rule);
+  list-style: none;
+}
+.src-list li {
+  margin: 0 0 10px;
+  font-size: 0.9rem;
+  line-height: 1.48;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.src-list li:last-child { margin-bottom: 0; }
+.src-list a {
+  color: var(--oxblood);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.src-list a:hover { color: var(--teal-deep); }
+.src-g {
+  display: inline-block;
+  font: 500 0.66rem/1.2 var(--mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--teal-deep);
+  background: rgba(45, 107, 107, 0.12);
+  padding: 2px 6px;
+  border-radius: 3px;
+  margin-right: 6px;
+  white-space: nowrap;
+}
+.src-sub {
+  margin: 14px 0 6px;
+  font: 500 0.68rem/1.2 var(--mono);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--teal);
+}
+
+/* Prev / Next force nav */
+.f-pager {
+  margin: 2rem 0 0;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--rule);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+  font: 500 0.8rem/1.4 var(--mono);
+}
+.f-pager a {
+  color: var(--teal-deep);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(45, 107, 107, 0.4);
+}
+.f-pager a:hover { color: var(--oxblood); border-bottom-color: var(--oxblood); }
+
+@media (max-width: 680px) {
+  .force-grid, .bvn-cols, .ex-grid, .dec-grid {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Proxy", "description": "A proxy triggers a biological system - seeking, belonging, status, foraging - without delivering the real outcome that turns the urge off. Markets converge on proxies because a satisfied human stops buying.", "url": "https://demismatch.com/forces/proxy/", "isPartOf": {"@type": "CollectionPage", "name": "The 8 mismatch forces", "url": "https://demismatch.com/forces/"}, "publisher": {"@type": "Organization", "name": "Demismatch", "url": "https://demismatch.com/"}}</script>
+</head>
+<body>
+<!-- Built by forces/build.py from forces/forces_data.json. Do not edit by hand. -->
+<nav class="doors" aria-label="Demismatch"><div class="d1"><div class="d-in"><a class="dm" href="https://demismatch.com">Demismatch</a></div></div><div class="d2"><div class="d-in"><a href="https://demismatch.com/mismatch/">Mismatch</a><a href="https://demismatch.com/so-now-what/">What to do</a><a href="https://demismatch.com/decodes/">Decodes</a><a href="https://demismatch.com/for-ai/">For AI</a><a class="cor" href="https://cor.demismatch.com/"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><circle cx="12" cy="12" r="11"/><circle cx="13.2" cy="13.2" r="7.6"/><circle cx="14.4" cy="14.4" r="4.4"/><circle class="dot" cx="15.4" cy="15.4" r="2.1"/></svg>Cor atlas</a></div></div></nav>
+<details class="dstrip"><summary><span class="ds-t">Human science. <span data-cor="findings">6,938</span> findings from published studies, checked and graded.</span><span class="ds-b"><span class="ds-c">Details +</span><span class="ds-o">Hide</span></span></summary><div class="ds-in"><p style="margin:0 0 10px">Published studies go in. Frontier models from several companies selected the studies, wrote each finding, set each grade and checked each other against the source texts. No human chose a study, wrote a finding or set a grade.</p><p style="margin:0 0 10px">The three checks, for every finding in Cor:</p><ol style="margin:0 0 10px"><li>Every finding is checked against the study's full text or abstract. Summaries, search snippets and Wikipedia don't count.</li><li>The finding says no more than the study does.</li><li>Every grade names the strongest study behind it and that study's main weakness.</li></ol><p style="margin:0 0 10px">Every page and every Decode Talk conversation is made from Cor. None of it comes from a model's training data.</p><ul class="ds-go"><li><a href="https://demismatch.com/decodes/how-a-decode-is-made/">How a decode is made</a></li><li><a href="https://cor.demismatch.com/about.html">About Cor</a></li><li><a href="https://demismatch.com/manifesto/">Key findings</a></li></ul></div></details>
+<main class="wrap">
+<article class="sheet"><nav class="crumb" aria-label="Breadcrumb"><a href="https://demismatch.com/mismatch/">Mismatch</a><span class="sep">/</span><a href="../">Forces</a><span class="sep">/</span><span>Proxy</span></nav><header class="head"><p class="kicker">Mismatch force 04 of 8</p><h1>Proxy</h1><p class="lead">A proxy triggers a biological system - seeking, belonging, status, foraging - without delivering the real outcome that turns the urge off. Markets converge on proxies because a satisfied human stops buying.</p><ul class="anchor-row" aria-label="Cor architecture anchors"><li><a class="anchor-pill" href="https://cor.demismatch.com/derivation.html#deriv-DA4"><span class="code">DA4</span>Proxy Hijacking via Open Loops</a></li><li><a class="anchor-pill" href="https://cor.demismatch.com/derivation.html#deriv-DC2"><span class="code">DC2</span>Market Proxy Exploitation</a></li><li><a class="anchor-pill" href="https://cor.demismatch.com/derivation.html#deriv-DA9"><span class="code">DA9</span>Non-Substitutability of Mechanism Resolution</a></li><li><a class="anchor-pill" href="https://cor.demismatch.com/mechanism.html#M2"><span class="code">M2</span>Pursuit / Exploration</a></li><li><a class="anchor-pill" href="https://cor.demismatch.com/mechanism.html#M11"><span class="code">M11</span>Cooperation / Alliance</a></li></ul></header><section class="sec-block" id="what-it-is"><h2>What this force is</h2><p>A pike strikes at a small fish and gets a meal. Put an angler&#x27;s painted metal lure in the water and the pike strikes at the cue, gets hooked, and gets no food. In human life, a proxy is any stand-in that pulls the trigger of an evolved drive without delivering what the drive is built to obtain.</p><p>Unlike a lookalike, many modern proxies are built and tuned on purpose. Likes stand in for standing, video-game levels stand in for skill mastery, one-click shopping stands in for gathering, and slot machines stand in for uncertain foraging payoffs. Each delivers a brief hit of relief or anticipation, leaves the real need untouched, and pulls the person back for another round.</p></section><section class="sec-block" id="before-vs-now"><h2>How it worked before vs now</h2><div class="bvn-list"><div class="bvn-row"><p class="bvn-dim">Foraging and hunting uncertainty</p><div class="bvn-cols"><div class="bvn-col"><span class="bvn-tag">How humans lived</span><p>Uncertain payoffs kept hunters searching until they brought food back to camp, which ended the search.</p></div><div class="bvn-col now"><span class="bvn-tag">Now</span><p>Slot machines and pull-to-refresh feeds use variable reward schedules with no full basket to stop the search.</p></div></div></div><div class="bvn-row"><p class="bvn-dim">Building skills and status</p><div class="bvn-cols"><div class="bvn-col"><span class="bvn-tag">How humans lived</span><p>Practice produced real tools, food, or protection that campmates valued.</p></div><div class="bvn-col now"><span class="bvn-tag">Now</span><p>Points, badges, follower counts, and ranked ladders fire the mastery cue while leaving real life unchanged.</p></div></div></div><div class="bvn-row"><p class="bvn-dim">Social updates and gossip</p><div class="bvn-cols"><div class="bvn-col"><span class="bvn-tag">How humans lived</span><p>Checking in on people&#x27;s news updated maps of allies and cheats in your own circle.</p></div><div class="bvn-col now"><span class="bvn-tag">Now</span><p>Infinite feeds fire the social-information drive with updates about strangers you will never meet.</p></div></div></div><div class="bvn-row"><p class="bvn-dim">Economic incentives</p><div class="bvn-cols"><div class="bvn-col"><span class="bvn-tag">How humans lived</span><p>Nobody profited from keeping a campmate hungry, lonely, or restless.</p></div><div class="bvn-col now"><span class="bvn-tag">Now</span><p>Whole industries optimize retention and spend; a satisfied user closes the app and stops paying.</p></div></div></div></div></section><section class="sec-block" id="why-it-fires"><h2>Why it keeps firing</h2><p>Berridge and Robinson (1998, 2016) showed that wanting and liking run on separate brain systems. Mesolimbic dopamine drives pursuit and craving - wanting - rather than pleasure or satisfaction. A proxy can keep firing the wanting circuit long after the pleasure is gone, and repeated drug exposure sensitizes that wanting response, with emerging evidence for non-drug habits.</p><p>Industry engineers build directly around this split. In her study of machine gambling, Schull (2012) documented that 30% to 60% of gambling revenue comes from problem gamblers, driven by devices engineered for continuous play until the money runs out. Lab experiments show that slot-machine &#x27;losses disguised as wins&#x27; (winning back less than the bet, accompanied by winning sights and sounds) trigger the same physiological arousal as real wins (Dixon et al. 2010), while near-misses feel less pleasant than full misses yet activate win-related ventral striatum and anterior insula circuitry and raise the wish to keep playing, especially when players choose their own gamble (Clark et al. 2009).</p><p>The same market logic runs across consumer products. A meta-analysis of 18 studies found that brief exposure to unhealthy food advertising increased immediate intake in children (SMD 0.56), while experiments in adults showed no effect (Boyland et al. 2016). Whenever a company gets paid per minute of attention or per repeat purchase, selection among products favours the stand-in that scratches the itch for five seconds and leaves the hunger intact.</p></section><section class="sec-block" id="examples"><h2>Everyday examples</h2><ul class="ex-grid"><li class="ex-card"><h3>Slot machines and mobile gacha games</h3><p>Variable schedules, near-misses, and flashing &#x27;wins&#x27; that lose money hijack the intermittent-payoff circuit built for real foraging.</p></li><li class="ex-card"><h3>Pull-to-refresh feeds and notification badges</h3><p>A red dot signals potential social news or alliance change. Checking it delivers a brief drop of anticipation followed by another scroll.</p></li><li class="ex-card"><h3>Late-night online shopping</h3><p>Gathering used to end when the basket was full. One-click checkouts deliver a flash of acquisition without ending the emptiness that sent you browsing.</p></li><li class="ex-card"><h3>Video-game XP bars when real work feels pointless</h3><p>Games supply clear goals, instant feedback, and visible progress - the exact effort-to-outcome loop missing from many office jobs - without changing your real standing.</p></li></ul></section><section class="sec-block" id="related-decodes"><h2>Related decodes</h2><ul class="dec-grid"><li><a class="dec-card" href="https://demismatch.com/decodes/short-form-video-addiction/"><span class="dec-name">Short-form video addiction</span><span class="dec-big">Stories about people, all night, from strangers. For nearly all of human history the night&#x27;s stories came from the people sitting with you, about people you knew. Those stories told you whom you could count on, and the best tellers had more children.</span></a></li><li><a class="dec-card" href="https://demismatch.com/decodes/gta/"><span class="dec-name">GTA</span><span class="dec-big">The climb to the top among men, in an afternoon. For nearly all of human history the men at the top had more children, and in GTA nobody stops you climbing.</span></a></li><li><a class="dec-card" href="https://demismatch.com/decodes/philanthropy/"><span class="dec-name">Philanthropy</span><span class="dec-big">Philanthropy is buying the standing that sharing used to earn, from strangers who never see how small a share it was.</span></a></li><li><a class="dec-card" href="https://demismatch.com/decodes/gossip/"><span class="dec-name">Gossip</span><span class="dec-big">Keeping track of who to trust, often wasted on strangers.</span></a></li><li><a class="dec-card" href="https://demismatch.com/decodes/ai-companions/"><span class="dec-name">AI companions</span><span class="dec-big">A machine engineered to trigger human bonding without ever needing you back, sold to people starved of real company.</span></a></li><li><a class="dec-card" href="https://demismatch.com/decodes/alcohol/"><span class="dec-name">Alcohol</span><span class="dec-big">Alcohol is a fast chemical shortcut that lowers social fear and turns off the threat alarm when belonging is scarce and evenings are unstructured, while leaving the missing people and open threats untouched.</span></a></li><li><a class="dec-card" href="https://demismatch.com/decodes/celebrity/"><span class="dec-name">Celebrity</span><span class="dec-big">A person millions of people feel they know, who knows almost none of them. For nearly all of human history everyone you saw and heard often knew you back, so your brain counts a face on a screen as a friend.</span></a></li><li><a class="dec-card" href="https://demismatch.com/decodes/dating-apps/"><span class="dec-name">Dating apps</span><span class="dec-big">Mate choice built for a few hundred people you knew, turned into an endless catalogue of strangers judged on a photo.</span></a></li></ul></section><details class="cor-src"><summary>Sources in Cor (9 published findings)</summary><p class="src-sub">Published studies (linked to Cor findings)</p><ul class="src-list"><li><span class="src-g">seen in animals</span><a href="https://cor.demismatch.com/corpus.html#e=45">Berridge KC, Robinson TE (1998). &quot;What is the role of dopamine in reward: hedonic impact, reward learning, or incentive salience?.&quot; Brain Research Reviews 28.</a></li><li><span class="src-g">tested many times</span><a href="https://cor.demismatch.com/corpus.html#e=2605">Berridge KC, Robinson TE (2016). &quot;Liking, wanting, and the incentive-sensitization theory of addiction.&quot; American Psychologist 71.</a> (also: <a href="https://cor.demismatch.com/corpus.html#e=2606">finding 2</a>)</li><li><span class="src-g">tested many times</span><a href="https://cor.demismatch.com/corpus.html#e=73">Schull ND (2012). &quot;Addiction by Design: Machine Gambling in Las Vegas.&quot;</a> (also: <a href="https://cor.demismatch.com/corpus.html#e=448">finding 2</a>)</li><li><span class="src-g">tested</span><a href="https://cor.demismatch.com/corpus.html#e=2628">Dixon MJ, Harrigan KA, Sandhu R and others (2010). &quot;Losses disguised as wins in modern multi-line video slot machines.&quot; Addiction 105.</a></li><li><span class="src-g">tested</span><a href="https://cor.demismatch.com/corpus.html#e=2665">Clark L, Lawrence AJ, Astley-Jones F, Gray N (2009). &quot;Gambling near-misses enhance motivation to gamble and recruit win-related brain circuitry.&quot; Neuron 61.</a> (also: <a href="https://cor.demismatch.com/corpus.html#e=2666">finding 2</a>)</li><li><span class="src-g">tested many times</span><a href="https://cor.demismatch.com/corpus.html#e=5069">Boyland EJ, Nolan S, Kelly B and others (2016). &quot;Advertising as a cue to consume: a systematic review and meta-analysis of the effects of acute exposure to unhealthy food and nonalcoholic beverage advertising on intake in children and adults.&quot; The American Journal of Clinical Nutrition 103.</a></li></ul><p class="src-sub">Cor architecture and baselines</p><ul class="src-list"><li><a href="https://cor.demismatch.com/derivation.html#deriv-DA4">Cor DA4, Proxy Hijacking via Open Loops</a></li><li><a href="https://cor.demismatch.com/derivation.html#deriv-DC2">Cor DC2, Market Proxy Exploitation</a></li><li><a href="https://cor.demismatch.com/derivation.html#deriv-DA9">Cor DA9, Non-Substitutability of Mechanism Resolution</a></li><li><a href="https://cor.demismatch.com/mechanism.html#M2">Cor M2, Pursuit / Exploration</a></li><li><a href="https://cor.demismatch.com/mechanism.html#M11">Cor M11, Cooperation / Alliance</a></li><li><a href="https://cor.demismatch.com/the-gap.html#EEA-SUBS-02">Cor EEA-SUBS-02, Effort-to-outcome contingency</a></li><li><a href="https://cor.demismatch.com/the-gap.html#EEA-INFO-02">Cor EEA-INFO-02, Gossip and narrative flow</a></li><li><a href="https://cor.demismatch.com/the-gap.html#EEA-SOC-09">Cor EEA-SOC-09, Reputation visibility</a></li></ul></details><nav class="f-pager" aria-label="Adjacent mismatch forces"><a href="../lookalike/">&larr; Lookalike</a><a href="../">All 8 forces</a><a href="../hyperstimulus/">Hyperstimulus &rarr;</a></nav></article>
+</main>
+<footer class="ft"><p>Every claim traces to Cor, the evidence atlas at <a href="https://cor.demismatch.com/">cor.demismatch.com</a>. Part of <a href="https://demismatch.com">Demismatch</a>. Explore: <a href="https://demismatch.com/premises/">Premises</a>, <a href="https://demismatch.com/mismatch/">Mismatch</a>, <a href="https://demismatch.com/decodes/">Decodes</a>, <a href="https://demismatch.com/forces/">Forces</a>, and <a href="https://cor.demismatch.com/">Cor</a>.</p><p class="nmd">General information, not medical advice.</p><p class="ft-dt"><a href="https://demismatch.com/decode-talk/">Decode Talk</a></p></footer>
+</body>
+</html>

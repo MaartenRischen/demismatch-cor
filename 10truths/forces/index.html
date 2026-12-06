@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The 8 mismatch forces - Demismatch</title>
+<meta name="description" content="Eight ways modern environments push evolved human systems outside the range they were built for, each grounded in published studies in Cor.">
+<link rel="canonical" href="https://demismatch.com/forces/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Demismatch">
+<meta property="og:title" content="The 8 mismatch forces - Demismatch">
+<meta property="og:description" content="Eight ways modern environments push evolved human systems outside the range they were built for, each grounded in published studies in Cor.">
+<meta property="og:url" content="https://demismatch.com/forces/">
+<meta property="og:image" content="https://demismatch.com/og-demismatch.jpg">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="stylesheet" href="look.css?v=15">
+<style>
+.wrap {
+  width: 100%;
+  max-width: 52rem;
+  margin: 0 auto;
+  padding: clamp(1.4rem, 4vw, 2.6rem) clamp(1rem, 3.6vw, 1.6rem) clamp(3rem, 6vw, 4.5rem);
+}
+.sheet {
+  background: var(--parchment-soft);
+  border: 1px solid var(--card-line);
+  border-radius: 14px;
+  padding: clamp(1.5rem, 4.8vw, 3.2rem) clamp(1.15rem, 4.6vw, 3rem) clamp(2rem, 5vw, 3.4rem);
+  box-shadow: 0 1px 2px rgba(26, 6, 8, 0.05), 0 14px 36px rgba(26, 6, 8, 0.06);
+}
+.crumb {
+  margin: 0 0 1rem;
+  font: 500 var(--t-label)/1.4 var(--mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--teal);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+.crumb a {
+  color: var(--teal);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(45, 107, 107, 0.35);
+}
+.crumb a:hover { color: var(--oxblood); border-bottom-color: var(--oxblood); }
+.crumb .sep { color: var(--dim); }
+
+.head {
+  margin: 0 0 clamp(1.6rem, 3.5vw, 2.3rem);
+  padding-bottom: clamp(1.2rem, 2.8vw, 1.8rem);
+  border-bottom: 1px solid var(--rule);
+}
+.kicker {
+  margin: 0 0 0.6rem;
+  font: 500 var(--t-label)/1.35 var(--mono);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--teal);
+}
+.sheet h1 {
+  margin: 0;
+  font-weight: 600;
+  font-size: clamp(2rem, 5vw, 3.1rem);
+  line-height: 1.06;
+  letter-spacing: -0.025em;
+  color: var(--oxblood);
+}
+.lead {
+  margin: 0.95rem 0 0;
+  font-size: var(--t-lead);
+  line-height: 1.55;
+  color: var(--ink);
+  max-width: 42rem;
+}
+.lead + .lead { margin-top: 0.75rem; }
+
+.anchor-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 1.15rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.anchor-pill {
+  display: inline-block;
+  font: 500 0.72rem/1.25 var(--mono);
+  letter-spacing: 0.04em;
+  padding: 4px 9px;
+  border-radius: 4px;
+  border: 1px solid var(--card-line);
+  background: var(--parchment);
+  color: var(--oxblood);
+  text-decoration: none;
+}
+.anchor-pill:hover {
+  border-color: var(--teal);
+  color: var(--teal-deep);
+}
+.anchor-pill .code { color: var(--teal-deep); font-weight: 600; margin-right: 4px; }
+
+/* Hub 8-force grid */
+.force-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.force-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 18px 18px 16px;
+  background: var(--parchment);
+  border: 1px solid var(--card-line);
+  border-left: 4px solid var(--teal);
+  border-radius: var(--radius);
+  text-decoration: none;
+  transition: border-color 0.15s ease, transform 0.12s ease;
+}
+.force-card:hover {
+  border-color: var(--oxblood);
+  transform: translateY(-1px);
+}
+.fc-num {
+  font: 500 0.7rem/1.2 var(--mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--teal);
+}
+.fc-name {
+  margin: 6px 0 0;
+  font: 600 clamp(1.25rem, 2.2vw, 1.5rem)/1.18 var(--serif);
+  color: var(--oxblood);
+}
+.fc-short {
+  margin: 8px 0 0;
+  font: 400 0.96rem/1.5 var(--serif);
+  color: var(--ink);
+}
+.fc-meta {
+  margin: 12px 0 0;
+  padding-top: 10px;
+  border-top: 1px solid var(--rule);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font: 500 0.7rem/1.3 var(--mono);
+  color: var(--dim);
+}
+.fc-go {
+  color: var(--teal-deep);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  white-space: nowrap;
+}
+
+/* Body sections */
+.sec-block {
+  margin: clamp(1.8rem, 4vw, 2.6rem) 0 0;
+  scroll-margin-top: 1rem;
+}
+.sec-block h2 {
+  margin: 0 0 0.85rem;
+  font-weight: 600;
+  font-size: clamp(1.4rem, 3vw, 1.9rem);
+  line-height: 1.15;
+  color: var(--oxblood);
+}
+.sec-block h3 {
+  margin: 1.35rem 0 0.5rem;
+  font-weight: 600;
+  font-size: clamp(1.12rem, 2vw, 1.32rem);
+  line-height: 1.25;
+  color: var(--oxblood);
+}
+.sec-block p {
+  margin: 0 0 0.95rem;
+  font-size: 1.05rem;
+  line-height: 1.68;
+  max-width: 42rem;
+  text-wrap: pretty;
+}
+.sec-block p:last-child { margin-bottom: 0; }
+.sec-block p a {
+  color: var(--teal-deep);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* Before vs Now table/cards */
+.bvn-list {
+  display: grid;
+  gap: 12px;
+  margin-top: 0.6rem;
+}
+.bvn-row {
+  background: var(--parchment);
+  border: 1px solid var(--card-line);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+}
+.bvn-dim {
+  margin: 0 0 10px;
+  font: 600 0.76rem/1.3 var(--mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--oxblood);
+}
+.bvn-cols {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.bvn-col {
+  padding-left: 12px;
+  border-left: 3px solid var(--good);
+}
+.bvn-col.now {
+  border-left-color: var(--bad);
+}
+.bvn-tag {
+  display: block;
+  margin: 0 0 4px;
+  font: 500 0.68rem/1.2 var(--mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--good);
+}
+.bvn-col.now .bvn-tag { color: var(--bad); }
+.bvn-col p {
+  margin: 0;
+  font-size: 0.96rem;
+  line-height: 1.52;
+}
+
+/* Callout box (DA8/DA9/DC1 on hub & hyperstimulus; Safety box on signal-blunting) */
+.callout {
+  margin: clamp(2rem, 4.2vw, 2.8rem) 0 0;
+  padding: clamp(1.2rem, 3.2vw, 1.8rem);
+  background: var(--parchment);
+  border: 1px solid var(--card-line);
+  border-left: 4px solid var(--gold);
+  border-radius: var(--radius);
+}
+.callout.deep {
+  border-left-color: var(--teal);
+}
+.callout.safety {
+  border-left-color: var(--bad);
+  background: #f5e6dc;
+}
+.callout .kicker { margin-bottom: 0.45rem; }
+.callout h2 {
+  margin: 0 0 0.9rem;
+  font-weight: 600;
+  font-size: clamp(1.38rem, 2.9vw, 1.85rem);
+  line-height: 1.15;
+  color: var(--oxblood);
+}
+.callout h3 {
+  margin: 1.2rem 0 0.4rem;
+  font-weight: 600;
+  font-size: 1.14rem;
+  color: var(--oxblood);
+}
+.callout p {
+  margin: 0 0 0.85rem;
+  font-size: 1.02rem;
+  line-height: 1.65;
+  max-width: 42rem;
+}
+.callout p:last-child { margin-bottom: 0; }
+
+/* Everyday examples */
+.ex-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0.6rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.ex-card {
+  padding: 15px 16px;
+  background: var(--parchment);
+  border: 1px solid var(--card-line);
+  border-radius: var(--radius);
+}
+.ex-card h3 {
+  margin: 0 0 6px;
+  font: 600 1.04rem/1.25 var(--serif);
+  color: var(--oxblood);
+}
+.ex-card p {
+  margin: 0;
+  font-size: 0.94rem;
+  line-height: 1.52;
+}
+
+/* Related decodes */
+.dec-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0.6rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.dec-card {
+  display: block;
+  padding: 13px 15px;
+  background: var(--parchment);
+  border: 1px solid var(--card-line);
+  border-radius: var(--radius);
+  text-decoration: none;
+}
+.dec-card:hover { border-color: var(--teal); }
+.dec-name {
+  display: block;
+  font: 600 1.04rem/1.25 var(--serif);
+  color: var(--oxblood);
+}
+.dec-big {
+  display: block;
+  margin-top: 5px;
+  font: 400 0.88rem/1.45 var(--serif);
+  color: var(--dim);
+}
+
+/* Expandable Cor sources */
+details.cor-src {
+  margin: clamp(2rem, 4vw, 2.8rem) 0 0;
+  padding: 14px 16px;
+  background: var(--parchment);
+  border: 1px solid var(--card-line);
+  border-radius: var(--radius);
+}
+details.cor-src > summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  font: 500 0.78rem/1.35 var(--mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--teal-deep);
+}
+details.cor-src > summary::-webkit-details-marker { display: none; }
+details.cor-src > summary::after { content: "Show +"; font-weight: 600; white-space: nowrap; }
+details.cor-src[open] > summary::after { content: "Hide"; }
+.src-list {
+  margin: 14px 0 0;
+  padding: 12px 0 0;
+  border-top: 1px solid var(--rule);
+  list-style: none;
+}
+.src-list li {
+  margin: 0 0 10px;
+  font-size: 0.9rem;
+  line-height: 1.48;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.src-list li:last-child { margin-bottom: 0; }
+.src-list a {
+  color: var(--oxblood);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.src-list a:hover { color: var(--teal-deep); }
+.src-g {
+  display: inline-block;
+  font: 500 0.66rem/1.2 var(--mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--teal-deep);
+  background: rgba(45, 107, 107, 0.12);
+  padding: 2px 6px;
+  border-radius: 3px;
+  margin-right: 6px;
+  white-space: nowrap;
+}
+.src-sub {
+  margin: 14px 0 6px;
+  font: 500 0.68rem/1.2 var(--mono);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--teal);
+}
+
+/* Prev / Next force nav */
+.f-pager {
+  margin: 2rem 0 0;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--rule);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+  font: 500 0.8rem/1.4 var(--mono);
+}
+.f-pager a {
+  color: var(--teal-deep);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(45, 107, 107, 0.4);
+}
+.f-pager a:hover { color: var(--oxblood); border-bottom-color: var(--oxblood); }
+
+@media (max-width: 680px) {
+  .force-grid, .bvn-cols, .ex-grid, .dec-grid {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "The 8 mismatch forces", "description": "Eight ways modern environments push evolved human systems outside the range they were built for, each grounded in published studies in Cor.", "url": "https://demismatch.com/forces/", "isPartOf": {"@type": "WebSite", "name": "Demismatch", "url": "https://demismatch.com/"}, "hasPart": [{"@type": "Article", "name": "Deprivation", "url": "https://demismatch.com/forces/deprivation/", "description": "A real input the organism expects is missing: a local group, shared childcare, daylight, touch, or dark nights."}, {"@type": "Article", "name": "Wrong scale", "url": "https://demismatch.com/forces/wrong-scale/", "description": "Systems built for ~5, 25, and 150 known people get hit by millions of strangers, global comparison ladders, and worldwide threats."}, {"@type": "Article", "name": "Lookalike", "url": "https://demismatch.com/forces/lookalike/", "description": "A modern setting wears the surface form of a human condition - coworkers, group chats, paid therapy, festivals - without mutual stakes or real obligation."}, {"@type": "Article", "name": "Proxy", "url": "https://demismatch.com/forces/proxy/", "description": "A stand-in that fires an evolved cue and gives brief relief without meeting the underlying need, keeping the loop open and profitable."}, {"@type": "Article", "name": "Hyperstimulus", "url": "https://demismatch.com/forces/hyperstimulus/", "description": "A cue engineered stronger, faster, or cheaper than anything in ancestral life - ultra-processed food, pornography, short-form feeds - that beats the real thing."}, {"@type": "Article", "name": "Parasocial", "url": "https://demismatch.com/forces/parasocial/", "description": "One-way familiarity with faces, voices, celebrities, or AI chatbots that trigger attachment and social tracking without knowing you back."}, {"@type": "Article", "name": "Signal blunting", "url": "https://demismatch.com/forces/signal-blunting/", "description": "Quieting a working alarm chemically or behaviourally - pills where no physical fault is shown, alcohol, or numbing drugs - while leaving the mismatched input unchanged."}, {"@type": "Article", "name": "Trait mismatch", "url": "https://demismatch.com/forces/trait-mismatch/", "description": "Normal heritable variation across people - drive, vigilance, movement, attention style - gets penalized and labelled a disorder by one standardized setting."}]}</script>
+</head>
+<body>
+<!-- Built by forces/build.py from forces/forces_data.json. Do not edit by hand. -->
+<nav class="doors" aria-label="Demismatch"><div class="d1"><div class="d-in"><a class="dm" href="https://demismatch.com">Demismatch</a></div></div><div class="d2"><div class="d-in"><a href="https://demismatch.com/mismatch/">Mismatch</a><a href="https://demismatch.com/so-now-what/">What to do</a><a href="https://demismatch.com/decodes/">Decodes</a><a href="https://demismatch.com/for-ai/">For AI</a><a class="cor" href="https://cor.demismatch.com/"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><circle cx="12" cy="12" r="11"/><circle cx="13.2" cy="13.2" r="7.6"/><circle cx="14.4" cy="14.4" r="4.4"/><circle class="dot" cx="15.4" cy="15.4" r="2.1"/></svg>Cor atlas</a></div></div></nav>
+<details class="dstrip"><summary><span class="ds-t">Human science. <span data-cor="findings">6,938</span> findings from published studies, checked and graded.</span><span class="ds-b"><span class="ds-c">Details +</span><span class="ds-o">Hide</span></span></summary><div class="ds-in"><p style="margin:0 0 10px">Published studies go in. Frontier models from several companies selected the studies, wrote each finding, set each grade and checked each other against the source texts. No human chose a study, wrote a finding or set a grade.</p><p style="margin:0 0 10px">The three checks, for every finding in Cor:</p><ol style="margin:0 0 10px"><li>Every finding is checked against the study's full text or abstract. Summaries, search snippets and Wikipedia don't count.</li><li>The finding says no more than the study does.</li><li>Every grade names the strongest study behind it and that study's main weakness.</li></ol><p style="margin:0 0 10px">Every page and every Decode Talk conversation is made from Cor. None of it comes from a model's training data.</p><ul class="ds-go"><li><a href="https://demismatch.com/decodes/how-a-decode-is-made/">How a decode is made</a></li><li><a href="https://cor.demismatch.com/about.html">About Cor</a></li><li><a href="https://demismatch.com/manifesto/">Key findings</a></li></ul></div></details>
+<main class="wrap">
+<article class="sheet"><header class="head"><p class="kicker">How modern life misses human biology</p><h1>The 8 mismatch forces</h1><p class="lead">Modern environments pull human systems out of range in eight distinct ways, from missing basic inputs like daylight and a local group to engineered cues that override real needs.</p><p class="lead">Each page below explains one force: what it is, how the system worked in the life humans evolved for versus now, why the alarm keeps firing, everyday examples, related decodes, and the studies behind it in Cor.</p></header><section class="sec-block" aria-label="The eight mismatch forces"><ol class="force-grid"><li><a class="force-card" href="deprivation/"><div><span class="fc-num">Force 01</span><h2 class="fc-name">Deprivation</h2><p class="fc-short">A real input the organism expects is missing: a local group, shared childcare, daylight, touch, or dark nights.</p></div><div class="fc-meta"><span>Cor: P3, DA1, DA2, M3</span><span class="fc-go">Read &rarr;</span></div></a></li><li><a class="force-card" href="wrong-scale/"><div><span class="fc-num">Force 02</span><h2 class="fc-name">Wrong scale</h2><p class="fc-short">Systems built for ~5, 25, and 150 known people get hit by millions of strangers, global comparison ladders, and worldwide threats.</p></div><div class="fc-meta"><span>Cor: P3, DA2, M3, M5</span><span class="fc-go">Read &rarr;</span></div></a></li><li><a class="force-card" href="lookalike/"><div><span class="fc-num">Force 03</span><h2 class="fc-name">Lookalike</h2><p class="fc-short">A modern setting wears the surface form of a human condition - coworkers, group chats, paid therapy, festivals - without mutual stakes or real obligation.</p></div><div class="fc-meta"><span>Cor: DA9, DA2, M3, M11</span><span class="fc-go">Read &rarr;</span></div></a></li><li><a class="force-card" href="proxy/"><div><span class="fc-num">Force 04</span><h2 class="fc-name">Proxy</h2><p class="fc-short">A stand-in that fires an evolved cue and gives brief relief without meeting the underlying need, keeping the loop open and profitable.</p></div><div class="fc-meta"><span>Cor: DA4, DC2, DA9, M2</span><span class="fc-go">Read &rarr;</span></div></a></li><li><a class="force-card" href="hyperstimulus/"><div><span class="fc-num">Force 05</span><h2 class="fc-name">Hyperstimulus</h2><p class="fc-short">A cue engineered stronger, faster, or cheaper than anything in ancestral life - ultra-processed food, pornography, short-form feeds - that beats the real thing.</p></div><div class="fc-meta"><span>Cor: DA4, DA8, DA9, DA3</span><span class="fc-go">Read &rarr;</span></div></a></li><li><a class="force-card" href="parasocial/"><div><span class="fc-num">Force 06</span><h2 class="fc-name">Parasocial</h2><p class="fc-short">One-way familiarity with faces, voices, celebrities, or AI chatbots that trigger attachment and social tracking without knowing you back.</p></div><div class="fc-meta"><span>Cor: DA4, DA2, M3, M5</span><span class="fc-go">Read &rarr;</span></div></a></li><li><a class="force-card" href="signal-blunting/"><div><span class="fc-num">Force 07</span><h2 class="fc-name">Signal blunting</h2><p class="fc-short">Quieting a working alarm chemically or behaviourally - pills where no physical fault is shown, alcohol, or numbing drugs - while leaving the mismatched input unchanged.</p></div><div class="fc-meta"><span>Cor: DA1, OF2, DC3</span><span class="fc-go">Read &rarr;</span></div></a></li><li><a class="force-card" href="trait-mismatch/"><div><span class="fc-num">Force 08</span><h2 class="fc-name">Trait mismatch</h2><p class="fc-short">Normal heritable variation across people - drive, vigilance, movement, attention style - gets penalized and labelled a disorder by one standardized setting.</p></div><div class="fc-meta"><span>Cor: DA10, DA1, M2, M5</span><span class="fc-go">Read &rarr;</span></div></a></li></ol></section><section class="callout deep" id="why-knowing-does-not-stop-it"><p class="kicker">Why willpower fails and open loops compound</p><h2>Why knowing it is fake does not turn it off</h2><h3>Old circuits fire before conscious thought (DA8)</h3><p>You can know that a slot machine is rigged, that a feed is full of strangers, and that a snack was engineered in a lab, and your brain still pulls you toward them. That happens because the circuits that generate craving, fear, attachment, and status pain sit in ancient subcortical regions shared across mammals. They fire automatically from sensory cues and cannot be reasoned out of responding.</p><p>In a human fear-conditioning experiment by Hugdahl and Ohman (1977), telling volunteers that no more electric shocks would arrive immediately stopped their skin-conductance reaction to fear-irrelevant cues, while their reaction to evolutionarily fear-relevant cues stayed intact. The prefrontal cortex can hold deep circuits down for a while, at real allostatic cost. Even mild uncontrollable stress rapidly weakens prefrontal control through high catecholamine release and hands behaviour back to older amygdala and habit circuits (Arnsten 2009). In rats, silencing the ventral medial prefrontal cortex removes its brake on dorsal raphe serotonin neurons so the uncontrollable-stress pattern runs by default (Amat et al. 2005).</p><h3>One need cannot pay off another (DA9)</h3><p>Human systems are domain-sensitive. Each expects its own resolution condition: darkness and daylight for the body clock, mutual reliance for belonging, real effort with visible results for agency, physical presence for touch. Getting more food, money, or screen novelty does not close an open belonging loop. A severe shortfall in one basic need bottlenecks the whole organism even when other parts of life look comfortable.</p><h3>Open loops feed each other and build wear across the body (DA3 and DC1)</h3><p>Unresolved systems do not sit in separate boxes. Poor sleep from evening light makes threat circuits fire harder the next day; isolation raises the load of every stressor because nobody shares the risk; chronic stress erodes prefrontal restraint and pushes people toward quick proxies at night. Over months and years, repeated unresolved activation accumulates as allostatic load: measurable wear across immune, metabolic, and cardiovascular systems that predicts higher all-cause and cardiovascular mortality (McEwen 1998; Guidi et al. 2021; Parker et al. 2022).</p><details class="cor-src"><summary>Sources in Cor (8 published findings)</summary><p class="src-sub">Published studies (linked to Cor findings)</p><ul class="src-list"><li><span class="src-g">seen in animals</span><a href="https://cor.demismatch.com/corpus.html#e=11">Jaak Panksepp (1998). &quot;Affective Neuroscience: The Foundations of Human and Animal Emotions.&quot;</a></li><li><span class="src-g">tested</span><a href="https://cor.demismatch.com/corpus.html#e=2696">Hugdahl K, Ohman A (1977). &quot;Effects of instruction on acquisition and extinction of electrodermal responses to fear-relevant stimuli.&quot; Journal of Experimental Psychology: Human Learning and Memory 3.</a></li><li><span class="src-g">tested many times</span><a href="https://cor.demismatch.com/corpus.html#e=3101">Arnsten AFT (2009). &quot;Stress signalling pathways that impair prefrontal cortex structure and function.&quot; Nature Reviews Neuroscience 10.</a></li><li><span class="src-g">tested</span><a href="https://cor.demismatch.com/corpus.html#e=2153">Amat J, Baratta MV, Paul E and others (2005). &quot;Medial prefrontal cortex determines how stressor controllability affects behavior and dorsal raphe nucleus.&quot; Nature Neuroscience 8.</a> (also: <a href="https://cor.demismatch.com/corpus.html#e=2154">finding 2</a>)</li><li><span class="src-g">tested many times</span><a href="https://cor.demismatch.com/corpus.html#e=57">McEwen BS (1998). &quot;Protective and damaging effects of stress mediators.&quot; New England Journal of Medicine 338.</a></li><li><span class="src-g">tested many times</span><a href="https://cor.demismatch.com/corpus.html#e=2197">Guidi J, Lucente M, Sonino N, Fava GA (2021). &quot;Allostatic load and its impact on health: a systematic review.&quot; Psychotherapy and Psychosomatics 90.</a></li><li><span class="src-g">tested many times</span><a href="https://cor.demismatch.com/corpus.html#e=4271">Parker HW, Abreu AM, Sullivan MC, Vadiveloo MK (2022). &quot;Allostatic load and mortality: a systematic review and meta-analysis.&quot; American Journal of Preventive Medicine 63.</a></li></ul><p class="src-sub">Cor architecture and baselines</p><ul class="src-list"><li><a href="https://cor.demismatch.com/derivation.html#deriv-DA8">Cor DA8, Phylogenetic Priority</a></li><li><a href="https://cor.demismatch.com/derivation.html#deriv-DA9">Cor DA9, Non-Substitutability of Mechanism Resolution</a></li><li><a href="https://cor.demismatch.com/derivation.html#deriv-DA3">Cor DA3, Recurrent Coupling and Cascading</a></li><li><a href="https://cor.demismatch.com/derivation.html#deriv-DC1">Cor DC1, Allostatic Load Accumulation</a></li><li><a href="https://cor.demismatch.com/derivation.html#deriv-DC3">Cor DC3, Environment as Primary Intervention Layer</a></li></ul></details></section><section class="sec-block"><h2>Where to go next</h2><p>See how these loops play out in animated diagrams on <a href="https://demismatch.com/mismatch/">Mismatch</a>, browse real-life phenomena on <a href="https://demismatch.com/decodes/">Decodes</a>, or read the full evidence base on <a href="https://cor.demismatch.com/">Cor</a>.</p></section></article>
+</main>
+<footer class="ft"><p>Every claim traces to Cor, the evidence atlas at <a href="https://cor.demismatch.com/">cor.demismatch.com</a>. Part of <a href="https://demismatch.com">Demismatch</a>. Explore: <a href="https://demismatch.com/premises/">Premises</a>, <a href="https://demismatch.com/mismatch/">Mismatch</a>, <a href="https://demismatch.com/decodes/">Decodes</a>, <a href="https://demismatch.com/forces/">Forces</a>, and <a href="https://cor.demismatch.com/">Cor</a>.</p><p class="nmd">General information, not medical advice.</p><p class="ft-dt"><a href="https://demismatch.com/decode-talk/">Decode Talk</a></p></footer>
+</body>
+</html>

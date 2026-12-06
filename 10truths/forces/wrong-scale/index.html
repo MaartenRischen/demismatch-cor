@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wrong scale - Mismatch forces - Demismatch</title>
+<meta name="description" content="Wrong scale takes a real human input - other people, status, danger - and inflates its volume far beyond what a camp-sized brain can process or resolve.">
+<link rel="canonical" href="https://demismatch.com/forces/wrong-scale/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Demismatch">
+<meta property="og:title" content="Wrong scale - Mismatch forces - Demismatch">
+<meta property="og:description" content="Wrong scale takes a real human input - other people, status, danger - and inflates its volume far beyond what a camp-sized brain can process or resolve.">
+<meta property="og:url" content="https://demismatch.com/forces/wrong-scale/">
+<meta property="og:image" content="https://demismatch.com/og-demismatch.jpg">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="stylesheet" href="../look.css?v=15">
+<style>
+.wrap {
+  width: 100%;
+  max-width: 52rem;
+  margin: 0 auto;
+  padding: clamp(1.4rem, 4vw, 2.6rem) clamp(1rem, 3.6vw, 1.6rem) clamp(3rem, 6vw, 4.5rem);
+}
+.sheet {
+  background: var(--parchment-soft);
+  border: 1px solid var(--card-line);
+  border-radius: 14px;
+  padding: clamp(1.5rem, 4.8vw, 3.2rem) clamp(1.15rem, 4.6vw, 3rem) clamp(2rem, 5vw, 3.4rem);
+  box-shadow: 0 1px 2px rgba(26, 6, 8, 0.05), 0 14px 36px rgba(26, 6, 8, 0.06);
+}
+.crumb {
+  margin: 0 0 1rem;
+  font: 500 var(--t-label)/1.4 var(--mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--teal);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+.crumb a {
+  color: var(--teal);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(45, 107, 107, 0.35);
+}
+.crumb a:hover { color: var(--oxblood); border-bottom-color: var(--oxblood); }
+.crumb .sep { color: var(--dim); }
+
+.head {
+  margin: 0 0 clamp(1.6rem, 3.5vw, 2.3rem);
+  padding-bottom: clamp(1.2rem, 2.8vw, 1.8rem);
+  border-bottom: 1px solid var(--rule);
+}
+.kicker {
+  margin: 0 0 0.6rem;
+  font: 500 var(--t-label)/1.35 var(--mono);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--teal);
+}
+.sheet h1 {
+  margin: 0;
+  font-weight: 600;
+  font-size: clamp(2rem, 5vw, 3.1rem);
+  line-height: 1.06;
+  letter-spacing: -0.025em;
+  color: var(--oxblood);
+}
+.lead {
+  margin: 0.95rem 0 0;
+  font-size: var(--t-lead);
+  line-height: 1.55;
+  color: var(--ink);
+  max-width: 42rem;
+}
+.lead + .lead { margin-top: 0.75rem; }
+
+.anchor-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 1.15rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.anchor-pill {
+  display: inline-block;
+  font: 500 0.72rem/1.25 var(--mono);
+  letter-spacing: 0.04em;
+  padding: 4px 9px;
+  border-radius: 4px;
+  border: 1px solid var(--card-line);
+  background: var(--parchment);
+  color: var(--oxblood);
+  text-decoration: none;
+}
+.anchor-pill:hover {
+  border-color: var(--teal);
+  color: var(--teal-deep);
+}
+.anchor-pill .code { color: var(--teal-deep); font-weight: 600; margin-right: 4px; }
+
+/* Hub 8-force grid */
+.force-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.force-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 18px 18px 16px;
+  background: var(--parchment);
+  border: 1px solid var(--card-line);
+  border-left: 4px solid var(--teal);
+  border-radius: var(--radius);
+  text-decoration: none;
+  transition: border-color 0.15s ease, transform 0.12s ease;
+}
+.force-card:hover {
+  border-color: var(--oxblood);
+  transform: translateY(-1px);
+}
+.fc-num {
+  font: 500 0.7rem/1.2 var(--mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--teal);
+}
+.fc-name {
+  margin: 6px 0 0;
+  font: 600 clamp(1.25rem, 2.2vw, 1.5rem)/1.18 var(--serif);
+  color: var(--oxblood);
+}
+.fc-short {
+  margin: 8px 0 0;
+  font: 400 0.96rem/1.5 var(--serif);
+  color: var(--ink);
+}
+.fc-meta {
+  margin: 12px 0 0;
+  padding-top: 10px;
+  border-top: 1px solid var(--rule);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font: 500 0.7rem/1.3 var(--mono);
+  color: var(--dim);
+}
+.fc-go {
+  color: var(--teal-deep);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  white-space: nowrap;
+}
+
+/* Body sections */
+.sec-block {
+  margin: clamp(1.8rem, 4vw, 2.6rem) 0 0;
+  scroll-margin-top: 1rem;
+}
+.sec-block h2 {
+  margin: 0 0 0.85rem;
+  font-weight: 600;
+  font-size: clamp(1.4rem, 3vw, 1.9rem);
+  line-height: 1.15;
+  color: var(--oxblood);
+}
+.sec-block h3 {
+  margin: 1.35rem 0 0.5rem;
+  font-weight: 600;
+  font-size: clamp(1.12rem, 2vw, 1.32rem);
+  line-height: 1.25;
+  color: var(--oxblood);
+}
+.sec-block p {
+  margin: 0 0 0.95rem;
+  font-size: 1.05rem;
+  line-height: 1.68;
+  max-width: 42rem;
+  text-wrap: pretty;
+}
+.sec-block p:last-child { margin-bottom: 0; }
+.sec-block p a {
+  color: var(--teal-deep);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* Before vs Now table/cards */
+.bvn-list {
+  display: grid;
+  gap: 12px;
+  margin-top: 0.6rem;
+}
+.bvn-row {
+  background: var(--parchment);
+  border: 1px solid var(--card-line);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+}
+.bvn-dim {
+  margin: 0 0 10px;
+  font: 600 0.76rem/1.3 var(--mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--oxblood);
+}
+.bvn-cols {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.bvn-col {
+  padding-left: 12px;
+  border-left: 3px solid var(--good);
+}
+.bvn-col.now {
+  border-left-color: var(--bad);
+}
+.bvn-tag {
+  display: block;
+  margin: 0 0 4px;
+  font: 500 0.68rem/1.2 var(--mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--good);
+}
+.bvn-col.now .bvn-tag { color: var(--bad); }
+.bvn-col p {
+  margin: 0;
+  font-size: 0.96rem;
+  line-height: 1.52;
+}
+
+/* Callout box (DA8/DA9/DC1 on hub & hyperstimulus; Safety box on signal-blunting) */
+.callout {
+  margin: clamp(2rem, 4.2vw, 2.8rem) 0 0;
+  padding: clamp(1.2rem, 3.2vw, 1.8rem);
+  background: var(--parchment);
+  border: 1px solid var(--card-line);
+  border-left: 4px solid var(--gold);
+  border-radius: var(--radius);
+}
+.callout.deep {
+  border-left-color: var(--teal);
+}
+.callout.safety {
+  border-left-color: var(--bad);
+  background: #f5e6dc;
+}
+.callout .kicker { margin-bottom: 0.45rem; }
+.callout h2 {
+  margin: 0 0 0.9rem;
+  font-weight: 600;
+  font-size: clamp(1.38rem, 2.9vw, 1.85rem);
+  line-height: 1.15;
+  color: var(--oxblood);
+}
+.callout h3 {
+  margin: 1.2rem 0 0.4rem;
+  font-weight: 600;
+  font-size: 1.14rem;
+  color: var(--oxblood);
+}
+.callout p {
+  margin: 0 0 0.85rem;
+  font-size: 1.02rem;
+  line-height: 1.65;
+  max-width: 42rem;
+}
+.callout p:last-child { margin-bottom: 0; }
+
+/* Everyday examples */
+.ex-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0.6rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.ex-card {
+  padding: 15px 16px;
+  background: var(--parchment);
+  border: 1px solid var(--card-line);
+  border-radius: var(--radius);
+}
+.ex-card h3 {
+  margin: 0 0 6px;
+  font: 600 1.04rem/1.25 var(--serif);
+  color: var(--oxblood);
+}
+.ex-card p {
+  margin: 0;
+  font-size: 0.94rem;
+  line-height: 1.52;
+}
+
+/* Related decodes */
+.dec-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0.6rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.dec-card {
+  display: block;
+  padding: 13px 15px;
+  background: var(--parchment);
+  border: 1px solid var(--card-line);
+  border-radius: var(--radius);
+  text-decoration: none;
+}
+.dec-card:hover { border-color: var(--teal); }
+.dec-name {
+  display: block;
+  font: 600 1.04rem/1.25 var(--serif);
+  color: var(--oxblood);
+}
+.dec-big {
+  display: block;
+  margin-top: 5px;
+  font: 400 0.88rem/1.45 var(--serif);
+  color: var(--dim);
+}
+
+/* Expandable Cor sources */
+details.cor-src {
+  margin: clamp(2rem, 4vw, 2.8rem) 0 0;
+  padding: 14px 16px;
+  background: var(--parchment);
+  border: 1px solid var(--card-line);
+  border-radius: var(--radius);
+}
+details.cor-src > summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  font: 500 0.78rem/1.35 var(--mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--teal-deep);
+}
+details.cor-src > summary::-webkit-details-marker { display: none; }
+details.cor-src > summary::after { content: "Show +"; font-weight: 600; white-space: nowrap; }
+details.cor-src[open] > summary::after { content: "Hide"; }
+.src-list {
+  margin: 14px 0 0;
+  padding: 12px 0 0;
+  border-top: 1px solid var(--rule);
+  list-style: none;
+}
+.src-list li {
+  margin: 0 0 10px;
+  font-size: 0.9rem;
+  line-height: 1.48;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.src-list li:last-child { margin-bottom: 0; }
+.src-list a {
+  color: var(--oxblood);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.src-list a:hover { color: var(--teal-deep); }
+.src-g {
+  display: inline-block;
+  font: 500 0.66rem/1.2 var(--mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--teal-deep);
+  background: rgba(45, 107, 107, 0.12);
+  padding: 2px 6px;
+  border-radius: 3px;
+  margin-right: 6px;
+  white-space: nowrap;
+}
+.src-sub {
+  margin: 14px 0 6px;
+  font: 500 0.68rem/1.2 var(--mono);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--teal);
+}
+
+/* Prev / Next force nav */
+.f-pager {
+  margin: 2rem 0 0;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--rule);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+  font: 500 0.8rem/1.4 var(--mono);
+}
+.f-pager a {
+  color: var(--teal-deep);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(45, 107, 107, 0.4);
+}
+.f-pager a:hover { color: var(--oxblood); border-bottom-color: var(--oxblood); }
+
+@media (max-width: 680px) {
+  .force-grid, .bvn-cols, .ex-grid, .dec-grid {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Wrong scale", "description": "Wrong scale takes a real human input - other people, status, danger - and inflates its volume far beyond what a camp-sized brain can process or resolve.", "url": "https://demismatch.com/forces/wrong-scale/", "isPartOf": {"@type": "CollectionPage", "name": "The 8 mismatch forces", "url": "https://demismatch.com/forces/"}, "publisher": {"@type": "Organization", "name": "Demismatch", "url": "https://demismatch.com/"}}</script>
+</head>
+<body>
+<!-- Built by forces/build.py from forces/forces_data.json. Do not edit by hand. -->
+<nav class="doors" aria-label="Demismatch"><div class="d1"><div class="d-in"><a class="dm" href="https://demismatch.com">Demismatch</a></div></div><div class="d2"><div class="d-in"><a href="https://demismatch.com/mismatch/">Mismatch</a><a href="https://demismatch.com/so-now-what/">What to do</a><a href="https://demismatch.com/decodes/">Decodes</a><a href="https://demismatch.com/for-ai/">For AI</a><a class="cor" href="https://cor.demismatch.com/"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><circle cx="12" cy="12" r="11"/><circle cx="13.2" cy="13.2" r="7.6"/><circle cx="14.4" cy="14.4" r="4.4"/><circle class="dot" cx="15.4" cy="15.4" r="2.1"/></svg>Cor atlas</a></div></div></nav>
+<details class="dstrip"><summary><span class="ds-t">Human science. <span data-cor="findings">6,938</span> findings from published studies, checked and graded.</span><span class="ds-b"><span class="ds-c">Details +</span><span class="ds-o">Hide</span></span></summary><div class="ds-in"><p style="margin:0 0 10px">Published studies go in. Frontier models from several companies selected the studies, wrote each finding, set each grade and checked each other against the source texts. No human chose a study, wrote a finding or set a grade.</p><p style="margin:0 0 10px">The three checks, for every finding in Cor:</p><ol style="margin:0 0 10px"><li>Every finding is checked against the study's full text or abstract. Summaries, search snippets and Wikipedia don't count.</li><li>The finding says no more than the study does.</li><li>Every grade names the strongest study behind it and that study's main weakness.</li></ol><p style="margin:0 0 10px">Every page and every Decode Talk conversation is made from Cor. None of it comes from a model's training data.</p><ul class="ds-go"><li><a href="https://demismatch.com/decodes/how-a-decode-is-made/">How a decode is made</a></li><li><a href="https://cor.demismatch.com/about.html">About Cor</a></li><li><a href="https://demismatch.com/manifesto/">Key findings</a></li></ul></div></details>
+<main class="wrap">
+<article class="sheet"><nav class="crumb" aria-label="Breadcrumb"><a href="https://demismatch.com/mismatch/">Mismatch</a><span class="sep">/</span><a href="../">Forces</a><span class="sep">/</span><span>Wrong scale</span></nav><header class="head"><p class="kicker">Mismatch force 02 of 8</p><h1>Wrong scale</h1><p class="lead">Wrong scale takes a real human input - other people, status, danger - and inflates its volume far beyond what a camp-sized brain can process or resolve.</p><ul class="anchor-row" aria-label="Cor architecture anchors"><li><a class="anchor-pill" href="https://cor.demismatch.com/derivation.html#deriv-P3"><span class="code">P3</span>Systematic Mismatch</a></li><li><a class="anchor-pill" href="https://cor.demismatch.com/derivation.html#deriv-DA2"><span class="code">DA2</span>Socially Scaffolded Regulation</a></li><li><a class="anchor-pill" href="https://cor.demismatch.com/mechanism.html#M3"><span class="code">M3</span>Social Bonding</a></li><li><a class="anchor-pill" href="https://cor.demismatch.com/mechanism.html#M5"><span class="code">M5</span>Status Monitoring</a></li><li><a class="anchor-pill" href="https://cor.demismatch.com/mechanism.html#M1"><span class="code">M1</span>Threat Management</a></li></ul></header><section class="sec-block" id="what-it-is"><h2>What this force is</h2><p>Wrong scale has no fake object in it. The people, rivals, and dangers are real, yet the numbers are orders of magnitude larger than anything human brains evolved to track.</p><p>Human social tracking scales in nested layers of roughly 5 close confidants, 15 in a sympathy group, 50 in a camp cluster, and about 150 active relationships (Dunbar 2010; Sutcliffe et al. 2012). Across 32 forager societies, the average adult lived in a camp of about 28 adults (Hill et al. 2011), and among Ache and Hadza foragers, interacted with roughly a thousand known people across an entire lifetime (Hill et al. 2014). Modern life feeds that equipment a crowd of millions every day.</p></section><section class="sec-block" id="before-vs-now"><h2>How it worked before vs now</h2><div class="bvn-list"><div class="bvn-row"><p class="bvn-dim">Who you compare yourself against</p><div class="bvn-cols"><div class="bvn-col"><span class="bvn-tag">How humans lived</span><p>A few dozen campmates. Almost anyone could be among the best at one useful skill and earn genuine standing.</p></div><div class="bvn-col now"><span class="bvn-tag">Now</span><p>Everyone on earth with a camera or a leaderboard. At global scale, thousands are richer, stronger, or more admired than you.</p></div></div></div><div class="bvn-row"><p class="bvn-dim">Strangers encountered</p><div class="bvn-cols"><div class="bvn-col"><span class="bvn-tag">How humans lived</span><p>Almost every face was known. A stranger was rare and warranted close attention.</p></div><div class="bvn-col now"><span class="bvn-tag">Now</span><p>A morning commute passes more strangers in thirty minutes than an ancestor met in years.</p></div></div></div><div class="bvn-row"><p class="bvn-dim">Threats you hear about</p><div class="bvn-cols"><div class="bvn-col"><span class="bvn-tag">How humans lived</span><p>Local dangers you could run from, fight, or prepare for with your group, resolved in minutes or hours.</p></div><div class="bvn-col now"><span class="bvn-tag">Now</span><p>Every war, crash, crime, and storm on the planet pushed straight to your phone all day, with nothing you can do to end them.</p></div></div></div><div class="bvn-row"><p class="bvn-dim">Reputation mistakes</p><div class="bvn-cols"><div class="bvn-col"><span class="bvn-tag">How humans lived</span><p>Witnessed by a small group who also knew your history, favours, and character.</p></div><div class="bvn-col now"><span class="bvn-tag">Now</span><p>Recorded and broadcast to millions of strangers who see one clip and carry zero stake in your future.</p></div></div></div></div></section><section class="sec-block" id="why-it-fires"><h2>Why it keeps firing</h2><p>Status monitoring is not an optional vanity; in small groups, losing respect meant losing allies, mates, and food sharing. Leary and colleagues (1995) showed across five studies that feelings of personal worth move directly with cues of acceptance and exclusion. Over 60 years of social-comparison experiments show that people strongly prefer to compare upward and feel worse by contrast (Gerber et al. 2018).</p><p>When platforms expand the comparison pool from 30 neighbours to millions of curated highlights, the status monitor keeps registering defeat. A 2026 meta-analysis of 54 samples (36,583 people) found that online upward social comparison correlated reliably with poorer functioning (r = 0.33), hitting envy, shame, and anxiety hardest (Lei et al. 2026).</p><p>Threat circuits fail at global scale in the same way. After the 2013 Boston Marathon bombings, US adults who watched six or more hours a day of bombing news reported higher acute stress than people who were directly exposed to the event (Holman et al. 2014), and heavy media exposure fed a multi-year cycle of distress across a representative sample of 4,165 adults (Thompson et al. 2019). The brain evolved to treat vivid danger signals as nearby threats requiring action; global feeds deliver the alarm without any physical way to clear it.</p></section><section class="sec-block" id="examples"><h2>Everyday examples</h2><ul class="ex-grid"><li class="ex-card"><h3>Feeling average at a real skill</h3><p>A solid local musician, cook, or athlete stood out in a group of 150. Opening a feed puts them next to the top 0.001% on earth, turning competence into chronic inadequacy.</p></li><li class="ex-card"><h3>Doomscrolling wars on another continent</h3><p>Your threat system lights up at screams, explosions, and headlines, and your body prepares to act. Because you cannot end a distant war from your sofa, the all-clear never arrives.</p></li><li class="ex-card"><h3>Exhaustion after a crowded commute</h3><p>Packed forager camps showed little stress because every face was familiar. Standing shoulder to shoulder with strangers forces continuous low-level vigilance.</p></li><li class="ex-card"><h3>Dating from a catalogue of thousands</h3><p>Choosing a partner among a few dozen known people ends in commitment. Swiping through an endless queue of strangers keeps mate evaluation permanently open.</p></li></ul></section><section class="sec-block" id="related-decodes"><h2>Related decodes</h2><ul class="dec-grid"><li><a class="dec-card" href="https://demismatch.com/decodes/news/"><span class="dec-name">The news</span><span class="dec-big">The news is your brain looking out for danger to your people. Now it looks at eight billion strangers, and there is nothing you can do about any of it.</span></a></li><li><a class="dec-card" href="https://demismatch.com/decodes/social-media/"><span class="dec-name">Social media</span><span class="dec-big">Gossip and showing off with strangers, sold to advertisers.</span></a></li><li><a class="dec-card" href="https://demismatch.com/decodes/self-esteem/"><span class="dec-name">“Self-esteem”</span><span class="dec-big">It doesn&#x27;t exist. Esteem always comes from other people, or from an audience you imagine.</span></a></li><li><a class="dec-card" href="https://demismatch.com/decodes/imposter-syndrome/"><span class="dec-name">Imposter syndrome</span><span class="dec-big">Checking where you stand, among people who have never seen your work. For nearly all of human history the people who judged you had watched you work for years, and a new job puts you among strangers who have seen none of it.</span></a></li><li><a class="dec-card" href="https://demismatch.com/decodes/shyness/"><span class="dec-name">Shyness</span><span class="dec-big">Built to be careful with strangers, in a world full of them.</span></a></li><li><a class="dec-card" href="https://demismatch.com/decodes/racism/"><span class="dec-name">Racism</span><span class="dec-big">Picking sides by skin colour. Humans are built to pick sides, and nothing in them is built to pick by race.</span></a></li><li><a class="dec-card" href="https://demismatch.com/decodes/anxiety/"><span class="dec-name">Anxiety</span><span class="dec-big">Anxiety is your threat alarm keeping you ready before danger hits. In a world of threats you cannot fight or finish, it never gets the all-clear.</span></a></li><li><a class="dec-card" href="https://demismatch.com/decodes/bipolar/"><span class="dec-name">Bipolar</span><span class="dec-big">Built to climb, with nobody around to bring you back down.</span></a></li></ul></section><details class="cor-src"><summary>Sources in Cor (11 published findings)</summary><p class="src-sub">Published studies (linked to Cor findings)</p><ul class="src-list"><li><span class="src-g">tested many times</span><a href="https://cor.demismatch.com/corpus.html#e=404">Robin Dunbar (2010). &quot;How Many Friends Does One Person Need? Dunbar&#x27;s Number and Other Evolutionary Quirks.&quot;</a></li><li><span class="src-g">tested many times</span><a href="https://cor.demismatch.com/corpus.html#e=502">Sutcliffe A, Dunbar RIM, Binder J, Arrow H (2012). &quot;Relationships and the social brain: Integrating psychological and evolutionary perspectives.&quot; British Journal of Psychology 103.</a></li><li><span class="src-g">tested many times</span><a href="https://cor.demismatch.com/corpus.html#e=2116">Hill KR, Walker RS, Bozicevic M, et al. (2011). &quot;Co-residence patterns in hunter-gatherer societies show unique human social structure.&quot; Science 331.</a></li><li><span class="src-g">tested</span><a href="https://cor.demismatch.com/corpus.html#e=606">Hill KR, Wood BM, Baggio J and others (2014). &quot;Hunter-Gatherer Inter-Band Interaction Rates: Implications for Cumulative Culture.&quot; PLoS ONE 9.</a> (also: <a href="https://cor.demismatch.com/corpus.html#e=608">finding 2</a>)</li><li><span class="src-g">tested</span><a href="https://cor.demismatch.com/corpus.html#e=620">Leary, Mark R.; Tambor, Ellen S.; Terdal and others (1995). &quot;Self-Esteem as an Interpersonal Monitor: The Sociometer Hypothesis.&quot; Journal of Personality and Social Psychology 68.</a></li><li><span class="src-g">tested many times</span><a href="https://cor.demismatch.com/corpus.html#e=2044">Gerber JP, Wheeler L, Suls J (2018). &quot;A social comparison theory meta-analysis 60+ years on.&quot; Psychological Bulletin 144.</a></li><li><span class="src-g">tested many times</span><a href="https://cor.demismatch.com/corpus.html#e=5100">Lei Y, Hu S, Sun Y, Zheng L (2026). &quot;&quot;Looking up&quot; linked to feeling down: a meta-analysis of online upward social comparison and psychological maladjustment.&quot; Frontiers in Psychology 17.</a></li><li><span class="src-g">tested</span><a href="https://cor.demismatch.com/corpus.html#e=2145">Holman EA, Garfin DR, Silver RC (2014). &quot;Media&#x27;s role in broadcasting acute stress following the Boston Marathon bombings.&quot; Proceedings of the National Academy of Sciences 111.</a> (also: <a href="https://cor.demismatch.com/corpus.html#e=2146">finding 2</a>)</li><li><span class="src-g">tested</span><a href="https://cor.demismatch.com/corpus.html#e=2023">Thompson RR, Jones NM, Holman EA, Silver RC (2019). &quot;Media exposure to mass violence events can fuel a cycle of distress.&quot; Science Advances 5.</a></li></ul><p class="src-sub">Cor architecture and baselines</p><ul class="src-list"><li><a href="https://cor.demismatch.com/derivation.html#deriv-P3">Cor P3, Systematic Mismatch</a></li><li><a href="https://cor.demismatch.com/derivation.html#deriv-DA2">Cor DA2, Socially Scaffolded Regulation</a></li><li><a href="https://cor.demismatch.com/mechanism.html#M3">Cor M3, Social Bonding</a></li><li><a href="https://cor.demismatch.com/mechanism.html#M5">Cor M5, Status Monitoring</a></li><li><a href="https://cor.demismatch.com/mechanism.html#M1">Cor M1, Threat Management</a></li><li><a href="https://cor.demismatch.com/the-gap.html#EEA-SOC-03">Cor EEA-SOC-03, Camp size</a></li><li><a href="https://cor.demismatch.com/the-gap.html#EEA-SOC-11">Cor EEA-SOC-11, Comparison pool</a></li><li><a href="https://cor.demismatch.com/the-gap.html#EEA-SOC-16">Cor EEA-SOC-16, Size of &#x27;us&#x27;</a></li><li><a href="https://cor.demismatch.com/the-gap.html#EEA-THREAT-01">Cor EEA-THREAT-01, Threat temporality</a></li></ul></details><nav class="f-pager" aria-label="Adjacent mismatch forces"><a href="../deprivation/">&larr; Deprivation</a><a href="../">All 8 forces</a><a href="../lookalike/">Lookalike &rarr;</a></nav></article>
+</main>
+<footer class="ft"><p>Every claim traces to Cor, the evidence atlas at <a href="https://cor.demismatch.com/">cor.demismatch.com</a>. Part of <a href="https://demismatch.com">Demismatch</a>. Explore: <a href="https://demismatch.com/premises/">Premises</a>, <a href="https://demismatch.com/mismatch/">Mismatch</a>, <a href="https://demismatch.com/decodes/">Decodes</a>, <a href="https://demismatch.com/forces/">Forces</a>, and <a href="https://cor.demismatch.com/">Cor</a>.</p><p class="nmd">General information, not medical advice.</p><p class="ft-dt"><a href="https://demismatch.com/decode-talk/">Decode Talk</a></p></footer>
+</body>
+</html>
