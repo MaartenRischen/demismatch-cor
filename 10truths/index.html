@@ -71,37 +71,8 @@
       padding: clamp(1.8rem, 4.6vw, 3.4rem) clamp(1.6rem, 4.6vw, 3.4rem);
       box-shadow: 0 1px 2px rgba(26, 6, 8, 0.06), 0 18px 44px rgba(26, 6, 8, 0.06);
     }
-    /* shorter top band on the hero panel — trim the kicker-bar height ~⅓ */
+    /* Hero panel */
     .panel:has(.bd-kicker) { padding-top: clamp(1.1rem, 2.8vw, 2.05rem); position: relative; }
-
-    /* quiet corner nav (FAQ / About), tucked into the hero panel's upper-right corner */
-    .bd-corner-nav {
-      position: absolute;
-      top: clamp(0.85rem, 2vw, 1.45rem);
-      right: clamp(1.1rem, 3.4vw, 2.4rem);
-      z-index: 4;
-      display: flex;
-      gap: clamp(0.9rem, 2.4vw, 1.7rem);
-    }
-    .bd-corner-link {
-      font-family: var(--mono);
-      font-size: 0.76rem;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      font-weight: 600;
-      color: var(--teal);
-      text-decoration: none;
-      border-bottom: 1.5px solid rgba(45, 107, 107, 0.45);
-      padding-bottom: 2px;
-      transition: color 0.16s ease, border-color 0.16s ease;
-    }
-    .bd-corner-link:hover, .bd-corner-link:focus-visible { color: var(--oxblood); border-bottom-color: var(--oxblood); }
-    @media (max-width: 560px) {
-      .bd-corner-nav { top: 0.75rem; right: 0.9rem; gap: 0.85rem; flex-wrap: wrap; justify-content: flex-end; }
-      .bd-corner-link { font-size: 0.68rem; letter-spacing: 0.12em; }
-      /* three corner links reach the centred kicker on a phone: the kicker moves down a line */
-      .panel .bd-kicker { margin-top: 1.35rem; }
-    }
 
     /* ── Top kicker - the cross-site line, folded into an eyebrow ── */
     .bd-kicker {
@@ -2140,7 +2111,7 @@
 
     .mo1-hero {
       max-width: 74rem;
-      margin: clamp(0.8rem, 2vw, 1.5rem) auto 0;
+      margin: 0 auto;
       display: grid;
       grid-template-columns: 1.25fr 0.88fr;
       gap: clamp(1.5rem, 3.5vw, 3rem);
@@ -2262,7 +2233,7 @@
     ]
   }
   </script>
-<link rel="stylesheet" href="doors.css?v=3"><!-- doors-css -->
+<link rel="stylesheet" href="doors.css?v=4"><!-- doors-css -->
 
 <style data-dm-sym-css>
 /* Demismatch shared symbol grammar (look/symbols.py) */
@@ -2287,21 +2258,13 @@
 </style>
 </head>
 <body data-page="home">
-<nav class="doors" aria-label="Demismatch"><div class="d1"><div class="d-in"><a class="dm" href="https://demismatch.com">Demismatch</a></div></div><div class="d2"><div class="d-in"><a href="https://demismatch.com/mismatch/">Mismatch</a><a href="https://demismatch.com/so-now-what/">What to do</a><a href="https://demismatch.com/decodes/">Decodes</a><a href="https://demismatch.com/for-ai/">For AI</a><a class="cor" href="https://cor.demismatch.com/"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><circle cx="12" cy="12" r="11"/><circle cx="13.2" cy="13.2" r="7.6"/><circle cx="14.4" cy="14.4" r="4.4"/><circle class="dot" cx="15.4" cy="15.4" r="2.1"/></svg>Cor atlas</a></div></div></nav>
-<details class="dstrip"><summary><span class="ds-t">Human science. <span data-cor="findings">6,938</span> findings from published studies, checked and graded.</span><span class="ds-b"><span class="ds-c">Details +</span><span class="ds-o">Hide</span></span></summary><div class="ds-in"><p style="margin:0 0 10px">Published studies go in. Frontier models from several companies selected the studies, wrote each finding, set each grade and checked each other against the source texts. No human chose a study, wrote a finding or set a grade.</p><p style="margin:0 0 10px">The three checks, for every finding in Cor:</p><ol style="margin:0 0 10px"><li>Every finding is checked against the study's full text or abstract. Summaries, search snippets and Wikipedia don't count.</li><li>The finding says no more than the study does.</li><li>Every grade names the strongest study behind it and that study's main weakness.</li></ol><p style="margin:0 0 10px">Every page and every Decode Talk conversation is made from Cor. None of it comes from a model's training data.</p><ul class="ds-go"><li><a href="https://demismatch.com/decodes/how-a-decode-is-made/">How a decode is made</a></li><li><a href="https://cor.demismatch.com/about.html">About Cor</a></li><li><a href="https://demismatch.com/manifesto/">Key findings</a></li></ul></div></details>
+<nav class="doors" aria-label="Demismatch"><div class="d-bar"><a class="dm" href="https://demismatch.com/"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><circle cx="13.2" cy="13.2" r="7.2"/><circle cx="14.3" cy="14.3" r="4.1"/><circle class="dot" cx="15.3" cy="15.3" r="2.1"/></svg><span>Demismatch</span></a><div class="d-links"><a href="https://demismatch.com/mismatch/">Mismatch</a><a href="https://demismatch.com/so-now-what/">What to do</a><a href="https://demismatch.com/decodes/">Decodes</a><a class="cor" href="https://cor.demismatch.com/"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><circle cx="13.2" cy="13.2" r="7.2"/><circle cx="14.3" cy="14.3" r="4.1"/><circle class="dot" cx="15.3" cy="15.3" r="2.1"/></svg>Cor</a></div><div class="d-act"><a class="dt" href="https://demismatch.com/decode-talk/"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.3 7.6L3 21l1.4-5.2A8.5 8.5 0 1 1 21 12Z"/></svg>Decode Talk</a><details class="dmore"><summary><span class="dm-mc">More <span class="dm-ico" aria-hidden="true">&#9776;</span></span><span class="dm-mo">Close <span class="dm-ico" aria-hidden="true">&times;</span></span></summary><div class="dmore-p"><div class="dmore-g"><div class="dmore-h">Explore</div><a href="https://demismatch.com/" aria-current="page">Home</a><a href="https://demismatch.com/forces/">8 mismatch forces</a><a href="https://demismatch.com/manifesto/">Key findings</a><a href="https://demismatch.com/premises/">Premises</a></div><div class="dmore-g"><div class="dmore-h">Project &amp; AI</div><a href="https://demismatch.com/for-ai/">For AI</a><a href="https://demismatch.com/evolutionary-psychology/">Evolutionary psychology</a><a href="https://demismatch.com/faq.html">FAQ</a><a href="https://demismatch.com/about.html">About</a></div></div></details></div></div></nav>
+<details class="dstrip"><summary><span class="ds-t"><span class="ds-full">Human science. <span data-cor="findings">6,938</span> findings from published studies, checked and graded.</span><span class="ds-short"><strong>Cor</strong> &middot; <span data-cor="findings">6,938</span> graded study findings</span></span><span class="ds-b"><span class="ds-c">Details +</span><span class="ds-o">Hide</span></span></summary><div class="ds-in"><p style="margin:0 0 10px">Published studies go in. Frontier models from several companies selected the studies, wrote each finding, set each grade and checked each other against the source texts. No human chose a study, wrote a finding or set a grade.</p><p style="margin:0 0 10px">The three checks, for every finding in Cor:</p><ol style="margin:0 0 10px"><li>Every finding is checked against the study's full text or abstract. Summaries, search snippets and Wikipedia don't count.</li><li>The finding says no more than the study does.</li><li>Every grade names the strongest study behind it and that study's main weakness.</li></ol><p style="margin:0 0 10px">Every page and every Decode Talk conversation is made from Cor. None of it comes from a model's training data.</p><ul class="ds-go"><li><a href="https://demismatch.com/decodes/how-a-decode-is-made/">How a decode is made</a></li><li><a href="https://cor.demismatch.com/about.html">About Cor</a></li><li><a href="https://demismatch.com/manifesto/">Key findings</a></li></ul></div></details>
 
   <main class="cover">
 
     <!-- Panel 1 - the cover: thesis, claim, skeleton, proof -->
     <section class="panel reveal d1">
-
-      <!-- Quiet corner link to the about page -->
-      <nav class="bd-corner-nav" aria-label="Secondary">
-        <a class="bd-corner-link" href="manifesto/">Key findings</a>
-        <a class="bd-corner-link" href="premises/">Premises</a>
-        <a class="bd-corner-link" href="faq.html">FAQ</a>
-        <a class="bd-corner-link" href="about.html">About</a>
-      </nav>
 
       <!-- Stage: hero + map, over the dystopia↔eden mannequin backdrop -->
       <div class="bd-stage">
