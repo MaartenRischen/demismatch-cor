@@ -27,11 +27,13 @@ ol,ul{padding:0;list-style:none}
 .sec .say-link a{color:var(--teal-deep)}
 
 /* ---- a diagram ---- */
-.sec.flow{padding-top:6px;padding-bottom:10px}
+.sec.flow{padding-top:10px;padding-bottom:14px}
 .sec.flow > * + *{margin-top:18px}
 .dpair{display:grid;grid-template-columns:minmax(0,1fr);gap:26px 16px}
 .dpair.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}   /* directions 1 and 3, when build.py is switched to them */
 .dg{min-width:0;max-width:520px;padding-top:14px;border-top:1px solid var(--rule)}
+.lone .dg{max-width:var(--read);padding-top:0;border-top:0}
+.lone .dg .dw{--bg:var(--card);background:var(--card);border:1px solid var(--card-line);border-radius:var(--radius);padding:14px 16px 14px;overflow:hidden}
 .dg svg{display:block;width:100%;height:auto;overflow:visible}
 .dg svg svg{overflow:hidden}
 .sec .dh{font:var(--w-head) var(--t-h3)/1.2 var(--serif);letter-spacing:-.012em;margin:0 0 4px}
@@ -42,9 +44,12 @@ ol,ul{padding:0;list-style:none}
 .cap li.say{font-style:italic;color:var(--teal-deep)}
 /* voice B (Open Brain 5044): one caption per drawing; the human's own words appear under the drawing */
 .fsay{display:block;font-style:italic;color:var(--teal-deep);margin-top:2px}
-.sec .dw .lh{margin:0 0 8px}
+.sec .dw .lh{margin:0 0 10px;padding-bottom:10px;border-bottom:1px solid var(--rule)}
 .sec .dw .lw{margin:6px 0 0}
-.sec .dw .fsay{font:italic 500 var(--t-lead)/1.3 var(--serif);margin:4px 0 10px;text-align:center;text-wrap:balance}
+.sec .dw .fsay{font:italic 500 var(--t-lead)/1.3 var(--serif);margin:4px 0 0;text-align:center;text-wrap:balance}
+.sec .dw .ro{width:auto;min-width:0;max-width:none;margin:12px 0 0;padding:10px 0 0;border:0;border-top:1px solid var(--rule);border-radius:0;background:none;gap:3px}
+.sec .dw .ro div{grid-template-columns:4.4em minmax(0,1fr);column-gap:8px}
+.lone .lc,.lone .cap{margin-top:14px}
 .cap li:empty{display:none}
 /* the state at the figure (Open Brain 5027): a short label right under the drawing, in the colour of the glow
    (--bad, --good, ink for desire). Its words change with the beats as the glow does; the still shows the state
@@ -104,6 +109,8 @@ ol,ul{padding:0;list-style:none}
 /* the beats. A part that comes in late (--dl) waits only on its way in, never on its way out. */
 .dg[data-b] .v{opacity:0}
 .dg[data-b="0"] .v.b0,.dg[data-b="1"] .v.b1,.dg[data-b="2"] .v.b2,.dg[data-b="3"] .v.b3,.dg[data-b="4"] .v.b4,.dg[data-b="5"] .v.b5,.dg[data-b="6"] .v.b6,.dg[data-b="7"] .v.b7{opacity:1;transition-delay:var(--dl,0s)}
+.lw .v,.ro .v{transition-duration:.12s;transition-delay:0s}
+.dg:not([data-b]) .lw .v.r,.dg:not([data-b]) .ro .v.r,.dg[data-b="0"] .lw .v.b0,.dg[data-b="1"] .lw .v.b1,.dg[data-b="2"] .lw .v.b2,.dg[data-b="3"] .lw .v.b3,.dg[data-b="4"] .lw .v.b4,.dg[data-b="5"] .lw .v.b5,.dg[data-b="6"] .lw .v.b6,.dg[data-b="7"] .lw .v.b7,.dg[data-b="0"] .ro .v.b0,.dg[data-b="1"] .ro .v.b1,.dg[data-b="2"] .ro .v.b2,.dg[data-b="3"] .ro .v.b3,.dg[data-b="4"] .ro .v.b4,.dg[data-b="5"] .ro .v.b5,.dg[data-b="6"] .ro .v.b6,.dg[data-b="7"] .ro .v.b7{transition-duration:.18s;transition-delay:var(--dl,.12s)}
 .dg[data-b] .d{stroke-dashoffset:1}
 .dg[data-b="0"] .d.b0,.dg[data-b="1"] .d.b1,.dg[data-b="2"] .d.b2,.dg[data-b="3"] .d.b3,.dg[data-b="4"] .d.b4,.dg[data-b="5"] .d.b5,.dg[data-b="6"] .d.b6,.dg[data-b="7"] .d.b7{stroke-dashoffset:0;transition-delay:var(--dl,0s)}
 .dg[data-b="0"] .m{transform:var(--t0)}.dg[data-b="0"] .f{color:var(--c0)}
@@ -182,8 +189,15 @@ ol,ul{padding:0;list-style:none}
 .t-a{flex:1;font:400 var(--t-body)/1.45 var(--serif)}
 .t-go{margin-top:5px;font:500 var(--t-label)/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--teal)}
 
+@media (min-width:640px){
+  .lone .dg .dw{padding:16px 22px 16px}
+  .sec .dw .lh{display:flex;align-items:center;justify-content:space-between;gap:8px 16px;margin:0 0 12px;padding-bottom:11px}
+  .sec .dw .lw{margin:0;justify-items:end}
+  .sec .dw .ro{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:4px 18px;margin-top:14px;padding-top:12px}
+}
 @media (min-width:720px){
   .sec{padding-top:40px;padding-bottom:42px}
+  .sec.flow{padding-top:14px;padding-bottom:18px}
   .sec.top{padding-top:48px}
   .sec.band{padding-top:34px;padding-bottom:36px}
   /* wide screens (Open Brain 5013): one left edge for the top bar, the Cor banner, the text and the
@@ -222,18 +236,16 @@ ol,ul{padding:0;list-style:none}
   .sec .dgrid .lb{font-size:var(--t-lead)}
 }
 
-/* ---- desktop, the loops (Open Brain 5059): the five animals three to a row; a loop on its own with the drawing
-   on the left and its name, readout, caption and quote on the right, so it does not fill the screen ---- */
+/* ---- desktop, the loops (Open Brain 5059): the five animals three to a row; a loop on its own with the framed
+   animation card (heading, world pill, SVG, quote, live readout) on the left and its explanation on the right ---- */
 @media (min-width:1000px){
   .dgrid.loops{grid-template-columns:repeat(3,minmax(0,1fr))}
   .dgrid.loops .dg{display:block;max-width:none;padding-top:14px}
   .dgrid.loops .lc{font-size:var(--t-body)}
-  .sec > .dpair.lone{max-width:1060px}
-  .lone .dg{display:grid;grid-template-columns:minmax(0,560px) minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:44px;max-width:none;padding-top:20px}
-  .lone .dg .dw{grid-column:1;grid-row:1/3;align-self:start}
-  .lone .dg .dw .lh{margin:0 0 10px}
-  .lone .dg .dw .fsay{margin:10px 0 0}
-  .lone .dg > :not(.dw){grid-column:2}
-  .lone .ro{margin-top:4px}
-  .lone .lc,.lone .cap{margin-top:14px}
+  .sec > .dpair.lone{max-width:1080px}
+  .lone .dg{display:grid;grid-template-columns:minmax(0,600px) minmax(0,1fr);grid-template-rows:auto;align-items:center;column-gap:44px;max-width:none;padding-top:0}
+  .lone .dg .dw{grid-column:1;grid-row:1;align-self:start}
+  .lone .dg .dw .fsay{margin:8px 0 0}
+  .lone .dg > :not(.dw){grid-column:2;grid-row:1}
+  .lone .lc,.lone .cap{margin-top:0}
 }

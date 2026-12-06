@@ -56,12 +56,12 @@
 /* loops one under the other, never in a grid: each is a group of its own, so the one nearest the middle of
    the screen plays. On a wide screen the drawing is large, with its words beside it. */
 .sec > .stack{max-width:none}
-.stack > * + *{margin-top:34px}
+.stack > * + *{margin-top:28px}
 @media (min-width:1000px){
-  .stack > * + *{margin-top:64px}
-  .stack .lone .dg{grid-template-columns:minmax(0,760px) minmax(0,1fr);column-gap:48px;padding-top:26px}
+  .stack > * + *{margin-top:40px}
+  .stack .lone .dg{grid-template-columns:minmax(0,600px) minmax(0,1fr);column-gap:44px;padding-top:0}
   .stack .lt.say{font-size:var(--t-card)}
-  .stack .lone .lc{margin-top:14px}
+  .stack .lone .lc{margin-top:0}
 }
 
 /* the fold with the other animals. Maarten, 24 Nov 2026, 08:12: "Clickable buttons like 'six more animals' should
