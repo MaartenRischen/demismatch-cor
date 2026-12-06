@@ -1,3 +1,678 @@
-/* src/line-band.js bundled with the then-now figures; copied verbatim from v/_archaeology/rebuild/out/merged/nothingmattersnowthataicandoeverything/index.html */
-(()=>{var i0=Math.PI*2,s0=(e,n=0,a=1)=>Math.max(n,Math.min(a,e)),e0=(e,n,a)=>e+(n-e)*a,h0=(e,n=0,a=1)=>{let l=s0((e-n)/(a-n));return l*l*(3-2*l)};var u0=e=>e<.5?4*e*e*e:1-Math.pow(-2*e+2,3)/2;var l0=new Map;function r0(e){if(Array.isArray(e))return e;if(l0.has(e))return l0.get(e);let n,a,l,s=1;if(e[0]==="#"){let y=e.length===4?e.slice(1).split("").map(t=>t+t).join(""):e.slice(1);n=parseInt(y.slice(0,2),16),a=parseInt(y.slice(2,4),16),l=parseInt(y.slice(4,6),16)}else[n,a,l,s=1]=e.match(/[\d.]+/g).map(Number);let o=[n,a,l,s];return l0.set(e,o),o}function m0(e,n,a){let l=r0(e),s=r0(n);return`rgba(${Math.round(e0(l[0],s[0],a))},${Math.round(e0(l[1],s[1],a))},${Math.round(e0(l[2],s[2],a))},${e0(l[3]??1,s[3]??1,a).toFixed(3)})`}function U(e,n){let a=r0(e);return`rgba(${a[0]},${a[1]},${a[2]},${(a[3]??1)*n})`}function Y(e){let n=Math.sin(e*127.1+311.7)*43758.5453123;return n-Math.floor(n)}function d0(e,n,a,l,s,o=1){let y=e.createRadialGradient(n,a,0,n,a,l);y.addColorStop(0,U(s,o)),y.addColorStop(.35,U(s,o*.35)),y.addColorStop(1,U(s,0)),e.fillStyle=y,e.fillRect(n-l,a-l,2*l,2*l)}var B=Math.PI*2;function c0(e,n){let a=n.length;e.moveTo((n[0][0]+n[1][0])/2,(n[0][1]+n[1][1])/2);for(let l=1;l<=a;l++){let s=n[l%a],o=n[(l+1)%a];e.quadraticCurveTo(s[0],s[1],(s[0]+o[0])/2,(s[1]+o[1])/2)}e.closePath()}function W(e,n,a,l,s,o,y){let t=s-n,m=o-a,T=Math.hypot(t,m);if(T<=Math.abs(l-y)+1e-6){let S=Math.max(l,y),I=l>y?n:s,O=l>y?a:o;e.moveTo(I+S,O),e.arc(I,O,S,0,B);return}let c=Math.atan2(m,t),A=Math.acos((l-y)/T);e.moveTo(n+l*Math.cos(c+A),a+l*Math.sin(c+A)),e.arc(n,a,l,c+A,c-A+B,!1),e.arc(s,o,y,c-A,c+A,!1),e.closePath()}var Z={stand:{lean:.03,head:.06,legs:[[.05,.03],[-.05,.03]],arms:[[.1,.18],[-.08,.14]]},hunch:{lean:.3,head:.6,legs:[[.05,.05],[-.04,.05]],arms:[[.22,.32],[.14,.38]]},reach:{lean:.1,head:-.05,legs:[[.16,.06],[-.14,.06]],arms:[[1.45,.08],[1.2,.2]]},wave:{lean:0,head:-.02,legs:[[.05,.03],[-.05,.03]],arms:[[2.75,.55],[-.06,.14]]},carry:{lean:-.04,head:.16,legs:[[.05,.03],[-.05,.03]],arms:[[.5,1.6],[.42,1.75]],bundle:!0},look:{lean:-.05,head:-.3,legs:[[.05,.03],[-.05,.03]],arms:[[.04,.2],[-.1,.16]]},phone:{lean:.08,head:.75,legs:[[.05,.03],[-.05,.03]],arms:[[.32,1.5],[.26,1.55]],phone:!0},sitGround:{lean:.14,head:.18,seat:"ground",arms:[[.75,.75],[.6,.9]]},sitChair:{lean:.03,head:.12,seat:"chair",arms:[[.32,.95],[.24,1.05]]},slump:{lean:.38,head:.65,seat:"chair",arms:[[.75,.9],[.62,1]]},slumpPhone:{lean:.34,head:.85,seat:"chair",arms:[[.45,1.45],[.38,1.5]],phone:!0},sitFire:{lean:.22,head:.22,seat:"ground",arms:[[1.05,.35],[.95,.45]]},sitArm:{lean:.1,head:.12,seat:"ground",arms:[[1.35,.15],[.6,.9]]},eat:{lean:.02,head:.05,legs:[[.05,.03],[-.05,.03]],arms:[[.75,2.25],[-.04,.15]]},pick:{lean:-.06,head:-.45,legs:[[.08,.03],[-.08,.03]],arms:[[2.55,.15],[.1,.15]]},throw:{lean:-.12,head:-.25,legs:[[.25,.1],[-.25,.05]],arms:[[2.7,.25],[-.5,.2]]},push:{lean:.42,head:-.1,legs:[[.32,.45],[-.32,.08]],arms:[[1.45,.25],[1.35,.3]]},crouch:{lean:.3,head:-.35,legs:[[.75,1.2],[.35,1.05]],arms:[[.6,.6],[.3,.7]]},touch:{lean:.04,head:.1,legs:[[.05,.03],[-.05,.03]],arms:[[1.15,.25],[-.05,.14]]},holdHand:{lean:.02,head:0,legs:[[.05,.03],[-.05,.03]],arms:[[.5,.05],[-.06,.14]]},tell:{lean:-.03,head:-.1,legs:[[.08,.03],[-.06,.03]],arms:[[1.35,-.55],[.55,.9]]},shoulderPole:{lean:.05,head:.05,legs:[[.05,.03],[-.05,.03]],arms:[[2.2,.75],[2,.85]]},hug:{lean:.08,head:.2,legs:[[.05,.03],[-.05,.03]],arms:[[1.1,.9],[1,1]]}};function y0(e,{stride:n=1,swing:a=1,lean:l=.05}={}){let s=y=>[.36*n*Math.sin(y),.05+.68*n*Math.max(0,Math.cos((y-.4)*1.2))**2],o=Math.sin(e);return{lean:l,head:.05,bob:Math.abs(Math.cos(e))*.008,legs:[s(e),s(e+Math.PI)],arms:[[-.34*a*o,.22+.3*a*Math.max(0,-o)],[.34*a*o,.22+.3*a*Math.max(0,o)]]}}function P0(e,n){let a=Math.sin((e+1)*12.9898+n*78.233)*43758.5453;return a-Math.floor(a)}function Q(e=0,n="adult"){let a=l=>P0(e,l);return n==="child"?{kind:n,head:.19,girth:.95,legs:.43,hair:a(3)<.4?1:0,sh:.23}:n==="toddler"?{kind:n,head:.235,girth:1.08,legs:.36,hair:0,sh:.24}:{kind:n,head:.125+a(1)*.012,girth:.9+a(4)*.22,legs:.475+a(5)*.025,sh:.235+a(2)*.04,hair:a(3)<.3?2:a(3)<.5?1:0}}function o0(e,n,a,l,s={}){let o=s.pose||Z.stand,y=s.facing??1,t=s.body||Q(0),m=s.color||"#16141c",T=s.farColor||m;if(l<4){e.fillStyle=m;let c=Math.max(.6,l*.26);e.fillRect(n-c/2,a-l,c,l);return}e.save(),s.alpha!==void 0&&(e.globalAlpha*=s.alpha),y===0?S0(e,n,a,l,o,t,m):v0(e,n,a,l,o,t,m,T,y,s),e.restore()}function v0(e,n,a,l,s,o,y,t,m,T){let c=o.girth,A=l*o.legs,S=A*.51,I=A*.49,O=l*(1-o.legs)-l*o.head*1.58,h=l,v={hip:.056*h*c,knee:.032*h*c,calf:.036*h*c,ankle:.021*h,sh:.035*h*c,elbow:.026*h*c,wrist:.018*h},N=s.lean||0,$=s.head||0,w=[0,0],H;s.seat==="chair"?(w=[0,-(I+v.ankle*1.3)],H=[0,.035].map(i=>({kx:S*.97+i*h,ky:w[1]-.004*h,ax:S*.97+i*h+.012*h,ay:-v.ankle,calfOut:-1}))):s.seat==="ground"?(w=[0,-v.hip*.95],H=[0,.03].map(r=>{let i=S*.66+r*h,E=w[1]-S*.74;return{kx:i,ky:E,ax:i+I*.36,ay:-v.ankle,calfOut:1}})):(H=s.legs.map(([i,E])=>{let D=Math.sin(i)*S,X=Math.cos(i)*S,J=i-E;return{kx:D,ky:X,ax:D+Math.sin(J)*I,ay:X+Math.cos(J)*I,sa:J}}),w=[0,-(Math.max(H[0].ay,H[1].ay)+v.ankle)-(s.bob||0)*l],H=H.map(i=>({...i,ky:i.ky+w[1],ay:i.ay+w[1]})));let d=Math.sin(N),f=-Math.cos(N),p=Math.cos(N),b=Math.sin(N),k=(r,i)=>[w[0]+d*r+p*i,w[1]+f*r+b*i],C=O/.3,R=(r,i)=>k(r*C,i*h*c),u=r=>n+r*m,g=r=>a+r,P=R(.275,-.004),q=(()=>{let r=N+$*.45;return[P[0]+Math.sin(r)*.07*h,P[1]-Math.cos(r)*.07*h]})(),M=l*o.head*.5,F=N+$,L=[q[0]+Math.sin(F)*M*.62+Math.cos(F)*M*.12,q[1]-Math.cos(F)*M*.62+Math.sin(F)*M*.12],a0=(r,i)=>{let E=.168*h,D=.15*h,X=P[0]+Math.sin(r)*E,J=P[1]+Math.cos(r)*E;return{ex:X,ey:J,wx:X+Math.sin(r+i)*D,wy:J+Math.cos(r+i)*D,a:r+i}},G=s.arms.map(([r,i])=>a0(r,i)),_=(r,i)=>{e.beginPath(),r(),e.fillStyle=i,e.fill()},K=r=>{let i=[r.kx+(r.ax-r.kx)*.32-(r.calfOut??-1)*.006*h,r.ky+(r.ay-r.ky)*.32];W(e,u(w[0]),g(w[1]),v.hip,u(r.kx),g(r.ky),v.knee),W(e,u(r.kx),g(r.ky),v.knee,u(i[0]),g(i[1]),v.calf),W(e,u(i[0]),g(i[1]),v.calf,u(r.ax),g(r.ay),v.ankle),W(e,u(r.ax-.012*h),g(r.ay+v.ankle*.45),v.ankle*.95,u(r.ax+.052*h),g(r.ay+v.ankle*.62),v.ankle*.5)},x=r=>{W(e,u(P[0]),g(P[1]),v.sh,u(r.ex),g(r.ey),v.elbow),W(e,u(r.ex),g(r.ey),v.elbow,u(r.wx),g(r.wy),v.wrist);let i=r.wx+Math.sin(r.a)*.03*h,E=r.wy+Math.cos(r.a)*.03*h;W(e,u(r.wx),g(r.wy),v.wrist,u(i),g(E),v.wrist*1.12)};if(_(()=>{K(H[1]),x(G[1])},t),_(()=>{let r=[[-.035,-.02],[0,-.064],[.055,-.06],[.12,-.046],[.19,-.052],[.25,-.058],[.293,-.042],[.31,-.008],[.302,.028],[.262,.06],[.212,.066],[.165,.056],[.105,.05],[.045,.056],[-.005,.046],[-.035,.03]].map(([i,E])=>{let D=R(i,E);return[u(D[0]),g(D[1])]});if(c0(e,r),e.moveTo(u(P[0])+v.sh*1.25,g(P[1])),e.arc(u(P[0]),g(P[1]),v.sh*1.25,0,B),W(e,u(P[0]-Math.cos(N)*.008*h),g(P[1]+.006*h),.037*h,u(q[0]),g(q[1]),.031*h),e.moveTo(u(L[0])+M,g(L[1])),e.ellipse(u(L[0]),g(L[1]),M*.9,M*1.04,F*m*.85,0,B),o.hair===2){let i=L[0]-Math.cos(F)*M*.92+Math.sin(F)*M*.2,E=L[1]-Math.sin(F)*M*.92-Math.cos(F)*M*.2;e.moveTo(u(i)+M*.4,g(E)),e.arc(u(i),g(E),M*.4,0,B)}if(o.hair===1){let i=[L[0]-Math.cos(F)*M*.45,L[1]-Math.sin(F)*M*.45],E=[L[0]-Math.cos(F)*M*.7-Math.sin(F)*M*1.3,L[1]-Math.sin(F)*M*.7+Math.cos(F)*M*1.3];W(e,u(i[0]),g(i[1]),M*.78,u(E[0]),g(E[1]),M*.42)}},y),_(()=>{K(H[0])},y),s.bundle){let r=(G[0].wx+G[1].wx)/2+.01*h,i=(G[0].wy+G[1].wy)/2-.03*h;_(()=>{e.ellipse(u(r),g(i),.07*h,.045*h,-.35*m,0,B),e.moveTo(u(r+.062*h)+.032*h,g(i-.035*h)),e.arc(u(r+.062*h),g(i-.035*h),.032*h,0,B)},T.bundleColor||y)}if(_(()=>{x(G[0])},y),s.phone&&T.screen){let r=(G[0].wx+G[1].wx)/2+.03*h,i=(G[0].wy+G[1].wy)/2-.02*h;e.save(),e.translate(u(r),g(i)),e.rotate(-.9*m),e.fillStyle=T.screen,e.fillRect(-.012*h,-.026*h,.024*h,.052*h),e.restore()}}function S0(e,n,a,l,s,o,y){let t=l,m=o.girth,T=l*o.legs,c=l*o.head*.5,A=a-T,S=A-(l*(1-o.legs)-l*o.head*1.58)*.97,I=o.sh*.5*t*(.94+.06*m),O=.072*t*m,h=.088*t*m;e.beginPath();for(let w of[-1,1])W(e,n+w*h*.5,A+.01*t,.05*t*m,n+w*h*.56,a-.25*t,.03*t),W(e,n+w*h*.56,a-.25*t,.032*t,n+w*h*.6,a-.03*t,.021*t),W(e,n+w*h*.6,a-.018*t,.02*t,n+w*(h*.6+.022*t),a-.012*t,.014*t);let v=[[-I*.5,S-.016*t],[I*.5,S-.016*t],[I*.92,S+.008*t],[I*1,S+.06*t],[O*1.12,S+.16*t],[O,A-.07*t],[h*1.02,A+.005*t],[h*.7,A+.05*t],[-h*.7,A+.05*t],[-h*1.02,A+.005*t],[-O,A-.07*t],[-O*1.12,S+.16*t],[-I*1,S+.06*t],[-I*.92,S+.008*t]].map(([w,H])=>[n+w,H]);c0(e,v);let N=s.frontArms||[[.1,.06],[.1,.06]];[-1,1].forEach((w,H)=>{let[d,f]=N[H],p=n+w*I*.86,b=S+.035*t,k=p+w*Math.sin(d)*.165*t,C=b+Math.cos(d)*.165*t,R=k+w*Math.sin(d+f)*.15*t,u=C+Math.cos(d+f)*.15*t;W(e,p,b,.034*t*m,k,C,.025*t*m),W(e,k,C,.025*t*m,R,u,.018*t),W(e,R,u,.018*t,R+w*Math.sin(d+f)*.03*t,u+Math.cos(d+f)*.03*t,.02*t)}),W(e,n,S+.01*t,.034*t,n,S-.05*t,.03*t);let $=S-.05*t-c*.8;if(e.moveTo(n+c*.86,$),e.ellipse(n,$,c*.86,c*1.04,0,0,B),o.hair===2&&(e.moveTo(n+c*.38,$-c*1.02),e.arc(n,$-c*1.02,c*.38,0,B)),o.hair===1)for(let w of[-1,1])W(e,n+w*c*.62,$-c*.25,c*.42,n+w*c*.72,$+c*1.25,c*.3);e.fillStyle=y,e.fill()}function w0(e,n,a,l,s,o,y="#FFB13B"){if(o<=0)return;if(globalThis.__sigLog){let m=e.getTransform();globalThis.__sigLog.push({x:m.a*n+m.c*a+m.e,y:m.b*n+m.d*a+m.f,r:l*Math.hypot(m.a,m.b)})}for(let m=0;m<3;m++){let T=(s*.9+m/3)%1,c=l*(.35+T*1.1);e.strokeStyle=U(y,o*(1-T)*.85),e.lineWidth=Math.max(1.2,l*.06*(1-T*.5)),e.beginPath(),e.arc(n,a,c,0,i0),e.stroke()}let t=e.createRadialGradient(n,a,0,n,a,l*.55);t.addColorStop(0,U(y,.45*o)),t.addColorStop(1,U(y,0)),e.fillStyle=t,e.beginPath(),e.arc(n,a,l*.55,0,i0),e.fill()}var C0=[{key:"strangers",eea:"strangers",title:"Strangers",signal:!0,youPose:"stand",then:"For 300,000 years, strangers were rare.",now:"Being nervous around strangers is completely normal.",src:"Carducci & Zimbardo 1995"},{key:"leftout",eea:"lonely",title:"Left out",signal:!0,youPose:"phone",then:"For 300,000 years, being left out could kill you.",now:"Hurting when you\u2019re left out is completely normal.",src:"Williams et al. 2000; Hartgerink et al. 2015"},{key:"night",eea:"missed",title:"Awake at night",signal:!0,youPose:"hunch",then:"For 300,000 years, someone was always awake at night.",now:"Waking up at 3am is completely normal.",src:"Samson et al. 2017"},{key:"teens",eea:"missed",title:"Teenage mornings",signal:!1,youPose:"phone",then:"For 300,000 years, teenage body clocks ran late.",now:"Teenagers who can\u2019t get up are completely normal.",src:"Samson et al. 2017; Roenneberg et al. 2004"},{key:"restless",eea:"learn",title:"Sitting still",signal:!1,youPose:"phone",then:"For 300,000 years, children spent the day moving.",now:"A six-year-old who can\u2019t sit still is completely normal.",src:"Layton et al. 2018"},{key:"effort",eea:"move",title:"The gym",signal:!1,youPose:"phone",then:"For 300,000 years, nobody exercised.",now:"Not wanting to go to the gym is completely normal.",src:"Lieberman 2015"},{key:"cravings",eea:"food",title:"Cravings",signal:!1,youPose:"eat",then:"For 300,000 years, sugar and fat were rare.",now:"Craving sugar and fat is completely normal.",src:"Steiner 1977; Hall et al. 2019"},{key:"burnout",eea:"purpose",title:"Burnout",signal:!0,youPose:"hunch",then:"For 300,000 years, your work fed people you knew.",now:"Being drained by pointless work is completely normal.",src:"Wood & Marlowe 2013; WHO 2019"},{key:"newparent",eea:"baby",title:"New parents",signal:!0,youPose:"stand",then:"For 300,000 years, parents had help.",now:"Feeling you can\u2019t do this alone is completely normal.",src:"Hrdy 2009; O\u2019Hara & Wisner 2014"},{key:"news",eea:"stress",title:"The news",signal:!0,youPose:"phone",then:"For 300,000 years, danger was over in minutes.",now:"Feeling anxious after the news is completely normal.",src:"Sapolsky 2004; Holman et al. 2014"},{key:"compare",eea:"compare",title:"Comparing",signal:!0,youPose:"phone",then:"For 300,000 years, you compared yourself to a few dozen people.",now:"Feeling worse after scrolling is completely normal.",src:"Festinger 1954; Vogel et al. 2014"},{key:"touch",eea:"touch",title:"Wanting to be held",signal:!0,youPose:"stand",then:"For millions of years, someone touched you every day.",now:"Wanting to be held is completely normal.",src:"Dunbar 2010; Cohen et al. 2015"},{key:"speaking",eea:"standing",title:"Speaking up",signal:!0,youPose:"stand",then:"For 250,000 years, your reputation kept you alive.",now:"Dreading speaking in front of people is completely normal.",src:"Boehm 2012; Stein et al. 1996"},{key:"useful",eea:"old",title:"Being useful",signal:!0,youPose:"hunch",then:"For 300,000 years, nobody retired.",now:"Feeling useless after you retire is completely normal.",src:"Hawkes et al. 1998; Gruenewald et al. 2007"},{key:"winter",eea:"light",title:"Winter",signal:!1,youPose:"hunch",then:"For 300,000 years, people lived outside.",now:"Feeling low in the dark months is completely normal.",src:"Wright et al. 2013"},{key:"crowd",eea:"stories",title:"Lonely in a city",signal:!0,youPose:"stand",then:"For 300,000 years, everyone around you knew you.",now:"Feeling lonely in a big city is completely normal.",src:"Marlowe 2005; Cacioppo & Cacioppo 2018"},{key:"lowmood",slot:16,title:"Low for months",signal:!0,youPose:"hunch",then:"For 300,000 years, the people you lived with saw it when you went quiet.",now:"Feeling low for weeks when life stops paying off is completely normal.",src:"Nesse (Cor 134); EEA-SOC-09"},{key:"village",slot:17,title:"Raising a child alone",signal:!0,youPose:"stand",then:"For 300,000 years, mothers raised children with older children and other adults in camp helping.",now:"Feeling that two of you can\u2019t raise a child alone is completely normal.",src:"Kramer & Veile 2018; EEA-CARE-01, EEA-CARE-04"},{key:"freerange",slot:18,title:"Never out alone",signal:!0,youPose:"stand",then:"For 300,000 years, children spent their days in mixed-age groups of other children.",now:"Being afraid to let your child out of sight is completely normal.",src:"Lew-Levy et al. 2017; Boyette 2016; EEA-CARE-03"},{key:"pairbond",slot:19,title:"Finding a partner",signal:!0,youPose:"phone",then:"For 300,000 years, your family helped pick your partner from people they knew.",now:"Feeling worn out by swiping through strangers is completely normal.",src:"Cor 690; EEA-SOC-02"},{key:"youngmen",slot:20,title:"Young men",signal:!0,youPose:"hunch",then:"For 300,000 years, a man earned his place by bringing back something the camp could use.",now:"Feeling useless when nobody needs what you bring is completely normal.",src:"von Rueden & Jaeggi 2016"},{key:"mirror",slot:21,title:"Girls and looks",signal:!0,youPose:"phone",then:"For 300,000 years, a girl would meet about a thousand people in her whole life.",now:"Feeling ugly after comparing yourself with a million strangers is completely normal.",src:"Hill et al. 2014; EEA-SOC-02"},{key:"companion",slot:22,title:"Love on a screen",signal:!0,youPose:"phone",then:"For 300,000 years, anyone who answered you back was a real person.",now:"Falling for someone who answers every message is completely normal.",src:"M14; M3"},{key:"ladder",slot:23,title:"The ladder",signal:!0,youPose:"hunch",then:"For 300,000 years, anyone who tried to boss the others around got laughed back down.",now:"Feeling small next to people a thousand times richer is completely normal.",src:"Boehm (Cor 20, 21, 372); Singh & Glowacki 2022"},{key:"loop",slot:24,title:"Work you never see",signal:!0,youPose:"hunch",then:"For 300,000 years, you saw how your work turned out within days.",now:"Losing all drive for work whose result you never see is completely normal.",src:"EEA-SUBS-02; van Vugt (Cor 583)"},{key:"nochild",slot:25,title:"No children yet",signal:!1,youPose:"phone",then:"For 300,000 years, a woman had her first child with her mother and sisters around to help.",now:"Not feeling ready for children at 36 is completely normal.",src:"Hrdy (Cor 271, 403)"},{key:"pileon",slot:26,title:"Mocked by strangers",signal:!0,youPose:"phone",then:"For 300,000 years, the people who mocked you were the people you lived and shared food with.",now:"Being terrified of a pile-on from strangers is completely normal.",src:"Boehm (Cor 373, 375); EEA-SOC-09"},{key:"vote",slot:27,title:"One vote",signal:!0,youPose:"stand",then:"For 300,000 years, a band argued things out face to face, and people could leave for another camp.",now:"Feeling powerless at election time is completely normal.",src:"Woodburn 1982; Boehm (Cor 20, 21); EEA-SOC-10"},{key:"talk",slot:28,title:"Nobody to tell",signal:!0,youPose:"hunch",then:"For 300,000 years, the people around you knew your history.",now:"Feeling alone with your troubles is completely normal.",src:"EEA-SOC-01; EEA-SOC-09"},{key:"meal",slot:29,title:"Eating alone",signal:!0,youPose:"eat",then:"For 300,000 years, food got shared with the people around you.",now:"Feeling empty after eating dinner alone is completely normal.",src:"Cor 708; Cor 709"},{key:"grief",slot:31,title:"Grief",signal:!0,youPose:"hunch",then:"For 300,000 years, when an adult died, the whole camp grieved together.",now:"Still falling apart months after a death is completely normal.",src:"B.L. Hewlett 2005; Woodburn (Cor 751)"},{key:"carehome",slot:32,title:"Growing old",signal:!0,youPose:"hunch",then:"For 300,000 years, the old people who made it lived among the people they had fed, minded and taught.",now:"Feeling lost and unwanted in a care home is completely normal.",src:"EEA-CARE-04; Lieberman (Cor 203)"},{key:"dance",slot:33,title:"Dancing",signal:!0,youPose:"phone",then:"For 300,000 years, the whole camp made the music together, singing, clapping and dancing.",now:"Feeling too awkward to dance in front of strangers is completely normal.",src:"Dunbar (Cor 405); Cor 431; Marshall 1969"},{key:"betting",slot:34,title:"Betting",signal:!0,youPose:"phone",then:"For 300,000 years, a win got shared well beyond your own family.",now:"Getting pulled toward the next bet is completely normal.",src:"Gurven 2004; Jaeggi & Gurven 2013"}],V=C0.map(e=>({...e,span:+e.then.match(/^For ([\d,]+) years/)?.[1].replace(/,/g,"")||3e5}));var F0=[{key:"father",slot:30,title:"Fathers",signal:!0,youPose:"phone",needsSource:!0,then:"For 300,000 years, fathers spent their days within sight of their children.",now:"Missing your kids all day while you\u2019re at work is completely normal.",src:"Hewlett 1991; Marlowe"}],E0=e=>({...e,span:+e.then.match(/^For ([\d,]+) years/)?.[1].replace(/,/g,"")||3e5}),A0=F0.map((e,n)=>({...E0(e),slot:e.slot??16+n})),n0=[...V,...A0];var b0=[[5.5,.6,.6,.65,1.8,1.1,.85,.7,.6,2.2],[4.5,1.5,.6,.6,.7,.85,1.1,1.4,2.2],[5,.6,.6,1.7,.6,.6,1.5,.8,.7,.6,.6,2.2]],R0=1.5,k0=e=>n0[e].slot??e,I0=n0.map((e,n)=>{let a=[],l=0;for(let s of b0[k0(n)%b0.length])a.push({t0:l,t1:l+s,d:s}),l+=s;return{s:a,T:l+R0}}),g0=I0.slice(0,V.length),W0=[],M0=0;for(let e of g0)W0.push(M0),M0+=e.T;var T0=(e,n)=>{let a=Math.min(11e3,n0[e].span/27-120);return Math.round(150+Y(k0(e)*97.1+n*13.7+1)*(a-150))};var f0=11100,z="#F1EEE8",O0="rgba(241,238,232,0.6)",p0="#E0201A",H0="#FF5A4E",L0="#E2A93A",j='"PT Sans Narrow", "Arial Narrow", sans-serif',t0=["11,100 generations"," of your ancestors"],q0=e=>{let n=e*27;return(n>=1e4?Math.round(n/1e3)*1e3:Math.round(n/100)*100).toLocaleString("en-US")+" years ago"};function G0(e){let n=V.findIndex(d=>d.key===e.dataset.line);if(n<0)return;let a=V[n],l=g0[n],s=e.querySelector("canvas.band"),o=s.getContext("2d"),y=e.querySelector('video[data-part="then"]'),t=0,m=1,T=null,c=!1;function A(){m=Math.min(2,devicePixelRatio||1),t=s.clientWidth;let d=s0(t*.056,18,26),f=d*1.15,p=f*.8,b=d*1.3,k=Math.round(22+b+f*.55+p);T={fh:d,hp:f,r:p,lift:b,yR:k,H:k+67,x0:d*.3,x1:t-d*.5},s.width=Math.round(t*m),s.height=Math.round(T.H*m),s.style.height=T.H+"px"}let S=d=>T.x1-d/f0*(T.x1-T.x0);function I(d){let f=l.s.findIndex(R=>d<R.t1),p=f<0;p&&(f=l.s.length-1);let b=l.s[f],k=d-b.t0,C=p?0:u0(h0(k,0,Math.min(.6,b.d*.35)))*u0(h0(b.t1-d,0,Math.min(.4,b.d*.25)));return{g:T0(n,f),amt:C}}function O(d,f,p,b){o.save(),o.globalAlpha=b,o.strokeStyle=f,o.lineWidth=p,o.lineCap="round",o.beginPath(),d.forEach(([k,C],R)=>R?o.lineTo(k,C):o.moveTo(k,C)),o.stroke(),o.restore()}function h(d,f,p,b,k){o.save(),o.globalAlpha=k,o.strokeStyle=b,o.lineWidth=2,o.beginPath(),o.arc(d,f,p,0,Math.PI*2),o.stroke(),o.restore()}function v(d,f,p,b,k,C,R,u,g,P,q){if(!(P<.02)){o.save(),o.globalAlpha=P,o.fillStyle=g,o.beginPath(),o.moveTo(d-p,f),o.lineTo(b,k),o.lineTo(C,R),o.lineTo(d+p,f),o.closePath(),o.fill(),o.restore(),o.save(),o.beginPath(),o.rect(0,0,t,T.H);for(let M of q)o.rect(...M.box);o.clip("evenodd"),O([[d-p,f],[b,k]],u,1.25,P),O([[d+p,f],[C,R]],u,1.25,P),o.restore()}}function N(d,f,p,{col:b=O0,bold:k=!1,size:C=12.5,align:R="left",a:u=1}={}){o.save(),o.globalAlpha=u,o.font=`${k?700:400} ${C}px ${j}`,o.textAlign=R,o.textBaseline="middle",o.fillStyle=b,o.fillText(d,f,p),o.restore()}function $(){let d=T.yR+16,f=T.yR+33,p=[],b=(g,P,q,M)=>{o.font=`${M.bold?700:400} ${M.size||12.5}px ${j}`;let F=o.measureText(g).width,L=M.align==="center"?P-F/2:M.align==="right"?P-F:P;return p.push({s:g,x:P,y:q,o:M,box:[L-5,q-10,F+10,20]}),F},k=b("300,000 years ago",0,d,{col:z,bold:!0,size:13.5});for(let[g,P]of[[2e5,"200,000"],[1e5,"100,000"]]){let q=S(g/27);q-22>k+8&&b(P,q,d,{align:"center"})}b("Now",t,d,{col:H0,bold:!0,size:13.5,align:"right"}),o.font=`700 12.5px ${j}`;let C=o.measureText(t0[0]).width;o.font=`400 12.5px ${j}`;let R=o.measureText(t0[1]).width,u=t/2-(C+R)/2;return b(t0[0],u,f,{col:z,bold:!0}),b(t0[1],u+C,f,{}),p}function w(d){let f=I(y&&y.readyState>=1?y.currentTime:0),{yR:p,fh:b,hp:k,r:C,H:R}=T;o.setTransform(m,0,0,m,0,0),o.clearRect(0,0,t,R);let u=S(f.g),g=T.x1,P=.55+.45*f.amt,q=p-T.lift*f.amt,M=q-k*.55,F=p-k*.55,L=$();v(g,F,C,0,R,t,R,p0,"rgba(224,32,26,0.08)",1,L),v(u,M,C,0,0,t,0,z,"rgba(241,238,232,0.06)",P,L),O([[0,p+.5],[t,p+.5]],z,1.5,.6),O([[t-6,p-4],[t,p+.5],[t-6,p+5]],z,1.5,.6);for(let i of[3e5,2e5,1e5]){let E=S(i/27);O([[E,p],[E,p+(i===3e5?7:5)]],z,1.5,.6)}let a0=(T.x1-T.x0)/f0,G=Math.pow(2,Math.ceil(Math.log2(3.6/a0))),_=b*.55*f.amt;for(let i=Math.floor((f0-1)/G)*G;i>=G;i-=G){let E=S(i);Math.abs(E-u)<_||g-E<b*.55||o0(o,E,p,b*(.86+Y(i*1.7)*.22),{pose:y0(Y(i*3.1)*6.28,{stride:.32,swing:.3}),body:Q(i),color:m0("#CFC5B4","#80776A",Y(i*2.3))})}f.amt>.01&&(o.save(),o.globalAlpha=.5*f.amt,o.fillStyle="#000",o.beginPath(),o.ellipse(u,p+1,b*.28,b*.06,0,0,Math.PI*2),o.fill(),o.restore(),d0(o,u,M,k,"#FFF1D6",.3*f.amt)),o0(o,u,q,k,{pose:Z.stand,facing:0,body:Q(f.g),color:z}),d0(o,g,F,k,"#FF7A5E",.28),o0(o,g,p,k,{pose:Z[a.youPose]||Z.stand,body:Q(0),color:p0,farColor:"#A0140F",screen:"#CFE4FF"}),a.signal&&w0(o,g,p-k*.97,k*.4,d,1,L0),h(u,M,C,z,P),h(g,F,C,p0,1);let K=q0(f.g);o.font=`700 13px ${j}`;let x=o.measureText(K).width,r=u+C+8+x<g-C-8;N(K,r?u+C+7:u-C-7,p-T.lift-k*.55+8,{col:z,bold:!0,size:13,align:r?"left":"right",a:P*f.amt}),O([[u,p-1],[u,p+6]],z,2,P*f.amt);for(let i of L)N(i.s,i.x,i.y,i.o)}A(),w(0),addEventListener("resize",()=>{A(),w(performance.now()/1e3)}),new IntersectionObserver(d=>{let f=c;c=d[0].isIntersecting,c&&!f&&requestAnimationFrame(H)}).observe(s);function H(d){c&&(w(d/1e3),requestAnimationFrame(H))}Promise.race([document.fonts.load(`700 13px ${j}`),new Promise(d=>setTimeout(d,2500))]).then(()=>w(performance.now()/1e3))}document.querySelectorAll("[data-line]").forEach(G0);})();
+/* line-band.js v2 (6 Dec 2026) - Interactive 300,000-year / 11,100-generation timeline band for Demismatch decode filmstrips.
+   Supports both widescreen side-by-side desktop diptych (Then left, Now right, full-width timeline underneath with
+   clean vertical-rising spotlight cones) and stacked mobile layout (Then above, timeline middle, Now below, zero
+   right-edge clipping and clean readable labels). Click or drag anywhere along the timeline to jump to that era. */
+(() => {
+  'use strict';
 
+  const TAU = Math.PI * 2;
+  const clamp = (x, lo = 0, hi = 1) => Math.max(lo, Math.min(hi, x));
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const smoothstep = (x, a = 0, b = 1) => {
+    const u = clamp((x - a) / (b - a));
+    return u * u * (3 - 2 * u);
+  };
+  const easeInOutCubic = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+
+  const rgbaCache = new Map();
+  function parseCol(c) {
+    if (Array.isArray(c)) return c;
+    if (rgbaCache.has(c)) return rgbaCache.get(c);
+    let r, g, b, a = 1;
+    if (c[0] === '#') {
+      const hex = c.length === 4 ? c.slice(1).split('').map((ch) => ch + ch).join('') : c.slice(1);
+      r = parseInt(hex.slice(0, 2), 16);
+      g = parseInt(hex.slice(2, 4), 16);
+      b = parseInt(hex.slice(4, 6), 16);
+    } else {
+      [r, g, b, a = 1] = c.match(/[\d.]+/g).map(Number);
+    }
+    const v = [r, g, b, a];
+    rgbaCache.set(c, v);
+    return v;
+  }
+  function mixCol(c1, c2, t) {
+    const a = parseCol(c1), b = parseCol(c2);
+    return `rgba(${Math.round(lerp(a[0], b[0], t))},${Math.round(lerp(a[1], b[1], t))},${Math.round(lerp(a[2], b[2], t))},${lerp(a[3] ?? 1, b[3] ?? 1, t).toFixed(3)})`;
+  }
+  function alphaCol(c, a) {
+    const v = parseCol(c);
+    return `rgba(${v[0]},${v[1]},${v[2]},${((v[3] ?? 1) * a).toFixed(3)})`;
+  }
+  function hash(n) {
+    const x = Math.sin(n * 127.1 + 311.7) * 43758.5453123;
+    return x - Math.floor(x);
+  }
+  function softGlow(ctx, x, y, r, col, a = 1) {
+    if (a <= 0.005) return;
+    const g = ctx.createRadialGradient(x, y, 0, x, y, r);
+    g.addColorStop(0, alphaCol(col, a));
+    g.addColorStop(0.4, alphaCol(col, a * 0.35));
+    g.addColorStop(1, alphaCol(col, 0));
+    ctx.fillStyle = g;
+    ctx.fillRect(x - r, y - r, 2 * r, 2 * r);
+  }
+
+  function closedSpline(ctx, pts) {
+    const n = pts.length;
+    ctx.moveTo((pts[0][0] + pts[1][0]) / 2, (pts[0][1] + pts[1][1]) / 2);
+    for (let i = 1; i <= n; i++) {
+      const p = pts[i % n], q = pts[(i + 1) % n];
+      ctx.quadraticCurveTo(p[0], p[1], (p[0] + q[0]) / 2, (p[1] + q[1]) / 2);
+    }
+    ctx.closePath();
+  }
+  function capsule(ctx, x1, y1, r1, x2, y2, r2) {
+    const dx = x2 - x1, dy = y2 - y1, d = Math.hypot(dx, dy);
+    if (d <= Math.abs(r1 - r2) + 1e-6) {
+      const r = Math.max(r1, r2), cx = r1 > r2 ? x1 : x2, cy = r1 > r2 ? y1 : y2;
+      ctx.moveTo(cx + r, cy);
+      ctx.arc(cx, cy, r, 0, TAU);
+      return;
+    }
+    const ang = Math.atan2(dy, dx), off = Math.acos((r1 - r2) / d);
+    ctx.moveTo(x1 + r1 * Math.cos(ang + off), y1 + r1 * Math.sin(ang + off));
+    ctx.arc(x1, y1, r1, ang + off, ang - off + TAU, false);
+    ctx.arc(x2, y2, r2, ang - off, ang + off, false);
+    ctx.closePath();
+  }
+
+  const POSES = {
+    stand: { lean: 0.03, head: 0.06, legs: [[0.05, 0.03], [-0.05, 0.03]], arms: [[0.1, 0.18], [-0.08, 0.14]] },
+    hunch: { lean: 0.3, head: 0.6, legs: [[0.05, 0.05], [-0.04, 0.05]], arms: [[0.22, 0.32], [0.14, 0.38]] },
+    phone: { lean: 0.08, head: 0.75, legs: [[0.05, 0.03], [-0.05, 0.03]], arms: [[0.32, 1.5], [0.26, 1.55]], phone: true },
+    eat: { lean: 0.02, head: 0.05, legs: [[0.05, 0.03], [-0.05, 0.03]], arms: [[0.75, 2.25], [-0.04, 0.15]] },
+  };
+  function walkPose(phase, { stride = 1, swing = 1, lean = 0.05 } = {}) {
+    const leg = (p) => [0.36 * stride * Math.sin(p), 0.05 + 0.68 * stride * Math.max(0, Math.cos((p - 0.4) * 1.2)) ** 2];
+    const s = Math.sin(phase);
+    return {
+      lean,
+      head: 0.05,
+      bob: Math.abs(Math.cos(phase)) * 0.008,
+      legs: [leg(phase), leg(phase + Math.PI)],
+      arms: [[-0.34 * swing * s, 0.22 + 0.3 * swing * Math.max(0, -s)], [0.34 * swing * s, 0.22 + 0.3 * swing * Math.max(0, s)]],
+    };
+  }
+  function prng(seed, k) {
+    const v = Math.sin((seed + 1) * 12.9898 + k * 78.233) * 43758.5453;
+    return v - Math.floor(v);
+  }
+  function makeBody(seed = 0) {
+    const r = (k) => prng(seed, k);
+    return { head: 0.125 + r(1) * 0.012, girth: 0.9 + r(4) * 0.22, legs: 0.475 + r(5) * 0.025, sh: 0.235 + r(2) * 0.04, hair: r(3) < 0.3 ? 2 : r(3) < 0.5 ? 1 : 0 };
+  }
+
+  function drawSilhouette(ctx, x, y, h, opts = {}) {
+    const pose = opts.pose || POSES.stand;
+    const facing = opts.facing ?? 1;
+    const body = opts.body || makeBody(0);
+    const col = opts.color || '#16141c';
+    const farCol = opts.farColor || col;
+    if (h < 4) {
+      ctx.fillStyle = col;
+      const w = Math.max(0.7, h * 0.26);
+      ctx.fillRect(x - w / 2, y - h, w, h);
+      return;
+    }
+    ctx.save();
+    if (opts.alpha !== undefined) ctx.globalAlpha *= opts.alpha;
+    if (facing === 0) drawFront(ctx, x, y, h, pose, body, col);
+    else drawSide(ctx, x, y, h, pose, body, col, farCol, facing, opts);
+    ctx.restore();
+  }
+
+  function drawSide(ctx, x, y, h, pose, body, col, farCol, dir, opts) {
+    const g = body.girth, legH = h * body.legs, thigh = legH * 0.51, shin = legH * 0.49;
+    const torsoH = h * (1 - body.legs) - h * body.head * 1.58;
+    const r = { hip: 0.056 * h * g, knee: 0.032 * h * g, calf: 0.036 * h * g, ankle: 0.021 * h, sh: 0.035 * h * g, elbow: 0.026 * h * g, wrist: 0.018 * h };
+    const lean = pose.lean || 0, headTilt = pose.head || 0;
+    let legs = pose.legs.map(([a, b]) => {
+      const kx = Math.sin(a) * thigh, ky = Math.cos(a) * thigh, sa = a - b;
+      return { kx, ky, ax: kx + Math.sin(sa) * shin, ay: ky + Math.cos(sa) * shin };
+    });
+    const hip = [0, -(Math.max(legs[0].ay, legs[1].ay) + r.ankle) - (pose.bob || 0) * h];
+    legs = legs.map((l) => ({ ...l, ky: l.ky + hip[1], ay: l.ay + hip[1] }));
+    const sL = Math.sin(lean), cL = Math.cos(lean);
+    const pt = (u, v) => [hip[0] + sL * u + cL * v, hip[1] - cL * u + sL * v];
+    const scaleT = torsoH / 0.3;
+    const T = (u, v) => pt(u * scaleT, v * h * g);
+    const sx = (v) => x + v * dir, sy = (v) => y + v;
+    const sh = T(0.275, -0.004);
+    const neckAng = lean + headTilt * 0.45;
+    const nk = [sh[0] + Math.sin(neckAng) * 0.07 * h, sh[1] - Math.cos(neckAng) * 0.07 * h];
+    const hr = h * body.head * 0.5, headAng = lean + headTilt;
+    const hd = [nk[0] + Math.sin(headAng) * hr * 0.62 + Math.cos(headAng) * hr * 0.12, nk[1] - Math.cos(headAng) * hr * 0.62 + Math.sin(headAng) * hr * 0.12];
+    const arm = ([a, b]) => {
+      const uL = 0.168 * h, fL = 0.15 * h;
+      const ex = sh[0] + Math.sin(a) * uL, ey = sh[1] + Math.cos(a) * uL;
+      return { ex, ey, wx: ex + Math.sin(a + b) * fL, wy: ey + Math.cos(a + b) * fL, a: a + b };
+    };
+    const arms = pose.arms.map(arm);
+    const fill = (fn, c) => { ctx.beginPath(); fn(); ctx.fillStyle = c; ctx.fill(); };
+    const drawLeg = (l) => {
+      const cf = [l.kx + (l.ax - l.kx) * 0.32 + 0.006 * h, l.ky + (l.ay - l.ky) * 0.32];
+      capsule(ctx, sx(hip[0]), sy(hip[1]), r.hip, sx(l.kx), sy(l.ky), r.knee);
+      capsule(ctx, sx(l.kx), sy(l.ky), r.knee, sx(cf[0]), sy(cf[1]), r.calf);
+      capsule(ctx, sx(cf[0]), sy(cf[1]), r.calf, sx(l.ax), sy(l.ay), r.ankle);
+      capsule(ctx, sx(l.ax - 0.012 * h), sy(l.ay + r.ankle * 0.45), r.ankle * 0.95, sx(l.ax + 0.052 * h), sy(l.ay + r.ankle * 0.62), r.ankle * 0.5);
+    };
+    const drawArm = (a) => {
+      capsule(ctx, sx(sh[0]), sy(sh[1]), r.sh, sx(a.ex), sy(a.ey), r.elbow);
+      capsule(ctx, sx(a.ex), sy(a.ey), r.elbow, sx(a.wx), sy(a.wy), r.wrist);
+      capsule(ctx, sx(a.wx), sy(a.wy), r.wrist, sx(a.wx + Math.sin(a.a) * 0.03 * h), sy(a.wy + Math.cos(a.a) * 0.03 * h), r.wrist * 1.12);
+    };
+    fill(() => { drawLeg(legs[1]); drawArm(arms[1]); }, farCol);
+    fill(() => {
+      const poly = [[-0.035, -0.02], [0, -0.064], [0.055, -0.06], [0.12, -0.046], [0.19, -0.052], [0.25, -0.058], [0.293, -0.042], [0.31, -0.008], [0.302, 0.028], [0.262, 0.06], [0.212, 0.066], [0.165, 0.056], [0.105, 0.05], [0.045, 0.056], [-0.005, 0.046], [-0.035, 0.03]].map(([u, v]) => { const p = T(u, v); return [sx(p[0]), sy(p[1])]; });
+      closedSpline(ctx, poly);
+      ctx.moveTo(sx(sh[0]) + r.sh * 1.25, sy(sh[1]));
+      ctx.arc(sx(sh[0]), sy(sh[1]), r.sh * 1.25, 0, TAU);
+      capsule(ctx, sx(sh[0] - cL * 0.008 * h), sy(sh[1] + 0.006 * h), 0.037 * h, sx(nk[0]), sy(nk[1]), 0.031 * h);
+      ctx.moveTo(sx(hd[0]) + hr, sy(hd[1]));
+      ctx.ellipse(sx(hd[0]), sy(hd[1]), hr * 0.9, hr * 1.04, headAng * dir * 0.85, 0, TAU);
+    }, col);
+    fill(() => { drawLeg(legs[0]); }, col);
+    fill(() => { drawArm(arms[0]); }, col);
+    if (pose.phone && opts.screen) {
+      const px = (arms[0].wx + arms[1].wx) / 2 + 0.03 * h, py = (arms[0].wy + arms[1].wy) / 2 - 0.02 * h;
+      ctx.save();
+      ctx.translate(sx(px), sy(py));
+      ctx.rotate(-0.9 * dir);
+      ctx.fillStyle = opts.screen;
+      ctx.fillRect(-0.012 * h, -0.026 * h, 0.024 * h, 0.052 * h);
+      ctx.restore();
+    }
+  }
+
+  function drawFront(ctx, x, y, h, pose, body, col) {
+    const g = body.girth, legH = h * body.legs, hr = h * body.head * 0.5;
+    const hipY = y - legH, shY = hipY - (h * (1 - body.legs) - h * body.head * 1.58) * 0.97;
+    const shW = body.sh * 0.5 * h * (0.94 + 0.06 * g), waistW = 0.072 * h * g, hipW = 0.088 * h * g;
+    ctx.beginPath();
+    for (const s of [-1, 1]) {
+      capsule(ctx, x + s * hipW * 0.5, hipY + 0.01 * h, 0.05 * h * g, x + s * hipW * 0.56, y - 0.25 * h, 0.03 * h);
+      capsule(ctx, x + s * hipW * 0.56, y - 0.25 * h, 0.032 * h, x + s * hipW * 0.6, y - 0.03 * h, 0.021 * h);
+      capsule(ctx, x + s * hipW * 0.6, y - 0.018 * h, 0.02 * h, x + s * (hipW * 0.6 + 0.022 * h), y - 0.012 * h, 0.014 * h);
+    }
+    const poly = [[-shW * 0.5, shY - 0.016 * h], [shW * 0.5, shY - 0.016 * h], [shW * 0.92, shY + 0.008 * h], [shW, shY + 0.06 * h], [waistW * 1.12, shY + 0.16 * h], [waistW, hipY - 0.07 * h], [hipW * 1.02, hipY + 0.005 * h], [hipW * 0.7, hipY + 0.05 * h], [-hipW * 0.7, hipY + 0.05 * h], [-hipW * 1.02, hipY + 0.005 * h], [-waistW, hipY - 0.07 * h], [-waistW * 1.12, shY + 0.16 * h], [-shW, shY + 0.06 * h], [-shW * 0.92, shY + 0.008 * h]].map(([dx, py]) => [x + dx, py]);
+    closedSpline(ctx, poly);
+    for (const s of [-1, 1]) {
+      const ax = x + s * shW * 0.86, ay = shY + 0.035 * h;
+      const ex = ax + s * Math.sin(0.1) * 0.165 * h, ey = ay + Math.cos(0.1) * 0.165 * h;
+      const wx = ex + s * Math.sin(0.16) * 0.15 * h, wy = ey + Math.cos(0.16) * 0.15 * h;
+      capsule(ctx, ax, ay, 0.034 * h * g, ex, ey, 0.025 * h * g);
+      capsule(ctx, ex, ey, 0.025 * h * g, wx, wy, 0.018 * h * g);
+      capsule(ctx, wx, wy, 0.018 * h * g, wx + s * Math.sin(0.16) * 0.03 * h, wy + Math.cos(0.16) * 0.03 * h, 0.02 * h);
+    }
+    capsule(ctx, x, shY + 0.01 * h, 0.034 * h, x, shY - 0.05 * h, 0.03 * h);
+    const hy = shY - 0.05 * h - hr * 0.8;
+    ctx.moveTo(x + hr * 0.86, hy);
+    ctx.ellipse(x, hy, hr * 0.86, hr * 1.04, 0, 0, TAU);
+    ctx.fillStyle = col;
+    ctx.fill();
+  }
+
+  function drawAlarmRings(ctx, x, y, r, t, a, col = '#E8B23E') {
+    if (a <= 0) return;
+    for (let k = 0; k < 3; k++) {
+      const u = (t * 0.82 + k / 3) % 1;
+      const rad = r * (0.38 + u * 1.08);
+      ctx.strokeStyle = alphaCol(col, a * (1 - u) * 0.88);
+      ctx.lineWidth = Math.max(1.2, r * 0.065 * (1 - u * 0.45));
+      ctx.beginPath();
+      ctx.arc(x, y, rad, 0, TAU);
+      ctx.stroke();
+    }
+    const g = ctx.createRadialGradient(x, y, 0, x, y, r * 0.55);
+    g.addColorStop(0, alphaCol(col, 0.42 * a));
+    g.addColorStop(1, alphaCol(col, 0));
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.arc(x, y, r * 0.55, 0, TAU);
+    ctx.fill();
+  }
+
+  // Exact topic slots & signal flags matching the recorded clips in cor-app/decode-talk-v2/design/line/clips/
+  const TOPICS = [
+    { key: 'strangers', signal: true, youPose: 'stand', span: 300000 },
+    { key: 'leftout', signal: true, youPose: 'phone', span: 300000 },
+    { key: 'night', signal: true, youPose: 'hunch', span: 300000 },
+    { key: 'teens', signal: false, youPose: 'phone', span: 300000 },
+    { key: 'restless', signal: false, youPose: 'phone', span: 300000 },
+    { key: 'effort', signal: false, youPose: 'phone', span: 300000 },
+    { key: 'cravings', signal: false, youPose: 'eat', span: 300000 },
+    { key: 'burnout', signal: true, youPose: 'hunch', span: 300000 },
+    { key: 'newparent', signal: true, youPose: 'stand', span: 300000 },
+    { key: 'news', signal: true, youPose: 'phone', span: 300000 },
+    { key: 'compare', signal: true, youPose: 'phone', span: 300000 },
+    { key: 'touch', signal: true, youPose: 'stand', span: 300000 },
+    { key: 'speaking', signal: true, youPose: 'stand', span: 250000 },
+    { key: 'useful', signal: true, youPose: 'hunch', span: 300000 },
+    { key: 'winter', signal: false, youPose: 'hunch', span: 300000 },
+    { key: 'crowd', signal: true, youPose: 'stand', span: 300000 },
+    { key: 'lowmood', slot: 16, signal: true, youPose: 'hunch', span: 300000 },
+    { key: 'village', slot: 17, signal: true, youPose: 'stand', span: 300000 },
+    { key: 'freerange', slot: 18, signal: true, youPose: 'stand', span: 300000 },
+    { key: 'pairbond', slot: 19, signal: true, youPose: 'phone', span: 300000 },
+    { key: 'youngmen', slot: 20, signal: true, youPose: 'hunch', span: 300000 },
+    { key: 'mirror', slot: 21, signal: true, youPose: 'phone', span: 300000 },
+    { key: 'companion', slot: 22, signal: true, youPose: 'phone', span: 300000 },
+    { key: 'ladder', slot: 23, signal: true, youPose: 'hunch', span: 300000 },
+    { key: 'loop', slot: 24, signal: true, youPose: 'hunch', span: 300000 },
+    { key: 'nochild', slot: 25, signal: false, youPose: 'phone', span: 300000 },
+    { key: 'pileon', slot: 26, signal: true, youPose: 'phone', span: 300000 },
+    { key: 'vote', slot: 27, signal: true, youPose: 'stand', span: 300000 },
+    { key: 'talk', slot: 28, signal: true, youPose: 'hunch', span: 300000 },
+    { key: 'meal', slot: 29, signal: true, youPose: 'eat', span: 300000 },
+    { key: 'grief', slot: 31, signal: true, youPose: 'hunch', span: 300000 },
+    { key: 'carehome', slot: 32, signal: true, youPose: 'hunch', span: 300000 },
+    { key: 'dance', slot: 33, signal: true, youPose: 'phone', span: 300000 },
+    { key: 'betting', slot: 34, signal: true, youPose: 'phone', span: 300000 },
+  ];
+
+  const RHYTHMS = [
+    [5.5, 0.6, 0.6, 0.65, 1.8, 1.1, 0.85, 0.7, 0.6, 2.2],
+    [4.5, 1.5, 0.6, 0.6, 0.7, 0.85, 1.1, 1.4, 2.2],
+    [5, 0.6, 0.6, 1.7, 0.6, 0.6, 1.5, 0.8, 0.7, 0.6, 0.6, 2.2],
+  ];
+  const HOLD = 1.5;
+  const MAX_GEN = 11100;
+
+  const slotOf = (idx) => TOPICS[idx].slot ?? idx;
+  const PLANS = TOPICS.map((tp, idx) => {
+    const segs = [];
+    let t = 0;
+    for (const d of RHYTHMS[slotOf(idx) % RHYTHMS.length]) {
+      segs.push({ t0: t, t1: t + d, d });
+      t += d;
+    }
+    return { segs, T: t + HOLD };
+  });
+  const genForSeg = (idx, segIdx) => {
+    const maxG = Math.min(11000, TOPICS[idx].span / 27 - 120);
+    return Math.round(150 + hash(slotOf(idx) * 97.1 + segIdx * 13.7 + 1) * (maxG - 150));
+  };
+
+  // Calibrated Demismatch dark-card palette
+  const BG_DARK = '#230b0e';
+  const CREAM = '#F3EDE2';
+  const CREAM_DIM = 'rgba(243,237,226,0.62)';
+  const CREAM_LINE = 'rgba(243,237,226,0.52)';
+  const NOW_RED = '#D94436';
+  const NOW_RED_BRIGHT = '#F06A5C';
+  const NOW_RED_FAR = '#8E251D';
+  const ALARM_GOLD = '#E8B23E';
+  const FONT_COND = '"PT Sans Narrow", "Arial Narrow", -apple-system, sans-serif';
+
+  const fmtYears = (gen) => {
+    const y = gen * 27;
+    const rounded = y >= 10000 ? Math.round(y / 1000) * 1000 : Math.round(y / 100) * 100;
+    return rounded.toLocaleString('en-US') + ' years ago';
+  };
+
+  function mount(root) {
+    const idx = TOPICS.findIndex((tp) => tp.key === root.dataset.line);
+    if (idx < 0) return;
+    const topic = TOPICS[idx];
+    const plan = PLANS[idx];
+    const canvas = root.querySelector('canvas.band');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    const vThen = root.querySelector('video[data-part="then"]');
+    const vNow = root.querySelector('video[data-part="now"]');
+    const eraEl = root.querySelector('.ln-era');
+    const thenFilm = root.querySelector('.ln-panel-then .film') || root.querySelector('.film:not(.now)');
+    const nowFilm = root.querySelector('.ln-panel-now .film') || root.querySelector('.film.now');
+    const reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    let W = 0, dpr = 1, M = null, visible = false, hoverX = null, lastEra = '';
+    const segGens = plan.segs.map((_, si) => genForSeg(idx, si));
+
+    function measure() {
+      dpr = Math.min(2, window.devicePixelRatio || 1);
+      W = canvas.clientWidth;
+      if (!W) return;
+      const bRect = canvas.getBoundingClientRect();
+      const tRect = thenFilm ? thenFilm.getBoundingClientRect() : null;
+      const nRect = nowFilm ? nowFilm.getBoundingClientRect() : null;
+      // Detect side-by-side desktop diptych vs stacked mobile layout from real rendered boxes
+      const isDiptych = !!(tRect && nRect && Math.abs(tRect.top - nRect.top) < 40 && nRect.left > tRect.right - 10);
+
+      const fh = clamp(W * (isDiptych ? 0.025 : 0.056), 19, 25);
+      const hp = fh * 1.18;
+      const r = hp * 0.78;
+      const lift = isDiptych ? fh * 1.15 : fh * 1.25;
+      const yR = Math.round((isDiptych ? 24 : 20) + lift + hp * 0.55 + r);
+      const H = yR + (isDiptych ? 50 : 62);
+
+      // Guaranteed zero clipping on both left and right edges!
+      const padL = Math.max(8, fh * 0.45);
+      const padR = Math.max(r + 8, fh * 1.22);
+
+      const thenSpan = isDiptych
+        ? [clamp(tRect.left - bRect.left, 0, W), clamp(tRect.right - bRect.left, 0, W)]
+        : [0, W];
+      const nowSpan = isDiptych
+        ? [clamp(nRect.left - bRect.left, 0, W), clamp(nRect.right - bRect.left, 0, W)]
+        : [0, W];
+
+      M = { isDiptych, fh, hp, r, lift, yR, H, x0: padL, x1: W - padR, thenSpan, nowSpan };
+      canvas.width = Math.round(W * dpr);
+      canvas.height = Math.round(H * dpr);
+      canvas.style.height = H + 'px';
+    }
+
+    const xOfGen = (g) => M.x1 - (g / MAX_GEN) * (M.x1 - M.x0);
+    const genOfX = (x) => clamp(((M.x1 - x) / (M.x1 - M.x0)) * MAX_GEN, 0, MAX_GEN);
+
+    function currentPick(timeSec) {
+      let si = plan.segs.findIndex((s) => timeSec < s.t1);
+      const holding = si < 0;
+      if (holding) si = plan.segs.length - 1;
+      const seg = plan.segs[si];
+      const elapsed = timeSec - seg.t0;
+      const amt = holding
+        ? 0.25
+        : easeInOutCubic(smoothstep(elapsed, 0, Math.min(0.55, seg.d * 0.35))) *
+          easeInOutCubic(smoothstep(seg.t1 - timeSec, 0, Math.min(0.35, seg.d * 0.25)));
+      return { g: segGens[si], si, amt };
+    }
+
+    function strokeLine(pts, col, lw, a = 1) {
+      ctx.save();
+      ctx.globalAlpha = a;
+      ctx.strokeStyle = col;
+      ctx.lineWidth = lw;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      pts.forEach(([px, py], i) => (i ? ctx.lineTo(px, py) : ctx.moveTo(px, py)));
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function drawBeamUp(cx, cy, r, xL, xR, strokeCol, fillCol, a) {
+      if (a < 0.02) return;
+      ctx.save();
+      const grad = ctx.createLinearGradient(0, 0, 0, cy);
+      grad.addColorStop(0, alphaCol(fillCol, a * 0.16));
+      grad.addColorStop(0.7, alphaCol(fillCol, a * 0.05));
+      grad.addColorStop(1, alphaCol(fillCol, 0));
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.moveTo(cx - r * 0.92, cy);
+      ctx.lineTo(xL, 0);
+      ctx.lineTo(xR, 0);
+      ctx.lineTo(cx + r * 0.92, cy);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+
+      strokeLine([[cx - r * 0.95, cy], [xL, 0]], strokeCol, 1.15, a * 0.72);
+      strokeLine([[cx + r * 0.95, cy], [xR, 0]], strokeCol, 1.15, a * 0.72);
+    }
+
+    function drawBeamDown(cx, cy, r, xL, xR, H, strokeCol, fillCol, a) {
+      if (a < 0.02) return;
+      ctx.save();
+      const grad = ctx.createLinearGradient(0, cy, 0, H);
+      grad.addColorStop(0, alphaCol(fillCol, 0));
+      grad.addColorStop(0.35, alphaCol(fillCol, a * 0.06));
+      grad.addColorStop(1, alphaCol(fillCol, a * 0.15));
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.moveTo(cx - r * 0.88, cy + r * 0.35);
+      ctx.lineTo(xL, H);
+      ctx.lineTo(xR, H);
+      ctx.lineTo(cx + r * 0.88, cy + r * 0.35);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+
+      strokeLine([[cx - r * 0.9, cy + r * 0.3], [xL, H]], strokeCol, 1.1, a * 0.55);
+      strokeLine([[cx + r * 0.9, cy + r * 0.3], [xR, H]], strokeCol, 1.1, a * 0.55);
+    }
+
+    function drawText(txt, x, y, { col = CREAM_DIM, bold = false, size = 12.5, align = 'left', a = 1, halo = false } = {}) {
+      ctx.save();
+      ctx.globalAlpha = a;
+      ctx.font = `${bold ? 700 : 400} ${size}px ${FONT_COND}`;
+      ctx.textAlign = align;
+      ctx.textBaseline = 'middle';
+      if (halo) {
+        ctx.lineWidth = 4;
+        ctx.lineJoin = 'round';
+        ctx.strokeStyle = BG_DARK;
+        ctx.strokeText(txt, x, y);
+      }
+      ctx.fillStyle = col;
+      ctx.fillText(txt, x, y);
+      ctx.restore();
+    }
+
+    function draw(nowSec) {
+      if (!M || !W) return;
+      const vidT = vThen && vThen.readyState >= 1 ? vThen.currentTime : 0;
+      const pick = currentPick(vidT);
+      const { isDiptych, yR, fh, hp, r, H, x0, x1, thenSpan, nowSpan } = M;
+
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, W, H);
+
+      const u = xOfGen(pick.g);
+      const g = x1;
+      const activeA = 0.62 + 0.38 * pick.amt;
+      const q = yR - M.lift * pick.amt;
+      const cyAnc = q - hp * 0.55;
+      const cyNow = yR - hp * 0.55;
+
+      // 1. Beams BEHIND figures and labels (clean, zero ugly evenodd cutouts!)
+      if (isDiptych) {
+        drawBeamUp(g, cyNow, r, nowSpan[0], nowSpan[1], NOW_RED, NOW_RED, 0.95);
+        drawBeamUp(u, cyAnc, r, thenSpan[0], thenSpan[1], CREAM, CREAM, activeA);
+      } else {
+        drawBeamDown(g, cyNow, r, 0, W, H, NOW_RED, NOW_RED, 0.9);
+        drawBeamUp(u, cyAnc, r, 0, W, CREAM, CREAM, activeA);
+      }
+
+      // 2. Axis baseline & major era ticks
+      strokeLine([[x0, yR + 0.5], [x1 + 10, yR + 0.5]], CREAM_LINE, 1.25, 0.75);
+      strokeLine([[x1 + 5, yR - 3.5], [x1 + 10, yR + 0.5], [x1 + 5, yR + 4.5]], NOW_RED_BRIGHT, 1.35, 0.9);
+      for (const yrs of [300000, 200000, 100000]) {
+        const tx = xOfGen(yrs / 27);
+        strokeLine([[tx, yR], [tx, yR + (yrs === 300000 ? 7 : 5)]], CREAM_LINE, 1.2, 0.75);
+      }
+
+      // 3. Ancestor crowd silhouettes (crisp spacing, never muddy barcode)
+      const pxPerGen = (x1 - x0) / MAX_GEN;
+      const minGapPx = isDiptych ? 5.6 : 5.2;
+      const stepGen = Math.max(1, Math.round(minGapPx / pxPerGen));
+      const clearAnc = fh * 0.68 * Math.max(0.4, pick.amt);
+      const clearNow = Math.max(r * 0.95, fh * 0.85);
+      for (let gen = MAX_GEN - stepGen; gen >= stepGen; gen -= stepGen) {
+        const px = xOfGen(gen);
+        if (Math.abs(px - u) < clearAnc || g - px < clearNow) continue;
+        const hVar = fh * (0.86 + hash(gen * 1.7) * 0.2);
+        drawSilhouette(ctx, px, yR, hVar, {
+          pose: walkPose(hash(gen * 3.1) * TAU, { stride: 0.28, swing: 0.26 }),
+          body: makeBody(gen),
+          color: mixCol('#D6CCBA', '#7F7568', hash(gen * 2.3)),
+          alpha: 0.88,
+        });
+      }
+
+      // 4. Spotlighted ancestral figure + halo circle
+      if (pick.amt > 0.01) {
+        ctx.save();
+        ctx.globalAlpha = 0.42 * pick.amt;
+        ctx.fillStyle = '#000';
+        ctx.beginPath();
+        ctx.ellipse(u, yR + 1, fh * 0.3, fh * 0.06, 0, 0, TAU);
+        ctx.fill();
+        ctx.restore();
+        softGlow(ctx, u, cyAnc, hp * 0.95, '#FFF3DC', 0.28 * pick.amt);
+      }
+      // Subtle stem line down to axis tick
+      strokeLine([[u, cyAnc + r], [u, yR + 6]], CREAM, 1.4, activeA * 0.85);
+      drawSilhouette(ctx, u, q, hp, { pose: POSES.stand, facing: 0, body: makeBody(pick.g), color: CREAM });
+      ctx.save();
+      ctx.globalAlpha = activeA;
+      ctx.strokeStyle = CREAM;
+      ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      ctx.arc(u, cyAnc, r, 0, TAU);
+      ctx.stroke();
+      ctx.restore();
+
+      // 5. "Now" red figure + unclipped halo circle + optional gold alarm rings
+      softGlow(ctx, g, cyNow, hp * 1.05, NOW_RED_BRIGHT, 0.28);
+      drawSilhouette(ctx, g, yR, hp, {
+        pose: POSES[topic.youPose] || POSES.stand,
+        body: makeBody(0),
+        color: NOW_RED,
+        farColor: NOW_RED_FAR,
+        screen: '#CFE4FF',
+      });
+      if (topic.signal) {
+        const ringT = reduced || (vThen && vThen.paused) ? 0.35 : nowSec;
+        drawAlarmRings(ctx, g, yR - hp * 0.95, hp * 0.42, ringT, 1, ALARM_GOLD);
+      }
+      ctx.save();
+      ctx.strokeStyle = NOW_RED;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(g, cyNow, r, 0, TAU);
+      ctx.stroke();
+      ctx.restore();
+
+      // 6. Floating year callout next to active ancestor circle
+      const yrText = fmtYears(pick.g);
+      ctx.font = `700 13px ${FONT_COND}`;
+      const yrW = ctx.measureText(yrText).width;
+      const putRight = u + r + 10 + yrW < g - r - 10;
+      const yrX = putRight ? u + r + 8 : u - r - 8;
+      drawText(yrText, yrX, cyAnc, {
+        col: CREAM,
+        bold: true,
+        size: 13,
+        align: putRight ? 'left' : 'right',
+        a: activeA,
+        halo: true,
+      });
+
+      // Sync the live era badge inside the Then video frame
+      if (eraEl && yrText !== lastEra) {
+        lastEra = yrText;
+        eraEl.textContent = yrText;
+      }
+
+      // 7. Interactive hover reticle (when pointer hovers over timeline)
+      if (hoverX !== null && hoverX >= x0 && hoverX <= x1) {
+        const hg = genOfX(hoverX);
+        strokeLine([[hoverX, 4], [hoverX, yR + 6]], CREAM, 1, 0.35);
+        const hLbl = hg < 120 ? 'Now' : fmtYears(hg);
+        const hAlign = hoverX > W - 110 ? 'right' : hoverX < 90 ? 'left' : 'center';
+        drawText(hLbl, hoverX + (hAlign === 'left' ? 6 : hAlign === 'right' ? -6 : 0), 12, {
+          col: ALARM_GOLD,
+          bold: true,
+          size: 11.5,
+          align: hAlign,
+          a: 0.95,
+          halo: true,
+        });
+      }
+
+      // 8. Crisp axis labels underneath the baseline
+      const yLbl = yR + 17;
+      const ySub = yR + 34;
+      drawText('300,000 years ago', x0, yLbl, { col: CREAM, bold: true, size: 13, align: 'left', halo: !isDiptych });
+      ctx.font = `700 13px ${FONT_COND}`;
+      const leftEdge = x0 + ctx.measureText('300,000 years ago').width + 12;
+      for (const [yrs, lbl] of [[200000, '200,000'], [100000, '100,000']]) {
+        const tx = xOfGen(yrs / 27);
+        if (tx - 24 > leftEdge && tx + 24 < g - 28) {
+          drawText(lbl, tx, yLbl, { col: CREAM_DIM, size: 12.5, align: 'center', halo: !isDiptych });
+        }
+      }
+      drawText('Now', g, yLbl, { col: NOW_RED_BRIGHT, bold: true, size: 13.5, align: 'center', halo: !isDiptych });
+
+      // Centered "11,100 generations of your ancestors"
+      ctx.font = `700 12.5px ${FONT_COND}`;
+      const wA = ctx.measureText('11,100 generations').width;
+      ctx.font = `400 12.5px ${FONT_COND}`;
+      const wB = ctx.measureText(' of your ancestors').width;
+      const subX = (x0 + x1) / 2 - (wA + wB) / 2;
+      drawText('11,100 generations', subX, ySub, { col: CREAM, bold: true, size: 12.5, align: 'left', halo: !isDiptych });
+      drawText(' of your ancestors', subX + wA, ySub, { col: CREAM_DIM, size: 12.5, align: 'left', halo: !isDiptych });
+    }
+
+    // Click/scrub on the timeline band to jump to the matching ancestral era cut
+    function seekToX(clientX) {
+      if (!M || !vThen) return;
+      const rect = canvas.getBoundingClientRect();
+      const lx = clientX - rect.left;
+      const targetGen = genOfX(lx);
+      let bestSi = 0, bestDiff = Infinity;
+      for (let i = 0; i < segGens.length; i++) {
+        const d = Math.abs(segGens[i] - targetGen);
+        if (d < bestDiff) { bestDiff = d; bestSi = i; }
+      }
+      const seg = plan.segs[bestSi];
+      const targetT = seg.t0 + Math.min(0.45, seg.d * 0.35);
+      try {
+        vThen.currentTime = targetT;
+        if (vNow && vNow.duration) vNow.currentTime = targetT % vNow.duration;
+      } catch (_) {}
+      draw(performance.now() / 1000);
+    }
+
+    let dragging = false;
+    canvas.addEventListener('pointerdown', (e) => {
+      dragging = true;
+      canvas.setPointerCapture?.(e.pointerId);
+      seekToX(e.clientX);
+    });
+    canvas.addEventListener('pointermove', (e) => {
+      const rect = canvas.getBoundingClientRect();
+      hoverX = e.clientX - rect.left;
+      if (dragging) seekToX(e.clientX);
+      else if (vThen && vThen.paused) draw(performance.now() / 1000);
+    });
+    canvas.addEventListener('pointerup', () => { dragging = false; });
+    canvas.addEventListener('pointerleave', () => {
+      dragging = false;
+      hoverX = null;
+      if (vThen && vThen.paused) draw(performance.now() / 1000);
+    });
+
+    function frame(ms) {
+      if (!visible) return;
+      draw(ms / 1000);
+      requestAnimationFrame(frame);
+    }
+
+    measure();
+    draw(0);
+
+    const onResize = () => { measure(); draw(performance.now() / 1000); };
+    addEventListener('resize', onResize);
+    if (window.ResizeObserver) {
+      new ResizeObserver(onResize).observe(root);
+    }
+    new IntersectionObserver((entries) => {
+      const was = visible;
+      visible = entries[0].isIntersecting;
+      if (visible && !was) {
+        measure();
+        requestAnimationFrame(frame);
+      }
+    }, { threshold: 0.05 }).observe(canvas);
+
+    Promise.race([
+      document.fonts ? document.fonts.load(`700 13px ${FONT_COND}`) : Promise.resolve(),
+      new Promise((res) => setTimeout(res, 2000)),
+    ]).then(() => { measure(); draw(performance.now() / 1000); });
+  }
+
+  document.querySelectorAll('[data-line]').forEach(mount);
+})();
