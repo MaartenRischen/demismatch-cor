@@ -7,7 +7,7 @@ ol,ul{padding:0;list-style:none}
 
 /* ---- text ---- */
 .sec{padding:30px var(--gut) 32px}
-.sec > *{max-width:var(--read);margin-left:auto;margin-right:auto}
+.sec > *{max-width:none;margin-left:auto;margin-right:auto}
 .sec > * + *{margin-top:16px}
 .sec.top{padding-top:34px;padding-bottom:10px}
 .sec.tight{padding-top:20px;padding-bottom:14px}
@@ -32,7 +32,7 @@ ol,ul{padding:0;list-style:none}
 .dpair{display:grid;grid-template-columns:minmax(0,1fr);gap:26px 16px}
 .dpair.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}   /* directions 1 and 3, when build.py is switched to them */
 .dg{min-width:0;max-width:520px;padding-top:14px;border-top:1px solid var(--rule)}
-.lone .dg{max-width:var(--read);padding-top:0;border-top:0}
+.lone .dg{max-width:none;padding-top:0;border-top:0}
 .lone .dg .dw{--bg:var(--card);background:var(--card);border:1px solid var(--card-line);border-radius:var(--radius);padding:14px 16px 14px;overflow:hidden}
 .dg svg{display:block;width:100%;height:auto;overflow:visible}
 .dg svg svg{overflow:hidden}
@@ -216,6 +216,12 @@ ol,ul{padding:0;list-style:none}
   .wall li{break-inside:avoid}
   .next .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+@media (min-width:860px){
+  .todo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:44px}
+  .next .tiles{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .next .tiles .tile:nth-child(-n+2){grid-column:span 3}
+  .next .tiles .tile:nth-child(n+3){grid-column:span 2}
+}
 
 /* ---- the A/B pages (mock/ab/glow/, mock/ab/circle/): the bar on top ---- */
 .ab{position:sticky;top:0;z-index:30;background:var(--oxblood);color:var(--parchment-soft)}
@@ -236,16 +242,26 @@ ol,ul{padding:0;list-style:none}
   .sec .dgrid .lb{font-size:var(--t-lead)}
 }
 
-/* ---- desktop, the loops (Open Brain 5059): the five animals three to a row; a loop on its own with the framed
-   animation card (heading, world pill, SVG, quote, live readout) on the left and its explanation on the right ---- */
+/* ---- desktop broadside (1000px+): one unified full-width container (--max), zero skinny left strip.
+   Hero and chapter sections use a 5fr / 7fr editorial split (headline left, comfortable body measure right);
+   framed animation cards sit on the left with their static explanation on the right. ---- */
 @media (min-width:1000px){
+  .sec.top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:56px;align-items:end;padding-bottom:32px;border-bottom:1px solid var(--rule)}
+  .sec.top > h1{grid-column:1;grid-row:1/5;align-self:start;margin:0}
+  .sec.top > :not(h1){grid-column:2;margin-top:0}
+  .sec.top > :not(h1) + :not(h1){margin-top:14px}
+  .sec:has(> .hb + p){display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:56px;align-items:start}
+  .sec:has(> .hb + p) > .hb{grid-column:1;grid-row:1/12;margin:0}
+  .sec:has(> .hb + p) > p:not(.hb),.sec.talk:has(> .hb + p) > .hb + .tp{grid-column:2;margin-top:0}
+  .sec:has(> .hb + p) > p:not(.hb) + p{margin-top:16px}
   .dgrid.loops{grid-template-columns:repeat(3,minmax(0,1fr))}
   .dgrid.loops .dg{display:block;max-width:none;padding-top:14px}
   .dgrid.loops .lc{font-size:var(--t-body)}
-  .sec > .dpair.lone{max-width:1080px}
-  .lone .dg{display:grid;grid-template-columns:minmax(0,600px) minmax(0,1fr);grid-template-rows:auto;align-items:center;column-gap:44px;max-width:none;padding-top:0}
+  .sec > .dpair.lone{max-width:none}
+  .lone .dg{display:grid;grid-template-columns:minmax(0,620px) minmax(0,1fr);grid-template-rows:auto;align-items:center;column-gap:48px;max-width:none;padding-top:0}
   .lone .dg .dw{grid-column:1;grid-row:1;align-self:start}
   .lone .dg .dw .fsay{margin:8px 0 0}
   .lone .dg > :not(.dw){grid-column:2;grid-row:1}
   .lone .lc,.lone .cap{margin-top:0}
+  .wall{columns:3;column-gap:36px}
 }

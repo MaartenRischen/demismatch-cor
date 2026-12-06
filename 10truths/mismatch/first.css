@@ -9,7 +9,7 @@
    Maarten, 24 Nov 2026, 08:05: "a nice half border that's green", so that the kinds of thing on the page look
    different from each other. A term has no box: a green line runs down its left side and half way along its top.
    A fact card is a filled dark green block. */
-.sec > .tcard,.sec > .tpair{max-width:var(--read)}
+.sec > .tcard,.sec > .tpair{max-width:none}
 .tcard{--tc:var(--teal);position:relative;padding:17px 0 6px 20px}
 .tcard::before{content:"";position:absolute;left:0;top:0;bottom:0;width:50%;border-left:4px solid var(--tc);border-top:4px solid var(--tc);border-top-left-radius:10px;pointer-events:none}
 .tcard .ti{float:right;width:112px;height:auto;margin:-2px 0 6px 14px;color:var(--tc)}
@@ -23,7 +23,15 @@
 .sec .tcard.r .tc-n{color:var(--bad)}
 .tpair{display:grid;grid-template-columns:minmax(0,1fr);gap:22px}
 .sec.band .tcard{margin-top:20px}
-@media (min-width:720px){.tpair{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}}
+@media (min-width:720px){
+  .tpair{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}
+  .tcard{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto auto;column-gap:40px;align-items:center;padding:22px 28px 18px 26px}
+  .tcard::before{width:46%}
+  .tcard .ti{float:none;grid-column:2;grid-row:1/4;width:168px;margin:0}
+  .tcard .tc-k{grid-column:1;grid-row:1}
+  .tcard .tc-n{grid-column:1;grid-row:2}
+  .tcard .tc-d{grid-column:1;grid-row:3;clear:none}
+}
 
 /* small drawings where the page had words only: over two statements, under the line about the name, and in
    front of each thing to do */
@@ -36,7 +44,7 @@
 
 /* a fact card: dark green, so it reads as something apart from the page's own argument and from the term cards.
    A small drawing, a gold line on top, the fact in large type, the source under it. */
-.sec > .fact{max-width:var(--read)}
+.sec > .fact{max-width:none}
 .fact{display:flex;flex-direction:column;align-items:flex-start;background:var(--teal-deep);color:var(--parchment-soft);border-radius:var(--radius);padding:18px 20px 17px}
 .fact .fb{display:contents}
 .fact .fp{order:2;display:block;width:100%;max-width:250px;height:auto;margin:16px 0 2px -4px}
@@ -47,7 +55,7 @@
 .sec .fact .fs a{color:inherit;text-decoration-thickness:1px;text-underline-offset:3px}
 .sec .fact .fs a:hover{color:var(--gold)}
 @media (min-width:720px){
-  .fact{display:grid;grid-template-columns:230px minmax(0,1fr);column-gap:28px;align-items:center;padding:24px 28px 22px 24px}
+  .fact{display:grid;grid-template-columns:280px minmax(0,1fr);column-gap:40px;align-items:center;padding:28px 36px 26px 32px}
   .fact .fb{display:block}
   .fact .fp{order:0;max-width:none;margin:0}
   .sec .fact .fk{display:inline-block}
@@ -59,9 +67,16 @@
 .stack > * + *{margin-top:28px}
 @media (min-width:1000px){
   .stack > * + *{margin-top:40px}
-  .stack .lone .dg{grid-template-columns:minmax(0,600px) minmax(0,1fr);column-gap:44px;padding-top:0}
+  .stack .lone .dg{grid-template-columns:minmax(0,620px) minmax(0,1fr);column-gap:48px;padding-top:0}
   .stack .lt.say{font-size:var(--t-card)}
   .stack .lone .lc{margin-top:0}
+}
+
+/* align the poster table to the exact same full broadside container as every section */
+main .dmp-wrap{padding:28px var(--gut)}
+main .dmp{max-width:none;margin:0}
+@media (min-width:720px){
+  main .dmp-wrap{padding-left:max(var(--gut),calc((100% - var(--max))/2 + var(--gut)));padding-right:max(var(--gut),calc((100% - var(--max))/2 + var(--gut)))}
 }
 
 /* the fold with the other animals. Maarten, 24 Nov 2026, 08:12: "Clickable buttons like 'six more animals' should
@@ -80,4 +95,4 @@ details.more[open] .mo-go::before{content:"\2212"}
   details.more>summary:hover .mo-go::before{background:var(--parchment-soft);color:var(--teal-deep)}
 }
 details.more .stack{margin-top:8px}
-details.more .note{margin:18px 0 26px;max-width:var(--read)}
+details.more .note{margin:18px 0 26px;max-width:none}
