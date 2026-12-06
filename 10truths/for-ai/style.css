@@ -1,21 +1,23 @@
-/* realalign.ai - this page's own layout. Colours, typefaces, text sizes, the top bar,
-   the Cor banner and the foot come from look.css, the one look for every Demismatch site. */
+/* realalign.ai / demismatch.com/for-ai/ - this page's own layout. Colours, typefaces, text sizes,
+   the top bar, the Cor banner and the foot come from look.css, the one look for every Demismatch site. */
 h1,h2,h3,p,ul{margin:0}
 ul{padding:0;list-style:none}
 
 /* the top of the page */
 .hd{max-width:var(--max);margin:0 auto;padding:34px var(--gut) 0}
 .q{font:500 var(--t-label)/1.35 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--teal);margin:0 0 12px}
-.sum{max-width:var(--read);font:var(--w-head) var(--t-card)/1.2 var(--serif);letter-spacing:-.012em;margin:16px 0 0}
-.toc{margin:24px 0 0;padding:0;list-style:none;counter-reset:toc;max-width:var(--read);border-top:1px solid var(--rule)}
-.toc li{counter-increment:toc;border-bottom:1px solid var(--rule)}
+.sum{max-width:var(--read);font:var(--w-head) var(--t-card)/1.2 var(--serif);letter-spacing:-.012em;margin:16px 0 0;color:var(--teal-deep)}
+.toc{margin:24px 0 0;padding:16px 18px 8px;list-style:none;counter-reset:toc;max-width:var(--read);background:var(--card);border:1px solid var(--card-line);border-radius:var(--radius)}
+.toc::before{content:"On this page";display:block;margin-bottom:8px;font:500 var(--t-label)/1.35 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--teal)}
+.toc li{counter-increment:toc;border-top:1px solid var(--rule)}
 .toc a{display:flex;align-items:baseline;gap:12px;padding:10px 0 9px;font:500 var(--t-body)/1.35 var(--serif);text-decoration:none}
 .toc a::before{content:counter(toc);flex:none;width:1.2em;font:500 var(--t-label)/1 var(--mono);letter-spacing:.14em;color:var(--teal)}
 .toc a:hover{color:var(--teal)}
 
 /* the sections */
-.sec{max-width:var(--max);margin:0 auto;padding:48px var(--gut) 0;scroll-margin-top:8px}
+.sec{max-width:var(--max);margin:0 auto;padding:48px var(--gut) 0;scroll-margin-top:16px}
 .sec h2{max-width:22ch}
+.sec-b{min-width:0}
 .tx{max-width:var(--read);font:400 var(--t-body)/1.55 var(--serif);margin:14px 0 0}
 .tx a{color:var(--link);text-decoration-thickness:1px;text-underline-offset:3px}
 .qt{max-width:var(--read);margin:18px 0 4px;padding:2px 0 2px 14px;border-left:2px solid var(--accent)}
@@ -25,7 +27,7 @@ ul{padding:0;list-style:none}
 .qt footer a,.src a{color:var(--link);text-decoration-thickness:1px;text-underline-offset:3px}
 
 /* the cards: A1's three patterns and the two manifesto points */
-.cards{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-top:18px}
+.cards{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-top:20px}
 .r{max-width:calc(var(--read) + 50px);background:var(--card);border:1px solid var(--card-line);border-radius:var(--radius);padding:18px 16px 16px}
 .r .n{font:500 var(--t-label)/1 var(--mono);letter-spacing:.14em;color:var(--teal)}
 .r h3{font-size:var(--t-card);line-height:1.16;margin:9px 0 0}
@@ -35,7 +37,7 @@ ul{padding:0;list-style:none}
 .r .more a{color:var(--link);text-decoration-thickness:1px;text-underline-offset:3px}
 
 /* three ways to build on Cor */
-.ways{max-width:var(--read);margin:12px 0 0;padding:0;list-style:none;counter-reset:w;border-top:1px solid var(--rule)}
+.ways{max-width:var(--read);margin:14px 0 0;padding:0;list-style:none;counter-reset:w;border-top:1px solid var(--rule)}
 .ways li{counter-increment:w;display:flex;align-items:baseline;gap:12px;padding:12px 0 11px;border-bottom:1px solid var(--rule);font:400 var(--t-lead)/1.45 var(--serif)}
 .ways li::before{content:counter(w);flex:none;width:1.2em;font:500 var(--t-label)/1 var(--mono);letter-spacing:.14em;color:var(--teal)}
 
@@ -47,9 +49,9 @@ ul{padding:0;list-style:none}
 
 /* tiles: the two papers and the other sites */
 .next{max-width:var(--max);margin:0 auto;padding:48px var(--gut) 0}
-.tiles{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-top:18px}
+.tiles{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-top:18px}
 .sec .tiles{max-width:calc(var(--read) + 140px)}
-.tile{display:flex;flex-direction:column;gap:7px;background:var(--card);border:1px solid var(--card-line);border-radius:var(--radius);padding:16px 16px 15px;text-decoration:none}
+.tile{display:flex;flex-direction:column;gap:7px;background:var(--card);border:1px solid var(--card-line);border-radius:var(--radius);padding:18px 18px 16px;text-decoration:none}
 .tile:hover{border-color:var(--teal)}
 .t-n{font:var(--w-head) var(--t-card)/1.12 var(--serif);letter-spacing:-.012em}
 .t-a{flex:1;font:400 var(--t-body)/1.45 var(--serif)}
@@ -58,13 +60,64 @@ ul{padding:0;list-style:none}
 
 @media (min-width:720px){
   .hd{padding-top:48px}
-  .sec{padding-top:64px}
+  .sec{padding-top:56px}
   .qt{padding-left:18px}
   .r{padding:24px 26px 22px}
   .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+
+/* desktop: full 1240px (--max) editorial grid matching What to do and Cor atlas.
+   Hero splits headline/subhead left and framed index right; each section anchors its h2 on the
+   left rail (340px) with body copy at comfortable ~750px reading measure on the right, and
+   multi-card grids span the full 1148px inner frame. */
+@media (min-width:960px){
+  .hd{
+    width:calc(100% - 2*var(--gut));
+    max-width:calc(var(--max) - 2*var(--gut));
+    padding:56px 0 42px;
+    border-bottom:1px solid var(--rule);
+    display:grid;
+    grid-template-columns:minmax(0,1.25fr) minmax(0,.85fr);
+    column-gap:56px;
+    align-items:start;
+  }
+  .hd-copy{min-width:0}
+  .sum{max-width:none;margin-top:18px}
+  .toc{margin-top:4px;max-width:none;padding:20px 22px 10px}
+
+  .sec{
+    width:calc(100% - 2*var(--gut));
+    max-width:calc(var(--max) - 2*var(--gut));
+    padding:52px 0 0;
+    display:grid;
+    grid-template-columns:minmax(0,340px) minmax(0,1fr);
+    column-gap:56px;
+    align-items:start;
+  }
+  .sec + .sec{margin-top:56px;border-top:1px solid var(--rule)}
+  .sec > h2{grid-column:1;max-width:15ch;font-size:clamp(1.7rem,2.6vw,2.2rem)}
+  .sec > .sec-b{grid-column:2}
+  .sec > .sec-b > :first-child{margin-top:0}
+  .sec > .cards{grid-column:1 / -1;margin-top:28px}
+  .sec > .cards + .sec-b{margin-top:24px}
+
+  .tx,.qt,.ways,.files,.sec .tiles{max-width:none}
+  .sec .tiles{margin-top:0;gap:18px}
+
+  .cards.one{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+  .cards.one .r{max-width:none}
+
+  .next{
+    width:calc(100% - 2*var(--gut));
+    max-width:calc(var(--max) - 2*var(--gut));
+    margin:64px auto 0;
+    padding:44px 0 0;
+    border-top:1px solid var(--rule);
+  }
+}
+
 @media (min-width:1080px){
-  .cards:not(.one){grid-template-columns:repeat(3,minmax(0,1fr))}
+  .cards:not(.one){grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
   .cards:not(.one) .r{max-width:none}
-  .next .tiles{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .next .tiles{grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
 }

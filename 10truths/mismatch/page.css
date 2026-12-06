@@ -241,16 +241,27 @@ ol,ul{padding:0;list-style:none}
   .sec .dgrid .lb{font-size:var(--t-lead)}
 }
 
-/* ---- desktop (1000px+): straight top-to-bottom reading order in one unified column;
-   framed animation cards sit on the left with their static explanation on the right. ---- */
+/* ---- desktop (1000px+): unified 1240px (--max) broadside frame matching What to do & Cor atlas.
+   Multi-paragraph narrative beats flow in balanced two-column broadside spreads under a full-width
+   headline (optimal ~56-62ch column measure); framed animation cards sit left with explanation right. ---- */
+@media (min-width:960px){
+  .sec.top{padding-top:56px;padding-bottom:34px}
+  .sec.top .hb{font-size:clamp(2.35rem,4.6vw,3.7rem);line-height:1.05;max-width:none}
+  .sec.talk:has(.tp + .tp){columns:2;column-gap:48px}
+  .sec.talk:has(.tp + .tp) > .hb{column-span:all;margin-bottom:22px;max-width:none}
+  .sec.talk:has(.tp + .tp) > .tp{break-inside:avoid;margin-top:0;font-size:clamp(1.12rem,1.45vw,1.26rem);line-height:1.55}
+  .sec.talk:has(.tp + .tp) > .tp + .tp{margin-top:16px}
+  .sec.talk:not(:has(.tp + .tp)) > .tp,.sec > .plain{max-width:68ch}
+}
 @media (min-width:1000px){
   .dgrid.loops{grid-template-columns:repeat(3,minmax(0,1fr))}
   .dgrid.loops .dg{display:block;max-width:none;padding-top:14px}
   .dgrid.loops .lc{font-size:var(--t-body)}
   .sec > .dpair.lone{max-width:none}
-  .lone .dg{display:grid;grid-template-columns:minmax(0,560px) minmax(0,1fr);grid-template-rows:auto;align-items:center;column-gap:40px;max-width:none;padding-top:0}
+  .lone .dg{display:grid;grid-template-columns:minmax(0,620px) minmax(0,1fr);grid-template-rows:auto;align-items:center;column-gap:48px;max-width:none;padding-top:0}
   .lone .dg .dw{grid-column:1;grid-row:1;align-self:start;padding:16px 20px 16px}
   .lone .dg .dw .fsay{margin:8px 0 0}
   .lone .dg > :not(.dw){grid-column:2;grid-row:1}
   .lone .lc,.lone .cap{margin-top:0}
+  .wall{columns:3;column-gap:36px}
 }

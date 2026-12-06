@@ -168,3 +168,149 @@ details.ph-cor[open]{margin-top:8px;padding:5px 12px 10px;background:var(--card)
 .ph-snw a{color:var(--teal);text-decoration-thickness:1px;text-underline-offset:2px}
 .tab-p#how .ph-bw{padding-top:30px;margin-top:0;border-top:0}
 #know>.ph-cor2:first-child .how{margin-top:0}
+
+/* ---- desktop layout (6 Dec 2026): match the 1240px (--max) editorial frame of What to do,
+   Mismatch, For AI and Cor atlas so the header, content and footer share one balanced grid.
+   NOTE: @layer base in each decode page sets `.ph-wrap{max-width:560px!important}`. In CSS Cascade
+   Layers, `!important` in a lower layer (`@layer look`) beats `!important` in `@layer base`. ---- */
+@layer look{
+  @media (min-width:720px){
+    main.ph-wrap{max-width:var(--max)!important;padding-left:var(--gut)!important;padding-right:var(--gut)!important}
+  }
+}
+@media (min-width:720px){
+  main.ph-wrap{max-width:var(--max);padding:0 var(--gut)}
+  main.ph-wrap .ph-hd{padding:36px 0 8px;gap:32px;justify-content:space-between}
+  main.ph-wrap .ph-hd .ph-ht{max-width:var(--read)}
+  main.ph-wrap>.ph-label-line,main.ph-wrap>.ph-ed{max-width:var(--read)}
+  main.ph-wrap .ph-i{width:112px;height:112px;margin:0 0 4px}
+  main.ph-wrap .tabs{margin:22px 0 0;padding:6px 6px 0;gap:6px;border-radius:var(--radius) var(--radius) 0 0}
+  main.ph-wrap .tab-b{padding:12px 10px 11px}
+  main.ph-wrap .tab-p{padding-top:28px;scroll-margin-top:64px}
+  main.ph-wrap .tab-p section{scroll-margin-top:72px}
+  main.ph-wrap .tab-next{width:auto;min-width:300px;max-width:440px;margin:36px 0 0 auto;padding:16px 20px}
+  main.ph-wrap .dt-invite{max-width:none !important;padding:20px 26px !important;margin:36px 0 0 !important}
+  main.ph-wrap .dt-invite p{max-width:72ch}
+  main.ph-wrap .ph-line .ln{margin-left:0;margin-right:0;padding:28px 32px 24px;border-radius:var(--radius)}
+  main.ph-wrap .ph-line .ln>*{max-width:660px;margin-left:auto;margin-right:auto}
+  main.ph-wrap .cb-g{gap:0 18px}
+  main.ph-wrap .cb-r{padding:20px 22px 18px}
+  main.ph-wrap .cb-r.pick{padding:19px 21px 17px}
+}
+
+@media (min-width:860px){
+  main.ph-wrap .mk-isnt:not(.is-shut){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:48px;align-items:start;margin-top:40px;padding-top:24px}
+  main.ph-wrap .mk-isnt>.ph-lab{grid-column:1 / -1;font-size:clamp(1.35rem,2vw,1.65rem);margin-bottom:10px}
+  main.ph-wrap .mk-isnt>.mk-myth{border-top:1px solid var(--rule);padding:14px 36px 14px 0}
+  main.ph-wrap .mk-isnt>.mk-myth::after{top:14px}
+  main.ph-wrap .mk-isnt>details.srcs{grid-column:1 / -1}
+
+  main.ph-wrap .mk-nums:not(.is-shut){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 20px;padding-top:38px}
+  main.ph-wrap .mk-nums>h2{grid-column:1 / -1;margin-bottom:2px}
+  main.ph-wrap .mk-nums .mk-num{margin:0;padding:18px 20px 16px}
+
+  main.ph-wrap .s-sells:not(.is-shut) .mk-sells{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:48px}
+  main.ph-wrap .ph-cases:not(.is-shut){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 44px;padding-top:38px}
+  main.ph-wrap .ph-cases>h2{grid-column:1 / -1;margin-bottom:0}
+  main.ph-wrap .how .mxs{column-count:unset;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 48px}
+}
+
+@media (min-width:960px){
+  /* Tab 1: balanced 2-column editorial spread (verdict + chips left, opening prose right) */
+  main.ph-wrap .ph-verdict{
+    display:grid;
+    grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);
+    grid-template-rows:auto auto auto minmax(0,1fr);
+    column-gap:52px;
+    align-items:start;
+    padding-top:6px;
+  }
+  main.ph-wrap .ph-verdict .ph-big{
+    grid-column:1;
+    grid-row:1;
+    font-size:clamp(1.85rem,2.7vw,2.45rem);
+    line-height:1.08;
+    margin-bottom:18px;
+  }
+  main.ph-wrap .ph-verdict .stk-row.ph-tp{grid-column:1;grid-row:2;margin-bottom:10px}
+  main.ph-wrap .ph-verdict .frc-row.ph-fr{grid-column:1;grid-row:3;margin-bottom:0}
+  main.ph-wrap .ph-verdict .ph-rest{grid-column:2;grid-row:1 / 5;font-size:1.06rem;line-height:1.58}
+  main.ph-wrap .ph-verdict .mk-para{grid-column:2;grid-row:5}
+  main.ph-wrap .ph-verdict>details.srcs{grid-column:2;grid-row:6}
+
+  /* Tab 1: Swiss left-rail editorial rows for What the brain is after & How the brain weighs it */
+  main.ph-wrap .ph-after{
+    display:grid;
+    grid-template-columns:minmax(0,320px) minmax(0,1fr);
+    column-gap:52px;
+    align-items:start;
+    margin-top:42px;
+    padding-top:24px;
+  }
+  main.ph-wrap .ph-after>h2{grid-column:1;grid-row:1 / span 8;font-size:clamp(1.35rem,2vw,1.65rem);margin:0}
+  main.ph-wrap .ph-after>:not(h2){grid-column:2}
+
+  main.ph-wrap .ph-weigh{
+    display:grid;
+    grid-template-columns:minmax(0,320px) minmax(0,1fr);
+    column-gap:52px;
+    align-items:start;
+    margin-top:42px;
+    padding-top:24px;
+  }
+  main.ph-wrap .ph-weigh>h2{grid-column:1;grid-row:1 / span 4;font-size:clamp(1.35rem,2vw,1.65rem);margin:0}
+  main.ph-wrap .ph-weigh>.ph-wg-p,main.ph-wrap .ph-weigh>.cb-t,main.ph-wrap .ph-weigh>details.srcs{grid-column:2}
+  main.ph-wrap .ph-weigh>.ph-wg-cb{grid-column:1 / -1;margin:20px 0 12px}
+
+  /* Tab 2: causal chain - sticky loop diagram left when present, or h2 left rail */
+  main.ph-wrap .ph-chain:not(.is-shut):has(>.wl){
+    display:grid;
+    grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);
+    column-gap:48px;
+    align-items:start;
+  }
+  main.ph-wrap .ph-chain:has(>.wl)>h2{grid-column:1 / -1;font-size:clamp(1.35rem,2vw,1.65rem);margin-bottom:20px}
+  main.ph-wrap .ph-chain:has(>.wl)>.wl{grid-column:1;position:sticky;top:76px;margin-top:0}
+  main.ph-wrap .ph-chain:has(>.wl)>ol{grid-column:2}
+
+  main.ph-wrap .ph-chain:not(.is-shut):not(:has(>.wl)){
+    display:grid;
+    grid-template-columns:minmax(0,320px) minmax(0,1fr);
+    column-gap:52px;
+    align-items:start;
+  }
+  main.ph-wrap .ph-chain:not(:has(>.wl))>h2{grid-column:1;font-size:clamp(1.35rem,2vw,1.65rem);margin:0}
+  main.ph-wrap .ph-chain:not(:has(>.wl))>ol{grid-column:2}
+
+  /* Tab 3: Ideal world (left sticky card) beside Realistically for you (right steps) */
+  main.ph-wrap #now:not([hidden]){
+    display:grid;
+    grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);
+    column-gap:56px;
+    align-items:start;
+  }
+  main.ph-wrap #now>.ph-ideal{
+    grid-column:1;
+    grid-row:1;
+    position:sticky;
+    top:76px;
+    background:var(--card);
+    border:1px solid var(--card-line);
+    border-radius:var(--radius);
+    padding:24px 26px 20px;
+  }
+  main.ph-wrap #now>.ph-real{grid-column:2;grid-row:1;padding-top:0}
+  main.ph-wrap #now>.mk-sendsec{grid-column:1 / -1;grid-row:2;margin-top:32px}
+  main.ph-wrap #now>.tab-next{grid-column:1 / -1;grid-row:3}
+
+  /* Tab 4: What would prove this wrong as a clean 2-col card */
+  main.ph-wrap .ph-wrong:not(.is-shut){
+    display:grid;
+    grid-template-columns:minmax(0,300px) minmax(0,1fr);
+    column-gap:48px;
+    align-items:start;
+    padding:26px 30px;
+  }
+  main.ph-wrap .ph-wrong>h2{grid-column:1;grid-row:1 / span 6;font-size:clamp(1.35rem,2vw,1.65rem);margin:0}
+  main.ph-wrap .ph-wrong>:not(h2){grid-column:2}
+}

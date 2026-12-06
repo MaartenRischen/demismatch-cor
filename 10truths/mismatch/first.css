@@ -1,6 +1,5 @@
 /* first.css - what the humans-first home page adds to page.css. It uses look.css names only
    and sets no colour, typeface or text size of its own. Written by build_humans_first.py. */
-:root{--page:960px}
 
 /* a loop of the opening run is headed by the human's own words */
 .sec .lt.say{font-style:italic;color:var(--teal-deep)}
@@ -29,9 +28,9 @@
 .sec.band .tcard{margin-top:20px}
 @media (min-width:720px){
   .tpair{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}
-  .tcard{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto auto auto;column-gap:36px;align-items:center;padding:20px 24px 16px 24px}
+  .tcard{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto auto auto;column-gap:40px;align-items:center;padding:22px 28px 18px 26px}
   .tcard::before{width:46%}
-  .tcard .ti{float:none;grid-column:2;grid-row:1/5;width:152px;margin:0}
+  .tcard .ti{float:none;grid-column:2;grid-row:1/5;width:168px;margin:0}
   .tcard .tc-k{grid-column:1;grid-row:1}
   .tcard .tc-n{grid-column:1;grid-row:2}
   .tcard .tc-d{grid-column:1;grid-row:3;clear:none}
@@ -76,7 +75,7 @@
 .sec .fact .fs a{color:inherit;text-decoration-thickness:1px;text-underline-offset:3px}
 .sec .fact .fs a:hover{color:var(--gold)}
 @media (min-width:720px){
-  .fact{display:grid;grid-template-columns:240px minmax(0,1fr);column-gap:32px;align-items:center;padding:24px 30px 22px 26px}
+  .fact{display:grid;grid-template-columns:260px minmax(0,1fr);column-gap:38px;align-items:center;padding:26px 34px 24px 28px}
   .fact .fb{display:block}
   .fact .fp{order:0;max-width:none;margin:0}
   .sec .fact .fk{display:inline-block}
@@ -88,16 +87,16 @@
 .stack > * + *{margin-top:28px}
 @media (min-width:1000px){
   .stack > * + *{margin-top:40px}
-  .stack .lone .dg{grid-template-columns:minmax(0,560px) minmax(0,1fr);column-gap:40px;padding-top:0}
+  .stack .lone .dg{grid-template-columns:minmax(0,620px) minmax(0,1fr);column-gap:48px;padding-top:0}
   .stack .lt.say{font-size:var(--t-card)}
   .stack .lone .lc{margin-top:0}
 }
 
-/* align the poster table to the exact same centered 960px column as every section */
+/* align the poster table to the exact same 1240px (--max) frame as every section and What to do */
 main .dmp-wrap{padding:28px var(--gut)}
 main .dmp{max-width:none;margin:0}
 @media (min-width:720px){
-  main .dmp-wrap{padding-left:max(var(--gut),calc((100% - var(--page))/2));padding-right:max(var(--gut),calc((100% - var(--page))/2))}
+  main .dmp-wrap{padding-left:max(var(--gut),calc((100% - var(--max))/2 + var(--gut)));padding-right:max(var(--gut),calc((100% - var(--max))/2 + var(--gut)))}
 }
 
 /* the fold with the other animals. Maarten, 24 Nov 2026, 08:12: "Clickable buttons like 'six more animals' should
