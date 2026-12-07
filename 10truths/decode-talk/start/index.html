@@ -93,14 +93,69 @@ textarea:focus,input[type=text]:focus{outline:2px solid var(--teal);outline-offs
 .sr-cell:first-child .sr-tag{color:var(--bad)}
 .sr-cell:last-child .sr-tag{color:var(--teal)}
 
-.decode-sec{margin-bottom:20px}
+.decode-sec{margin-bottom:22px}
 .decode-sec h2{font:600 1.28rem/1.2 var(--serif);margin:0 0 8px;color:var(--oxblood)}
 .decode-sec p{margin:0 0 10px;line-height:1.6}
 .decode-sec ol,.decode-sec ul{margin:6px 0 12px;padding-left:22px}
 .decode-sec li{margin-bottom:7px;line-height:1.55}
-.ideal-box{background:#e7ecd8;border:1px solid rgba(45,107,107,.3);border-radius:8px;padding:15px 17px;margin:16px 0}
-.ref-num{font:600 11.5px/1 var(--mono);color:var(--teal);text-decoration:none}
+.ideal-box{background:#e7ecd8;border:1px solid rgba(45,107,107,.34);border-left:4px solid var(--teal);border-radius:8px;padding:15px 17px;margin:16px 0;break-inside:avoid}
+.ref-num{font:600 10.5px/1 var(--mono);color:var(--teal);text-decoration:none;vertical-align:super;font-size:.74em;margin-left:1px}
 .ref-num:hover{text-decoration:underline}
+
+/* Demismatch website graphic system (icons.css & decodes/burnout/) */
+.si{width:34px;height:34px;color:var(--oxblood);fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.si .f{fill:currentColor;stroke:none}
+.si .g{stroke:var(--gold);stroke-width:2;stroke-dasharray:2.2 3.2}
+.si .k{stroke:var(--teal)}
+.si .kf{fill:var(--teal);stroke:none}
+.si .x{stroke:var(--bad)}
+
+.sec-hd{display:flex;align-items:center;gap:11px;margin:0 0 11px;padding-bottom:7px;border-bottom:1.5px solid var(--rule);break-after:avoid;page-break-after:avoid}
+.sec-hd h2{margin:0 !important;font:600 1.28rem/1.16 var(--serif);color:var(--oxblood)}
+.sec-hd .sec-k{display:block;font:500 9.5px/1.2 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--teal);margin-bottom:2px}
+
+.verdict-card{background:var(--card);border:1.5px solid var(--oxblood);border-top:4px solid var(--oxblood);border-radius:8px;padding:18px 20px;margin-bottom:18px;break-inside:avoid}
+.verdict-seal{display:inline-flex;align-items:center;gap:7px;background:var(--oxblood);color:#f3ead4;padding:5px 10px;border-radius:999px;font:500 10.5px/1.1 var(--mono);letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px}
+.goal-card{background:var(--card);border:1px solid var(--rule);border-left:4px solid var(--gold);border-radius:0 8px 8px 0;padding:14px 16px;margin-bottom:18px;break-inside:avoid}
+
+.sys-grid{display:grid;gap:10px}
+.sys-card{background:var(--card);border:1px solid var(--rule);border-left:4px solid var(--teal);border-radius:7px;padding:12px 14px;break-inside:avoid}
+.sys-age-row{display:flex;align-items:center;gap:10px;margin-bottom:7px}
+.sys-age-tag{font:600 10px/1.1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#1f4f4f;background:#dcece9;border:1px solid rgba(45,107,107,.35);padding:3px 7px;border-radius:4px;white-space:nowrap}
+.sys-bar-track{flex:1;height:6px;background:rgba(58,18,24,.1);border-radius:99px;overflow:hidden}
+.sys-bar-fill{height:100%;background:linear-gradient(90deg,var(--oxblood),var(--teal));border-radius:99px}
+
+.detail-chain{display:grid;gap:9px}
+.detail-node{background:var(--card);border:1px solid var(--rule);border-left:3px solid var(--oxblood);border-radius:6px;padding:11px 14px;break-inside:avoid}
+.detail-node p{margin:0 0 6px}
+.detail-node p:last-child{margin-bottom:0}
+.trade-card{background:var(--card);border:1px solid rgba(58,18,24,.26);border-radius:8px;padding:14px 16px;margin-bottom:18px;break-inside:avoid}
+.med-card{background:#f7ece3;border:1px solid rgba(138,47,42,.34);border-left:4px solid var(--bad);border-radius:7px;padding:14px 16px;margin-bottom:18px;break-inside:avoid}
+
+.ph-now-list{list-style:none !important;counter-reset:stepn;margin:8px 0 12px !important;padding:0 !important;border-top:2px solid var(--oxblood)}
+.ph-now-list li{counter-increment:stepn;position:relative;padding:11px 0 11px 44px;border-bottom:1px solid var(--rule);line-height:1.5;margin-bottom:0 !important;break-inside:avoid}
+.ph-now-list li::before{content:counter(stepn);position:absolute;left:0;top:10px;width:30px;height:30px;border-radius:50%;background:var(--teal);color:#f7f3e8;font:700 14px/30px var(--serif);text-align:center}
+
+/* Proud Always-Open Cor Science Ledger (never hidden by default!) */
+.cor-ledger{margin-top:24px;border:1.5px solid var(--oxblood);border-radius:8px;overflow:hidden;background:var(--card)}
+.cor-ledger-head{background:var(--oxblood);color:#f3ead4;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:2px solid var(--gold)}
+.cor-ledger-title{display:flex;align-items:center;gap:9px;font:600 1.05rem/1.2 var(--serif)}
+.cor-ledger-sub{font:500 10px/1.3 var(--mono);letter-spacing:.11em;text-transform:uppercase;color:var(--gold)}
+.cor-ledger-list{list-style:none;margin:0;padding:8px 16px 12px}
+.cor-ledger-list li{padding:9px 0;border-bottom:1px solid var(--rule);font-size:.86rem;line-height:1.48;display:grid;grid-template-columns:28px minmax(0,1fr);gap:8px;align-items:baseline;break-inside:avoid}
+.cor-ledger-list li:last-child{border-bottom:0}
+.cor-num{font:700 11.5px/1.2 var(--mono);color:var(--oxblood)}
+.cor-links{margin-top:4px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.cor-link-pill{font:500 10.5px/1.1 var(--mono);color:#1f4f4f;background:#dcece9;border:1px solid rgba(45,107,107,.35);padding:2px 7px;border-radius:4px;text-decoration:none}
+.cor-link-pill:hover{background:var(--teal);color:#fff}
+
+.ph-chip{display:inline-flex;align-items:center;gap:5px;font:600 9.5px/1 var(--mono);padding:3px 7px 3px 5px;border:1px solid var(--oxblood);border-radius:3px;white-space:nowrap;background:#f7f1e2;color:var(--oxblood);letter-spacing:.09em;text-transform:uppercase}
+.ph-chip i{display:inline-block;width:8px;height:8px;border:1.5px solid var(--oxblood);box-sizing:border-box}
+.ph-chip.many i{background:var(--oxblood)}
+.ph-chip.once i{background:linear-gradient(to top,var(--oxblood) 50%,transparent 50%)}
+.ph-chip.animals i{border-radius:50%;background:var(--oxblood)}
+.ph-chip.argued i{background:transparent}
+.ph-chip.contested i{background:linear-gradient(135deg,transparent 43%,var(--oxblood) 43%,var(--oxblood) 57%,transparent 57%)}
 
 .step-row{display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-bottom:1px solid rgba(58,18,24,.09);font:400 12px/1.4 var(--mono)}
 .step-row:last-child{border-bottom:0}
@@ -119,12 +174,29 @@ textarea:focus,input[type=text]:focus{outline:2px solid var(--teal);outline-offs
 .optin-box input{margin-top:3px;accent-color:var(--teal);width:17px;height:17px;flex:none}
 .redact-preview{background:#e5d8bc;border:1px solid var(--rule);border-radius:6px;padding:11px 13px;margin-top:10px;font:400 11.5px/1.45 var(--mono);color:var(--oxblood);white-space:pre-wrap;max-height:260px;overflow:auto}
 
+.print-only{display:none}
+.pdf-masthead{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;padding-bottom:12px;margin-bottom:18px;border-bottom:2px solid var(--oxblood);position:relative}
+.pdf-masthead::after{content:"";position:absolute;left:0;right:0;bottom:-5px;height:1px;background:var(--gold)}
+.pdf-brand{display:flex;align-items:center;gap:8px;font:700 18px/1 var(--serif);color:var(--oxblood)}
+.pdf-meta{font:500 9pt/1.35 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--teal);text-align:right}
+.pdf-footer{margin-top:24px;padding-top:10px;border-top:1px solid var(--rule);font:400 8.5pt/1.45 var(--mono);color:var(--dim);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+
+@page { size: A4; margin: 16mm 16mm 18mm 16mm; }
 @media print {
-  html,body{background:#fff;color:#111}
+  *{-webkit-print-color-adjust:exact !important;print-color-adjust:exact !important}
+  html,body{background:#fff !important;color:#1f0b0e !important;font-size:10.3pt !important;line-height:1.5 !important}
   nav.doors,details.dstrip,.cor-strip,.no-print,.fu-bar,.nav-row{display:none !important}
-  .dt-wrap{max-width:100%;padding:0}
-  .card,.ideal-box,.sr-strip{break-inside:avoid;border-color:#bbb;background:#fff}
+  .print-only{display:block !important}
+  .dt-wrap{max-width:100% !important;padding:0 !important;margin:0 !important}
+  .decode-sec h2{break-after:avoid;page-break-after:avoid}
+  .card,.ideal-box,.sr-strip{break-inside:avoid;page-break-inside:avoid}
+  .sr-strip{background:#faf6ec !important;border-color:rgba(58,18,24,.24) !important}
+  .ideal-box{background:#f2f5ea !important;border-color:rgba(45,107,107,.35) !important}
+  .bubble.user{background:#f6efe0 !important;color:#3a1218 !important;border-left:3px solid var(--gold) !important;border-radius:4px !important}
+  .bubble.ai{background:#fff !important;border-color:rgba(58,18,24,.2) !important}
+  details#evFold{border:0 !important;border-top:1.5px solid var(--oxblood) !important;border-radius:0 !important;padding:12px 0 0 !important;background:#fff !important;break-inside:auto !important}
   details#evFold > *:not(summary){display:block !important}
+  details#evFold ol{font-size:8.5pt !important;line-height:1.45 !important}
 }
 </style>
 </head>
@@ -309,12 +381,84 @@ function renderMarkdownBlock(md) {
   return html;
 }
 
+const RINGS_SVG = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="10.2"/><circle cx="13.2" cy="13.2" r="6.8"/><circle cx="14.3" cy="14.3" r="3.8"/><circle cx="15.2" cy="15.2" r="1.9" fill="#c4962c" stroke="none"/></svg>`;
+
+function sectionIcon(heading) {
+  const h = String(heading || '').toLowerCase();
+  if (h.includes('brain is after')) return `<svg class="si" viewBox="0 0 64 64" aria-hidden="true"><circle class="g" cx="32" cy="32" r="24"/><circle cx="32" cy="32" r="14"/><circle class="kf" cx="32" cy="32" r="5.5"/><path class="k" d="M32 4V11M32 53V60M4 32H11M53 32H60"/></svg>`;
+  if (h.includes('system')) return `<svg class="si" viewBox="0 0 64 64" aria-hidden="true"><circle class="f" cx="32" cy="34" r="6"/><circle cx="32" cy="34" r="14"/><circle class="g" cx="32" cy="34" r="24"/><path class="k" d="M32 4V10M32 58V64"/></svg>`;
+  if (h.includes('got here')) return `<svg class="si" viewBox="0 0 64 64" aria-hidden="true"><circle class="f" cx="32" cy="32" r="5.5"/><rect x="7" y="9" width="10" height="10" rx="2"/><rect x="47" y="9" width="10" height="10" rx="2"/><rect x="7" y="45" width="10" height="10" rx="2"/><circle class="k" cx="52" cy="50" r="7.5"/><rect class="kf" x="48" y="46" width="8" height="8" rx="1.5"/><path class="g" d="M18 16L26 26M46 16L38 26M18 48L26 38"/></svg>`;
+  if (h.includes('weighs') || h.includes('your part')) return `<svg class="si" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 10V52M18 52H46"/><path class="k" d="M12 24L52 18"/><circle class="f" cx="14" cy="34" r="6"/><circle class="kf" cx="50" cy="28" r="6"/><path class="g" d="M14 24V28M50 18V22"/></svg>`;
+  if (h.includes('what you take')) return `<svg class="si" viewBox="0 0 64 64" aria-hidden="true"><rect x="14" y="20" width="36" height="24" rx="12"/><path d="M32 20V44"/><circle class="x" cx="23" cy="32" r="3.5"/><path class="k" d="M40 28V36M36 32H44"/></svg>`;
+  if (h.includes('ideal world')) return `<svg class="si" viewBox="0 0 64 64" aria-hidden="true"><path d="M6 52H58"/><path d="M12 52V32L28 18L44 32V52"/><path d="M24 52V40H32V52"/><circle class="g" cx="50" cy="18" r="7"/><circle class="kf" cx="50" cy="18" r="3"/></svg>`;
+  if (h.includes('realistically')) return `<svg class="si" viewBox="0 0 64 64" aria-hidden="true"><circle class="f" cx="14" cy="32" r="5.5"/><path class="k" d="M23 32H48M48 32L41 26M48 32L41 38"/><circle class="kf" cx="53" cy="32" r="4.5"/></svg>`;
+  return `<svg class="si" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="22"/><circle class="kf" cx="32" cy="32" r="6"/></svg>`;
+}
+
+function sectionKicker(heading) {
+  const h = String(heading || '').toLowerCase();
+  if (h.includes('brain is after')) return 'The Evolutionary Goal';
+  if (h.includes('system')) return 'Ancient Hardware In Play';
+  if (h.includes('got here')) return 'Your Details Read Against Cor';
+  if (h.includes('weighs')) return "Today's Trade & Loop";
+  if (h.includes('what you take')) return 'Medications & Daily Substances';
+  if (h.includes('ideal world')) return 'The Full Answer';
+  if (h.includes('realistically')) return 'Concrete Steps';
+  return 'Analysis';
+}
+
+function parseSystemAge(text) {
+  const m = String(text || '').match(/(?:more than |over |at least |about |around |~)?(\d+(?:\.\d+)?)(?:\s*(?:to|-)\s*(\d+(?:\.\d+)?))?\s*(million|billion)\s*years?/i);
+  if (!m) return null;
+  let num = parseFloat(m[2] || m[1]);
+  if (/billion/i.test(m[3])) num *= 1000;
+  const pct = Math.max(18, Math.min(100, Math.round((Math.log10(Math.max(1, num)) / Math.log10(600)) * 100)));
+  return { label: m[0].replace(/\s+/g, ' ').trim(), pct };
+}
+
+function parseRefLine(line) {
+  const clean = String(line || '').replace(/^\d+\.\s+/, '').trim();
+  const urls = clean.match(/https:\/\/cor\.demismatch\.com\/corpus\.html#e=\d+/g) || [];
+  let textOnly = clean.replace(/https:\/\/cor\.demismatch\.com\/corpus\.html#e=\d+/g, '').trim();
+  let grade = null;
+  if (/\bTested many times\.?\s*$/i.test(textOnly)) { grade = { cls: 'many', label: 'Tested many times' }; textOnly = textOnly.replace(/\bTested many times\.?\s*$/i, '').trim(); }
+  else if (/\bTested\.?\s*$/i.test(textOnly)) { grade = { cls: 'once', label: 'Tested' }; textOnly = textOnly.replace(/\bTested\.?\s*$/i, '').trim(); }
+  else if (/\bSeen in animals\.?\s*$/i.test(textOnly)) { grade = { cls: 'animals', label: 'Seen in animals' }; textOnly = textOnly.replace(/\bSeen in animals\.?\s*$/i, '').trim(); }
+  else if (/\bContested\.?\s*$/i.test(textOnly)) { grade = { cls: 'contested', label: 'Contested' }; textOnly = textOnly.replace(/\bContested\.?\s*$/i, '').trim(); }
+  else if (/\bArgued\.?\s*$/i.test(textOnly)) { grade = { cls: 'argued', label: 'Argued' }; textOnly = textOnly.replace(/\bArgued\.?\s*$/i, '').trim(); }
+  return { textOnly, grade, urls };
+}
+
+function renderStyledSection(sec) {
+  const h = sec.heading || '';
+  const hl = h.toLowerCase();
+  const hd = `<div class="sec-hd">${sectionIcon(h)}<div><span class="sec-k">${esc(sectionKicker(h))}</span><h2>${esc(h)}</h2></div></div>`;
+  if (hl.includes('brain is after')) return `<section class="decode-sec">${hd}<div class="goal-card">${renderMarkdownBlock(sec.content)}</div></section>`;
+  if (hl.includes('system')) {
+    const paras = String(sec.content || '').trim().split(/\n{2,}/).filter(Boolean);
+    return `<section class="decode-sec">${hd}<div class="sys-grid">${paras.map((p) => {
+      const age = parseSystemAge(p);
+      return `<div class="sys-card">${age ? `<div class="sys-age-row"><span class="sys-age-tag">${esc(age.label)}</span><div class="sys-bar-track"><div class="sys-bar-fill" style="width:${age.pct}%"></div></div></div>` : ''}${renderMarkdownBlock(p)}</div>`;
+    }).join('')}</div></section>`;
+  }
+  if (hl.includes('got here')) {
+    const blocks = String(sec.content || '').trim().split(/\n{2,}/).filter(Boolean);
+    const cards = [];
+    for (const blk of blocks) { if (/^\*\*/.test(blk.trim()) || !cards.length) cards.push(blk); else cards[cards.length - 1] += '\n\n' + blk; }
+    return `<section class="decode-sec">${hd}<div class="detail-chain">${cards.map((c) => `<div class="detail-node">${renderMarkdownBlock(c)}</div>`).join('')}</div></section>`;
+  }
+  if (hl.includes('weighs') || hl.includes('your part')) return `<section class="decode-sec">${hd}<div class="trade-card">${renderMarkdownBlock(sec.content)}</div></section>`;
+  if (hl.includes('what you take')) return `<section class="decode-sec">${hd}<div class="med-card">${renderMarkdownBlock(sec.content)}</div></section>`;
+  if (hl.includes('ideal world')) return `<section class="decode-sec"><div class="ideal-box">${hd}${renderMarkdownBlock(sec.content)}</div></section>`;
+  if (hl.includes('realistically')) return `<section class="decode-sec">${hd}${renderMarkdownBlock(sec.content).replace(/<ol>/g, '<ol class="ph-now-list">')}</section>`;
+  return `<section class="decode-sec">${hd}${renderMarkdownBlock(sec.content)}</section>`;
+}
+
 function renderDecodeCard(decodeMd, standIns, serverStudyCount) {
   const [bodyRaw, refsRaw = ''] = String(decodeMd || '').split(/\n\*\*How we know\*\*\s*\n+/);
   const refLines = refsRaw.trim().split('\n').map((l) => l.trim()).filter((l) => /^\d+\.\s+/.test(l));
   const studyCount = refLines.length || serverStudyCount || 0;
 
-  // Extract What it's about line
   let body = bodyRaw.trim();
   let topics = [];
   const topicMatch = body.match(/^\*\*What it's about:?\*\*\s*(.+)$/im);
@@ -323,7 +467,6 @@ function renderDecodeCard(decodeMd, standIns, serverStudyCount) {
     body = body.replace(topicMatch[0], '').trim();
   }
 
-  // Split by standalone bold section headings
   const parts = body.split(/\n(?=\*\*(?:What this really is|What the brain is after|The [a-z0-9]+ systems?|How it got here|How the brain weighs it now|Your part|What you take|In an ideal world|Realistically, this week)\*\*)/i);
   const sections = parts.map((p) => {
     const m = p.trim().match(/^\*\*([^*]+)\*\*\s*\n*([\s\S]*)$/);
@@ -347,23 +490,47 @@ function renderDecodeCard(decodeMd, standIns, serverStudyCount) {
     `
     : '';
 
-  const refsHtml = refLines.length
+  const parsedRefs = refLines.map(parseRefLine);
+  const manyN = parsedRefs.filter((x) => x.grade?.cls === 'many').length;
+  const onceN = parsedRefs.filter((x) => x.grade?.cls === 'once').length;
+  const gradeSum = [manyN ? `${manyN} Tested many times` : '', onceN ? `${onceN} Tested` : ''].filter(Boolean).join(' · ');
+
+  const refsHtml = parsedRefs.length
     ? `
-      <details id="evFold" class="card">
-        <summary class="mono" style="cursor:pointer;font-size:12px;font-weight:600;color:var(--teal)">How we know &middot; ${studyCount} linked Cor ${studyCount === 1 ? 'study' : 'studies'} (auto-expanded when printing)</summary>
-        <ol style="margin:12px 0 0;padding-left:20px;font-size:.84rem;line-height:1.5">
-          ${refLines.map((line, i) => {
-            const clean = line.replace(/^\d+\.\s+/, '');
-            return `<li id="r${i + 1}" style="margin-bottom:6px">${inlineMd(clean)}</li>`;
-          }).join('')}
+      <section class="cor-ledger" id="evFold">
+        <div class="cor-ledger-head">
+          <div class="cor-ledger-title">${RINGS_SVG}<span>How we know &middot; ${studyCount} peer-reviewed ${studyCount === 1 ? 'study' : 'studies'} in Cor</span></div>
+          <div class="cor-ledger-sub">${gradeSum ? `${esc(gradeSum)} &middot; ` : ''}Every claim linked to its source</div>
+        </div>
+        <ol class="cor-ledger-list">
+          ${parsedRefs.map((item, i) => `
+            <li id="r${i + 1}">
+              <span class="cor-num">[${i + 1}]</span>
+              <div>
+                <div>${esc(item.textOnly)}</div>
+                <div class="cor-links">
+                  ${item.grade ? `<span class="ph-chip ${item.grade.cls}"><i></i>${esc(item.grade.label)}</span>` : ''}
+                  ${item.urls.map((u) => {
+                    const idm = u.match(/#e=(\d+)/);
+                    return `<a class="cor-link-pill" href="${esc(u)}" target="_blank" rel="noopener">Cor #${idm ? idm[1] : ''} &rarr;</a>`;
+                  }).join('')}
+                </div>
+              </div>
+            </li>
+          `).join('')}
         </ol>
-      </details>
+      </section>
     `
     : '';
 
+  const today = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
   return `
-    <div style="border-bottom:2px solid var(--oxblood);padding-bottom:14px;margin-bottom:18px">
-      <div class="eyebrow">Your Decode &middot; ${studyCount} linked ${studyCount === 1 ? 'study' : 'studies'} in Cor</div>
+    <header class="pdf-masthead print-only">
+      <div class="pdf-brand">${RINGS_SVG}<span>Demismatch &middot; Decode Talk</span></div>
+      <div class="pdf-meta">Private Decode &middot; ${studyCount} peer-reviewed studies in Cor<br>${esc(today)} &middot; cor.demismatch.com</div>
+    </header>
+    <div class="verdict-card">
+      <div class="verdict-seal">${RINGS_SVG}<span>Backed by ${studyCount} peer-reviewed ${studyCount === 1 ? 'study' : 'studies'} in Cor</span></div>
       <h1 class="title" style="font-size:1.68rem;margin-bottom:6px">${esc(firstSec.heading || 'What this really is')}</h1>
       ${topics.length ? `
         <div class="chips">
@@ -374,24 +541,20 @@ function renderDecodeCard(decodeMd, standIns, serverStudyCount) {
           }).join('')}
         </div>
       ` : ''}
-      <div class="decode-sec" style="margin-bottom:8px">${renderMarkdownBlock(firstSec.content)}</div>
+      <div class="decode-sec" style="margin-bottom:4px">${renderMarkdownBlock(firstSec.content)}</div>
       <div class="no-print" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px">
-        <button class="btn sm ghost" onclick="window.print()">Print / Save PDF (includes studies)</button>
-        ${studyCount ? `<button class="btn sm ghost" onclick="openEvidence()">Evidence fold (${studyCount} studies) &darr;</button>` : ''}
+        <button class="btn sm ghost" onclick="window.print()">Print / Save PDF (includes all studies)</button>
+        ${studyCount ? `<button class="btn sm ghost" onclick="openEvidence()">Jump to ${studyCount} studies &darr;</button>` : ''}
       </div>
     </div>
 
     ${standInHtml}
-
-    ${restSecs.map((sec) => {
-      const isIdeal = /^in an ideal world/i.test(sec.heading);
-      if (isIdeal) {
-        return `<div class="ideal-box"><h2 style="font:600 1.24rem/1.2 var(--serif);margin:0 0 8px;color:var(--oxblood)">${esc(sec.heading)}</h2>${renderMarkdownBlock(sec.content)}</div>`;
-      }
-      return `<section class="decode-sec"><h2>${esc(sec.heading)}</h2>${renderMarkdownBlock(sec.content)}</section>`;
-    }).join('')}
-
+    ${restSecs.map(renderStyledSection).join('')}
     ${refsHtml}
+    <footer class="pdf-footer print-only">
+      <span>Decode Talk is an educational research read backed by Cor (6,938 findings, 4,985 studies), not medical diagnosis or therapy.</span>
+      <span>demismatch.com/decode-talk</span>
+    </footer>
   `;
 }
 
