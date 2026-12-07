@@ -116,8 +116,8 @@ textarea:focus,input[type=text]:focus{outline:2px solid var(--teal);outline-offs
 .tmap-card.g-have{border-left-color:var(--g-have-line)}
 .tmap-card.g-know{border-left-color:var(--g-know-line)}
 .tmap-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:9px}
-.tmap-name{display:flex;align-items:center;gap:7px;font:700 1.05rem/1.15 var(--serif);color:var(--oxblood)}
-.tmap-role{font:600 9.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:3px 7px;border-radius:999px;border:1px solid}
+.tmap-name{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font:700 1.05rem/1.15 var(--serif);color:var(--oxblood)}
+.tmap-role{display:inline-flex;align-items:center;white-space:nowrap;font:600 9.5px/1 var(--mono);letter-spacing:.09em;text-transform:uppercase;padding:4px 8px;border-radius:4px;border:1px solid}
 .tmap-role.main{background:var(--oxblood);color:#f3ead4;border-color:var(--oxblood)}
 .tmap-role.sec{background:transparent;color:var(--dim);border-color:var(--rule)}
 .tmap-role.si{background:#faeccf;color:#6d4407;border-color:#c4962c;border-style:dashed}
@@ -494,13 +494,15 @@ function parseTopicList(line) {
   return out;
 }
 
+function capFirst(s) { const t = String(s || '').trim(); return t ? t.charAt(0).toUpperCase() + t.slice(1) : ''; }
+
 function renderCategoryBreakdown(topics, topicMap, standIns) {
   let entries = Array.isArray(topicMap) && topicMap.length ? topicMap : [];
   if (!entries.length && Array.isArray(standIns) && standIns.length) {
     return `
       <div class="sr-strip">
         <div class="sr-strip-head"><span>Stand-in vs. Real in your week</span><span>From your answers</span></div>
-        ${standIns.map((p) => `<div class="sr-row"><div class="sr-cell"><span class="sr-tag">Stand-in</span>${esc(p.stand_in)}</div><div class="sr-cell"><span class="sr-tag">Real thing</span>${esc(p.real)}</div></div>`).join('')}
+        ${standIns.map((p) => `<div class="sr-row"><div class="sr-cell"><span class="sr-tag">Stand-in</span>${esc(capFirst(p.stand_in))}</div><div class="sr-cell"><span class="sr-tag">Real thing</span>${esc(capFirst(p.real))}</div></div>`).join('')}
       </div>
     `;
   }
@@ -516,11 +518,11 @@ function renderCategoryBreakdown(topics, topicMap, standIns) {
           const gCls = topicChipClass(item.topic);
           return `
             <div class="tmap-card g-${gCls}">
-              <div class="tmap-top"><div class="tmap-name"><span class="chip ${gCls} ${item.role==='main'?'main':''}">${esc(item.topic)}</span><span class="tmap-role ${item.role==='main'?'main':'sec'}">${item.role === 'main' ? 'Main force' : 'Secondary'}</span>${item.stand_in ? `<span class="tmap-role si">Stand-in active</span>` : ''}</div></div>
+              <div class="tmap-top"><div class="tmap-name"><span class="chip ${gCls} ${item.role==='main'?'main':''}">${esc(capFirst(item.topic))}</span><span class="tmap-role ${item.role==='main'?'main':'sec'}">${item.role === 'main' ? 'Main force' : 'Secondary'}</span>${item.stand_in ? `<span class="tmap-role si">Stand-in active</span>` : ''}</div></div>
               <div class="tmap-cols">
-                <div class="tmap-cell missing"><span class="tmap-lbl">What's missing / strained</span>${esc(item.missing)}</div>
-                ${item.stand_in ? `<div class="tmap-cell standin"><span class="tmap-lbl">Stand-in taking its place</span>${esc(item.stand_in)}</div>` : ''}
-                <div class="tmap-cell real"><span class="tmap-lbl">Real thing / next input</span>${esc(item.real)}</div>
+                <div class="tmap-cell missing"><span class="tmap-lbl">What's missing / strained</span>${esc(capFirst(item.missing))}</div>
+                ${item.stand_in ? `<div class="tmap-cell standin"><span class="tmap-lbl">Stand-in taking its place</span>${esc(capFirst(item.stand_in))}</div>` : ''}
+                <div class="tmap-cell real"><span class="tmap-lbl">Real thing / next input</span>${esc(capFirst(item.real))}</div>
               </div>
             </div>
           `;
