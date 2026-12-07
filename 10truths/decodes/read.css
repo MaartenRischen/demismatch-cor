@@ -52,6 +52,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .ph-verdict{background:none;color:var(--ink);box-shadow:none;border:0;border-radius:0;padding:0}
 .ph-verdict .ph-lab{display:none}
 .ph-big{font-size:var(--t-h2);line-height:1.01;margin-bottom:14px}
+main.ph-wrap .ph-verdict .ph-deck{font:400 var(--t-lead)/1.42 var(--serif);color:var(--ink);opacity:.82;margin:-4px 0 16px;max-width:46ch;text-wrap:pretty}
 .ph-rest{font:400 var(--t-body)/1.52 var(--serif)}
 .ph-rest .pg{margin:0 0 .7em}
 .pow{background:linear-gradient(transparent 58%,color-mix(in srgb,var(--gold) 45%,transparent) 58%)}
@@ -250,7 +251,7 @@ details.ph-cor[open]{margin-top:8px;padding:5px 12px 10px;background:var(--card)
   main.ph-wrap .ph-verdict{
     display:grid;
     grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);
-    grid-template-rows:auto auto auto minmax(0,1fr);
+    grid-template-rows:auto auto auto auto minmax(0,1fr);
     column-gap:52px;
     align-items:start;
     padding-top:6px;
@@ -262,11 +263,12 @@ details.ph-cor[open]{margin-top:8px;padding:5px 12px 10px;background:var(--card)
     line-height:1.08;
     margin-bottom:18px;
   }
-  main.ph-wrap .ph-verdict .stk-row.ph-tp{grid-column:1;grid-row:2;margin-bottom:10px}
-  main.ph-wrap .ph-verdict .frc-row.ph-fr{grid-column:1;grid-row:3;margin-bottom:0}
-  main.ph-wrap .ph-verdict .ph-rest{grid-column:2;grid-row:1 / 5;font-size:1.06rem;line-height:1.58}
-  main.ph-wrap .ph-verdict .mk-para{grid-column:2;grid-row:5}
-  main.ph-wrap .ph-verdict>details.srcs{grid-column:2;grid-row:6}
+  main.ph-wrap .ph-verdict .ph-deck{grid-column:1;grid-row:2;margin:0 0 20px}
+  main.ph-wrap .ph-verdict .stk-row.ph-tp{grid-column:1;grid-row:3;margin-bottom:10px}
+  main.ph-wrap .ph-verdict .frc-row.ph-fr{grid-column:1;grid-row:4;margin-bottom:0}
+  main.ph-wrap .ph-verdict .ph-rest{grid-column:2;grid-row:1 / 6;font-size:1.06rem;line-height:1.58}
+  main.ph-wrap .ph-verdict .mk-para{grid-column:2;grid-row:6}
+  main.ph-wrap .ph-verdict>details.srcs{grid-column:2;grid-row:7}
 
   /* Tab 1: Then and now widescreen cinema diptych (Then left, Now right, 11,100-gen timeline spanning full width underneath) */
   main.ph-wrap .ph-line{margin-top:38px}
