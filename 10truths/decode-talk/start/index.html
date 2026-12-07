@@ -102,6 +102,35 @@ textarea:focus,input[type=text]:focus{outline:2px solid var(--teal);outline-offs
 .ref-num{font:600 10.5px/1 var(--mono);color:var(--teal);text-decoration:none;vertical-align:super;font-size:.74em;margin-left:1px}
 .ref-num:hover{text-decoration:underline}
 
+/* Category Breakdown Graphic (Situation Map per topic in "What it's about") */
+.tmap{border:1.5px solid var(--oxblood);border-radius:8px;overflow:hidden;margin:16px 0 22px;background:var(--card);break-inside:avoid}
+.tmap-head{background:var(--oxblood);color:#f3ead4;padding:9px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;border-bottom:2px solid var(--gold)}
+.tmap-title{font:600 11px/1.2 var(--mono);letter-spacing:.13em;text-transform:uppercase;display:flex;align-items:center;gap:7px}
+.tmap-legend{display:flex;gap:10px;flex-wrap:wrap;font:400 10px/1.1 var(--mono);color:#d8cbb0}
+.tmap-grid{display:grid;gap:0}
+.tmap-card{padding:13px 15px;border-top:1px solid var(--rule);border-left:5px solid var(--teal);background:#f7f0df;break-inside:avoid}
+.tmap-card:first-child{border-top:0}
+.tmap-card.g-body{border-left-color:var(--g-body-line)}
+.tmap-card.g-kin{border-left-color:var(--g-kin-line)}
+.tmap-card.g-ppl{border-left-color:var(--g-ppl-line)}
+.tmap-card.g-have{border-left-color:var(--g-have-line)}
+.tmap-card.g-know{border-left-color:var(--g-know-line)}
+.tmap-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:9px}
+.tmap-name{display:flex;align-items:center;gap:7px;font:700 1.05rem/1.15 var(--serif);color:var(--oxblood)}
+.tmap-role{font:600 9.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:3px 7px;border-radius:999px;border:1px solid}
+.tmap-role.main{background:var(--oxblood);color:#f3ead4;border-color:var(--oxblood)}
+.tmap-role.sec{background:transparent;color:var(--dim);border-color:var(--rule)}
+.tmap-role.si{background:#faeccf;color:#6d4407;border-color:#c4962c;border-style:dashed}
+.tmap-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:9px}
+.tmap-cell{background:var(--parchment);border:1px solid var(--rule);border-radius:6px;padding:8px 10px;font-size:.86rem;line-height:1.42}
+.tmap-cell.missing{border-top:2.5px solid var(--bad);background:#faf2ec}
+.tmap-cell.standin{border-top:2.5px solid var(--gold);border-style:dashed;border-top-style:solid;background:#fbf5e4}
+.tmap-cell.real{border-top:2.5px solid var(--teal);background:#edf4f1}
+.tmap-lbl{display:block;font:600 9px/1.1 var(--mono);letter-spacing:.11em;text-transform:uppercase;margin-bottom:4px}
+.tmap-cell.missing .tmap-lbl{color:var(--bad)}
+.tmap-cell.standin .tmap-lbl{color:#8a5d0c}
+.tmap-cell.real .tmap-lbl{color:#1f4f4f}
+
 /* Demismatch website graphic system (icons.css & decodes/burnout/) */
 .si{width:34px;height:34px;color:var(--oxblood);fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .si .f{fill:currentColor;stroke:none}
@@ -454,7 +483,54 @@ function renderStyledSection(sec) {
   return `<section class="decode-sec">${hd}${renderMarkdownBlock(sec.content)}</section>`;
 }
 
-function renderDecodeCard(decodeMd, standIns, serverStudyCount) {
+function parseTopicList(line) {
+  const out = []; let cur = ''; let depth = 0;
+  for (const ch of String(line || '').replace(/\.$/, '')) {
+    if (ch === '(') depth++; else if (ch === ')') depth = Math.max(0, depth - 1);
+    if (ch === ',' && depth === 0) { if (cur.trim()) out.push(cur.trim()); cur = ''; }
+    else cur += ch;
+  }
+  if (cur.trim()) out.push(cur.trim());
+  return out;
+}
+
+function renderCategoryBreakdown(topics, topicMap, standIns) {
+  let entries = Array.isArray(topicMap) && topicMap.length ? topicMap : [];
+  if (!entries.length && Array.isArray(standIns) && standIns.length) {
+    return `
+      <div class="sr-strip">
+        <div class="sr-strip-head"><span>Stand-in vs. Real in your week</span><span>From your answers</span></div>
+        ${standIns.map((p) => `<div class="sr-row"><div class="sr-cell"><span class="sr-tag">Stand-in</span>${esc(p.stand_in)}</div><div class="sr-cell"><span class="sr-tag">Real thing</span>${esc(p.real)}</div></div>`).join('')}
+      </div>
+    `;
+  }
+  if (!entries.length) return '';
+  return `
+    <section class="tmap">
+      <div class="tmap-head">
+        <div class="tmap-title">${RINGS_SVG}<span>Category Breakdown &middot; What is happening across your ${entries.length} forces</span></div>
+        <div class="tmap-legend"><span>&#9632; What's strained</span><span>&#9633; Stand-in (if any)</span><span>&#9670; Real anchor / step</span></div>
+      </div>
+      <div class="tmap-grid">
+        ${entries.map((item) => {
+          const gCls = topicChipClass(item.topic);
+          return `
+            <div class="tmap-card g-${gCls}">
+              <div class="tmap-top"><div class="tmap-name"><span class="chip ${gCls} ${item.role==='main'?'main':''}">${esc(item.topic)}</span><span class="tmap-role ${item.role==='main'?'main':'sec'}">${item.role === 'main' ? 'Main force' : 'Secondary'}</span>${item.stand_in ? `<span class="tmap-role si">Stand-in active</span>` : ''}</div></div>
+              <div class="tmap-cols">
+                <div class="tmap-cell missing"><span class="tmap-lbl">What's missing / strained</span>${esc(item.missing)}</div>
+                ${item.stand_in ? `<div class="tmap-cell standin"><span class="tmap-lbl">Stand-in taking its place</span>${esc(item.stand_in)}</div>` : ''}
+                <div class="tmap-cell real"><span class="tmap-lbl">Real thing / next input</span>${esc(item.real)}</div>
+              </div>
+            </div>
+          `;
+        }).join('')}
+      </div>
+    </section>
+  `;
+}
+
+function renderDecodeCard(decodeMd, standIns, serverStudyCount, topicMap = []) {
   const [bodyRaw, refsRaw = ''] = String(decodeMd || '').split(/\n\*\*How we know\*\*\s*\n+/);
   const refLines = refsRaw.trim().split('\n').map((l) => l.trim()).filter((l) => /^\d+\.\s+/.test(l));
   const studyCount = refLines.length || serverStudyCount || 0;
@@ -463,7 +539,7 @@ function renderDecodeCard(decodeMd, standIns, serverStudyCount) {
   let topics = [];
   const topicMatch = body.match(/^\*\*What it's about:?\*\*\s*(.+)$/im);
   if (topicMatch) {
-    topics = topicMatch[1].replace(/\.$/, '').split(',').map((t) => t.trim()).filter(Boolean);
+    topics = parseTopicList(topicMatch[1]);
     body = body.replace(topicMatch[0], '').trim();
   }
 
@@ -548,7 +624,7 @@ function renderDecodeCard(decodeMd, standIns, serverStudyCount) {
       </div>
     </div>
 
-    ${standInHtml}
+    ${renderCategoryBreakdown(topics, topicMap, standIns)}
     ${restSecs.map(renderStyledSection).join('')}
     ${refsHtml}
     <footer class="pdf-footer print-only">
@@ -886,7 +962,7 @@ function renderSession() {
 
   // Decode report card once delivered
   if (decodeMsg) {
-    html += renderDecodeCard(decodeMsg.content, st.standIns || [], st.studyCount);
+    html += renderDecodeCard(decodeMsg.content, st.standIns || [], st.studyCount, st.topicMap || []);
   }
 
   // Follow-up bubbles after Decode
