@@ -160,8 +160,12 @@
         var w = D.workById(d.source_work_id);
         if (w) {
           var cite = [w.authors, w.year].filter(Boolean).join(", ");
-          src = '<p class="ref-cite">' + clean(w.title || "") +
-            (cite ? ' <span class="ref-cite-meta">' + clean(cite) + "</span>" : "") + "</p>";
+          var doiVal = w.doi || (window.COR_DOIS && window.COR_DOIS[String(w.id)]);
+          var doiHtml = doiVal
+            ? ' &middot; <a href="https://doi.org/' + encodeURI(doiVal) + '" target="_blank" rel="noopener">DOI &#8599;</a>'
+            : "";
+          src = '<p class="ref-cite"><a href="/corpus.html#w=' + esc(w.id) + '">' + clean(w.title || "View work in Corpus") + "</a>" +
+            (cite ? ' <span class="ref-cite-meta">' + clean(cite) + "</span>" : "") + doiHtml + "</p>";
         }
       }
       var grounds =
@@ -407,39 +411,32 @@
         "</div>";
     }).join("");
 
-    // Bibliography: importance buckets (pillar > key > supporting), counts live.
+    // Bibliography summary: live importance counts + direct handoff to /corpus.html
+    // (avoids baking 4,985 <li> rows into reference.html; saves ~900 KB).
     var works = D.worksOrdered() || [];
-    function workLine(w) {
-      var bits = [w.authors, w.year].filter(Boolean).join(", ");
-      var typ = w.work_type ? humanize(w.work_type) : "";
-      return "<li>" +
-        '<span class="ref-work-title">' + clean(w.title || "Untitled") + "</span>" +
-        (bits ? ' <span class="ref-work-meta">' + clean(bits) + "</span>" : "") +
-        (typ ? ' <span class="ref-work-type">' + esc(typ) + "</span>" : "") +
-        "</li>";
-    }
-    function bucket(level, label) {
-      var arr = D.worksByImportance(level) || [];
-      if (!arr.length) return "";
-      return '<div class="ref-workbucket">' +
-        '<h4 class="ref-tier-head">' + esc(label) + ' <span class="ref-tier-n">' + esc(String(arr.length)) + "</span></h4>" +
-        '<ul class="ref-work-list">' + arr.map(workLine).join("") + "</ul>" +
-        "</div>";
-    }
-    var biblio =
-      bucket("pillar", "Pillar works") +
-      bucket("key", "Key works") +
-      bucket("supporting", "Supporting works");
-
     var totalWorks = works.length;
+    var nPillar = (D.worksByImportance("pillar") || []).length;
+    var nKey = (D.worksByImportance("key") || []).length;
+    var nSupp = (D.worksByImportance("supporting") || []).length;
+    var bibSummary =
+      '<div class="ref-worked" style="margin-top:1.4rem">' +
+        '<span class="dia" aria-hidden="true"></span>' +
+        '<div class="ref-worked-body">' +
+          '<h3 class="ref-worked-title">Full bibliography (' + esc(String(totalWorks)) + ' works)</h3>' +
+          '<p class="ref-worked-sub">' +
+            esc(String(nPillar)) + ' pillar works &middot; ' +
+            esc(String(nKey)) + ' key works &middot; ' +
+            esc(String(nSupp)) + ' supporting works. ' +
+            'Search by title, author, DOI, mechanism, grade, or year and export BibTeX, APA, or RIS in the Corpus.' +
+          '</p>' +
+        '</div>' +
+        '<a class="ref-worked-link" href="/corpus.html">Browse all ' + esc(String(totalWorks)) + ' works in Corpus' +
+          '<span aria-hidden="true"> -&gt;</span></a>' +
+      '</div>';
+
     var html =
       '<div class="ref-thinkers-grid">' + tierHTML + "</div>" +
-      '<details class="ref-biblio">' +
-        '<summary class="ref-biblio-summary">Bibliography' +
-          (totalWorks ? ' <span class="ref-tier-n">' + esc(String(totalWorks)) + "</span>" : "") +
-        "</summary>" +
-        (biblio || '<p class="ref-empty">No works in this snapshot.</p>') +
-      "</details>";
+      bibSummary;
 
     fill("ref-thinkers-body", html, "No thinkers in this snapshot.");
   });
@@ -465,8 +462,14 @@
         // Citation: prefer the pre-joined string, else assemble from parts.
         var cite = r.citation ||
           [r.authors || r.researcher, r.year].filter(Boolean).join(", ");
+        var chHref = r.extraction_id != null
+          ? ("/corpus.html#e=" + esc(r.extraction_id))
+          : (r.work_id != null ? ("/corpus.html#w=" + esc(r.work_id)) : "");
         var citeHTML = cite
-          ? '<p class="ref-cite"><span class="ref-cite-meta">' + clean(cite) + "</span></p>"
+          ? '<p class="ref-cite">' +
+              (chHref ? ('<a href="' + chHref + '"><span class="ref-cite-meta">' + clean(cite) + "</span></a>")
+                      : ('<span class="ref-cite-meta">' + clean(cite) + "</span>")) +
+            "</p>"
           : "";
         // Mechanisms / foundations this challenge bears on -> xref chips.
         var bears =

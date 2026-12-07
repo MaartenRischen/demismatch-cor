@@ -15,10 +15,10 @@ body[data-page="mindmap"] {
   background: radial-gradient(125% 90% at 50% -12%, var(--parchment-soft), var(--parchment) 62%);
 }
 
-/* the masthead keeps its normal chrome; the map fills everything beneath it */
+/* the masthead keeps its normal chrome; the map fills a full viewport canvas beneath it */
 .mm-main {
   flex: 1 1 auto;
-  min-height: 0;
+  min-height: 76vh;
   position: relative;
 }
 #markmap {

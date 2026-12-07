@@ -170,8 +170,30 @@
   document.addEventListener('click', (e) => {
     const b = e.target.closest('[data-copy]');
     if (!b) return;
-    try {
-      navigator.clipboard.writeText(b.dataset.copy).then(() => { b.textContent = 'Copied'; }, () => {});
-    } catch (_) {}
+    const url = b.dataset.copy;
+    const orig = b.dataset.origLabel || b.textContent;
+    b.dataset.origLabel = orig;
+    const done = () => {
+      b.textContent = 'Copied';
+      clearTimeout(b._ct);
+      b._ct = setTimeout(() => { b.textContent = orig; }, 2200);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(done, () => {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = url; ta.style.position = 'fixed'; ta.style.opacity = '0';
+          document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
+          done();
+        } catch (_) {}
+      });
+    } else {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = url; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
+        done();
+      } catch (_) {}
+    }
   });
 })();

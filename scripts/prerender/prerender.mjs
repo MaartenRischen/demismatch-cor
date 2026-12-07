@@ -26,8 +26,8 @@ const RENDER_TIMEOUT = 15000; // hard per-selector timeout; expiry => a renderer
 const MANIFEST = [
   {
     file: "index.html",
-    waitFor: ["#stat-grid .stat", "#door-a-mech"],
-    mounts: ["#stat-grid", "#door-a-mech"],
+    waitFor: ["#stat-grid .stat", "#door-a-mech", "#attr-names .attr-name"],
+    mounts: ["#stat-grid", "#door-a-mech", "#attr-names"],
   },
   {
     file: "derivation.html",
@@ -83,6 +83,11 @@ const MANIFEST = [
     file: "mindmap.html",
     type: "mindmap",
     waitFor: [], // the SVG stays client-side; we only need window.COR_MINDMAP_MD.
+  },
+  {
+    file: "corpus.html",
+    type: "corpus",
+    waitFor: ["#cx-stats .cx-stat", "#cx-grid .cx-card"],
   },
 ];
 
@@ -212,6 +217,24 @@ async function processMindmap(page, entry, base, shellHtml) {
   return { html, note: `mindmap fallback baked (${linkCount} deep-links)` };
 }
 
+// Corpus: bake #cx-stats and the top 40 pillar works into #cx-grid so crawlers
+// never see an empty grid while client JS hydrates cleanly to its 60-card batch.
+async function processCorpus(page, entry, base, shellHtml) {
+  const url = `${base}/${entry.file}`;
+  await page.goto(url, { waitUntil: "load", timeout: RENDER_TIMEOUT });
+  await waitForAll(page, entry.waitFor, entry.file);
+  const statsHtml = await page.$eval("#cx-stats", (el) => el.innerHTML);
+  const topCardsHtml = await page.$$eval("#cx-grid .cx-card", (els) =>
+    els.slice(0, 40).map((el) => el.outerHTML).join("")
+  );
+  const count = (topCardsHtml.match(/class="cx-card"/g) || []).length;
+  if (count < 20) throw new Error(`[${entry.file}] expected >=20 baked corpus cards, got ${count}`);
+  let html = shellHtml;
+  html = injectMount(html, "cx-stats", statsHtml);
+  html = injectMount(html, "cx-grid", topCardsHtml);
+  return { html, note: `#cx-stats + top ${count} pillar works baked` };
+}
+
 async function main() {
   const args = process.argv.slice(2);
   const di = args.indexOf("--dist");
@@ -234,6 +257,7 @@ async function main() {
       let res;
       if (entry.type === "mechanism") res = await processMechanism(page, entry, base, shellHtml);
       else if (entry.type === "mindmap") res = await processMindmap(page, entry, base, shellHtml);
+      else if (entry.type === "corpus") res = await processCorpus(page, entry, base, shellHtml);
       else res = await processPlain(page, entry, base, shellHtml);
 
       const bakedSize = Buffer.byteLength(res.html, "utf8");

@@ -104,16 +104,30 @@ function hasAuthorQuote(e) {
 
 /* ---- read-only anon fetch of extraction content (D4/D5 only) --------------- */
 async function fetchExtractionContent() {
+  const PAGE = 1000;
   const url =
     `${API_URL}/v2_extractions?select=id,author_quote,content,source_type&tier=eq.core&order=id`;
-  // Hard timeout so a slow/hung endpoint can never stall the deploy (the gate is
-  // fail-soft, but only if it actually returns).
-  const resp = await fetch(url, {
-    headers: { apikey: ANON_KEY, Authorization: `Bearer ${ANON_KEY}` },
-    signal: AbortSignal.timeout(15000),
-  });
-  if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-  return resp.json();
+  const all = [];
+  for (let offset = 0; ; offset += PAGE) {
+    // Hard per-page timeout so a slow/hung endpoint can never stall the deploy
+    // (the gate is fail-soft, but only if it actually returns).
+    const resp = await fetch(url, {
+      headers: {
+        apikey: ANON_KEY,
+        Authorization: `Bearer ${ANON_KEY}`,
+        Range: `${offset}-${offset + PAGE - 1}`,
+        "Range-Unit": "items",
+      },
+      signal: AbortSignal.timeout(15000),
+    });
+    if (resp.status === 416) break;
+    if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+    const batch = await resp.json();
+    if (!Array.isArray(batch) || batch.length === 0) break;
+    all.push(...batch);
+    if (batch.length < PAGE) break;
+  }
+  return all;
 }
 
 /* ---- text-readable shipped assets (D7, D9, D10) ---------------------------

@@ -22,7 +22,7 @@
     var ch = D.challenges ? D.challenges() : null;
     set("pv-ch-count", ch && ch.rows ? ch.rows.length : 0);
     var cr = (global.COR_SNAPSHOT || {}).criticism;
-    var n = cr && cr.counts ? cr.counts : {};
+    var n = (cr && cr.counts) || (global.COR_COUNTS && global.COR_COUNTS.criticism_counts) || {};
     set("pv-chg-count", n.changed);
     set("pv-kd-count", n.knocked_down);
     set("pv-wk-count", n.weaker);

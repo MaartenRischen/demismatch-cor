@@ -91,23 +91,29 @@
     return MAST_LINE;
   }
 
-  function navLinks(list, navKey, cls) {
+  function resolveHref(href, rootPrefix) {
+    if (!rootPrefix || !href) return href;
+    if (/^(?:[a-z]+:|\/\/|\/|#|\.\.\/)/i.test(href)) return href;
+    return rootPrefix + href;
+  }
+
+  function navLinks(list, navKey, cls, rootPrefix) {
     return list.map(function (item) {
       var current = item.key === navKey;
-      return '<a href="' + esc(item.href) + '"' +
+      return '<a href="' + esc(resolveHref(item.href, rootPrefix)) + '"' +
         ' class="' + cls + (current ? ' is-current' : '') + '"' +
         (current ? ' aria-current="page"' : '') +
         '>' + esc(item.label) + '</a>';
     }).join("");
   }
 
-  function mastheadHTML(pageKey) {
+  function mastheadHTML(pageKey, rootPrefix) {
     var navKey = navKeyFor(pageKey);
-    var primary = navLinks(NAV_PRIMARY, navKey, "nav-primary");
-    var secondary = navLinks(NAV_SECONDARY, navKey, "nav-secondary");
+    var primary = navLinks(NAV_PRIMARY, navKey, "nav-primary", rootPrefix);
+    var secondary = navLinks(NAV_SECONDARY, navKey, "nav-secondary", rootPrefix);
 
     return '' +
-      '<a class="mast-brand" href="index.html">' +
+      '<a class="mast-brand" href="' + esc(resolveHref("index.html", rootPrefix)) + '">' +
         BRAND_MARK +
         '<span class="masthead-txt">' +
           '<span class="masthead-title">Cor</span>' +
@@ -123,10 +129,12 @@
 
   /* ---------- footer ---------- */
 
-  // Live count signature line. Never hardcoded; reads CorData.counts().
+  // Live count signature line. Never hardcoded; reads CorData.counts() or window.COR_COUNTS.
   function countSignature() {
-    if (!D || typeof D.counts !== "function") return "counts unavailable";
-    var c = D.counts() || {};
+    var c = (D && typeof D.counts === "function" && D.counts()) ||
+      (window.COR_COUNTS && window.COR_COUNTS.counts) ||
+      (window.COR_SNAPSHOT && window.COR_SNAPSHOT.counts) || null;
+    if (!c) return "counts unavailable";
     var bits = [];
     function push(key, singular, plural) {
       var v = c[key];
@@ -187,10 +195,10 @@
     { head: "COR",        role: "The how", desc: "the atlas",      href: "https://cor.demismatch.com/", current: true }
   ];
 
-  function sitemapHTML() {
+  function sitemapHTML(rootPrefix) {
     var cols = SITEMAP.map(function (col) {
       var items = col.links.map(function (l) {
-        return '<li><a href="' + esc(l.href) + '">' + esc(l.label) + '</a></li>';
+        return '<li><a href="' + esc(resolveHref(l.href, rootPrefix)) + '">' + esc(l.label) + '</a></li>';
       }).join("");
       return '<div class="foot-col">' +
         '<h2 class="foot-col-head">' + esc(col.head) + '</h2>' +
@@ -212,10 +220,10 @@
     return '<nav class="foot-xsite" aria-label="Demismatch network">' + cells + '</nav>';
   }
 
-  function footerHTML() {
+  function footerHTML(rootPrefix) {
     return '' +
       '<div class="foot-top">' +
-        sitemapHTML() +
+        sitemapHTML(rootPrefix) +
         xsiteHTML() +
       '</div>' +
       '<p class="foot-canonical">Demismatch is the project. Cor is its central ' +
@@ -240,12 +248,14 @@
   function mountInto(masthead, footer) {
     if (masthead) {
       var pageKey = masthead.getAttribute("data-page") || "home";
+      var mRoot = masthead.getAttribute("data-root") || "";
       masthead.className = "masthead";
-      masthead.innerHTML = mastheadHTML(pageKey);
+      masthead.innerHTML = mastheadHTML(pageKey, mRoot);
     }
     if (footer) {
+      var fRoot = footer.getAttribute("data-root") || (masthead && masthead.getAttribute("data-root")) || "";
       footer.className = "site-footer";
-      footer.innerHTML = footerHTML();
+      footer.innerHTML = footerHTML(fRoot);
     }
   }
 

@@ -23,7 +23,7 @@ def url_for(path):
         return None
     if path.startswith("10truths/"):
         host, rel = "demismatch.com", path[len("10truths/"):]
-    elif "/" not in path:
+    elif "/" not in path or path.startswith("case/") or path.startswith("search-logs/"):
         host, rel = "cor.demismatch.com", path
     else:
         return None

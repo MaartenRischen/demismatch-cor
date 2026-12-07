@@ -304,15 +304,36 @@
       cascadeGroup("Interacts with", m.cascade_interacts) + "</div></div>";
 
     var researchers = (m.source_researchers || []).map(function (n) { return "<span class='nm'>" + clean(n) + "</span>"; }).join(", ");
-    // Live count only. null -> show "unavailable" honestly, never a fake number.
+    // Live evidence list preview + direct link to filtered Corpus view (#m=<CODE>)
+    var evData = evidencePreviewFor(m.code);
     var evCount = D.evidenceCount(m.code);
-    var evBlock = (typeof evCount === "number" && evCount >= 0)
-      ? "<div class='ev-count'><span class='n'>" + esc(evCount) + "</span><span class='lbl'>evidence links</span><span class='lbl' style='opacity:.7'>index in progress</span></div>"
+    var studyTotal = evData.totalWorks || (typeof evCount === "number" ? evCount : 0);
+    var evListHtml = "";
+    if (evData.items.length) {
+      evListHtml = "<ul class='ev-preview'>" + evData.items.map(function (it) {
+        return "<li class='ev-preview-item'>" +
+          "<a class='ev-preview-link' href='/corpus.html#e=" + esc(it.eid) + "'>" + clean(it.title) + "</a>" +
+          "<span class='ev-preview-meta'>" +
+            (it.cite ? clean(it.cite) + " " : "") +
+            (it.grade ? "<span class='ev-preview-grade'>" + esc(it.grade) + "</span>" : "") +
+          "</span>" +
+        "</li>";
+      }).join("") + "</ul>";
+    }
+    var browseHref = "/corpus.html#m=" + esc(m.code);
+    var evBrowse = (typeof evCount === "number" && evCount > 0)
+      ? "<div class='ev-browse-row'>" +
+          "<span class='ev-browse-ct'>" + esc(evCount) + " finding link" + (evCount === 1 ? "" : "s") +
+            (studyTotal ? " across " + esc(studyTotal) + " stud" + (studyTotal === 1 ? "y" : "ies") : "") +
+          "</span>" +
+          "<a class='ev-browse-link' href='" + browseHref + "'>Browse all " + esc(studyTotal || evCount) + " studies in Corpus -&gt;</a>" +
+        "</div>"
       : "<div class='ev-count'><span class='lbl'>evidence count unavailable</span></div>";
-    var evidence = "<div class='card'><div class='card-head'><span class='dia'></span> Evidence</div><div class='card-body'><div class='evidence-row'>" +
-      "<div class='researchers'>" + (researchers || "<span class='chips-empty'>no researchers listed</span>") + "</div>" +
-      evBlock +
-      "</div></div></div>";
+    var evidence = "<div class='card span-2'><div class='card-head'><span class='dia'></span> Evidence</div><div class='card-body'>" +
+      (researchers ? "<div class='researchers' style='margin-bottom:12px'>" + researchers + "</div>" : "") +
+      evListHtml +
+      evBrowse +
+      "</div></div>";
 
     // 25 Nov 2026 (labels are not findings): the yes-or-no field is no longer read. The card prints only what linked
     // findings report, each id linked to its finding in the corpus. No notes, no card.
@@ -406,6 +427,79 @@
     return CASES.filter(function (c) { return c.mechs.indexOf(code) !== -1; });
   }
 
+  // ---- top evidence preview per mechanism (built lazily from snapshot) ----
+  var _evByMech = null;
+  var GRADE_RANK = {
+    "tested many times": 0,
+    "tested once": 1,
+    "seen in animals": 2,
+    "argued, not yet tested": 3,
+    "contested": 4
+  };
+  var IMP_RANK_EV = { pillar: 0, key: 1, supporting: 2 };
+  function shortAuthEv(authors) {
+    if (!authors) return "";
+    var parts = String(authors).split(/,\s*(?=[A-Z])|;\s*|\s+and\s+/i).map(function (x) { return x.trim(); }).filter(Boolean);
+    if (!parts.length) return "";
+    if (parts.length === 1) return parts[0];
+    if (parts.length === 2) return parts[0] + " & " + parts[1];
+    return parts[0] + " et al.";
+  }
+  function evidencePreviewFor(code) {
+    if (!_evByMech) {
+      _evByMech = {};
+      var extMap = {};
+      var exts = D.table ? D.table("extractions") : [];
+      for (var i = 0; i < exts.length; i++) extMap[exts[i].id] = exts[i];
+      var links = D.table ? D.table("mechanism_evidence") : [];
+      var byCode = {};
+      for (var j = 0; j < links.length; j++) {
+        var r = links[j];
+        var e = extMap[r.extraction_id];
+        if (!e) continue;
+        var arr = byCode[r.mechanism_code] || (byCode[r.mechanism_code] = []);
+        arr.push({ eid: e.id, ext: e, role: r.evidence_role });
+      }
+      Object.keys(byCode).forEach(function (mc) {
+        var rows = byCode[mc];
+        var bestByWork = {};
+        var workCount = 0;
+        for (var k = 0; k < rows.length; k++) {
+          var row = rows[k];
+          var w = D.workById ? D.workById(row.ext.work_id) : null;
+          if (!w) continue;
+          var gLabel = D.gradePublic ? D.gradePublic(row.ext.evidence_quality) : "";
+          var gRank = (gLabel in GRADE_RANK) ? GRADE_RANK[gLabel] : 9;
+          var iRank = (w.importance in IMP_RANK_EV) ? IMP_RANK_EV[w.importance] : 9;
+          var prev = bestByWork[w.id];
+          if (!prev) {
+            workCount++;
+            bestByWork[w.id] = {
+              eid: row.eid,
+              wid: w.id,
+              title: w.title || ("Work #" + w.id),
+              cite: [shortAuthEv(w.authors), w.year].filter(Boolean).join(", "),
+              grade: gLabel,
+              gRank: gRank,
+              iRank: iRank,
+              year: w.year || 0
+            };
+          } else if (gRank < prev.gRank) {
+            prev.eid = row.eid;
+            prev.grade = gLabel;
+            prev.gRank = gRank;
+          }
+        }
+        var items = Object.keys(bestByWork).map(function (id) { return bestByWork[id]; });
+        items.sort(function (a, b) {
+          return a.gRank - b.gRank || a.iRank - b.iRank || b.year - a.year;
+        });
+        _evByMech[mc] = { totalWorks: workCount, items: items.slice(0, 8) };
+      });
+    }
+    return _evByMech[code] || { totalWorks: 0, items: [] };
+  }
+
   // ---- context drawer (collapsed; never auto-open) -------------------------
   // Sits BELOW the gradient. A <details> the reader opens deliberately. Pulls
   // the forcing convergence, evidence count, "seen in" demonstrations, "used
@@ -432,10 +526,11 @@
       rows += drawerRow("Grounded in", xchips(convCodes));
     }
 
-    // Evidence count - live only, never a fabricated number.
+    // Evidence count - live only, linked to Corpus filtered by this mechanism.
     var ev = D.evidenceCount(m.code);
     var evHtml = (typeof ev === "number" && ev >= 0)
-      ? "<span class='ctx-n'>" + esc(ev) + "</span> <span class='ctx-n-lbl'>evidence link" + (ev === 1 ? "" : "s") + " indexed</span>"
+      ? "<span class='ctx-n'>" + esc(ev) + "</span> <span class='ctx-n-lbl'>evidence link" + (ev === 1 ? "" : "s") + " indexed</span> " +
+        "<a class='ctx-jump' href='/corpus.html#m=" + esc(m.code) + "'>browse in Corpus &rsaquo;</a>"
       : "<span class='ctx-empty'>evidence count unavailable</span>";
     rows += drawerRow("Evidence", evHtml);
 
@@ -443,6 +538,15 @@
     var demos = demosForMechanism(m.code);
     rows += drawerRow("Seen in (demonstrations)",
       demos.length ? xchips(demos.map(function (d) { return d.code; })) : "<span class='ctx-empty'>none recorded</span>");
+
+    // Cases (world-level narratives showing this mechanism).
+    var cases = casesForMechanism(m.code);
+    var casesHtml = cases.length
+      ? cases.map(function (c) {
+          return "<a class='xref' href='case/" + esc(c.slug) + ".html'>" + esc(c.title) + "</a>";
+        }).join(" ")
+      : "<span class='ctx-empty'>none recorded</span>";
+    rows += drawerRow("Cases", casesHtml);
 
     // Used in (applications - A1-A6 only, A7/A8 cut and degrade to plain text).
     var apps = appsForMechanism(m.code);
@@ -786,7 +890,7 @@
       document.getElementById("sexdiff-body").classList.toggle("open", !open);
     });
     document.querySelectorAll("[data-goto]").forEach(function (el) {
-      el.addEventListener("click", function () { navigate(el.getAttribute("data-goto")); });
+      el.addEventListener("click", function () { navigate(el.getAttribute("data-goto"), { push: true, scroll: true }); });
     });
   }
 
@@ -796,10 +900,12 @@
     var mechs = D.mechanismsOrdered();
     wrap.innerHTML = mechs.map(function (m) {
       var hg = hasGradient(m);
-      return "<button class='mech-btn " + (hg ? "has-gradient" : "") + "' role='tab' data-code='" + esc(m.code) + "' aria-current='false' title='" + esc(m.code) + " - " + esc(m.name) + "'>" +
+      return "<button class='mech-btn " + (hg ? "has-gradient" : "") + "' id='tab-" + esc(m.code) + "' role='tab' aria-selected='false' aria-controls='view' data-code='" + esc(m.code) + "' title='" + esc(m.code) + " - " + esc(m.name) + "'>" +
         "<span class='code'>" + esc(m.code) + "</span><span class='nm'>" + clean(m.name) + "</span><span class='dot' aria-hidden='true'></span></button>";
     }).join("");
-    wrap.querySelectorAll(".mech-btn").forEach(function (b) { b.addEventListener("click", function () { navigate(b.getAttribute("data-code")); }); });
+    wrap.querySelectorAll(".mech-btn").forEach(function (b) {
+      b.addEventListener("click", function () { navigate(b.getAttribute("data-code"), { push: true, scroll: true }); });
+    });
     var withGrad = mechs.filter(hasGradient).length;
     document.getElementById("rail-ct").textContent = mechs.length + " indexed";
     var mc = document.getElementById("meta-count");
@@ -807,17 +913,26 @@
   }
 
   function setActive(code) {
-    document.querySelectorAll("#switcher .mech-btn").forEach(function (b) { b.setAttribute("aria-current", b.getAttribute("data-code") === code ? "true" : "false"); });
+    document.querySelectorAll("#switcher .mech-btn").forEach(function (b) {
+      var on = b.getAttribute("data-code") === code;
+      b.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    var viewEl = document.getElementById("view");
+    if (viewEl && code) viewEl.setAttribute("aria-labelledby", "tab-" + code);
   }
 
   function prefersReduced() { return window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches; }
 
-  function navigate(code) {
+  function navigate(code, opts) {
     if (!code) return;
+    opts = opts || {};
     setActive(code);
     renderMechanism(code);
-    try { history.replaceState(null, "", "#" + code); } catch (e) {}
-    if (window.innerWidth < 920) {
+    try {
+      if (opts.push) history.pushState({ code: code }, "", "#" + code);
+      else history.replaceState({ code: code }, "", "#" + code);
+    } catch (e) {}
+    if (opts.scroll && window.innerWidth < 920) {
       var el = document.getElementById("mech-main");
       if (el && el.scrollIntoView) el.scrollIntoView({ behavior: prefersReduced() ? "auto" : "smooth", block: "start" });
     }
@@ -856,7 +971,7 @@
       // present rather than auto-selecting a default mechanism.
       var isIndex = document.body.getAttribute("data-page") === "mechanisms";
       var start = h.code || (isIndex ? "M1" : "M14");
-      navigate(start);
+      navigate(start, { push: false, scroll: false });
       if (h.anchor && h.anchor.toUpperCase() !== start) {
         // A section suffix was supplied. navigate() has just replaced the hash
         // with the bare code; put the full anchor back so the URL still names
@@ -881,17 +996,19 @@
     }
   }
 
-  // Deep-link + back/forward support: re-render when the hash changes externally.
-  window.addEventListener("hashchange", function () {
+  // Deep-link + back/forward support: re-render when the hash or history changes.
+  function syncFromLocation() {
     var h = parseHash();
-    if (h.code) {
-      setActive(h.code);
-      renderMechanism(h.code);
-      if (h.anchor && h.anchor.toUpperCase() !== h.code) {
-        setTimeout(function () { scrollToAnchor(h.anchor); }, 0);
-      }
+    var isIndex = document.body.getAttribute("data-page") === "mechanisms";
+    var code = h.code || (isIndex ? "M1" : "M14");
+    setActive(code);
+    renderMechanism(code);
+    if (h.anchor && h.anchor.toUpperCase() !== code) {
+      setTimeout(function () { scrollToAnchor(h.anchor); }, 0);
     }
-  });
+  }
+  window.addEventListener("hashchange", syncFromLocation);
+  window.addEventListener("popstate", syncFromLocation);
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
   else boot();

@@ -136,6 +136,17 @@ async function main() {
       /<svg id="markmap"[^>]*><\/svg>/.test(h) && !mountPrerendered(h, "markmap"));
   }
 
+  // --- corpus.html ---
+  {
+    const h = await read("corpus.html");
+    check("corpus.html", "#cx-stats data-prerendered", mountPrerendered(h, "cx-stats"));
+    check("corpus.html", "#cx-grid data-prerendered", mountPrerendered(h, "cx-grid"));
+    const stats = count(h, /class="cx-stat[ "]/g);
+    check("corpus.html", "6 cx-stat tiles baked", stats === 6, `found ${stats}, expected 6`);
+    const cards = count(h, /class="cx-card"/g);
+    check("corpus.html", "40 pillar works baked in #cx-grid", cards === 40, `found ${cards}, expected 40`);
+  }
+
   // --- size floors: baked must have grown past the empty shell ---
   // Ratio floors work where the bake injects a large fraction of the page
   // (derivation, the-gap, reference, mechanisms). index.html and mindmap.html
@@ -200,6 +211,15 @@ async function main() {
       check(file, "JS-on: switcher still 15 buttons", btns === 15, `${btns}`);
       check(file, "JS-on: #view rendered (ident present)", identOk);
       check(file, "JS-on: baked wrappers replaced, not appended", wraps === 0, `${wraps} prerender-mech left (expect 0)`);
+    }
+
+    // corpus: client hydrates cleanly to initial 60-card batch (no double-inject of 40 baked + 60 = 100).
+    {
+      await page.goto(`${base}/corpus.html`, { waitUntil: "load", timeout: RENDER_TIMEOUT });
+      await page.waitForSelector("#cx-grid .cx-card", { state: "attached", timeout: RENDER_TIMEOUT }).catch(() => {});
+      const cards = await page.$$eval("#cx-grid .cx-card", (els) => els.length);
+      const domN = await page.evaluate(() => document.querySelectorAll("*").length);
+      check("corpus.html", "JS-on: hydrated cleanly to 60-card batch (no double-inject)", cards === 60, `cards ${cards}, total DOM ${domN}`);
     }
 
     // mindmap: the client removes #mindmap-fallback after Markmap.create succeeds.

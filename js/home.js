@@ -58,6 +58,17 @@
     setText("door-a-mech", mechN + " motivational-emotional systems");
   }
 
+  // ---- attribution strip: render ALL researchers live from snapshot --------
+  var attrEl = document.getElementById("attr-names");
+  if (attrEl && typeof D.researchers === "function") {
+    var rs = D.researchers() || [];
+    if (rs.length) {
+      attrEl.innerHTML = rs.map(function (r) {
+        return '<a class="attr-name" href="/reference.html#ref-thinkers">' + D.clean(r.name || "") + "</a>";
+      }).join("\n");
+    }
+  }
+
   // ---- footer counts -------------------------------------------------------
   // A short, live, mono signature line. Built only from present counts.
   var footBits = [];
@@ -87,19 +98,25 @@
   var input = document.getElementById("cw-q");
   var list = document.getElementById("cw-list");
   var empty = document.getElementById("cw-empty");
+  var emptyLink = document.getElementById("cw-empty-link");
+  var form = document.getElementById("cw-form");
   if (!input || !list) return;
 
   var items = [].slice.call(list.querySelectorAll(".cw-item"));
   var timer;
 
   function apply() {
-    var q = input.value.trim().toLowerCase();
+    var raw = input.value.trim();
+    var q = raw.toLowerCase();
     var shown = 0;
     for (var i = 0; i < items.length; i++) {
       var hay = items[i].getAttribute("data-t") || "";
       var hit = !q || hay.indexOf(q) !== -1;
       items[i].classList.toggle("is-hidden", !hit);
       if (hit) shown++;
+    }
+    if (emptyLink) {
+      emptyLink.href = raw ? ("corpus.html?q=" + encodeURIComponent(raw)) : "corpus.html";
     }
     if (empty) empty.hidden = shown !== 0;
   }
@@ -108,4 +125,11 @@
     clearTimeout(timer);
     timer = setTimeout(apply, 90);
   });
+  if (form) {
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var raw = input.value.trim();
+      window.location.href = raw ? ("corpus.html?q=" + encodeURIComponent(raw)) : "corpus.html";
+    });
+  }
 })();

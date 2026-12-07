@@ -1,0 +1,62 @@
+# ============================================================================
+# Cor - scheduled refresh from live Cor
+#
+# Re-bakes the read-only snapshot (when scripts/build-snapshot.py is present),
+# regenerates fast-load assets (js/counts-data.js, data/finding-index.json,
+# data/findings/0..19.json, data/corpus-facets.json) and sitemap.xml, commits
+# any changes without [skip ci], and dispatches deploy-pages.yml cleanly.
+# ============================================================================
+name: refresh-cor
+
+on:
+  schedule:
+    - cron: "0 6 * * *"      # daily at 06:00 UTC
+  workflow_dispatch: {}      # runnable on demand from the Actions tab
+
+permissions:
+  contents: write            # commit regenerated snapshot + derived assets
+  actions: write             # trigger deploy-pages.yml after push
+
+concurrency:
+  group: refresh-cor
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Re-bake snapshot + map (if build-snapshot.py is present)
+        run: |
+          if [ -f scripts/build-snapshot.py ]; then
+            python3 scripts/build-snapshot.py
+          else
+            echo "scripts/build-snapshot.py not present in deploy repo; using committed snapshot.json"
+          fi
+
+      - name: Rebuild fast-load assets and sitemap
+        run: |
+          python3 scripts/build-fast-assets.py
+          python3 scripts/build-sitemap.py
+
+      - name: Commit changes and trigger Pages deploy
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ -n "$(git status --porcelain data/ js/counts-data.js js/doi-data.js js/snapshot-data.js js/mindmap-data.js js/corpus-data.js sitemap.xml)" ]; then
+            git config user.name  "cor-refresh-bot"
+            git config user.email "actions@users.noreply.github.com"
+            git add data/ js/counts-data.js js/doi-data.js js/snapshot-data.js js/mindmap-data.js js/corpus-data.js sitemap.xml
+            git commit -m "chore: refresh Cor snapshot, fast assets, and sitemap"
+            git push
+            gh workflow run deploy-pages.yml --ref "${GITHUB_REF_NAME:-main}"
+          else
+            echo "No changes - Cor is unchanged since the last refresh."
+          fi

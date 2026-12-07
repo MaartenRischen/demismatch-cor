@@ -46,6 +46,32 @@
   function clean(s) { return D ? D.clean(s) : esc(s); }
   function cleanML(s) { return D ? D.cleanMultiline(s) : esc(s); }
 
+  // Build extraction_id -> work lookup once from the snapshot so every ext#N
+  // shows author/year + clickable /corpus.html#e=N + DOI link when available.
+  var _extWork = null;
+  function workForExt(eid) {
+    if (!_extWork) {
+      _extWork = {};
+      var exts = (D && D.table) ? D.table("extractions") : [];
+      for (var i = 0; i < exts.length; i++) {
+        var e = exts[i];
+        if (e && e.id != null && e.work_id != null && D.workById) {
+          var w = D.workById(e.work_id);
+          if (w) _extWork[e.id] = w;
+        }
+      }
+    }
+    return _extWork[eid] || null;
+  }
+  function shortAuth(authors) {
+    if (!authors) return "";
+    var parts = String(authors).split(/,\s*(?=[A-Z])|;\s*|\s+and\s+/i).map(function (x) { return x.trim(); }).filter(Boolean);
+    if (!parts.length) return "";
+    if (parts.length === 1) return parts[0];
+    if (parts.length === 2) return parts[0] + " & " + parts[1];
+    return parts[0] + " et al.";
+  }
+
 
   // ---- the plain layer (three records so far) -------------------------------
   var PLAIN = {
@@ -119,7 +145,21 @@
         "This parameter rests on its mechanism link and the prose; full-text-pending.</p></div></div>";
     }
     var items = ev.map(function (e) {
-      var meta = "ext#" + esc(e.extraction_id) +
+      var w = workForExt(e.extraction_id);
+      var citeText = "";
+      if (w) {
+        var sa = shortAuth(w.authors);
+        citeText = [sa, w.year].filter(Boolean).join(" ");
+      }
+      var linkLabel = citeText
+        ? (clean(citeText) + " (ext#" + esc(e.extraction_id) + ")")
+        : ("ext#" + esc(e.extraction_id));
+      var extLink = '<a class="gap-ev-link" href="/corpus.html#e=' + esc(e.extraction_id) + '">' + linkLabel + '</a>';
+      var doiVal = w && (w.doi || (global.COR_DOIS && global.COR_DOIS[String(w.id)]));
+      var doiLink = doiVal
+        ? ' &middot; <a class="gap-ev-doi" href="https://doi.org/' + encodeURI(doiVal) + '" target="_blank" rel="noopener">DOI &#8599;</a>'
+        : "";
+      var meta = extLink + doiLink +
         (e.evidence_quality ? " &middot; " + clean(label(e.evidence_quality)) : "") +
         (e.evidence_role ? " &middot; " + clean(e.evidence_role) : "");
       var quote = e.author_quote
@@ -157,7 +197,10 @@
       ? '<span class="gap-contested" title="genuinely disputed in the literature">contested</span>'
       : "";
     var isPlain = !!PLAIN[p.code];
-    return '<article class="gap-card"' + (isPlain ? ' data-plain="1"' : "") + ' id="' + esc(p.code) + '">' +
+    var mAttr = (p.mechanism_codes || []).join(" ");
+    var gAttr = l || "ungraded";
+    return '<article class="gap-card"' + (isPlain ? ' data-plain="1"' : "") +
+      ' data-grade="' + esc(gAttr) + '" data-mechs="' + esc(mAttr) + '" id="' + esc(p.code) + '">' +
       '<header class="gap-card-head">' +
         '<div class="gap-card-h">' +
           '<h3 class="gap-card-title">' + clean(p.name) + "</h3>" +
@@ -218,7 +261,53 @@
     var domains = DOMAIN_ORDER.filter(function (d) { return byDom[d]; })
       .concat(Object.keys(byDom).filter(function (d) { return DOMAIN_ORDER.indexOf(d) === -1; }));
 
-    var html = domains.map(function (dom) {
+    // Build 9-domain jump bar + grade & mechanism filter chips
+    var jumpLinks = domains.map(function (dom) {
+      return '<a class="gap-jump-link" href="#dom-' + esc(dom) + '">' +
+        clean(DOMAIN_LABELS[dom] || dom) + ' <span class="gap-jump-n">' + byDom[dom].length + '</span></a>';
+    }).join("");
+
+    var gradeOrder = D.PUBLIC_GRADE_ORDER || [];
+    var gradeCounts = {};
+    params.forEach(function (p) {
+      var gl = label(p.evidence_grade) || "ungraded";
+      gradeCounts[gl] = (gradeCounts[gl] || 0) + 1;
+    });
+    var gradeChips = '<button type="button" class="gap-chip is-on" data-fg="all" aria-pressed="true">All grades (' + params.length + ')</button>' +
+      gradeOrder.filter(function (gl) { return gradeCounts[gl]; }).map(function (gl) {
+        return '<button type="button" class="gap-chip" data-fg="' + esc(gl) + '" aria-pressed="false">' +
+          esc(gl) + ' (' + gradeCounts[gl] + ')</button>';
+      }).join("");
+
+    var mechSeen = {};
+    params.forEach(function (p) { (p.mechanism_codes || []).forEach(function (mc) { mechSeen[mc] = (mechSeen[mc] || 0) + 1; }); });
+    var mechCodes = Object.keys(mechSeen).sort(function (a, b) {
+      var na = parseInt(a.replace(/\D+/g, ""), 10) || 0;
+      var nb = parseInt(b.replace(/\D+/g, ""), 10) || 0;
+      return na - nb;
+    });
+    var mechChips = '<button type="button" class="gap-chip is-on" data-fm="all" aria-pressed="true">All systems</button>' +
+      mechCodes.map(function (mc) {
+        var mo = D.mechanismByCode ? D.mechanismByCode(mc) : null;
+        var title = mo && mo.name ? (mc + " - " + mo.name) : mc;
+        return '<button type="button" class="gap-chip" data-fm="' + esc(mc) + '" aria-pressed="false" title="' + esc(title) + '">' +
+          esc(mc) + '</button>';
+      }).join("");
+
+    var navBar =
+      '<div class="gap-nav-wrap">' +
+        '<nav class="gap-jump" aria-label="Jump to domain">' +
+          '<span class="gap-nav-lbl">Domains</span>' +
+          '<div class="gap-jump-list">' + jumpLinks + '</div>' +
+        '</nav>' +
+        '<div class="gap-filters" aria-label="Filter baseline records">' +
+          '<div class="gap-frow"><span class="gap-nav-lbl">Grade</span><div class="gap-chips" id="gap-fgrade">' + gradeChips + '</div></div>' +
+          '<div class="gap-frow"><span class="gap-nav-lbl">System</span><div class="gap-chips" id="gap-fmech">' + mechChips + '</div></div>' +
+          '<div class="gap-fstatus" id="gap-fstatus" aria-live="polite"></div>' +
+        '</div>' +
+      '</div>';
+
+    var html = navBar + domains.map(function (dom) {
       var rows = byDom[dom].slice().sort(function (a, b) {
         return String(a.code).localeCompare(String(b.code));
       });
@@ -232,6 +321,53 @@
         "</section>";
     }).join("");
     body.innerHTML = html;
+
+    // Wire grade + mechanism filter chips (hides via [hidden], preserving all DOM nodes)
+    var selGrade = "all", selMech = "all";
+    var statusEl = document.getElementById("gap-fstatus");
+    function applyGapFilters() {
+      var cards = body.querySelectorAll(".gap-card");
+      var shown = 0;
+      for (var i = 0; i < cards.length; i++) {
+        var el = cards[i];
+        var g = el.getAttribute("data-grade") || "";
+        var ms = (el.getAttribute("data-mechs") || "").split(/\s+/);
+        var okG = selGrade === "all" || g === selGrade;
+        var okM = selMech === "all" || ms.indexOf(selMech) !== -1;
+        var vis = okG && okM;
+        el.hidden = !vis;
+        if (vis) shown++;
+      }
+      var secs = body.querySelectorAll(".gap-domain");
+      for (var s = 0; s < secs.length; s++) {
+        var visCards = secs[s].querySelectorAll(".gap-card:not([hidden])").length;
+        secs[s].hidden = visCards === 0;
+        var cnt = secs[s].querySelector(".gap-domain-count");
+        if (cnt) cnt.textContent = String(visCards);
+      }
+      if (statusEl) {
+        if (selGrade === "all" && selMech === "all") statusEl.textContent = "";
+        else statusEl.textContent = "Showing " + shown + " of " + params.length + " baseline records.";
+      }
+    }
+    var fgWrap = document.getElementById("gap-fgrade");
+    if (fgWrap) fgWrap.addEventListener("click", function (e) {
+      var b = e.target.closest("button[data-fg]"); if (!b) return;
+      selGrade = b.getAttribute("data-fg");
+      [].forEach.call(fgWrap.querySelectorAll("button"), function (x) {
+        var on = x === b; x.classList.toggle("is-on", on); x.setAttribute("aria-pressed", String(on));
+      });
+      applyGapFilters();
+    });
+    var fmWrap = document.getElementById("gap-fmech");
+    if (fmWrap) fmWrap.addEventListener("click", function (e) {
+      var b = e.target.closest("button[data-fm]"); if (!b) return;
+      selMech = b.getAttribute("data-fm");
+      [].forEach.call(fmWrap.querySelectorAll("button"), function (x) {
+        var on = x === b; x.classList.toggle("is-on", on); x.setAttribute("aria-pressed", String(on));
+      });
+      applyGapFilters();
+    });
     // The cards render after load, so the browser cannot jump to #EEA-... by
     // itself (the live page is pre-rendered and can). Jump once they exist.
     var id = decodeURIComponent((global.location.hash || "").slice(1));

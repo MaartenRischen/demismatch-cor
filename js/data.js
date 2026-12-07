@@ -12,7 +12,14 @@
 (function (global) {
   "use strict";
 
-  var SNAP = global.COR_SNAPSHOT || { meta: {}, counts: {}, tables: {}, derived: {} };
+  var COUNTS_SRC = global.COR_COUNTS || null;
+  var SNAP = global.COR_SNAPSHOT || {
+    meta: (COUNTS_SRC && COUNTS_SRC.meta) || {},
+    counts: (COUNTS_SRC && COUNTS_SRC.counts) || {},
+    tables: (COUNTS_SRC && COUNTS_SRC.xref) || {},
+    derived: {},
+    criticism: (COUNTS_SRC && COUNTS_SRC.criticism_counts) ? { counts: COUNTS_SRC.criticism_counts } : {}
+  };
 
   // ---- text hygiene ---------------------------------------------------------
   function esc(v) {
@@ -26,7 +33,7 @@
   function normalizeDashes(s) {
     if (typeof s !== "string") return s;
     return s
-      .replace(/\s*[—–―−]\s*/g, " - ")
+      .replace(/\s*[\u2014\u2013\u2015\u2212]\s*/g, " - ")
       .replace(/[ \t]{2,}/g, " ");
   }
 
@@ -91,10 +98,16 @@
   // How many mechanisms have a derived proxy gradient (live). Used for the
   // quiet build-honesty marker so no surface reads as more finished than Cor is.
   function gradientCount() {
-    return mechanisms().filter(function (m) {
-      var pg = m.proxy_gradient_parsed;
-      return !!(pg && ((pg.levels && pg.levels.length) || (pg.axes && pg.axes.length)));
-    }).length;
+    if (global.COR_SNAPSHOT && SNAP.tables && SNAP.tables.mechanisms) {
+      return mechanisms().filter(function (m) {
+        var pg = m.proxy_gradient_parsed;
+        return !!(pg && ((pg.levels && pg.levels.length) || (pg.axes && pg.axes.length)));
+      }).length;
+    }
+    if (COUNTS_SRC && typeof COUNTS_SRC.gradient_count === "number" && isFinite(COUNTS_SRC.gradient_count)) {
+      return COUNTS_SRC.gradient_count;
+    }
+    return 0;
   }
   function buildHonesty() {
     var mech = (counts() || {}).mechanisms;
