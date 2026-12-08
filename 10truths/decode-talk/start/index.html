@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Start Decode Talk | Demismatch</title>
-<meta name="description" content="Private Cor-backed Decode Talk session. Start with a free first read showing competing upstream angles; pay once via Stripe only if you want the 2-minute 15-system ecology check, visual Cascade Map, Keystone Lever, and full Cor-backed Decode; auto-wiped in 24 hours.">
+<meta name="description" content="Private read backed by Cor. Start with a free first read; pay once via Stripe only if you want the full breakdown of how your week connects, the studies behind it, and what to change first. Auto-wiped in 24 hours.">
 <meta name="robots" content="noindex,follow">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../look.css?v=17">
@@ -548,8 +548,8 @@ const SYSTEM_LABELS = {
 const ECOLOGY_CARDS = [
   {
     id: 'habitat',
-    title: 'Habitat & Acoustic Load',
-    sub: 'What your senses sit in from morning through night.',
+    title: 'Surroundings & noise',
+    sub: 'What you see and hear from morning to night.',
     questions: [
       {
         field: 'outsideDoor',
@@ -563,17 +563,17 @@ const ECOLOGY_CARDS = [
       },
       {
         field: 'nearestNoTraffic',
-        label: 'Nearest spot with zero traffic noise',
+        label: 'Nearest place where you cannot hear traffic',
         type: 'single',
         options: [
           ['walk_under_15m', 'Walk under 15 min'],
           ['short_trip', 'Short drive or transit trip'],
-          ['rarely_never', 'Rarely or never reach one'],
+          ['rarely_never', 'Rarely or never get to one'],
         ],
       },
       {
         field: 'lastQuietNature',
-        label: 'Last unhurried hour in quiet green or by water',
+        label: 'Last unhurried hour in a quiet green place or by water',
         type: 'single',
         options: [
           ['this_week', 'This week'],
@@ -583,11 +583,11 @@ const ECOLOGY_CARDS = [
       },
       {
         field: 'nightNoise',
-        label: 'Nighttime noise & light where you sleep',
+        label: 'Noise and light where you sleep',
         type: 'single',
         options: [
           ['quiet', 'Dark and quiet'],
-          ['some_street_noise', 'Some street noise or glow'],
+          ['some_street_noise', 'Some street noise or light'],
           ['constant_noise_or_light', 'Constant noise or light'],
         ],
       },
@@ -595,23 +595,23 @@ const ECOLOGY_CARDS = [
   },
   {
     id: 'people',
-    title: 'Daily Presence vs. Shared-Goal Crew',
-    sub: 'Who you are actually around, and who would remain if work changed.',
+    title: 'People around you',
+    sub: 'Who you see each week, and who would still be there if your job changed.',
     questions: [
       {
         field: 'dailyContact',
-        label: 'Who you actually talk with on a normal weekday',
+        label: 'Who you talk with on a normal weekday',
         type: 'single',
         options: [
-          ['mostly_solo', 'Mostly solo'],
+          ['mostly_solo', 'Mostly alone'],
           ['coworkers_strangers', 'Coworkers or strangers'],
           ['household_family', 'Household or family'],
-          ['close_peers', 'Close friends or peers'],
+          ['close_peers', 'Close friends'],
         ],
       },
       {
         field: 'nearbyCrewCount',
-        label: 'People within 20 min you could drop in on unannounced',
+        label: 'People within 20 min you could drop in on without planning',
         type: 'single',
         options: [
           ['0', '0'],
@@ -622,7 +622,7 @@ const ECOLOGY_CARDS = [
       },
       {
         field: 'keepIfJobEnded',
-        label: 'People you see weekly who would still be in your life if your job ended',
+        label: 'People you see weekly who would stay in your life if your job ended',
         type: 'single',
         options: [
           ['0', '0'],
@@ -632,7 +632,7 @@ const ECOLOGY_CARDS = [
       },
       {
         field: 'sharedGoalRecent',
-        label: 'Last time you built, cooked, fixed, or solved something shoulder-to-shoulder with others',
+        label: 'Last time you built, cooked, fixed, or solved something together with others',
         type: 'single',
         options: [
           ['this_week', 'This week'],
@@ -642,50 +642,50 @@ const ECOLOGY_CARDS = [
       },
       {
         field: 'householdTexture',
-        label: 'What it feels like under your roof',
+        label: 'What it feels like at home',
         type: 'single',
         options: [
           ['live_alone', 'I live alone'],
           ['warm_easy', 'Warm and easy'],
-          ['cordial_separate', 'Cordial, mostly separate'],
-          ['tense_obligatory', 'Tense or obligatory'],
+          ['cordial_separate', 'Polite, mostly separate'],
+          ['tense_obligatory', 'Tense or draining'],
         ],
       },
     ],
   },
   {
     id: 'workAgency',
-    title: 'Work Closure & Agency',
-    sub: 'Whether your effort leaves a finished mark and who controls your hours.',
+    title: 'Work & control over your day',
+    sub: 'Whether your work ends in something finished, and who sets your pace.',
     questions: [
       {
         field: 'tangibleClosure',
-        label: 'Does your daily work leave a finished result you can see?',
+        label: 'At the end of a workday, can you point to something finished because of you?',
         type: 'single',
         options: [
-          ['rarely_endless', 'Rarely - endless open loops'],
+          ['rarely_endless', 'Rarely, it never finishes'],
           ['sometimes', 'Sometimes'],
           ['most_days', 'Most days'],
         ],
       },
       {
         field: 'hourControl',
-        label: 'How much say do you have over when and how your hours run?',
+        label: 'How much say do you have over how your hours run?',
         type: 'single',
         options: [
           ['almost_none', 'Almost none'],
-          ['partial', 'Partial'],
-          ['high', 'High'],
+          ['partial', 'Some'],
+          ['high', 'A lot'],
         ],
       },
       {
         field: 'workShape',
-        label: 'Main shape of your weekdays right now',
+        label: 'What most of your weekdays look like',
         type: 'single',
         options: [
           ['screens_meetings_admin', 'Screens, meetings, or admin'],
           ['hands_on_physical', 'Hands-on or physical work'],
-          ['care_service_people', 'Care, service, or people-facing'],
+          ['care_service_people', 'Care, service, or dealing with people'],
           ['studying_between_jobs', 'Studying or between jobs'],
         ],
       },
@@ -693,12 +693,12 @@ const ECOLOGY_CARDS = [
   },
   {
     id: 'fuel',
-    title: 'Fuel & Metabolic Curve',
-    sub: 'What fuels the body through the day and how steady your energy holds.',
+    title: 'Food & energy',
+    sub: 'What you eat on weekdays and how steady your energy holds.',
     questions: [
       {
         field: 'weekdayDiet',
-        label: 'Weekday food pattern',
+        label: 'Weekday food',
         type: 'single',
         options: [
           ['mostly_whole_cooked', 'Mostly whole or cooked food'],
@@ -708,7 +708,7 @@ const ECOLOGY_CARDS = [
       },
       {
         field: 'energyCurve',
-        label: 'How your physical energy moves through an ordinary day',
+        label: 'How your energy holds through an ordinary day',
         type: 'single',
         options: [
           ['steady', 'Fairly steady'],
@@ -731,8 +731,8 @@ const ECOLOGY_CARDS = [
   },
   {
     id: 'movement',
-    title: 'Body Load & Physical Play',
-    sub: 'Hours parked in a chair versus real physical exertion.',
+    title: 'Sitting & movement',
+    sub: 'How much of the day you sit versus move.',
     questions: [
       {
         field: 'sittingHours',
@@ -746,7 +746,7 @@ const ECOLOGY_CARDS = [
       },
       {
         field: 'exertion',
-        label: 'Physical exertion in a normal week',
+        label: 'Physical effort in a normal week',
         type: 'single',
         options: [
           ['almost_none', 'Almost none'],
@@ -765,16 +765,16 @@ const ECOLOGY_CARDS = [
   },
   {
     id: 'evening',
-    title: 'Evening Wind-Down & Open Loops',
-    sub: 'What fills the hours once the workday stops.',
+    title: 'Evenings',
+    sub: 'What fills the hours once work and chores stop.',
     questions: [
       {
         field: 'fillers',
-        label: 'What usually fills your evenings? (Tap all that fit)',
+        label: 'What usually fills your evenings? (Pick all that fit)',
         type: 'multi',
         options: [
           ['short_feeds_news', 'Short feeds, scrolling, or news'],
-          ['solo_gaming_streaming', 'Solo gaming or streaming'],
+          ['solo_gaming_streaming', 'Solo gaming or watching shows'],
           ['porn_dating_apps', 'Porn or dating apps'],
           ['alcohol_weed_nicotine', 'Alcohol, weed, or nicotine'],
           ['making_reading_unhurried_people', 'Making things, reading, or unhurried time with people'],
@@ -788,7 +788,7 @@ const ECOLOGY_CARDS = [
       },
       {
         field: 'topApps',
-        label: 'Top 1-2 apps eating evening hours (optional)',
+        label: 'Top 1 or 2 apps in the evening (optional)',
         type: 'text',
         placeholder: 'e.g. YouTube, Instagram, Reddit',
       },
@@ -796,33 +796,33 @@ const ECOLOGY_CARDS = [
   },
   {
     id: 'threatCare',
-    title: 'Background Threat & Care Load',
-    sub: 'Low-grade alarms running under the surface.',
+    title: 'Background pressure',
+    sub: 'Ongoing worries sitting in the background.',
     questions: [
       {
         field: 'backgroundLoads',
-        label: 'Which background pressures are sitting on you right now? (Tap all that fit)',
+        label: 'Which of these are weighing on you right now? (Pick all that fit)',
         type: 'multi',
         exclusive: 'none_objectively_safe',
         options: [
-          ['money_housing', 'Money, debt, or housing insecurity'],
+          ['money_housing', 'Money, debt, or housing worry'],
           ['eggshells_conflict', 'Walking on eggshells or ongoing conflict'],
           ['status_performance', 'Constant performance, rank, or job threat'],
           ['health_worry', 'Ongoing health worry or pain'],
-          ['solo_caregiving', 'Carrying kids or dependent care mostly solo'],
-          ['none_objectively_safe', 'None of these - objectively stable'],
+          ['solo_caregiving', 'Caring for kids or relatives mostly alone'],
+          ['none_objectively_safe', 'None of these, things are stable'],
         ],
       },
     ],
   },
   {
     id: 'touchConstraints',
-    title: 'Touch, Pair-Bond & Lock-In Constraints',
-    sub: 'So your Keystone Lever actually fits your real life.',
+    title: 'Touch, partner & fixed limits',
+    sub: 'So the advice fits what you can and cannot change right now.',
     questions: [
       {
         field: 'physicalTouch',
-        label: 'Non-sexual warm physical touch (hugs, roughhousing, sitting close)',
+        label: 'Everyday warm physical contact (hugs, sitting close, roughhousing)',
         type: 'single',
         options: [
           ['regular_warm', 'Regular and warm'],
@@ -832,18 +832,18 @@ const ECOLOGY_CARDS = [
       },
       {
         field: 'matingState',
-        label: 'Partner & romantic life right now',
+        label: 'Partner and romantic life right now',
         type: 'single',
         options: [
           ['partnered_steady', 'Partnered and steady'],
           ['partnered_strained', 'Partnered, strained or distant'],
-          ['single_content', 'Single and content'],
+          ['single_content', 'Single and fine with it'],
           ['single_unwanted_or_apps', 'Single, wanting a partner or stuck on apps'],
         ],
       },
       {
         field: 'lockedConstraints',
-        label: 'What is locked in for the next 3 months? (Tap all that apply)',
+        label: 'What cannot change in the next 3 months? (Pick all that apply)',
         type: 'multi',
         exclusive: 'flexible',
         options: [
@@ -852,12 +852,12 @@ const ECOLOGY_CARDS = [
           ['tight_budget', 'Tight budget'],
           ['caregiving_dependents', 'Caregiving or dependents'],
           ['health_limits', 'Physical or health limits'],
-          ['flexible', 'Fairly flexible schedule'],
+          ['flexible', 'Fairly flexible right now'],
         ],
       },
       {
         field: 'constraintNote',
-        label: 'Any other real-life constraint we must respect? (optional)',
+        label: 'Any other fixed limit we should know? (optional)',
         type: 'text',
         placeholder: 'e.g. Two toddlers under 4, no car, night shifts Thu-Sun',
       },
@@ -1237,7 +1237,7 @@ function renderCascadeMap(cascade) {
   if (upstream.length) {
     tiers.push(`
       <div class="cmap-tier t-up">
-        <div class="cmap-tier-k"><span>Upstream Load</span><span>Primary driver</span></div>
+        <div class="cmap-tier-k"><span>What starts it</span><span>Main driver</span></div>
         <div class="cmap-nodes">
           ${upstream.map((n) => {
             const sysText = formatSystemBadge(n.system);
@@ -1260,7 +1260,7 @@ function renderCascadeMap(cascade) {
   if (daytimeCost.length) {
     tiers.push(`
       <div class="cmap-tier t-day">
-        <div class="cmap-tier-k"><span>Daytime Cost</span><span>What drains the tank</span></div>
+        <div class="cmap-tier-k"><span>What it takes out of you</span><span>During the day</span></div>
         <div class="cmap-nodes">
           ${daytimeCost.map((n) => `
             <div class="cmap-node">
@@ -1276,11 +1276,11 @@ function renderCascadeMap(cascade) {
   if (comp) {
     tiers.push(`
       <div class="cmap-tier t-comp">
-        <div class="cmap-tier-k"><span>What Your Habits Carry</span><span>Load-bearing compensation</span></div>
+        <div class="cmap-tier-k"><span>What your habits do for you</span><span>Evening relief and its cost</span></div>
         <div class="cmap-node">
-          <div class="cmap-node-top"><span class="cmap-node-lbl">${esc(comp.label || 'Evening compensation')}</span></div>
+          <div class="cmap-node-top"><span class="cmap-node-lbl">${esc(comp.label || 'Evening habit')}</span></div>
           <div class="cmap-comp-grid">
-            ${comp.carrying ? `<div class="cmap-comp-cell"><b>Valid need it carries</b>${esc(comp.carrying)}</div>` : ''}
+            ${comp.carrying ? `<div class="cmap-comp-cell"><b>What it gives you</b>${esc(comp.carrying)}</div>` : ''}
             ${comp.cost ? `<div class="cmap-comp-cell cost"><b>Next-day cost</b>${esc(comp.cost)}</div>` : ''}
           </div>
         </div>
@@ -1291,7 +1291,7 @@ function renderCascadeMap(cascade) {
   if (downstream.length) {
     tiers.push(`
       <div class="cmap-tier t-down">
-        <div class="cmap-tier-k"><span>Downstream</span><span>Pulled down by the above</span></div>
+        <div class="cmap-tier-k"><span>What suffers next</span><span>Downstream effects</span></div>
         <div class="cmap-nodes">
           ${downstream.map((n) => {
             const sysText = formatSystemBadge(n.system);
@@ -1314,7 +1314,7 @@ function renderCascadeMap(cascade) {
   if (loop.length) {
     tiers.push(`
       <div class="cmap-tier t-loop">
-        <div class="cmap-tier-k"><span>The Lock-In Loop</span><span>Why willpower stalls</span></div>
+        <div class="cmap-tier-k"><span>Why it stays stuck</span><span>The repeating cycle</span></div>
         <div class="cmap-loop-row">
           ${loop.map((step, idx) => `<span class="cmap-loop-pill">${esc(step)}</span>${idx < loop.length - 1 ? '<span class="cmap-loop-arr">&rarr;</span>' : ''}`).join('')}
         </div>
@@ -1327,19 +1327,19 @@ function renderCascadeMap(cascade) {
     tiers.push(`
       <div class="cmap-tier t-lever">
         <div class="cmap-tier-k">
-          <span>Keystone Lever First</span>
+          <span>What to change first</span>
           ${lever.forceClass ? `<span class="cmap-force-pill">${esc(lever.forceClass)}</span>` : ''}
         </div>
         ${lever.title ? `<h3 class="cmap-lever-title">${esc(lever.title)}</h3>` : ''}
         ${lever.action ? `<p class="cmap-lever-act">${esc(lever.action)}</p>` : ''}
-        ${lever.whyFirst ? `<p class="cmap-lever-why"><strong>Why this goes first:</strong> ${esc(lever.whyFirst)}</p>` : ''}
-        ${lever.whatWaits ? `<div class="cmap-waits"><strong>What deliberately waits</strong>${esc(lever.whatWaits)}</div>` : ''}
+        ${lever.whyFirst ? `<p class="cmap-lever-why"><strong>Why start here:</strong> ${esc(lever.whyFirst)}</p>` : ''}
+        ${lever.whatWaits ? `<div class="cmap-waits"><strong>Leave alone for now</strong>${esc(lever.whatWaits)}</div>` : ''}
         ${(pred.ifTrue || pred.ifNot) ? `
           <div class="cmap-pred">
-            <span class="cmap-pred-k">${esc(pred.window || '4 to 7 days')} prediction</span>
+            <span class="cmap-pred-k">What to watch over ${esc(pred.window || 'the next week')}</span>
             <div class="cmap-pred-grid">
-              ${pred.ifTrue ? `<div class="cmap-pred-cell"><b>If this is the engine &rarr;</b>${esc(pred.ifTrue)}</div>` : ''}
-              ${pred.ifNot ? `<div class="cmap-pred-cell"><b>If not &rarr;</b>${esc(pred.ifNot)}</div>` : ''}
+              ${pred.ifTrue ? `<div class="cmap-pred-cell"><b>If this is the cause &rarr;</b>${esc(pred.ifTrue)}</div>` : ''}
+              ${pred.ifNot ? `<div class="cmap-pred-cell"><b>If nothing shifts &rarr;</b>${esc(pred.ifNot)}</div>` : ''}
             </div>
           </div>
         ` : ''}
@@ -1350,10 +1350,10 @@ function renderCascadeMap(cascade) {
   if (!tiers.length && !cascade.patternTitle) return '';
 
   return `
-    <section class="cmap" aria-label="Visual Cascade Map">
+    <section class="cmap" aria-label="How your week connects">
       <div class="cmap-head">
-        <div class="cmap-k">${RINGS_SVG}<span>Visual Cascade Map &middot; What drove what</span></div>
-        <h2 class="cmap-title">${esc(cascade.patternTitle || 'Your Upstream-to-Downstream Map')}</h2>
+        <div class="cmap-k">${RINGS_SVG}<span>How your week connects</span></div>
+        <h2 class="cmap-title">${esc(cascade.patternTitle || 'What is driving what')}</h2>
       </div>
       ${cascade.notMismatchFlag ? `
         <div class="cmap-doc-flag">
@@ -1381,17 +1381,17 @@ function sectionIcon(heading) {
 
 function sectionKicker(heading) {
   const h = String(heading || '').toLowerCase();
-  if (h.includes('driving this')) return 'Upstream Drivers & Downstream Casualties';
-  if (h.includes('habits are carrying')) return 'Load-Bearing Compensations';
-  if (h.includes('locks in place')) return 'Feedback Loop & Real Constraints';
-  if (h.includes('pull the thread')) return 'Sequenced Keystone Lever & Test';
-  if (h.includes('brain is after')) return 'The Evolutionary Goal';
-  if (h.includes('system')) return 'Ancient Hardware In Play';
-  if (h.includes('got here')) return 'Your Details Read Against Cor';
-  if (h.includes('weighs')) return "Today's Trade & Loop";
-  if (h.includes('what you take')) return 'Medications & Daily Substances';
-  if (h.includes('ideal world')) return 'The Full Answer';
-  if (h.includes('realistically')) return 'Concrete Steps';
+  if (h.includes('driving this')) return 'Causes and effects';
+  if (h.includes('habits are carrying')) return 'What your habits do for you';
+  if (h.includes('locks in place')) return 'Cycle and fixed limits';
+  if (h.includes('pull the thread')) return 'Where to start';
+  if (h.includes('brain is after')) return 'The need underneath';
+  if (h.includes('system')) return 'Systems involved';
+  if (h.includes('got here')) return 'From your answers';
+  if (h.includes('weighs')) return 'The tradeoff';
+  if (h.includes('what you take')) return 'Medications & daily substances';
+  if (h.includes('ideal world')) return 'What meets the need';
+  if (h.includes('realistically')) return 'This week';
   return 'Analysis';
 }
 
@@ -1467,11 +1467,11 @@ function capFirst(s) { const t = String(s || '').trim(); return t ? t.charAt(0).
 
 function roleMeta(role) {
   const r = String(role || '').toLowerCase();
-  if (r === 'upstream') return { cls: 'main', label: 'Upstream driver' };
+  if (r === 'upstream') return { cls: 'main', label: 'Main driver' };
   if (r === 'main') return { cls: 'main', label: 'Main force' };
-  if (r === 'prosthetic') return { cls: 'si', label: 'Load-bearing habit' };
-  if (r === 'downstream') return { cls: 'down', label: 'Downstream' };
-  return { cls: 'sec', label: 'Amplifier / Secondary' };
+  if (r === 'prosthetic') return { cls: 'si', label: 'Habit filling the gap' };
+  if (r === 'downstream') return { cls: 'down', label: 'Downstream effect' };
+  return { cls: 'sec', label: 'Adding to it' };
 }
 
 function renderCategoryBreakdown(topics, topicMap, standIns) {
@@ -1488,8 +1488,8 @@ function renderCategoryBreakdown(topics, topicMap, standIns) {
   return `
     <section class="tmap">
       <div class="tmap-head">
-        <div class="tmap-title">${RINGS_SVG}<span>Cascade Role Breakdown &middot; ${entries.length} forces in play</span></div>
-        <div class="tmap-legend"><span>&#9632; What is strained</span><span>&#9633; Stand-in (if any)</span><span>&#9670; Real input</span></div>
+        <div class="tmap-title">${RINGS_SVG}<span>What is at play &middot; ${entries.length} areas</span></div>
+        <div class="tmap-legend"><span>&#9632; Missing or strained</span><span>&#9633; Stand-in</span><span>&#9670; Real answer</span></div>
       </div>
       <div class="tmap-grid">
         ${entries.map((item) => {
@@ -1505,9 +1505,9 @@ function renderCategoryBreakdown(topics, topicMap, standIns) {
                 </div>
               </div>
               <div class="tmap-cols">
-                <div class="tmap-cell missing"><span class="tmap-lbl">What is missing / strained</span>${esc(capFirst(item.missing))}</div>
-                ${item.stand_in ? `<div class="tmap-cell standin"><span class="tmap-lbl">Stand-in carrying the load</span>${esc(capFirst(item.stand_in))}</div>` : ''}
-                <div class="tmap-cell real"><span class="tmap-lbl">Real thing / next input</span>${esc(capFirst(item.real))}</div>
+                <div class="tmap-cell missing"><span class="tmap-lbl">What is missing or strained</span>${esc(capFirst(item.missing))}</div>
+                ${item.stand_in ? `<div class="tmap-cell standin"><span class="tmap-lbl">Habit filling the gap</span>${esc(capFirst(item.stand_in))}</div>` : ''}
+                <div class="tmap-cell real"><span class="tmap-lbl">What answers it</span>${esc(capFirst(item.real))}</div>
               </div>
             </div>
           `;
@@ -1680,11 +1680,11 @@ function renderStart() {
     </div>
 
     <div class="card">
-      <div class="eyebrow">Step 1 &middot; What brought you here</div>
-      <h1 class="title">Put it on the table, or tap a starting point.</h1>
-      <p class="q-sub">Start with a free First Read showing the competing upstream angles before deciding on the full Cascade Map &amp; Decode (${esc(S.pricing.displayPrice)}).</p>
+      <div class="eyebrow">Step 1 of 3</div>
+      <h1 class="title">What brought you here?</h1>
+      <p class="q-sub">Say it in your own words or pick one below. You get a free first read first; pay ${esc(S.pricing.displayPrice)} only if you want the full breakdown, linked studies, and what to change first.</p>
 
-      <textarea id="draftBox" rows="3" placeholder="Speak or type what is going on... (e.g. 'Wired all afternoon, flat at night, keep canceling plans')" oninput="onStartDraftInput(this.value)">${esc(S.draft)}</textarea>
+      <textarea id="draftBox" rows="3" placeholder="e.g. 'Wired all afternoon, flat at night, keep canceling plans even when I want to go'" oninput="onStartDraftInput(this.value)">${esc(S.draft)}</textarea>
       <div class="mic-row">
         <button type="button" class="mic-btn ${isRec ? 'rec' : ''}" onclick="toggleMic('draft','draftBox')">
           ${isRec ? '&#9632; Stop speaking' : '&#127908; Speak instead of typing'}
@@ -1692,7 +1692,7 @@ function renderStart() {
         ${S.draft.trim() ? `<span class="muted mono" style="font-size:10.5px">${countWords(S.draft)} word${countWords(S.draft) === 1 ? '' : 's'}</span>` : ''}
       </div>
 
-      <div class="or-div">Or tap a starting point</div>
+      <div class="or-div">Or pick one to start</div>
       <div class="starter-grid">
         ${STARTER_PILLS.map((st) => {
           const isOn = S.selectedStarter === st;
@@ -1706,8 +1706,8 @@ function renderStart() {
       </div>
 
       <div id="anchorPanel" class="anchor-box ${showAnchor ? '' : 'hidden'}">
-        <span class="anchor-k">Quick timing anchor (optional)</span>
-        <p class="anchor-q">When in an ordinary day is this sharpest?</p>
+        <span class="anchor-k">Timing (optional)</span>
+        <p class="anchor-q">When in a normal day do you feel this most?</p>
         <div class="opt-grid">
           ${SHARPEST_OPTIONS.map(([val, lbl]) => `
             <button type="button" class="opt ${S.sharpestWhen === val ? 'on' : ''}" onclick="pickSharpest('${val}')">${esc(lbl)}</button>
@@ -1800,13 +1800,13 @@ function renderListen() {
   const recentTurns = S.history.length > 2 ? S.history.slice(-2) : S.history;
 
   return `
-    <div class="prog-head"><span>Free intake &middot; Turn ${Math.max(1, S.turnCount)} of 4 max</span><span>No charge yet</span></div>
+    <div class="prog-head"><span>Free check-in &middot; Question ${Math.max(1, S.turnCount)} of 4</span><span>No charge yet</span></div>
     <div class="prog-track"><div class="prog-fill" style="width:${pct}%"></div></div>
     ${S.error ? `<div class="card warn" style="font-size:.9rem">${esc(S.error)}</div>` : ''}
 
     ${earlierTurns.length ? `
       <details class="inv-prev">
-        <summary>Earlier in this intake (${Math.ceil(earlierTurns.length / 2)})</summary>
+        <summary>Earlier questions (${Math.ceil(earlierTurns.length / 2)})</summary>
         <div class="inv-prev-list">
           ${earlierTurns.map((m) => m.role === 'user'
             ? `<div class="turn-u"><div class="tk">You</div>${esc(m.content)}</div>`
@@ -1871,7 +1871,7 @@ function renderListen() {
 
           <div class="yday-detail-box">
             <p class="yday-prompt">${esc(yesterdayDetailPrompt())}</p>
-            <textarea id="draftBox" rows="2" placeholder="Optional - add 1 sentence or skip straight to Send reply..." oninput="S.draft=this.value;updateSendBtn()">${esc(S.draft)}</textarea>
+            <textarea id="draftBox" rows="2" placeholder="Optional - add a sentence or tap Continue..." oninput="S.draft=this.value;updateSendBtn()">${esc(S.draft)}</textarea>
             <div class="mic-row">
               <button type="button" class="mic-btn ${isRec ? 'rec' : ''}" onclick="toggleMic('draft','draftBox')">
                 ${isRec ? '&#9632; Stop speaking' : '&#127908; Speak detail'}
@@ -1881,24 +1881,24 @@ function renderListen() {
           </div>
 
           <div class="cta-foot">
-            <button type="button" id="sendListenBtn" class="btn full" ${canSendCustom ? '' : 'disabled'} onclick="sendListenTurn()">Send yesterday snapshot &rarr;</button>
+            <button type="button" id="sendListenBtn" class="btn full" ${canSendCustom ? '' : 'disabled'} onclick="sendListenTurn()">Continue &rarr;</button>
           </div>
         ` : `
-          <span class="dyn-lbl">Speak out loud (fastest) or type a few concrete sentences</span>
+          <span class="dyn-lbl">Speak (fastest) or type a few sentences</span>
           <button type="button" class="mic-btn prominent ${isRec ? 'rec' : ''}" onclick="toggleMic('draft','draftBox')">
-            ${isRec ? '&#9632; Listening live... tap to stop' : '&#127908; Speak your answer (live voice)'}
+            ${isRec ? '&#9632; Listening... tap to stop' : '&#127908; Speak your answer'}
           </button>
-          <textarea id="draftBox" rows="3" placeholder="Concrete timing, places, or contrast - messy is fine..." oninput="S.draft=this.value;updateSendBtn()">${esc(S.draft)}</textarea>
+          <textarea id="draftBox" rows="3" placeholder="Specific times, places, or examples help most..." oninput="S.draft=this.value;updateSendBtn()">${esc(S.draft)}</textarea>
           ${S.activePrompt.exampleHint ? `<p class="hint-sub">${esc(S.activePrompt.exampleHint)}</p>` : ''}
           <div class="cta-foot">
-            <button type="button" id="sendListenBtn" class="btn full" ${canSendCustom ? '' : 'disabled'} onclick="sendListenTurn()">Send reply &rarr;</button>
+            <button type="button" id="sendListenBtn" class="btn full" ${canSendCustom ? '' : 'disabled'} onclick="sendListenTurn()">Continue &rarr;</button>
           </div>
         `}
       </div>
 
       <div class="foot-links">
         <button type="button" class="link-btn" onclick="startFreshSession()">Start over</button>
-        <button type="button" class="link-btn" onclick="stopMic();S.view='facts';saveDraft();render();window.scrollTo({top:0,behavior:'smooth'})">Skip to quick anchors &amp; safety &rarr;</button>
+        <button type="button" class="link-btn" onclick="stopMic();S.view='facts';saveDraft();render();window.scrollTo({top:0,behavior:'smooth'})">Skip to basics &amp; safety &rarr;</button>
       </div>
     ` : ''}
   `;
@@ -1909,14 +1909,14 @@ function renderFacts() {
   const f = S.facts;
   const consented = S.consentAge && S.consentArt9;
   return `
-    <div class="prog-head"><span>Step 2 of 3 &middot; Anchors &amp; Safety</span><span>Free first read next</span></div>
+    <div class="prog-head"><span>Step 2 of 3 &middot; Basics &amp; safety</span><span>Free first read next</span></div>
     <div class="prog-track"><div class="prog-fill" style="width:82%"></div></div>
     ${S.error ? `<div class="card warn" style="font-size:.9rem">${esc(S.error)}</div>` : ''}
 
     <div class="card">
-      <div class="eyebrow">Physical Baseline</div>
-      <div class="q-title">Three quick physical anchors</div>
-      <p class="q-sub">Clean physical facts before we write your free First Read.</p>
+      <div class="eyebrow">Daily basics</div>
+      <div class="q-title">Three quick basics</div>
+      <p class="q-sub">A few plain physical facts before your free first read.</p>
 
       <div class="sec-div">
         <label class="field-label" style="margin-top:0">First outdoor sky light on most weekdays</label>
@@ -1953,8 +1953,8 @@ function renderFacts() {
     </div>
 
     <div class="card">
-      <div class="eyebrow">Required Safety Checks</div>
-      <div class="q-title">Medical &amp; safety guardrails</div>
+      <div class="eyebrow">Safety check</div>
+      <div class="q-title">Health &amp; safety questions</div>
 
       <div class="sec-div">
         <label class="field-label" style="margin-top:0">Prescription meds, sleeping pills, or daily alcohol / drugs?</label>
@@ -1985,7 +1985,7 @@ function renderFacts() {
       </div>
 
       <div class="sec-div">
-        <label class="field-label" style="margin-top:0">Any unchecked physical red flags (pounding heart at rest, waking gasping, unexplained weight/hair loss, persistent fever, first-ever hallucinations/voices, sudden onset postpartum or after 50)?</label>
+        <label class="field-label" style="margin-top:0">Any unchecked physical symptoms (pounding heart at rest, waking gasping, unexplained weight/hair loss, persistent fever, first-ever hallucinations/voices, sudden onset postpartum or after 50)?</label>
         <div class="grid-2">
           <button type="button" class="tile ${f.redFlagAnswer === 'No' ? 'on' : ''}" onclick="S.facts.redFlagAnswer='No';S.facts.redFlags=[];saveDraft();render()">No - none of these</button>
           <button type="button" class="tile danger ${f.redFlagAnswer === 'Yes' ? 'on' : ''}" onclick="pickFact('redFlagAnswer','Yes')">Yes - one or more</button>
@@ -2024,20 +2024,20 @@ function renderFacts() {
       </div>
 
       <div class="cta-foot">
-        <button type="button" class="btn full" ${S.busy || !consented ? 'disabled' : ''} onclick="runFreeFirstRead()">${S.busy ? 'Writing your free First Read...' : 'Get my free First Read &rarr;'}</button>
+        <button type="button" class="btn full" ${S.busy || !consented ? 'disabled' : ''} onclick="runFreeFirstRead()">${S.busy ? 'Writing your free first read...' : 'Get my free first read &rarr;'}</button>
       </div>
     </div>
 
     <div class="foot-links">
-      <button type="button" class="link-btn" onclick="S.view=S.history.length?'listen':'start';render();window.scrollTo({top:0,behavior:'smooth'})">&larr; Back to intake</button>
+      <button type="button" class="link-btn" onclick="S.view=S.history.length?'listen':'start';render();window.scrollTo({top:0,behavior:'smooth'})">&larr; Back</button>
     </div>
   `;
 }
 
 function renderFeedbackStrip(stage, fb) {
   const title = stage === 'first_read'
-    ? 'Quick anonymous check (zero text saved): How close was this First Read?'
-    : 'Quick anonymous check (zero text saved): How did this Decode land?';
+    ? 'How close was this first read? (Anonymous, no text saved)'
+    : 'How accurate was this read? (Anonymous, no text saved)';
   const reasons = [
     ['felt_generic', 'Felt generic'],
     ['wrong_focus', 'Wrong focus'],
@@ -2073,19 +2073,19 @@ function renderFirstRead() {
   const paras = String(fr.whatsHappening || '').split(/\n\s*\n/).filter(Boolean);
   const angles = Array.isArray(fr.competingAngles) ? fr.competingAngles.filter((a) => a && (a.label || a.hypothesis)) : [];
   const defaultPreview = [
-    '2-minute 15-System Ecology Check + Cascade Investigation to separate which angle is truly upstream.',
-    'Visual Mobile Cascade Map + Cor-backed Decode linking every claim to graded peer-reviewed studies.',
-    'One concrete Keystone Lever built for your real constraints (plus what deliberately waits), 3 follow-ups, and a printable PDF.',
+    'A 2-minute check across your whole week (noise, nature, people, work, food, sleep, habits, and fixed limits) to see what came first.',
+    'A clear map of how your week connects, plus the full read with every claim linked to peer-reviewed studies in Cor.',
+    'The single highest-impact thing to change first, what to leave alone for now, 3 follow-ups, and a printable PDF.',
   ];
   return `
-    <div class="prog-head"><span>Free First Read</span><span>$0 charged</span></div>
+    <div class="prog-head"><span>Free first read</span><span>$0 charged</span></div>
     <div class="prog-track"><div class="prog-fill" style="width:100%"></div></div>
     ${S.error ? `<div class="card warn" style="font-size:.92rem">${esc(S.error)}</div>` : ''}
 
     <div class="fr-card">
       <div class="fr-head">
-        <div class="fr-k">Free First Read &middot; Competing Upstream Angles</div>
-        <h1 class="fr-h">${esc(fr.headline || 'Your First Read')}</h1>
+        <div class="fr-k">Free first read</div>
+        <h1 class="fr-h">${esc(fr.headline || 'Your first read')}</h1>
       </div>
       <div class="fr-body">
         ${fr.heardSummary ? `<div class="fr-heard">${esc(fr.heardSummary)}</div>` : ''}
@@ -2093,14 +2093,14 @@ function renderFirstRead() {
 
         ${angles.length ? `
           <div class="angles-box">
-            <span class="angles-k">Possible upstream angles to untangle</span>
-            <p class="angles-sub">These look similar from the outside, so we do not guess - unlocking checks your full 15-system week to prove which one came first.</p>
+            <span class="angles-k">What could be driving this</span>
+            <p class="angles-sub">Different causes can produce the same feeling. The full read checks the rest of your week first so it does not aim at the wrong thing.</p>
             <div class="angles-list">
               ${angles.map((a, i) => `
                 <div class="angle-card">
                   <div class="angle-num">${i + 1}</div>
                   <div>
-                    <div class="angle-lbl">${esc(a.label || `Angle ${i + 1}`)}</div>
+                    <div class="angle-lbl">${esc(a.label || `Possibility ${i + 1}`)}</div>
                     <p class="angle-hyp">${esc(a.hypothesis || '')}</p>
                   </div>
                 </div>
@@ -2111,15 +2111,15 @@ function renderFirstRead() {
 
         <div class="pay-box">
           <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px;margin-bottom:6px">
-            <span class="pay-k">Ready to untangle what actually came first?</span>
+            <span class="pay-k">Want to find out what came first?</span>
             ${S.pricing.tier === 'reduced' ? `<span class="mono" style="font-size:10px;color:var(--teal);font-weight:600">REDUCED REGION RATE</span>` : ''}
           </div>
-          <h2 class="pay-h">Unlock your Full Cascade Decode (${esc(S.pricing.displayPrice)})</h2>
+          <h2 class="pay-h">Get the full read (${esc(S.pricing.displayPrice)})</h2>
           <ul class="pay-list">
             ${(fr.paidPreview && fr.paidPreview.length ? fr.paidPreview : defaultPreview).map((b) => `<li>${esc(b)}</li>`).join('')}
           </ul>
-          <button type="button" class="btn full" ${S.busy ? 'disabled' : ''} onclick="startStripeCheckout()">${S.busy ? 'Opening checkout...' : `Unlock Full Cascade Decode (${esc(S.pricing.displayPrice)}) →`}</button>
-          <p class="mono" style="font-size:10.5px;color:var(--dim);margin:9px 0 0;text-align:center">One-time ${esc(S.pricing.displayPrice)} via Stripe (no subscription) &middot; 2-min Ecology Check &rarr; Visual Cascade Map + Cor Decode + 3 follow-ups + PDF &middot; 7-day refund &middot; Auto-wiped in 24h</p>
+          <button type="button" class="btn full" ${S.busy ? 'disabled' : ''} onclick="startStripeCheckout()">${S.busy ? 'Opening checkout...' : `Get the full read (${esc(S.pricing.displayPrice)}) →`}</button>
+          <p class="mono" style="font-size:10.5px;color:var(--dim);margin:9px 0 0;text-align:center">One-time ${esc(S.pricing.displayPrice)} via Stripe (no subscription) &middot; 2-min week check &rarr; full read + linked studies + 3 follow-ups + PDF &middot; 7-day refund &middot; Auto-wiped in 24h</p>
         </div>
 
         ${renderFeedbackStrip('first_read', S.frFeedback)}
@@ -2127,7 +2127,7 @@ function renderFirstRead() {
     </div>
 
     <div class="nav-row">
-      <button type="button" class="btn sm ghost" onclick="S.view='facts';render();window.scrollTo({top:0,behavior:'smooth'})">&larr; Edit baseline</button>
+      <button type="button" class="btn sm ghost" onclick="S.view='facts';render();window.scrollTo({top:0,behavior:'smooth'})">&larr; Edit basics</button>
       <button type="button" class="btn sm ghost" onclick="startFreshSession()">Start over</button>
     </div>
   `;
@@ -2156,8 +2156,8 @@ function renderEcologyStrip() {
 
   return `
     <div class="prog-head">
-      <span>24-Hour Ecology Check &middot; Step ${idx + 1} of ${ECOLOGY_CARDS.length}</span>
-      <span>~60 seconds total</span>
+      <span>Your ordinary week &middot; Step ${idx + 1} of ${ECOLOGY_CARDS.length}</span>
+      <span>About 1 minute</span>
     </div>
     <div class="prog-track"><div class="prog-fill" style="width:${pct}%"></div></div>
 
@@ -2171,7 +2171,7 @@ function renderEcologyStrip() {
     ${S.error ? `<div class="card warn" style="font-size:.92rem">${esc(S.error)}</div>` : ''}
 
     <div class="card accent">
-      <div class="eyebrow">Card ${idx + 1} of ${ECOLOGY_CARDS.length} &middot; 15-System Ecology Strip</div>
+      <div class="eyebrow">Part ${idx + 1} of ${ECOLOGY_CARDS.length}</div>
       <h1 class="q-title">${esc(card.title)}</h1>
       <p class="q-sub">${esc(card.sub)}</p>
 
@@ -2219,8 +2219,8 @@ function renderEcologyStrip() {
           : `<span class="muted mono" style="font-size:11px">Paid session active &middot; Auto-saved</span>`
         }
         ${isLast
-          ? `<button type="button" class="btn" ${S.busy ? 'disabled' : ''} onclick="submitEcologyStrip()">${S.busy ? 'Analyzing your 15-system ecology...' : 'Continue to Cascade Check &rarr;'}</button>`
-          : `<button type="button" class="btn" onclick="goEcoStep(${idx + 1})">${cardReady ? 'Next card &rarr;' : 'Skip / Next &rarr;'}</button>`
+          ? `<button type="button" class="btn" ${S.busy ? 'disabled' : ''} onclick="submitEcologyStrip()">${S.busy ? 'Reviewing your week...' : 'Continue &rarr;'}</button>`
+          : `<button type="button" class="btn" onclick="goEcoStep(${idx + 1})">${cardReady ? 'Next &rarr;' : 'Skip / Next &rarr;'}</button>`
         }
       </div>
     </div>
@@ -2242,8 +2242,8 @@ function renderInvestigator(st) {
 
   return `
     <div class="prog-head">
-      <span>Untangling what came first (Question ${turn} of ${maxTurns})</span>
-      <span>Cascade Investigation</span>
+      <span>Finding what came first &middot; Question ${turn} of ${maxTurns}</span>
+      <span>Almost done</span>
     </div>
     <div class="prog-track"><div class="prog-fill" style="width:${pct}%"></div></div>
     ${S.error ? `<div class="card warn" style="font-size:.92rem">${esc(S.error)}</div>` : ''}
@@ -2254,28 +2254,28 @@ function renderInvestigator(st) {
         <div class="inv-prev-list">
           ${history.map((m) => m.role === 'user'
             ? `<div class="turn-u"><div class="tk">You</div>${esc(m.content)}</div>`
-            : `<div class="turn-a"><div class="tk">Investigator</div><p class="turn-heard" style="margin:0">${esc(m.content)}</p></div>`
+            : `<div class="turn-a"><div class="tk">Decode Talk</div><p class="turn-heard" style="margin:0">${esc(m.content)}</p></div>`
           ).join('')}
         </div>
       </details>
     ` : ''}
 
     <div class="dyn-box">
-      <div class="eyebrow" style="margin-bottom:8px">Question ${turn} of ${maxTurns} &middot; Separating Root From Consequence</div>
+      <div class="eyebrow" style="margin-bottom:8px">Question ${turn} of ${maxTurns}</div>
       ${prompt.whyAsking ? `<div class="why-tag">${esc(prompt.whyAsking)}</div>` : ''}
-      <p class="turn-q" style="font-size:1.14rem;margin-bottom:14px">${esc(prompt.question || 'What shifted in the months right before this started?')}</p>
+      <p class="turn-q" style="font-size:1.14rem;margin-bottom:14px">${esc(prompt.question || 'What changed in the months right before this started?')}</p>
 
       <button type="button" class="mic-btn prominent ${isRec ? 'rec' : ''}" onclick="toggleMic('investDraft','investBox')">
-        ${isRec ? '&#9632; Listening live... tap to stop' : '&#127908; Speak your answer (live voice)'}
+        ${isRec ? '&#9632; Listening... tap to stop' : '&#127908; Speak your answer'}
       </button>
-      <textarea id="investBox" rows="4" placeholder="Speak or write plainly - concrete details and timing matter most..." oninput="S.investDraft=this.value;updateSendBtn()">${esc(S.investDraft)}</textarea>
+      <textarea id="investBox" rows="4" placeholder="Write or speak plainly - timing and concrete details matter most..." oninput="S.investDraft=this.value;updateSendBtn()">${esc(S.investDraft)}</textarea>
       ${prompt.exampleHint ? `<p class="hint-sub">${esc(prompt.exampleHint)}</p>` : ''}
 
       <div class="cta-foot">
-        <button type="button" id="sendInvestBtn" class="btn full" ${canSend ? '' : 'disabled'} onclick="submitInvestigateTurn(false)">${S.busy ? 'Checking...' : (turn >= maxTurns ? 'Build my Decode &rarr;' : 'Send answer &rarr;')}</button>
+        <button type="button" id="sendInvestBtn" class="btn full" ${canSend ? '' : 'disabled'} onclick="submitInvestigateTurn(false)">${S.busy ? 'Checking...' : (turn >= maxTurns ? 'Write my read &rarr;' : 'Continue &rarr;')}</button>
         <div class="foot-links" style="margin-top:10px">
-          <span class="muted mono" style="font-size:10.5px">Specific timing separates cause from effect</span>
-          ${turn >= 3 ? `<button type="button" class="link-btn" ${S.busy ? 'disabled' : ''} onclick="submitInvestigateTurn(true)">Build my Decode now &rarr;</button>` : ''}
+          <span class="muted mono" style="font-size:10.5px">Timing helps separate cause from effect</span>
+          ${turn >= 3 ? `<button type="button" class="link-btn" ${S.busy ? 'disabled' : ''} onclick="submitInvestigateTurn(true)">Skip &amp; write my read now &rarr;</button>` : ''}
         </div>
       </div>
     </div>
@@ -2305,7 +2305,7 @@ function renderSession() {
     return `
       <div class="card warn">
         <div class="eyebrow" style="color:var(--bad)">Delivery error${st.refunded ? ' &middot; Automatically refunded' : ''}</div>
-        <p style="margin:6px 0">${esc(st.errorMsg || 'We hit an upstream error while generating your Decode.')}</p>
+        <p style="margin:6px 0">${esc(st.errorMsg || 'Something went wrong on our end while writing your read.')}</p>
         <button class="btn sm ghost" onclick="startFreshSession()">Start over</button>
       </div>
     `;
@@ -2365,7 +2365,7 @@ function renderSession() {
   if (!decodeMsg && isWorking && S.streamedProse) {
     html += `
       <div class="stream-card">
-        <div class="stream-hd"><span class="stream-dot"></span><span>Writing your untangled Decode with Cor citations...</span></div>
+        <div class="stream-hd"><span class="stream-dot"></span><span>Writing your read with studies linked...</span></div>
         <div id="liveStreamBody" class="decode-sec" style="margin-bottom:0">${renderMarkdownBlock(S.streamedProse)}</div>
       </div>
     `;
@@ -2393,7 +2393,7 @@ function renderSession() {
   if (decodeMsg && isWorking && S.streamedProse) {
     html += `
       <div class="stream-card">
-        <div class="stream-hd"><span class="stream-dot"></span><span>Updating your cascade &amp; checking Cor...</span></div>
+        <div class="stream-hd"><span class="stream-dot"></span><span>Updating your read and checking studies...</span></div>
         <div id="liveStreamBody" class="decode-sec" style="margin-bottom:0">${renderMarkdownBlock(S.streamedProse)}</div>
       </div>
     `;
@@ -2403,14 +2403,14 @@ function renderSession() {
   if (isWorking) {
     html += `
       <div class="card accent">
-        <div class="eyebrow">${activeCascade ? 'Finishing prose &amp; linking Cor studies' : 'Untangling your cascade &amp; searching Cor'}</div>
-        <p class="muted" style="margin:0 0 10px">Safe to lock your phone or switch tabs - this decode runs on our server and resumes automatically when you come back.</p>
+        <div class="eyebrow">${activeCascade ? 'Writing the full read and linking studies' : 'Sorting causes from effects &amp; checking Cor'}</div>
+        <p class="muted" style="margin:0 0 10px">Safe to lock your phone or switch tabs - this runs on our server and picks right back up when you return.</p>
         ${statusEvents.length ? statusEvents.map((ev, i) => `
           <div class="step-row ${i === statusEvents.length - 1 ? 'active' : 'done'}">
             <span class="step-ico">${i === statusEvents.length - 1 ? '&bull;' : '&check;'}</span>
-            <span>${esc(ev.label || 'Working in Cor...')}</span>
+            <span>${esc(ev.label || 'Checking studies in Cor...')}</span>
           </div>
-        `).join('') : `<div class="step-row active"><span class="step-ico">&bull;</span><span>Running causal untangling and Cor retrieval...</span></div>`}
+        `).join('') : `<div class="step-row active"><span class="step-ico">&bull;</span><span>Checking what drives what and pulling matching studies...</span></div>`}
       </div>
     `;
   }
@@ -2420,10 +2420,10 @@ function renderSession() {
     html += `
       <div class="fu-bar">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px">
-          <strong>Push back, add a constraint, or test another angle</strong>
+          <strong>Ask a follow-up or push back</strong>
           <span class="fu-pill">${st.followupsLeft} follow-up${st.followupsLeft === 1 ? '' : 's'} left</span>
         </div>
-        <textarea id="followupBox" rows="3" placeholder="Push back on an upstream driver, share a constraint, report back on the 4-to-7-day test, or say 'thanks, I have enough' for your closing summary..." oninput="S.inputDraft=this.value;updateSendBtn()">${esc(S.inputDraft)}</textarea>
+        <textarea id="followupBox" rows="3" placeholder="Disagree with a point, add a detail we missed, or ask about a study..." oninput="S.inputDraft=this.value;updateSendBtn()">${esc(S.inputDraft)}</textarea>
         <div class="mic-row">
           <button type="button" class="mic-btn ${isRecFu ? 'rec' : ''}" onclick="toggleMic('inputDraft','followupBox')">
             ${isRecFu ? '&#9632; Stop speaking' : '&#127908; Speak'}
@@ -2439,7 +2439,7 @@ function renderSession() {
     html += `
       <div class="card no-print" style="margin-top:16px">
         <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px">
-          <button class="btn sm" onclick="window.print()">Save / Print full decode (PDF)</button>
+          <button class="btn sm" onclick="window.print()">Save or print PDF</button>
           <button class="btn sm ghost" onclick="copyPlainText()">Copy plain text</button>
           <button class="btn sm ghost" onclick="startFreshSession()">Start fresh</button>
           ${isFinished ? `<button class="btn sm ghost" onclick="clearSessionAuth();clearDraft();clearEcoDraft();location.href='../'">Done &rarr; Back to Demismatch</button>` : ''}
@@ -2592,7 +2592,7 @@ window.sendListenTurn = async (overrideText) => {
   });
   S.busy = false;
   if (!data.ok) {
-    S.error = data.error || 'Could not reach intake listener. Please try again.';
+    S.error = data.error || 'Could not connect. Please try again.';
     S.history.pop();
     if (!S.history.length) S.view = 'start';
     saveDraft();
@@ -2664,7 +2664,7 @@ window.runFreeFirstRead = async () => {
   });
   S.busy = false;
   if (!data.ok) {
-    S.error = data.error || 'Could not generate your free First Read. Please try again.';
+    S.error = data.error || 'Could not write your first read. Please try again.';
     render();
     return;
   }
@@ -2744,7 +2744,7 @@ window.submitEcologyStrip = async () => {
   S.busy = false;
   const data = res.data;
   if (!data.ok) {
-    S.error = data.error || 'Could not save your ecology check. Please try again.';
+    S.error = data.error || 'Could not save your answers. Please try again.';
     render();
     return;
   }
@@ -3322,7 +3322,7 @@ window.addEventListener('beforeprint', () => { const d = document.getElementById
 
   if (canceled) {
     S.view = S.firstRead ? 'first_read' : 'facts';
-    S.error = 'Stripe checkout was canceled - nothing was charged. Your free First Read is still right here whenever you want to continue.';
+    S.error = 'Stripe checkout was canceled - nothing was charged. Your free first read is still right here whenever you want to continue.';
     history.replaceState({}, '', window.location.pathname);
   }
 
