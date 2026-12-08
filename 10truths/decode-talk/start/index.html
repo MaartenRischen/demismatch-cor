@@ -193,6 +193,28 @@ textarea:focus,input[type=text]:focus{outline:2px solid var(--teal);outline-offs
 .pay-list{margin:0 0 14px;padding-left:19px;font-size:.91rem;line-height:1.48;color:#1d3535}
 .pay-list li{margin-bottom:5px}
 .pay-list li:first-child{font-weight:600;color:var(--oxblood)}
+.sample-btn{background:var(--card);color:var(--oxblood);border:1.5px solid rgba(45,107,107,.45);margin-bottom:10px;font-weight:600}
+.sample-btn:hover{background:#f3efe1;border-color:var(--teal)}
+.goodwill-note{margin:12px 0 0;padding-top:11px;border-top:1px solid rgba(45,107,107,.22);font:400 .86rem/1.48 var(--serif);color:#1d3b3b;text-align:center}
+.goodwill-note a{color:var(--teal);font-weight:600;text-underline-offset:2px}
+
+/* Full Sample Decode Modal (Screen 4 Preview) */
+.modal-bg{position:fixed;inset:0;z-index:120;background:rgba(36,17,20,.64);display:flex;align-items:flex-end;justify-content:center;padding:0;animation:fadeIn .15s ease}
+@media (min-width:640px){.modal-bg{align-items:center;padding:18px}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.modal-sheet{background:var(--parchment);color:var(--ink);width:100%;max-width:740px;max-height:92vh;border-radius:14px 14px 0 0;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 12px 40px rgba(24,8,12,.36);border:1px solid var(--card-line)}
+@media (min-width:640px){.modal-sheet{border-radius:12px;max-height:90vh}}
+.modal-hd{background:var(--oxblood);color:#f4ecdb;padding:12px 14px;border-bottom:2px solid var(--gold);flex:none}
+.modal-hd-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:9px}
+.modal-title{font:600 1.06rem/1.2 var(--serif);margin:0;color:#f7f1e1}
+.modal-close{background:rgba(244,236,219,.14);color:#f4ecdb;border:1px solid rgba(244,236,219,.28);border-radius:7px;padding:6px 10px;font:600 11.5px/1 var(--mono);cursor:pointer;min-height:34px}
+.modal-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.modal-tab{background:rgba(244,236,219,.11);color:#f4ecdb;border:1px solid rgba(244,236,219,.24);border-radius:7px;padding:8px 8px;font:600 11px/1.2 var(--mono);cursor:pointer;text-align:center}
+.modal-tab.on{background:#f4ecdb;color:var(--oxblood);border-color:#f4ecdb}
+.modal-body{padding:14px 14px 24px;overflow-y:auto;-webkit-overflow-scrolling:touch;flex:1}
+.modal-banner{background:#e7f0ec;border:1px solid rgba(45,107,107,.32);border-left:3.5px solid var(--teal);border-radius:0 8px 8px 0;padding:10px 12px;margin-bottom:14px;font-size:.87rem;line-height:1.45;color:#153c3c}
+.modal-ft{background:var(--card);border-top:1px solid var(--card-line);padding:11px 14px;display:grid;grid-template-columns:auto 1fr;gap:8px;flex:none}
+.modal-ft .btn{min-height:42px;padding:10px 14px;font-size:.92rem}
 
 .privacy-calm{background:#eaf1ea;border:1px solid rgba(45,107,107,.3);border-left:3.5px solid var(--teal);border-radius:7px;padding:9px 12px;margin-bottom:12px;font-size:.83rem;line-height:1.42;color:#1b3838;display:flex;align-items:flex-start;gap:9px}
 .privacy-calm svg{flex:none;color:var(--teal);margin-top:2px}
@@ -1044,6 +1066,10 @@ let S = {
   facts: blankFacts(),
   firstRead: null,
   crisisCopy: '',
+  sampleModalOpen: false,
+  sampleTab: 'friction', // 'friction' | 'curious'
+  sampleLoading: false,
+  sampleError: '',
   frFeedback: { rating: '', reasons: [], sent: false },
   decodeFeedback: { rating: '', reasons: [], sent: false },
   // Post-Pay v3 Session State
@@ -1069,6 +1095,7 @@ let pollTimer = null;
 let streamAbort = null;
 let recObj = null;
 let recTarget = null;
+let SAMPLE_CACHE = null;
 const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
 
 function esc(s) {
@@ -2339,14 +2366,15 @@ function renderFirstRead() {
         <div class="pay-box">
           <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px;margin-bottom:6px">
             <span class="pay-k">${curious ? 'Want your full map and the science behind it?' : 'Want to know what is actually driving this?'}</span>
-            ${S.pricing.tier === 'reduced' ? `<span class="mono" style="font-size:10px;color:var(--teal);font-weight:600">Regional price</span>` : ''}
           </div>
           <h2 class="pay-h">What the full read adds</h2>
           <ul class="pay-list">
             ${(fr.paidPreview && fr.paidPreview.length ? fr.paidPreview : defaultPreview).map((b) => `<li>${esc(b)}</li>`).join('')}
           </ul>
+          <button type="button" class="btn full sample-btn" onclick="openSampleModal('${curious ? 'curious' : 'friction'}')">Peek inside a real full decode (map + studies) &rarr;</button>
           <button type="button" class="btn full" ${S.busy ? 'disabled' : ''} onclick="startStripeCheckout()">${S.busy ? 'Opening checkout...' : `Get the full read (${esc(S.pricing.displayPrice)}) →`}</button>
           <p class="mono" style="font-size:10.5px;color:var(--dim);margin:9px 0 0;text-align:center;line-height:1.55">One-time ${esc(S.pricing.displayPrice)} via Stripe - No subscription<br>7-day refund - Auto-wipes in 24h (save your PDF)</p>
+          <p class="goodwill-note">If ${esc(S.pricing.displayPrice)} is genuinely out of reach right now, email <a href="mailto:help@demismatch.com?subject=Decode%20Talk%20%245%20code">help@demismatch.com</a> for a $5 code - no questions asked.</p>
         </div>
 
         ${renderFeedbackStrip('first_read', S.frFeedback)}
@@ -2356,6 +2384,44 @@ function renderFirstRead() {
     <div class="nav-row">
       <button type="button" class="btn sm ghost" onclick="S.view='facts';render();window.scrollTo({top:0,behavior:'smooth'})">&larr; Edit basics</button>
       <button type="button" class="btn sm ghost" onclick="startFreshSession()">Start over</button>
+    </div>
+    ${S.sampleModalOpen ? renderSampleModal() : ''}
+  `;
+}
+
+function renderSampleModal() {
+  const sample = SAMPLE_CACHE && SAMPLE_CACHE[S.sampleTab] ? SAMPLE_CACHE[S.sampleTab] : null;
+  return `
+    <div class="modal-bg" role="dialog" aria-modal="true" aria-label="Real full decode sample" onclick="if(event.target===this)closeSampleModal()">
+      <div class="modal-sheet">
+        <div class="modal-hd">
+          <div class="modal-hd-top">
+            <h2 class="modal-title">Real full decode example</h2>
+            <button type="button" class="modal-close" onclick="closeSampleModal()">Close &times;</button>
+          </div>
+          <div class="modal-tabs" role="tablist">
+            <button type="button" role="tab" aria-selected="${S.sampleTab === 'curious'}" class="modal-tab ${S.sampleTab === 'curious' ? 'on' : ''}" onclick="switchSampleTab('curious')">Curious / normal day</button>
+            <button type="button" role="tab" aria-selected="${S.sampleTab === 'friction'}" class="modal-tab ${S.sampleTab === 'friction' ? 'on' : ''}" onclick="switchSampleTab('friction')">Everyday strain</button>
+          </div>
+        </div>
+        <div class="modal-body" id="sampleModalBody">
+          ${S.sampleLoading ? `
+            <div class="card" style="text-align:center;padding:28px 16px"><p class="muted" style="margin:0">Loading real sample decode...</p></div>
+          ` : S.sampleError ? `
+            <div class="card warn"><p style="margin:0">${esc(S.sampleError)}</p></div>
+          ` : sample ? `
+            <div class="modal-banner">
+              <strong>Real unedited output (${sample.studyCount || 12} linked Cor studies):</strong> ${esc(sample.context || '')}
+            </div>
+            ${sample.cascade ? renderCascadeMap(sample.cascade) : ''}
+            ${renderDecodeCard(sample.markdown, [], sample.studyCount || 0, sample.topicMap || [], Boolean(sample.cascade))}
+          ` : ''}
+        </div>
+        <div class="modal-ft">
+          <button type="button" class="btn ghost" onclick="closeSampleModal()">Back</button>
+          <button type="button" class="btn" onclick="closeSampleModal();startStripeCheckout()">Get my own (${esc(S.pricing.displayPrice)}) &rarr;</button>
+        </div>
+      </div>
     </div>
   `;
 }
@@ -3182,6 +3248,43 @@ window.openEvidence = () => {
   const d = document.getElementById('evFold');
   if (d) { d.open = true; d.scrollIntoView({ behavior: 'smooth' }); }
 };
+
+window.openSampleModal = async (tab = 'friction') => {
+  S.sampleTab = tab === 'curious' ? 'curious' : 'friction';
+  S.sampleModalOpen = true;
+  S.sampleError = '';
+  document.body.style.overflow = 'hidden';
+  if (!SAMPLE_CACHE) {
+    S.sampleLoading = true;
+    render();
+    try {
+      const r = await fetch('./samples.json?v=1');
+      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      SAMPLE_CACHE = await r.json();
+    } catch (_) {
+      S.sampleError = 'Could not load the sample right now. Please try again.';
+    }
+    S.sampleLoading = false;
+  }
+  render();
+};
+
+window.switchSampleTab = (tab) => {
+  S.sampleTab = tab === 'curious' ? 'curious' : 'friction';
+  render();
+  const body = document.getElementById('sampleModalBody');
+  if (body) body.scrollTop = 0;
+};
+
+window.closeSampleModal = () => {
+  S.sampleModalOpen = false;
+  document.body.style.overflow = '';
+  render();
+};
+
+window.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && S.sampleModalOpen) window.closeSampleModal();
+});
 
 window.copyPlainText = () => {
   const txt = document.getElementById('app').innerText;
