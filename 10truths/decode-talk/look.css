@@ -78,31 +78,34 @@ a:focus-visible{outline:2.5px solid var(--teal);outline-offset:3px;border-radius
 .lk-meta{font:400 var(--t-meta)/1.5 var(--mono);letter-spacing:.01em}
 .lk-card{background:var(--card);border:1px solid var(--card-line);border-radius:var(--radius)}
 
-/* the bar at the top of every site: Option B (Maarten, 7 Dec 2026: "B").
-   Desktop (>=860px): one oxblood row (Cor mark + Demismatch left, Mismatch / What to do / Decodes / Cor,
-   Decode Talk button and a zero-JS More menu holding Home, 8 mismatch forces, Key findings, Premises,
-   For AI, Evolutionary psychology, FAQ and About).
-   Mobile (<860px): row 1 oxblood (Demismatch + Decode Talk + More), row 2 parchment (Mismatch / What to do /
-   Decodes / Cor). Zero duplicated links in the DOM.
-   Under the bar, one slim strip (details.dstrip): 1-line summary on mobile ("Cor · {N} graded study findings"),
-   full line on desktop, opening to the three checks and links.
+/* the bar at the top of every site: Option 2 + For AI (Maarten, 8 Dec 2026).
+   Desktop (>=860px): one oxblood row (Cor mark + Demismatch left, Mismatch / Decodes / What to do / For AI,
+   Decode Talk button [muted on Cor] and crisp cream zero-JS More menu holding Home, 8 mismatch forces, Key findings,
+   Premises, Evolutionary psychology, FAQ and About).
+   Mobile (<860px): row 1 oxblood (Demismatch + Decode Talk + More), row 2 parchment (Mismatch / Decodes / What to do /
+   For AI). Zero duplicated links in the DOM.
+   Row 3 (div.dstrip): Cor foundation row under all four doors — left side links directly to cor.demismatch.com
+   ("Made from Cor ->" over "{N} graded study findings" on mobile, single line on >=640px; active "Cor · You are here"
+   on cor.demismatch.com), right side independent zero-JS <details class="ds-det"> ("Details +") opening full width.
    The same block sits in look.css and doors.css; workspace look/bar-11.css is its source, look/bar.py writes the markup. */
 nav.doors{--dg:14px;position:relative;z-index:50;display:block;margin:0;padding:0;border:0;background:#3b1418;font-size:16px;line-height:1;letter-spacing:0;text-transform:none}
-nav.doors *,nav.doors *::before,nav.doors *::after{box-sizing:border-box}
+nav.doors *,nav.doors *::before,nav.doors *::after,.dstrip *,.dstrip *::before,.dstrip *::after{box-sizing:border-box}
 nav.doors .d-bar{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center}
 nav.doors a{text-decoration:none;white-space:nowrap}
-nav.doors a.dm{grid-row:1;grid-column:1;height:46px;padding:0 0 0 var(--dg);display:flex;align-items:center;gap:7px;font:700 19px/1 Spectral,Georgia,"Times New Roman",serif;color:#efe5cf;min-width:0}
+nav.doors a.dm{grid-row:1;grid-column:1;height:46px;padding:0 0 0 var(--dg);display:flex;align-items:center;gap:7px;font:700 19px/1 Spectral,Georgia,"Times New Roman",serif;color:#efe5cf;min-width:0;border:0}
 nav.doors a.dm:hover{color:#fff6e3}
 nav.doors a.dm svg{flex:none;width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.7}
 nav.doors a.dm svg .dot{fill:#3d8585;stroke:none}
 nav.doors .d-act{grid-row:1;grid-column:2;height:46px;padding:0 var(--dg) 0 8px;display:flex;align-items:center;gap:7px}
-nav.doors a.dt{flex:none;display:inline-flex;align-items:center;gap:5px;padding:7px 10px;border-radius:5px;background:#2d6b6b;color:#f7f3e8;font:500 12.5px/1 Spectral,Georgia,"Times New Roman",serif;transition:background .14s ease}
+nav.doors a.dt{flex:none;display:inline-flex;align-items:center;gap:5px;padding:7px 10px;border:0;border-radius:5px;background:#2d6b6b;color:#f7f3e8;font:500 12.5px/1 Spectral,Georgia,"Times New Roman",serif;transition:background .14s ease}
 nav.doors a.dt:hover{background:#367d7d;color:#fff}
 nav.doors a.dt[aria-current]{box-shadow:inset 0 0 0 1.5px #c4962c}
+nav.doors a.dt.dt-muted{background:transparent;color:#e2d7be;padding:7px 4px;font-weight:400}
+nav.doors a.dt.dt-muted:hover{background:transparent;color:#fff6e3}
 nav.doors a.dt svg{flex:none;width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 nav.doors details.dmore{position:relative;flex:none}
-nav.doors details.dmore>summary{display:inline-flex;align-items:center;gap:4px;list-style:none;cursor:pointer;padding:7px 9px;border-radius:5px;background:rgba(239,229,207,.13);color:#efe5cf;font:400 11.5px/1 "JetBrains Mono",ui-monospace,"SF Mono",Menlo,monospace;white-space:nowrap;user-select:none}
-nav.doors details.dmore>summary:hover{background:rgba(239,229,207,.22);color:#fff6e3}
+nav.doors details.dmore>summary{display:inline-flex;align-items:center;gap:4px;list-style:none;cursor:pointer;padding:6px 9px;border-radius:5px;background:rgba(239,229,207,.14);border:1px solid rgba(239,229,207,.28);color:#fff6e3;font:500 11.5px/1 "JetBrains Mono",ui-monospace,"SF Mono",Menlo,monospace;white-space:nowrap;user-select:none}
+nav.doors details.dmore>summary:hover{background:rgba(239,229,207,.24);border-color:rgba(239,229,207,.44);color:#fff}
 nav.doors details.dmore>summary::-webkit-details-marker{display:none}
 nav.doors details.dmore>summary::marker{content:""}
 nav.doors .dmore .dm-mo,nav.doors .dmore[open] .dm-mc{display:none}
@@ -119,32 +122,41 @@ nav.doors .d-links{grid-row:2;grid-column:1 / -1;background:#f3ead8;border-botto
 nav.doors .d-links a{flex:none;display:flex;align-items:center;font:400 13.5px/1 Spectral,Georgia,"Times New Roman",serif;color:#3b1418;border-bottom:2px solid transparent;padding-top:2px}
 nav.doors .d-links a:hover{border-bottom-color:#c8baa0}
 nav.doors .d-links a[aria-current]{font-weight:700;border-bottom-color:#3b1418}
-nav.doors .d-links a.cor{gap:5px;color:#2d6b6b;font-weight:600}
-nav.doors .d-links a.cor[aria-current]{border-bottom-color:#2d6b6b}
-nav.doors .d-links a.cor svg{flex:none;width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.8}
-nav.doors .d-links a.cor svg .dot{fill:#c4962c;stroke:none}
-nav.doors a:focus-visible,nav.doors summary:focus-visible,.dstrip summary:focus-visible{outline:2px solid #c4962c;outline-offset:2px}
-.dstrip{--dg:14px;display:block;margin:0;background:#efe5cf;border-bottom:1px solid #d8ccb4;color:#2f6b6b}
-.dstrip .ds-in,.dstrip summary{box-sizing:border-box;max-width:1240px;margin:0 auto;padding:0 var(--dg)}
-.dstrip summary{min-height:32px;display:flex;align-items:center;justify-content:space-between;gap:10px;list-style:none;cursor:pointer;font:400 11px/1.3 "JetBrains Mono",ui-monospace,"SF Mono",Menlo,monospace;color:#2f6b6b;padding-top:5px;padding-bottom:5px}
-.dstrip summary::-webkit-details-marker{display:none}
-.dstrip summary::marker{content:""}
-.dstrip .ds-full{display:none}
-.dstrip .ds-short{display:inline}
-.dstrip .ds-short strong{font-weight:600;color:#3b1418}
-.dstrip .ds-b{flex:none;font-weight:600;white-space:nowrap}
-.dstrip .ds-o,.dstrip[open] .ds-c{display:none}
-.dstrip[open] .ds-o{display:inline}
-.dstrip .ds-in{padding-top:6px;padding-bottom:16px;font:400 14px/1.5 Spectral,Georgia,"Times New Roman",serif;color:#3b1418}
+nav.doors a:focus-visible,nav.doors summary:focus-visible,.dstrip a:focus-visible,.dstrip summary:focus-visible{outline:2px solid #c4962c;outline-offset:2px}
+.dstrip{--dg:14px;display:block;margin:0;padding:0;background:#efe5cf;border-bottom:1px solid #d8ccb4;color:#2f6b6b;font-size:16px;line-height:1;letter-spacing:0;text-transform:none}
+.dstrip.is-cor{background:#e6ecd9;border-bottom:2px solid #2d6b6b}
+.dstrip .ds-bar{max-width:1240px;margin:0 auto;padding:0 var(--dg);display:grid;grid-template-columns:minmax(0,1fr) 74px;align-items:start}
+.dstrip a.ds-cor{grid-column:1;grid-row:1;z-index:2;align-self:start;display:inline-flex;align-items:center;gap:9px;padding:8px 8px 8px 0;border:0;text-decoration:none;min-width:0;color:#3b1418}
+.dstrip a.ds-cor:hover{border:0}
+.dstrip a.ds-cor:hover .ds-title{color:#2d6b6b}
+.dstrip a.ds-cor svg{flex:none;width:18px;height:18px;fill:none;stroke:#2d6b6b;stroke-width:1.8}
+.dstrip a.ds-cor svg .dot{fill:#c4962c;stroke:none}
+.dstrip .ds-txt{display:flex;flex-direction:column;gap:2px;min-width:0}
+.dstrip .ds-title{display:inline-flex;align-items:center;gap:5px;font:700 14px/1.15 Spectral,Georgia,"Times New Roman",serif;color:#3b1418;white-space:nowrap;transition:color .14s ease}
+.dstrip .ds-ar{color:#2d6b6b;font-weight:600;transition:transform .14s ease}
+.dstrip a.ds-cor:hover .ds-ar{transform:translateX(2px)}
+.dstrip .ds-here{font:600 10px/1 "JetBrains Mono",ui-monospace,"SF Mono",Menlo,monospace;color:#2d6b6b;background:rgba(45,107,107,.14);padding:2px 6px;border-radius:999px;letter-spacing:.02em}
+.dstrip .ds-sep{display:none}
+.dstrip .ds-sub{font:400 11px/1.25 "JetBrains Mono",ui-monospace,"SF Mono",Menlo,monospace;color:#2f6b6b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dstrip details.ds-det{grid-column:1 / -1;grid-row:1;min-width:0}
+.dstrip details.ds-det>summary{width:max-content;margin-left:auto;min-height:48px;display:flex;align-items:center;justify-content:flex-end;list-style:none;cursor:pointer;position:relative;z-index:2;font:600 11px/1 "JetBrains Mono",ui-monospace,"SF Mono",Menlo,monospace;color:#2f6b6b;white-space:nowrap;user-select:none;padding:0}
+.dstrip details.ds-det>summary:hover{color:#1e4d4d}
+.dstrip details.ds-det>summary::-webkit-details-marker{display:none}
+.dstrip details.ds-det>summary::marker{content:""}
+.dstrip .ds-o,.dstrip details.ds-det[open] .ds-c{display:none}
+.dstrip details.ds-det[open] .ds-o{display:inline}
+.dstrip .ds-in{padding:8px 0 16px;border-top:1px solid rgba(59,20,24,.1);font:400 14px/1.5 Spectral,Georgia,"Times New Roman",serif;color:#3b1418}
 .dstrip .ds-in p,.dstrip .ds-in ol{margin:0 0 10px;max-width:46em}
 .dstrip .ds-in ol{padding-left:1.4em}
 .dstrip .ds-in li{margin:0 0 4px}
 .dstrip .ds-in a{color:#3b1418;text-decoration:underline;text-underline-offset:2px}
 .dstrip .ds-go{display:flex;flex-wrap:wrap;gap:6px 18px;margin:12px 0 0;padding:0;list-style:none}
 @media (min-width:640px){
-  .dstrip .ds-full{display:inline}
-  .dstrip .ds-short{display:none}
-  .dstrip summary{min-height:34px;font-size:10.5px}
+  .dstrip a.ds-cor{padding:0 12px 0 0;min-height:36px;gap:8px}
+  .dstrip a.ds-cor svg{width:15px;height:15px}
+  .dstrip .ds-txt{flex-direction:row;align-items:baseline;gap:8px}
+  .dstrip .ds-sep{display:inline;color:#8a7d5e;font-size:12px}
+  .dstrip details.ds-det>summary{min-height:36px}
 }
 @media (min-width:720px){
   nav.doors,.dstrip{--dg:clamp(16px,3.2vw,46px)}
@@ -157,18 +169,19 @@ nav.doors a:focus-visible,nav.doors summary:focus-visible,.dstrip summary:focus-
   nav.doors .d-links a{font-size:15px;color:#e8dcc2;border-bottom:2px solid transparent}
   nav.doors .d-links a:hover{color:#fff6e3;border-bottom-color:rgba(239,229,207,.35)}
   nav.doors .d-links a[aria-current]{color:#fff6e3;font-weight:700;border-bottom-color:#c4962c}
-  nav.doors .d-links a.cor{color:#f3e6c8;font-weight:500}
-  nav.doors .d-links a.cor[aria-current]{color:#fff6e3;font-weight:700;border-bottom-color:#c4962c}
   nav.doors .d-act{padding:0;height:auto;gap:10px}
   nav.doors a.dt{padding:7px 12px;font-size:13.5px}
-  nav.doors details.dmore>summary{padding:7px 10px;font-size:12px}
+  nav.doors a.dt.dt-muted{padding:7px 4px;font-size:14px}
+  nav.doors details.dmore>summary{padding:6px 10px;font-size:12px}
 }
 @media (max-width:355px){
-  nav.doors{--dg:10px}
+  nav.doors,.dstrip{--dg:10px}
   nav.doors a.dm{font-size:17px;gap:5px}
   nav.doors a.dt{padding:6px 8px;font-size:11.5px;gap:4px}
-  nav.doors details.dmore>summary{padding:6px 7px;font-size:11px}
+  nav.doors details.dmore>summary{padding:5px 7px;font-size:11px}
   nav.doors .d-links a{font-size:12.5px}
+  .dstrip .ds-title{font-size:13px}
+  .dstrip .ds-sub{font-size:10px}
 }
 
 /* the Cor banner. A dark strip across the page, so it reads as a notice and never as the page's
