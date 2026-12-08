@@ -99,8 +99,12 @@ textarea:focus,input[type=text]:focus{outline:2px solid var(--teal);outline-offs
 .starter-btn{width:100%;background:var(--parchment);border:1px solid rgba(58,18,24,.22);border-radius:8px;padding:11px 13px;text-align:left;cursor:pointer;color:var(--oxblood);font:500 .92rem/1.3 var(--serif);display:flex;justify-content:space-between;align-items:center;gap:10px;transition:all .12s;min-height:46px}
 .starter-btn:hover{border-color:var(--teal);background:#efe6d1}
 .starter-btn.on{background:var(--oxblood);color:#f3ead4;border-color:var(--oxblood);box-shadow:0 2px 6px rgba(58,18,24,.14)}
+.starter-btn.curious{background:#edf4f1;border-color:rgba(34,93,93,.34);color:#123838}
+.starter-btn.curious:hover{background:#e1eee9;border-color:var(--teal)}
+.starter-btn.curious.on{background:var(--teal);color:#f7f3e8;border-color:var(--teal);box-shadow:0 2px 6px rgba(21,71,71,.18)}
 .starter-btn .arr{font:600 12px/1 var(--mono);color:var(--teal);flex:none}
 .starter-btn.on .arr{color:var(--gold)}
+.starter-btn.curious.on .arr{color:#f7f3e8}
 
 .anchor-box{background:#efe5ce;border:1px solid rgba(45,107,107,.35);border-left:4px solid var(--teal);border-radius:0 8px 8px 0;padding:13px 14px;margin-top:14px;animation:fadeSlide .18s ease}
 .anchor-k{font:600 10px/1.2 var(--mono);letter-spacing:.11em;text-transform:uppercase;color:#174747;margin-bottom:4px;display:block}
@@ -118,6 +122,8 @@ textarea:focus,input[type=text]:focus{outline:2px solid var(--teal);outline-offs
 
 .or-div{display:flex;align-items:center;gap:10px;margin:14px 0 10px;font:600 10px/1 var(--mono);text-transform:uppercase;letter-spacing:.12em;color:var(--dim)}
 .or-div::before,.or-div::after{content:"";flex:1;height:1px;background:var(--rule)}
+.or-div.teal{color:var(--teal);margin-top:16px}
+.or-div.teal::before,.or-div.teal::after{background:rgba(34,93,93,.32)}
 .thread{display:grid;gap:10px;margin-bottom:13px}
 .turn-u{background:var(--oxblood);color:#f3ead4;border-radius:9px;padding:11px 13px;font-size:.93rem;line-height:1.45}
 .turn-u .tk{font:600 9.5px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
@@ -167,6 +173,8 @@ textarea:focus,input[type=text]:focus{outline:2px solid var(--teal);outline-offs
 .fr-h{font:600 1.26rem/1.22 var(--serif);margin:0}
 .fr-body{padding:16px}
 .fr-heard{background:#efe5ce;border-left:3px solid var(--teal);border-radius:0 7px 7px 0;padding:10px 12px;font-size:.93rem;line-height:1.48;color:var(--oxblood);margin-bottom:14px}
+.fr-fit-box{background:#eaf3ee;border:1px solid rgba(34,93,93,.28);border-left:3.5px solid var(--teal);border-radius:0 8px 8px 0;padding:11px 13px;font-size:.92rem;line-height:1.48;color:#123838;margin-bottom:14px}
+.fr-fit-k{display:block;font:600 10px/1.2 var(--mono);letter-spacing:.11em;text-transform:uppercase;color:var(--teal);margin-bottom:4px}
 .fr-prose p{margin:0 0 11px;font-size:.98rem;line-height:1.58;color:var(--ink)}
 .fr-prose p:last-child{margin-bottom:0}
 
@@ -224,6 +232,7 @@ textarea:focus,input[type=text]:focus{outline:2px solid var(--teal);outline-offs
 .cmap-flow{padding:15px 14px 16px;display:flex;flex-direction:column;gap:0}
 .cmap-arrow{display:flex;justify-content:center;align-items:center;padding:5px 0;color:var(--teal)}
 .cmap-tier{background:var(--parchment);border:1px solid var(--rule);border-left:4px solid var(--oxblood);border-radius:8px;padding:12px 13px;break-inside:avoid}
+.cmap-tier.t-fit{border-left-color:var(--teal);background:#eaf3ee;border-color:rgba(34,93,93,.32)}
 .cmap-tier.t-up{border-left-color:var(--bad);background:#faf2ec}
 .cmap-tier.t-day{border-left-color:var(--gold);background:#fbf6e9}
 .cmap-tier.t-comp{border-left-color:var(--gold);border-style:dashed;border-left-style:solid;background:#fbf5e3}
@@ -231,6 +240,7 @@ textarea:focus,input[type=text]:focus{outline:2px solid var(--teal);outline-offs
 .cmap-tier.t-loop{border-left-color:var(--oxblood);background:#f2ead8}
 .cmap-tier.t-lever{border:1.5px solid rgba(45,107,107,.55);border-left:5px solid var(--teal);background:#e7f0ec}
 .cmap-tier-k{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font:700 10px/1.2 var(--mono);letter-spacing:.12em;text-transform:uppercase;margin-bottom:8px}
+.cmap-tier.t-fit .cmap-tier-k{color:#154747}
 .cmap-tier.t-up .cmap-tier-k{color:var(--bad)}
 .cmap-tier.t-day .cmap-tier-k{color:#7c5209}
 .cmap-tier.t-comp .cmap-tier-k{color:#7c5209}
@@ -452,6 +462,13 @@ const STARTER_PILLS = [
   'Feeling isolated or disconnected even around people',
   'Something specific shifted or hit hard recently',
 ];
+
+const CURIOUS_STARTERS = [
+  'Just curious what evolutionary science sees in my normal life',
+  'Someone sent me this / just checking it out',
+];
+
+const CURIOUS_TEXT_RE = /\b(?:just curious|just browsing|checking this out|someone sent me|friend sent|learn (?:more )?about evolutionary|interested in evolutionary|how evolutionary|amused|mind-?blown|nothing (?:is )?wrong|life is (?:fine|good|great)|no (?:real )?complaint)\b/i;
 
 const SHARPEST_OPTIONS = [
   ['waking', 'Waking up'],
@@ -1012,6 +1029,7 @@ let S = {
   draft: '',
   selectedStarter: '',
   starterUsed: false,
+  entryMode: 'friction', // 'friction' | 'curious'
   sharpestWhen: [],
   history: [], // { role: 'user' | 'assistant', content, heard?, question? }
   activePrompt: null, // { heard, question, chips, exampleHint, preferVoice, multiSelect, sufficiency }
@@ -1076,6 +1094,7 @@ function saveDraft() {
       draft: S.draft,
       selectedStarter: S.selectedStarter,
       starterUsed: S.starterUsed,
+      entryMode: S.entryMode,
       sharpestWhen: S.sharpestWhen,
       anchorRevealed: S.anchorRevealed,
       history: S.history,
@@ -1103,6 +1122,7 @@ function loadDraft() {
     if (typeof d.draft === 'string') S.draft = d.draft;
     if (d.selectedStarter) S.selectedStarter = d.selectedStarter;
     if (d.starterUsed) S.starterUsed = true;
+    if (d.entryMode === 'curious' || d.entryMode === 'friction') S.entryMode = d.entryMode;
     if (Array.isArray(d.sharpestWhen)) S.sharpestWhen = d.sharpestWhen;
     else if (d.sharpestWhen) S.sharpestWhen = [d.sharpestWhen];
     if (d.anchorRevealed) S.anchorRevealed = true;
@@ -1347,6 +1367,7 @@ const DOWN_ARROW_SVG = `<div class="cmap-arrow" aria-hidden="true"><svg width="1
 
 function renderCascadeMap(cascade) {
   if (!cascade || typeof cascade !== 'object') return '';
+  const whatAlreadyFits = Array.isArray(cascade.whatAlreadyFits) ? cascade.whatAlreadyFits.filter((f) => f && (f.label || f.detail)) : [];
   const upstream = Array.isArray(cascade.upstream) ? cascade.upstream : [];
   const daytimeCost = Array.isArray(cascade.daytimeCost) ? cascade.daytimeCost : [];
   const comp = cascade.compensation && cascade.compensation.present ? cascade.compensation : null;
@@ -1355,6 +1376,22 @@ function renderCascadeMap(cascade) {
   const lever = cascade.keystoneLever && typeof cascade.keystoneLever === 'object' ? cascade.keystoneLever : null;
 
   const tiers = [];
+
+  if (whatAlreadyFits.length) {
+    tiers.push(`
+      <div class="cmap-tier t-fit">
+        <div class="cmap-tier-k"><span>What already fits well</span></div>
+        <div class="cmap-nodes">
+          ${whatAlreadyFits.map((n) => `
+            <div class="cmap-node">
+              <div class="cmap-node-top"><span class="cmap-node-lbl">${esc(n.label || '')}</span></div>
+              ${n.detail ? `<p class="cmap-node-det">${esc(n.detail)}</p>` : ''}
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    `);
+  }
 
   if (upstream.length) {
     tiers.push(`
@@ -1765,7 +1802,17 @@ function renderCrisisStop() {
   `;
 }
 
+function isCuriousEntry() {
+  if (CURIOUS_STARTERS.includes(S.selectedStarter)) return true;
+  if (STARTER_PILLS.includes(S.selectedStarter)) return false;
+  if (S.entryMode === 'curious') return true;
+  const txt = String(S.draft || '').trim();
+  if (txt && CURIOUS_TEXT_RE.test(txt)) return true;
+  return false;
+}
+
 function shouldShowAnchor() {
+  if (isCuriousEntry()) return false;
   return Boolean(S.selectedStarter || S.anchorRevealed);
 }
 
@@ -1801,9 +1848,9 @@ function renderStart() {
 
     <div class="card">
       <h1 class="title">What brought you here?</h1>
-      <p class="q-sub">Write or speak in your own words, or pick the closest line below. Your first read is free - pay ${esc(S.pricing.displayPrice)} later only if you want the full read.</p>
+      <p class="q-sub">Something feeling off, or just curious how your normal day stacks up against human biology? Write, speak, or pick below. Your first read is free - pay ${esc(S.pricing.displayPrice)} later only if you want the full read.</p>
 
-      <textarea id="draftBox" rows="3" placeholder="e.g. 'Wired all afternoon, flat at night, keep canceling plans even when I want to go'" oninput="onStartDraftInput(this.value)">${esc(S.draft)}</textarea>
+      <textarea id="draftBox" rows="3" placeholder="e.g. 'Just curious what this sees in my normal week' or 'Wired all afternoon, flat at night'" oninput="onStartDraftInput(this.value)">${esc(S.draft)}</textarea>
       ${(SpeechRec || S.draft.trim()) ? `
         <div class="mic-row">
           ${SpeechRec ? `
@@ -1821,6 +1868,19 @@ function renderStart() {
           const isOn = S.selectedStarter === st;
           return `
             <button type="button" class="starter-btn ${isOn ? 'on' : ''}" onclick="selectStarter('${st.replace(/'/g,"\\'")}')">
+              <span>${esc(st)}</span>
+              <span class="arr">${isOn ? '&#10003;' : '&#9675;'}</span>
+            </button>
+          `;
+        }).join('')}
+      </div>
+
+      <div class="or-div teal">Not struggling - just curious?</div>
+      <div class="starter-grid">
+        ${CURIOUS_STARTERS.map((st) => {
+          const isOn = S.selectedStarter === st;
+          return `
+            <button type="button" class="starter-btn curious ${isOn ? 'on' : ''}" onclick="selectStarter('${st.replace(/'/g,"\\'")}')">
               <span>${esc(st)}</span>
               <span class="arr">${isOn ? '&#10003;' : '&#9675;'}</span>
             </button>
@@ -1979,8 +2039,8 @@ function renderListen() {
         ` : showYesterday ? `
           <div class="yday-head">
             <div>
-              <p class="yday-head-title">Tap what fits yesterday</p>
-              <p class="yday-head-sub">Skip anything that does not fit, or type your own note under any part.</p>
+              <p class="yday-head-title">${isCuriousEntry() ? 'Walk through an ordinary yesterday' : 'Tap what fits yesterday'}</p>
+              <p class="yday-head-sub">${isCuriousEntry() ? 'Even a totally fine day works great. Tap what fits, or type your own note under any part.' : 'Skip anything that does not fit, or type your own note under any part.'}</p>
             </div>
           </div>
           <div class="yday-wrap">
@@ -2230,13 +2290,20 @@ function renderFeedbackStrip(stage, fb) {
 function renderFirstRead() {
   if (S.crisisCopy) return renderCrisisStop();
   const fr = S.firstRead || {};
+  const curious = Boolean(fr.entryMode === 'curious' || isCuriousEntry());
   const paras = String(fr.whatsHappening || '').split(/\n\s*\n/).filter(Boolean);
   const angles = Array.isArray(fr.competingAngles) ? fr.competingAngles.filter((a) => a && (a.label || a.hypothesis)) : [];
-  const defaultPreview = [
-    'A 2-minute check of your ordinary week plus 3 to 4 short timing questions to find what came first.',
-    'A clear map of how your week connects, with every claim linked to peer-reviewed studies.',
-    'The one thing to change first that fits your actual limits, what to leave alone, 3 follow-up questions, and a printable PDF.',
-  ];
+  const defaultPreview = curious
+    ? [
+        'A 2-minute check of your ordinary week plus 3 quick contrast and science-interest questions.',
+        'Your full personal mismatch map plus the evolutionary biology and peer-reviewed studies behind each mechanism.',
+        'The highest-leverage experiments to test your real ceiling, 3 follow-up questions, and a printable PDF.',
+      ]
+    : [
+        'A 2-minute check of your ordinary week plus 3 to 4 short timing questions to find what came first.',
+        'A clear map of how your week connects, with every claim linked to peer-reviewed studies.',
+        'The one thing to change first that fits your actual limits, what to leave alone, 3 follow-up questions, and a printable PDF.',
+      ];
   return `
     <div class="prog-head"><span>Your free first read</span><span>$0 charged</span></div>
     <div class="prog-track"><div class="prog-fill" style="width:100%"></div></div>
@@ -2248,12 +2315,13 @@ function renderFirstRead() {
       </div>
       <div class="fr-body">
         ${fr.heardSummary ? `<div class="fr-heard"><span class="mono" style="display:block;font-size:9.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--teal);margin-bottom:3px">What you shared</span>${esc(fr.heardSummary)}</div>` : ''}
+        ${fr.whatAlreadyFits ? `<div class="fr-fit-box"><span class="fr-fit-k">What already fits human baseline</span>${esc(fr.whatAlreadyFits)}</div>` : ''}
         <div class="fr-prose">${paras.map((p) => `<p>${esc(p)}</p>`).join('')}</div>
 
         ${angles.length ? `
           <div class="angles-box">
-            <span class="angles-k">What could be driving this</span>
-            <p class="angles-sub">Different causes can produce the same feeling. The full read checks the rest of your week first so the advice targets the real cause.</p>
+            <span class="angles-k">${curious ? 'Quiet mismatches worth checking' : 'What could be driving this'}</span>
+            <p class="angles-sub">${curious ? 'Even a steady week runs hidden biological trade-offs. The full read maps your whole week and links the evolutionary science behind each one.' : 'Different causes can produce the same feeling. The full read checks the rest of your week first so the advice targets the real cause.'}</p>
             <div class="angles-list">
               ${angles.map((a, i) => `
                 <div class="angle-card">
@@ -2270,7 +2338,7 @@ function renderFirstRead() {
 
         <div class="pay-box">
           <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px;margin-bottom:6px">
-            <span class="pay-k">Want to know what is actually driving this?</span>
+            <span class="pay-k">${curious ? 'Want your full map and the science behind it?' : 'Want to know what is actually driving this?'}</span>
             ${S.pricing.tier === 'reduced' ? `<span class="mono" style="font-size:10px;color:var(--teal);font-weight:600">Regional price</span>` : ''}
           </div>
           <h2 class="pay-h">What the full read adds</h2>
@@ -2662,10 +2730,13 @@ function render() {
 
 window.onStartDraftInput = (val) => {
   S.draft = val;
-  if (val.trim()) S.anchorRevealed = true;
+  if (!S.selectedStarter) {
+    S.entryMode = CURIOUS_TEXT_RE.test(val.trim()) ? 'curious' : 'friction';
+  }
+  if (val.trim() && !isCuriousEntry()) S.anchorRevealed = true;
   saveDraft();
   const panel = document.getElementById('anchorPanel');
-  if (panel && shouldShowAnchor()) panel.classList.remove('hidden');
+  if (panel) panel.classList.toggle('hidden', !shouldShowAnchor());
   window.updateSendBtn();
 };
 
@@ -2673,10 +2744,17 @@ window.selectStarter = (st) => {
   if (S.selectedStarter === st) {
     S.selectedStarter = '';
     S.starterUsed = false;
+    S.entryMode = CURIOUS_TEXT_RE.test(S.draft.trim()) ? 'curious' : 'friction';
   } else {
     S.selectedStarter = st;
     S.starterUsed = true;
-    S.anchorRevealed = true;
+    const isCur = CURIOUS_STARTERS.includes(st);
+    S.entryMode = isCur ? 'curious' : 'friction';
+    if (isCur) {
+      S.sharpestWhen = [];
+    } else {
+      S.anchorRevealed = true;
+    }
   }
   S.error = '';
   saveDraft();
@@ -2799,6 +2877,7 @@ window.sendListenTurn = async (overrideText) => {
       history: S.history.map((m) => ({ role: m.role, content: m.content })),
       sharpestWhen: S.sharpestWhen || '',
       starterUsed: Boolean(S.starterUsed),
+      entryMode: isCuriousEntry() ? 'curious' : 'friction',
     }),
   });
   S.busy = false;
@@ -2880,6 +2959,7 @@ window.runFreeFirstRead = async () => {
       consentArt9: S.consentArt9,
       history: S.history.map((m) => ({ role: m.role, content: m.content })),
       sharpestWhen: S.sharpestWhen || '',
+      entryMode: isCuriousEntry() ? 'curious' : 'friction',
       facts: S.facts,
     }),
   });
@@ -3114,6 +3194,7 @@ window.startStripeCheckout = async () => {
   render();
   const rawIntake = {
     mode: 'v3_cascade',
+    entryMode: isCuriousEntry() ? 'curious' : 'friction',
     history: S.history.map((m) => ({ role: m.role, content: m.content })),
     sharpestWhen: S.sharpestWhen || '',
     facts: S.facts,
@@ -3466,6 +3547,7 @@ window.startFreshSession = (skipConfirm = false) => {
   S.draft = '';
   S.selectedStarter = '';
   S.starterUsed = false;
+  S.entryMode = 'friction';
   S.sharpestWhen = [];
   S.anchorRevealed = false;
   S.history = [];
