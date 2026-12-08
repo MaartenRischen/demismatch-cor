@@ -115,13 +115,10 @@ textarea:focus,input[type=text]:focus{outline:2px solid var(--teal);outline-offs
 .pay-list{margin:0 0 14px;padding-left:19px;font-size:.91rem;line-height:1.48;color:#1d3535}
 .pay-list li{margin-bottom:5px}
 .pay-list li:first-child{font-weight:600;color:var(--oxblood)}
-.privacy-calm{background:#eaf1ea;border:1px solid rgba(45,107,107,.32);border-left:4px solid var(--teal);border-radius:8px;padding:13px 15px;margin-bottom:14px;font-size:.89rem;line-height:1.48;color:#1b3838}
-.privacy-calm-hd{display:flex;align-items:center;gap:8px;font:700 11px/1.2 var(--mono);letter-spacing:.11em;text-transform:uppercase;color:var(--teal);margin-bottom:6px}
-.privacy-calm ul{margin:0;padding-left:17px}
-.privacy-calm li{margin-bottom:4px}
-.privacy-calm li:last-child{margin-bottom:0}
+.privacy-calm{background:#eaf1ea;border:1px solid rgba(45,107,107,.3);border-left:3.5px solid var(--teal);border-radius:7px;padding:9px 12px;margin-bottom:12px;font-size:.83rem;line-height:1.42;color:#1b3838;display:flex;align-items:flex-start;gap:9px}
+.privacy-calm svg{flex:none;color:var(--teal);margin-top:2px}
 .privacy-calm strong{color:var(--oxblood)}
-.privacy-calm a{color:var(--teal);font-weight:600;text-underline-offset:2px}
+.privacy-calm a{color:var(--teal);font-weight:600;text-underline-offset:2px;white-space:nowrap}
 .fb-strip{background:var(--parchment);border:1px solid var(--rule);border-radius:8px;padding:12px 13px;margin-top:14px}
 .fb-k{font:600 10px/1.2 var(--mono);letter-spacing:.11em;text-transform:uppercase;color:var(--dim);margin-bottom:7px;display:block}
 .fb-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
@@ -802,15 +799,8 @@ function renderStart() {
     ${S.error ? `<div class="card warn" style="font-size:.92rem">${esc(S.error)}</div>` : ''}
 
     <div class="privacy-calm">
-      <div class="privacy-calm-hd">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-        <span>Private from the first word</span>
-      </div>
-      <ul>
-        <li><strong>No account, no name, and your IP address is never saved.</strong></li>
-        <li><strong>Nobody on our team reads your conversation.</strong> The free first read is never saved on our servers. If you unlock a paid Decode, it stays only in a private, locked temporary container so you do not lose it if your phone locks or Wi-Fi drops, then wipes itself automatically after 24 hours.</li>
-        <li><strong>Never used to train AI, and Stripe never sees what you write.</strong> We only keep anonymous counts unless you preview and opt in to share a scrubbed copy at the end. <a href="../privacy.html">Privacy details &rarr;</a></li>
-      </ul>
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      <div><strong>Your privacy:</strong> No account, no name, and your IP is never saved. Nobody reads what you write, nothing trains AI, and paid sessions wipe automatically after 24h. <a href="../privacy.html">Full details &rarr;</a></div>
     </div>
 
     <div class="card">
