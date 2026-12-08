@@ -54,11 +54,12 @@ h1.title{font:600 clamp(1.45rem,4.4vw,2.05rem)/1.16 var(--serif);margin:0 0 8px;
 .prog-track{height:4px;background:rgba(58,18,24,.12);border-radius:99px;overflow:hidden;margin-bottom:14px}
 .prog-fill{height:100%;background:var(--teal);transition:width .25s ease}
 
-.q-title{font:600 1.2rem/1.24 var(--serif);margin:0 0 6px;color:var(--oxblood)}
+.q-title{font:600 1.24rem/1.24 var(--serif);margin:0 0 6px;color:var(--oxblood)}
 .q-sub{font-size:.9rem;color:var(--dim);margin:0 0 14px;line-height:1.48}
-.field-label{display:block;font:600 10.5px/1.35 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--oxblood);margin:14px 0 7px}
+.q-opt{font-weight:400;color:var(--dim);font-size:.87rem}
+.field-label{display:block;font:600 1.02rem/1.32 var(--serif);color:var(--oxblood);margin:16px 0 9px}
 .field-label:first-child{margin-top:0}
-.sec-div{padding-top:14px;margin-top:14px;border-top:1px solid rgba(58,18,24,.11)}
+.sec-div{padding-top:17px;margin-top:17px;border-top:1px solid rgba(58,18,24,.13)}
 .sec-div:first-of-type{padding-top:0;margin-top:0;border-top:0}
 .opt-grid{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:4px}
 .opt{background:var(--parchment);border:1px solid rgba(58,18,24,.24);color:var(--oxblood);border-radius:8px;padding:9px 12px;font:500 .91rem/1.22 var(--serif);cursor:pointer;text-align:left;min-height:42px;transition:all .12s}
@@ -139,23 +140,25 @@ textarea:focus,input[type=text]:focus{outline:2px solid var(--teal);outline-offs
 .yday-wrap{margin-bottom:12px}
 .field-sub{font:400 .86rem/1.44 var(--serif);color:var(--dim);margin:-3px 0 9px}
 .save-banner{background:#f3ead2;border:1px solid rgba(196,150,44,.55);border-left:4px solid var(--gold);border-radius:8px;padding:10px 13px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:.86rem;line-height:1.4;color:var(--oxblood)}
-.yday-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
-.yday-head-title{font:600 .96rem/1.3 var(--serif);color:var(--oxblood);margin:0}
-.yday-head-sub{font:400 .83rem/1.35 var(--serif);color:var(--dim);margin:2px 0 0}
-.yday-row{padding-top:11px;margin-top:11px;border-top:1px solid rgba(58,18,24,.1)}
+.yday-head{margin-bottom:14px;padding-bottom:12px;border-bottom:1.5px solid rgba(58,18,24,.14)}
+.yday-head-title{font:700 1.12rem/1.26 var(--serif);color:var(--oxblood);margin:0}
+.yday-head-sub{font:400 .87rem/1.4 var(--serif);color:var(--dim);margin:4px 0 0}
+.yday-row{padding-top:18px;margin-top:18px;border-top:1.5px solid rgba(58,18,24,.13)}
 .yday-row:first-of-type{padding-top:0;margin-top:0;border-top:0}
-.yday-row-k{display:flex;justify-content:space-between;align-items:center;font:600 10px/1.2 var(--mono);letter-spacing:.11em;text-transform:uppercase;color:var(--oxblood);margin-bottom:7px}
+.yday-row-k{display:flex;align-items:center;gap:8px;font:700 1.04rem/1.26 var(--serif);color:var(--oxblood);margin-bottom:10px}
+.yday-num{width:22px;height:22px;border-radius:50%;background:var(--oxblood);color:#f3ead4;font:700 11px/22px var(--mono);text-align:center;flex:none}
 .yday-grid{display:flex;flex-wrap:wrap;gap:6px}
-.yday-tile{width:auto;background:var(--parchment);border:1px solid rgba(58,18,24,.22);color:var(--oxblood);border-radius:18px;padding:6px 11px;font:500 .83rem/1.2 var(--serif);cursor:pointer;text-align:left;min-height:35px;display:inline-flex;align-items:center;transition:all .11s}
+.yday-tile{width:auto;background:var(--parchment);border:1px solid rgba(58,18,24,.22);color:var(--oxblood);border-radius:18px;padding:6px 11px;font:500 .84rem/1.22 var(--serif);cursor:pointer;text-align:left;min-height:35px;display:inline-flex;align-items:center;transition:all .11s}
 .yday-tile:hover{border-color:var(--teal);background:#efe6d1}
 .yday-tile.on{background:var(--oxblood);color:#f3ead4;border-color:var(--oxblood);font-weight:600}
-.yday-note-in{margin-top:8px;padding:8px 10px !important;font-size:.9rem !important;background:#fbf7ed !important;border:1px solid rgba(58,18,24,.18) !important}
+.yday-note-in{margin-top:9px;padding:8px 10px !important;font-size:.9rem !important;background:#fbf7ed !important;border:1px solid rgba(58,18,24,.18) !important}
 .yday-note-in:focus{background:#fff !important;border-color:var(--teal) !important}
-.yday-extra{margin-top:12px;padding-top:12px;border-top:1px solid rgba(58,18,24,.12)}
-.yday-norm{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:12px;padding-top:12px;border-top:1px solid rgba(58,18,24,.12)}
-.yday-norm-btn{width:100%;background:var(--parchment);border:1px solid rgba(58,18,24,.22);color:var(--dim);border-radius:7px;padding:9px 8px;font:600 10.5px/1.2 var(--mono);cursor:pointer;text-align:center;min-height:40px;transition:all .11s}
-.yday-norm-btn:hover{border-color:var(--teal);color:var(--oxblood)}
-.yday-norm-btn.on{background:#dcece9;border-color:var(--teal);color:#154747}
+.yday-extra{margin-top:18px;padding-top:16px;border-top:1.5px solid rgba(58,18,24,.13)}
+.yday-norm-wrap{margin-top:18px;padding-top:16px;border-top:1.5px solid rgba(58,18,24,.13)}
+.yday-norm{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.yday-norm-btn{width:100%;background:var(--parchment);border:1px solid rgba(58,18,24,.24);color:var(--oxblood);border-radius:8px;padding:10px 8px;font:500 .9rem/1.2 var(--serif);cursor:pointer;text-align:center;min-height:42px;transition:all .11s}
+.yday-norm-btn:hover{border-color:var(--teal);background:#efe6d1}
+.yday-norm-btn.on{background:var(--oxblood);border-color:var(--oxblood);color:#f3ead4;font-weight:600}
 
 /* Screen 4: Free First Read + Competing Angles */
 .fr-card{border:1.5px solid var(--oxblood);border-radius:10px;overflow:hidden;background:var(--card);margin-bottom:14px}
@@ -167,8 +170,8 @@ textarea:focus,input[type=text]:focus{outline:2px solid var(--teal);outline-offs
 .fr-prose p{margin:0 0 11px;font-size:.98rem;line-height:1.58;color:var(--ink)}
 .fr-prose p:last-child{margin-bottom:0}
 
-.angles-box{margin-top:16px;background:var(--parchment);border:1px solid rgba(58,18,24,.22);border-radius:8px;padding:13px 14px}
-.angles-k{font:700 10px/1.2 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--oxblood);margin-bottom:3px;display:block}
+.angles-box{margin-top:16px;background:var(--parchment);border:1px solid rgba(58,18,24,.22);border-radius:8px;padding:14px 14px}
+.angles-k{font:700 1.08rem/1.25 var(--serif);color:var(--oxblood);margin-bottom:4px;display:block}
 .angles-sub{font-size:.86rem;color:var(--dim);margin:0 0 11px;line-height:1.4}
 .angles-list{display:grid;gap:8px}
 .angle-card{background:var(--card);border:1px solid var(--rule);border-left:3.5px solid var(--gold);border-radius:0 7px 7px 0;padding:10px 12px;display:grid;grid-template-columns:24px minmax(0,1fr);gap:10px;align-items:start}
@@ -187,8 +190,9 @@ textarea:focus,input[type=text]:focus{outline:2px solid var(--teal);outline-offs
 .privacy-calm svg{flex:none;color:var(--teal);margin-top:2px}
 .privacy-calm strong{color:var(--oxblood)}
 .privacy-calm a{color:var(--teal);font-weight:600;text-underline-offset:2px;white-space:nowrap}
-.fb-strip{background:var(--parchment);border:1px solid var(--rule);border-radius:8px;padding:12px 13px;margin-top:14px}
-.fb-k{font:600 10px/1.2 var(--mono);letter-spacing:.11em;text-transform:uppercase;color:var(--dim);margin-bottom:7px;display:block}
+.fb-strip{background:var(--parchment);border:1px solid var(--rule);border-radius:8px;padding:13px 14px;margin-top:14px}
+.fb-q{display:block;font:600 .98rem/1.3 var(--serif);color:var(--oxblood);margin:0 0 2px}
+.fb-k{font:500 10px/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin-bottom:9px;display:block}
 .fb-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
 .fb-reasons{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
 .fb-tag{background:var(--card);border:1px solid rgba(58,18,24,.22);color:var(--oxblood);border-radius:999px;padding:5px 10px;font:500 11px/1.1 var(--mono);cursor:pointer}
@@ -199,9 +203,9 @@ textarea:focus,input[type=text]:focus{outline:2px solid var(--teal);outline-offs
 .eco-dot{border:1px solid rgba(58,18,24,.22);background:var(--parchment);color:var(--dim);border-radius:6px;padding:7px 0;min-height:34px;font:600 11px/1 var(--mono);cursor:pointer;text-align:center;transition:all .12s}
 .eco-dot.done{background:#dcece9;border-color:rgba(45,107,107,.5);color:#174747}
 .eco-dot.cur{background:var(--oxblood);border-color:var(--oxblood);color:#f3ead4}
-.eco-q-block{padding-top:12px;margin-top:12px;border-top:1px solid rgba(58,18,24,.1)}
+.eco-q-block{padding-top:17px;margin-top:17px;border-top:1px solid rgba(58,18,24,.13)}
 .eco-q-block:first-of-type{padding-top:0;margin-top:0;border-top:0}
-.eco-q-label{display:block;font:600 .95rem/1.3 var(--serif);color:var(--oxblood);margin:0 0 8px}
+.eco-q-label{display:block;font:600 1.02rem/1.32 var(--serif);color:var(--oxblood);margin:0 0 9px}
 .eco-q-hint{display:block;font:400 10.5px/1.3 var(--mono);color:var(--dim);margin:-5px 0 8px}
 
 /* Screen 5B: Adaptive Cascade Investigator */
@@ -1051,6 +1055,10 @@ function esc(s) {
   return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 }
 
+function formatQLabel(lbl) {
+  return esc(lbl).replace(/(\s*\((?:optional|Pick all that fit)\))$/i, '<span class="q-opt">$1</span>');
+}
+
 function countWords(s) {
   return String(s || '').trim().split(/\s+/).filter(Boolean).length;
 }
@@ -1336,7 +1344,7 @@ function renderCascadeMap(cascade) {
   if (upstream.length) {
     tiers.push(`
       <div class="cmap-tier t-up">
-        <div class="cmap-tier-k"><span>What starts it</span><span>Main driver</span></div>
+        <div class="cmap-tier-k"><span>What starts it</span></div>
         <div class="cmap-nodes">
           ${upstream.map((n) => {
             const sysText = formatSystemBadge(n.system);
@@ -1359,7 +1367,7 @@ function renderCascadeMap(cascade) {
   if (daytimeCost.length) {
     tiers.push(`
       <div class="cmap-tier t-day">
-        <div class="cmap-tier-k"><span>What it takes out of you</span><span>During the day</span></div>
+        <div class="cmap-tier-k"><span>What it takes out of you</span></div>
         <div class="cmap-nodes">
           ${daytimeCost.map((n) => `
             <div class="cmap-node">
@@ -1375,7 +1383,7 @@ function renderCascadeMap(cascade) {
   if (comp) {
     tiers.push(`
       <div class="cmap-tier t-comp">
-        <div class="cmap-tier-k"><span>What your habits do for you</span><span>Evening relief and its cost</span></div>
+        <div class="cmap-tier-k"><span>What your habits do for you</span></div>
         <div class="cmap-node">
           <div class="cmap-node-top"><span class="cmap-node-lbl">${esc(comp.label || 'Evening habit')}</span></div>
           <div class="cmap-comp-grid">
@@ -1390,7 +1398,7 @@ function renderCascadeMap(cascade) {
   if (downstream.length) {
     tiers.push(`
       <div class="cmap-tier t-down">
-        <div class="cmap-tier-k"><span>What suffers next</span><span>Downstream effects</span></div>
+        <div class="cmap-tier-k"><span>What suffers next</span></div>
         <div class="cmap-nodes">
           ${downstream.map((n) => {
             const sysText = formatSystemBadge(n.system);
@@ -1413,7 +1421,7 @@ function renderCascadeMap(cascade) {
   if (loop.length) {
     tiers.push(`
       <div class="cmap-tier t-loop">
-        <div class="cmap-tier-k"><span>Why it stays stuck</span><span>The repeating cycle</span></div>
+        <div class="cmap-tier-k"><span>Why it stays stuck</span></div>
         <div class="cmap-loop-row">
           ${loop.map((step, idx) => `<span class="cmap-loop-pill">${esc(step)}</span>${idx < loop.length - 1 ? '<span class="cmap-loop-arr">&rarr;</span>' : ''}`).join('')}
         </div>
@@ -1961,12 +1969,12 @@ function renderListen() {
             </div>
           </div>
           <div class="yday-wrap">
-            ${YESTERDAY_ROWS.map((row) => {
+            ${YESTERDAY_ROWS.map((row, rIdx) => {
               const picks = Array.isArray(S.yday[row.id]) ? S.yday[row.id] : [];
               const noteVal = String(S.ydayNotes[row.id] || '');
               return `
                 <div class="yday-row">
-                  <div class="yday-row-k"><span>${esc(row.label)}</span></div>
+                  <div class="yday-row-k"><span class="yday-num">${rIdx + 1}</span><span>${esc(row.label)}</span></div>
                   <div class="yday-grid">
                     ${row.tiles.map((t) => `
                       <button type="button" class="yday-tile ${picks.includes(t) ? 'on' : ''}" onclick="toggleYdayTile('${row.id}','${t.replace(/'/g,"\\'")}')">${esc(t)}</button>
@@ -1976,20 +1984,24 @@ function renderListen() {
                 </div>
               `;
             }).join('')}
-            <div class="yday-norm">
-              <button type="button" class="yday-norm-btn ${S.ydayNormal ? 'on' : ''}" onclick="setYdayNormal(true)">Normal day</button>
-              <button type="button" class="yday-norm-btn ${!S.ydayNormal ? 'on' : ''}" onclick="setYdayNormal(false)">Not a normal day</button>
+            <div class="yday-norm-wrap">
+              <div class="yday-row-k" style="margin-bottom:9px">Was yesterday a typical day for you?</div>
+              <div class="yday-norm">
+                <button type="button" class="yday-norm-btn ${S.ydayNormal ? 'on' : ''}" onclick="setYdayNormal(true)">Typical day</button>
+                <button type="button" class="yday-norm-btn ${!S.ydayNormal ? 'on' : ''}" onclick="setYdayNormal(false)">Not a typical day</button>
+              </div>
+              ${!S.ydayNormal ? `
+                <input type="text" class="yday-note-in" style="margin-top:8px" placeholder="What was different?" value="${esc(S.ydayDiffNote)}" oninput="S.ydayDiffNote=this.value;saveDraft();updateSendBtn()">
+              ` : ''}
             </div>
-            ${!S.ydayNormal ? `
-              <input type="text" class="yday-note-in" style="margin-top:8px" placeholder="What was different?" value="${esc(S.ydayDiffNote)}" oninput="S.ydayDiffNote=this.value;saveDraft();updateSendBtn()">
-            ` : ''}
             <div class="yday-extra">
+              <label class="field-label" style="margin-top:0">Anything else about yesterday? <span class="q-opt">(optional)</span></label>
               ${SpeechRec ? `
                 <button type="button" class="mic-btn prominent ${isRec ? 'rec' : ''}" style="margin-bottom:8px" onclick="toggleMic('draft','draftBox')">
                   ${isRec ? '&#9632; Listening... tap to stop' : `${MIC_SVG} Speak yesterday instead (or add detail)`}
                 </button>
               ` : ''}
-              <textarea id="draftBox" rows="2" placeholder="Anything else about yesterday? (optional)" oninput="S.draft=this.value;saveDraft();updateSendBtn()">${esc(S.draft)}</textarea>
+              <textarea id="draftBox" rows="2" placeholder="Add any context the taps missed..." oninput="S.draft=this.value;saveDraft();updateSendBtn()">${esc(S.draft)}</textarea>
             </div>
           </div>
 
@@ -2051,7 +2063,7 @@ function renderFacts() {
       </div>
 
       <div class="sec-div">
-        <label class="field-label" style="margin-top:0">Sleep</label>
+        <label class="field-label" style="margin-top:0">How has your sleep been lately?</label>
         <div class="stack">
           ${[
             ['steady_rested', 'Steady and rested'],
@@ -2062,7 +2074,7 @@ function renderFacts() {
       </div>
 
       <div class="sec-div">
-        <label class="field-label" style="margin-top:0">Daily surroundings outside your door</label>
+        <label class="field-label" style="margin-top:0">What is right outside your front door?</label>
         <div class="stack">
           ${[
             ['green_quiet', 'Trees, water, or quiet green'],
@@ -2073,7 +2085,7 @@ function renderFacts() {
       </div>
 
       <div class="sec-div">
-        <label class="field-label" style="margin-top:0">Anything different or missing? (optional)</label>
+        <label class="field-label" style="margin-top:0">Anything different or missing? <span class="q-opt">(optional)</span></label>
         <input type="text" placeholder="e.g. Night shift, split sleep" value="${esc(f.basicsNote || '')}" oninput="setFactField('basicsNote',this.value)">
       </div>
     </div>
@@ -2167,9 +2179,9 @@ function renderFacts() {
 }
 
 function renderFeedbackStrip(stage, fb) {
-  const title = stage === 'first_read'
-    ? 'How close was this first read? (Anonymous, no text saved)'
-    : 'How accurate was this read? (Anonymous, no text saved)';
+  const q = stage === 'first_read'
+    ? 'How close was this first read?'
+    : 'How accurate was this read?';
   const reasons = [
     ['felt_generic', 'Felt generic'],
     ['wrong_focus', 'Wrong focus'],
@@ -2181,7 +2193,8 @@ function renderFeedbackStrip(stage, fb) {
   }
   return `
     <div class="fb-strip">
-      <span class="fb-k">${title}</span>
+      <span class="fb-q">${q}</span>
+      <span class="fb-k">Anonymous - no text saved</span>
       <div class="fb-row">
         ${[['spot_on','Spot on'],['partly','Partly'],['missed','Missed']].map(([k, lbl]) => `
           <button type="button" class="tile ${fb.rating === k ? 'on' : ''}" onclick="submitFeedback('${stage}','${k}')">${lbl}</button>
@@ -2312,7 +2325,7 @@ function renderEcologyStrip() {
         if (q.type === 'text') {
           return `
             <div class="eco-q-block">
-              <label class="eco-q-label">${esc(q.label)}</label>
+              <label class="eco-q-label">${formatQLabel(q.label)}</label>
               <input type="text" ${q.inputmode ? `inputmode="${q.inputmode}"` : ''} placeholder="${esc(q.placeholder || '')}" value="${esc(grp[q.field] || '')}" oninput="setEcoText('${card.id}','${q.field}',this.value)">
             </div>
           `;
@@ -2321,7 +2334,7 @@ function renderEcologyStrip() {
           const arr = Array.isArray(grp[q.field]) ? grp[q.field] : [];
           return `
             <div class="eco-q-block">
-              <span class="eco-q-label">${esc(q.label)}</span>
+              <span class="eco-q-label">${formatQLabel(q.label)}</span>
               <div class="stack">
                 ${q.options.map(([val, lbl]) => `
                   <button type="button" class="tile left ${arr.includes(val) ? 'on' : ''}" onclick="toggleEcoMulti('${card.id}','${q.field}','${val}','${q.exclusive || ''}')">
@@ -2337,7 +2350,7 @@ function renderEcologyStrip() {
         const colsCls = isShortSeg ? 'grid-seg' : (isCompactPair ? 'grid-2' : 'stack');
         return `
           <div class="eco-q-block">
-            <span class="eco-q-label">${esc(q.label)}</span>
+            <span class="eco-q-label">${formatQLabel(q.label)}</span>
             <div class="${colsCls}">
               ${q.options.map(([val, lbl]) => `
                 <button type="button" class="tile ${colsCls === 'stack' ? 'left' : ''} ${grp[q.field] === val ? 'on' : ''}" onclick="pickEcoSingle('${card.id}','${q.field}','${val}')">${esc(lbl)}</button>
