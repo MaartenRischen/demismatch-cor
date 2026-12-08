@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Start Decode Talk | Demismatch</title>
-<meta name="description" content="Private Cor-backed Decode Talk session. Start with a free first read; pay once via Stripe only if you want your practical steps forward and full science-backed Decode; auto-wiped in 24 hours.">
+<meta name="description" content="Private Cor-backed Decode Talk session. Start with a free first read showing competing upstream angles; pay once via Stripe only if you want the 2-minute 15-system ecology check, visual Cascade Map, Keystone Lever, and full Cor-backed Decode; auto-wiped in 24 hours.">
 <meta name="robots" content="noindex,follow">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../look.css?v=17">
@@ -20,6 +20,7 @@
 *{box-sizing:border-box}
 body{margin:0;background:var(--parchment);color:var(--ink);font-family:var(--serif)}
 button,input,textarea{font-family:inherit}
+.hidden{display:none !important}
 
 .dt-wrap{max-width:740px;margin:0 auto;padding:24px 16px 72px}
 @media (min-width:720px){.dt-wrap{padding:36px 24px 88px}}
@@ -47,16 +48,16 @@ h1.title{font:600 clamp(1.55rem,4vw,2.15rem)/1.14 var(--serif);margin:0 0 10px;c
 .btn.ghost:hover{background:rgba(58,18,24,.06)}
 .btn.sm{padding:8px 12px;font:500 12px/1.1 var(--mono)}
 
-.prog-head{display:flex;justify-content:space-between;align-items:center;font:500 11px/1 var(--mono);color:var(--dim);margin-bottom:7px;letter-spacing:.08em;text-transform:uppercase}
+.prog-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font:500 11px/1.25 var(--mono);color:var(--dim);margin-bottom:7px;letter-spacing:.08em;text-transform:uppercase}
 .prog-track{height:4px;background:rgba(58,18,24,.12);border-radius:99px;overflow:hidden;margin-bottom:16px}
-.prog-fill{height:100%;background:var(--teal);transition:width .2s ease}
+.prog-fill{height:100%;background:var(--teal);transition:width .25s ease}
 
 .q-title{font:600 1.25rem/1.25 var(--serif);margin:0 0 6px;color:var(--oxblood)}
-.q-sub{font-size:.92rem;color:var(--dim);margin:0 0 14px}
+.q-sub{font-size:.92rem;color:var(--dim);margin:0 0 14px;line-height:1.48}
 .field-label{display:block;font:500 11px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.09em;color:var(--oxblood);margin:14px 0 6px}
 .field-label:first-child{margin-top:0}
-.opt-grid{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:10px}
-.opt{background:var(--parchment);border:1px solid rgba(58,18,24,.25);color:var(--oxblood);border-radius:7px;padding:8px 12px;font:400 .94rem/1.25 var(--serif);cursor:pointer;text-align:left;transition:all .1s}
+.opt-grid{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:8px}
+.opt{background:var(--parchment);border:1px solid rgba(58,18,24,.25);color:var(--oxblood);border-radius:7px;padding:8px 12px;font:400 .93rem/1.25 var(--serif);cursor:pointer;text-align:left;min-height:40px;transition:all .12s}
 .opt:hover{border-color:var(--teal)}
 .opt.on{background:var(--oxblood);color:#f2e8cf;border-color:var(--oxblood);font-weight:500}
 .opt.danger.on{background:var(--bad);color:#fff;border-color:var(--bad)}
@@ -67,23 +68,42 @@ textarea:focus,input[type=text]:focus{outline:2px solid var(--teal);outline-offs
 .check-row{display:flex;align-items:flex-start;gap:10px;padding:11px 13px;background:var(--parchment);border:1px solid rgba(58,18,24,.22);border-radius:7px;margin-bottom:10px;cursor:pointer;font-size:.9rem;line-height:1.45}
 .check-row input{margin-top:3px;width:18px;height:18px;accent-color:var(--teal);flex:none}
 .check-row.on{background:#efe5ce;border-color:var(--teal)}
-.nav-row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:16px}
+.nav-row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:16px;flex-wrap:wrap}
 
-/* Option B: Live Listener & Free First Read */
+/* Live Listener, Temporal Anchor & Competing First Read */
 .stack{display:grid;gap:8px}
 .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.tile{width:100%;background:var(--parchment);border:1px solid rgba(58,18,24,.24);color:var(--oxblood);border-radius:7px;padding:10px 9px;font:400 .91rem/1.25 var(--serif);cursor:pointer;text-align:center;min-height:44px;display:flex;align-items:center;justify-content:center;transition:all .12s}
-.tile.left{justify-content:flex-start;text-align:left;padding:10px 11px}
+.grid-3{display:grid;grid-template-columns:1fr;gap:8px}
+@media (min-width:560px){.grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.starter-grid{display:grid;grid-template-columns:1fr;gap:8px}
+@media (min-width:600px){.starter-grid{grid-template-columns:1fr 1fr}}
+
+.tile{width:100%;background:var(--parchment);border:1px solid rgba(58,18,24,.24);color:var(--oxblood);border-radius:7px;padding:10px 10px;font:400 .91rem/1.28 var(--serif);cursor:pointer;text-align:center;min-height:44px;display:flex;align-items:center;justify-content:center;transition:all .12s}
+.tile.left{justify-content:flex-start;text-align:left;padding:10px 12px}
 .tile:hover{border-color:var(--teal)}
 .tile.on{background:var(--oxblood);color:#f3ead4;border-color:var(--oxblood);font-weight:500}
 .tile.danger.on{background:var(--bad);color:#fff;border-color:var(--bad)}
-.starter-btn{width:100%;background:var(--parchment);border:1px solid rgba(58,18,24,.24);border-radius:8px;padding:11px 13px;text-align:left;cursor:pointer;color:var(--oxblood);font:500 .95rem/1.3 var(--serif);display:flex;justify-content:space-between;align-items:center;gap:10px;transition:all .12s;min-height:46px}
+
+.starter-btn{width:100%;background:var(--parchment);border:1px solid rgba(58,18,24,.24);border-radius:8px;padding:11px 13px;text-align:left;cursor:pointer;color:var(--oxblood);font:500 .93rem/1.32 var(--serif);display:flex;justify-content:space-between;align-items:center;gap:10px;transition:all .12s;min-height:48px}
 .starter-btn:hover{border-color:var(--teal);background:#efe6d1}
+.starter-btn.on{background:var(--oxblood);color:#f3ead4;border-color:var(--oxblood)}
 .starter-btn .arr{font:600 12px/1 var(--mono);color:var(--teal);flex:none}
-.mic-row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px;flex-wrap:wrap}
-.mic-btn{display:inline-flex;align-items:center;gap:6px;background:#e7ecd8;border:1px solid rgba(45,107,107,.45);color:#174747;border-radius:999px;padding:7px 12px;font:600 11.5px/1 var(--mono);cursor:pointer}
+.starter-btn.on .arr{color:var(--gold)}
+
+.anchor-box{background:#efe5ce;border:1px solid rgba(45,107,107,.35);border-left:3.5px solid var(--teal);border-radius:0 8px 8px 0;padding:12px 13px;margin-top:12px}
+.anchor-k{font:600 10.5px/1.25 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#174747;margin-bottom:4px;display:block}
+.anchor-q{font:600 .98rem/1.3 var(--serif);color:var(--oxblood);margin:0 0 9px}
+
+.mic-row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:9px;flex-wrap:wrap}
+.mic-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;background:#e7ecd8;border:1px solid rgba(45,107,107,.45);color:#174747;border-radius:999px;padding:8px 13px;font:600 11.5px/1 var(--mono);cursor:pointer;min-height:38px}
+.mic-btn:hover{background:#dce7ce}
+.mic-btn.prominent{width:100%;padding:12px 16px;border-radius:8px;border:1.5px solid var(--teal);font-size:12.5px;min-height:46px;margin-bottom:9px;background:#e2ede8}
+.mic-btn.prominent:hover{background:#d4e6de}
 .mic-btn.rec{background:var(--bad);color:#fff;border-color:var(--bad);animation:micpulse 1.2s infinite}
-@keyframes micpulse{0%,100%{opacity:1}50%{opacity:.65}}
+@keyframes micpulse{0%,100%{opacity:1}50%{opacity:.68}}
+.hint-sub{font:400 .84rem/1.42 var(--serif);font-style:italic;color:var(--dim);margin:7px 0 0}
+.sub-note{font:400 11px/1.35 var(--mono);color:var(--teal);margin:-10px 0 14px}
+
 .or-div{display:flex;align-items:center;gap:10px;margin:13px 0 9px;font:500 10px/1 var(--mono);text-transform:uppercase;letter-spacing:.12em;color:var(--dim)}
 .or-div::before,.or-div::after{content:"";flex:1;height:1px;background:var(--rule)}
 .thread{display:grid;gap:10px;margin-bottom:14px}
@@ -92,7 +112,7 @@ textarea:focus,input[type=text]:focus{outline:2px solid var(--teal);outline-offs
 .turn-a{background:var(--card);border:1px solid var(--card-line);border-left:3.5px solid var(--teal);border-radius:0 9px 9px 0;padding:13px 15px}
 .turn-a .tk{font:600 9.5px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--teal);margin-bottom:5px}
 .turn-heard{font-size:.92rem;line-height:1.46;color:var(--dim);margin:0 0 8px}
-.turn-q{font:600 1.08rem/1.32 var(--serif);color:var(--oxblood);margin:0}
+.turn-q{font:600 1.09rem/1.32 var(--serif);color:var(--oxblood);margin:0}
 .dyn-box{background:var(--card);border:1.5px solid var(--oxblood);border-radius:9px;padding:15px;margin-bottom:14px}
 .dyn-lbl{font:600 10px/1.2 var(--mono);letter-spacing:.11em;text-transform:uppercase;color:var(--teal);margin-bottom:8px;display:block}
 .dyn-chip{width:100%;background:var(--parchment);border:1px solid rgba(58,18,24,.28);color:var(--oxblood);border-radius:8px;padding:11px 13px;font:500 .94rem/1.3 var(--serif);cursor:pointer;text-align:left;display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:44px;transition:all .12s}
@@ -101,6 +121,8 @@ textarea:focus,input[type=text]:focus{outline:2px solid var(--teal);outline-offs
 .dyn-chip .dc-arr{font:600 11px/1 var(--mono);color:var(--teal);flex:none}
 .dyn-chip.on .dc-arr{color:var(--gold)}
 .link-btn{background:none;border:0;padding:0;color:var(--teal);font:500 11.5px/1.3 var(--mono);text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+
+/* Screen 4: Free First Read + Competing Angles */
 .fr-card{border:1.5px solid var(--oxblood);border-radius:10px;overflow:hidden;background:var(--card);margin-bottom:14px}
 .fr-head{background:var(--oxblood);color:#f3ead4;padding:14px 16px;border-bottom:2px solid var(--gold)}
 .fr-k{font:600 10px/1.2 var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
@@ -109,12 +131,23 @@ textarea:focus,input[type=text]:focus{outline:2px solid var(--teal);outline-offs
 .fr-heard{background:#efe5ce;border-left:3px solid var(--teal);border-radius:0 7px 7px 0;padding:10px 12px;font-size:.93rem;line-height:1.48;color:var(--oxblood);margin-bottom:14px}
 .fr-prose p{margin:0 0 11px;font-size:.98rem;line-height:1.58;color:var(--ink)}
 .fr-prose p:last-child{margin-bottom:0}
+
+.angles-box{margin-top:16px;background:var(--parchment);border:1px solid rgba(58,18,24,.22);border-radius:8px;padding:13px 14px}
+.angles-k{font:700 10px/1.2 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--oxblood);margin-bottom:3px;display:block}
+.angles-sub{font-size:.86rem;color:var(--dim);margin:0 0 11px;line-height:1.4}
+.angles-list{display:grid;gap:8px}
+.angle-card{background:var(--card);border:1px solid var(--rule);border-left:3.5px solid var(--gold);border-radius:0 7px 7px 0;padding:10px 12px;display:grid;grid-template-columns:24px minmax(0,1fr);gap:10px;align-items:start}
+.angle-num{width:24px;height:24px;border-radius:50%;background:var(--oxblood);color:#f3ead4;font:700 11px/24px var(--mono);text-align:center}
+.angle-lbl{font:600 .96rem/1.25 var(--serif);color:var(--oxblood);margin:0 0 3px}
+.angle-hyp{font-size:.88rem;line-height:1.45;color:var(--ink);margin:0}
+
 .pay-box{background:#e7ecd8;border:1.5px solid rgba(45,107,107,.5);border-radius:9px;padding:15px;margin-top:16px}
 .pay-k{font:700 10px/1.2 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#174747;margin-bottom:5px}
 .pay-h{font:700 1.1rem/1.25 var(--serif);color:var(--oxblood);margin:0 0 8px}
 .pay-list{margin:0 0 14px;padding-left:19px;font-size:.91rem;line-height:1.48;color:#1d3535}
 .pay-list li{margin-bottom:5px}
 .pay-list li:first-child{font-weight:600;color:var(--oxblood)}
+
 .privacy-calm{background:#eaf1ea;border:1px solid rgba(45,107,107,.3);border-left:3.5px solid var(--teal);border-radius:7px;padding:9px 12px;margin-bottom:12px;font-size:.83rem;line-height:1.42;color:#1b3838;display:flex;align-items:flex-start;gap:9px}
 .privacy-calm svg{flex:none;color:var(--teal);margin-top:2px}
 .privacy-calm strong{color:var(--oxblood)}
@@ -126,13 +159,81 @@ textarea:focus,input[type=text]:focus{outline:2px solid var(--teal);outline-offs
 .fb-tag{background:var(--card);border:1px solid rgba(58,18,24,.22);color:var(--oxblood);border-radius:999px;padding:5px 10px;font:500 11px/1.1 var(--mono);cursor:pointer}
 .fb-tag.on{background:var(--oxblood);color:#f3ead4;border-color:var(--oxblood)}
 
-.rev-row{padding:10px 0;border-bottom:1px solid var(--rule);display:flex;justify-content:space-between;gap:12px;align-items:flex-start;font-size:.92rem}
-.rev-row:last-child{border-bottom:0}
-.rev-k{font:600 10.5px/1.2 var(--mono);text-transform:uppercase;letter-spacing:.09em;color:var(--teal);margin-bottom:2px}
+/* Screen 5A: 60-Second 8-Card 24-Hour Ecology Strip */
+.eco-dots{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px;margin-bottom:14px}
+.eco-dot{border:1px solid rgba(58,18,24,.22);background:var(--parchment);color:var(--dim);border-radius:5px;padding:5px 0;font:600 10.5px/1 var(--mono);cursor:pointer;text-align:center;transition:all .12s}
+.eco-dot.done{background:#dcece9;border-color:rgba(45,107,107,.5);color:#174747}
+.eco-dot.cur{background:var(--oxblood);border-color:var(--oxblood);color:#f3ead4}
+.eco-q-block{padding-top:12px;margin-top:12px;border-top:1px solid rgba(58,18,24,.1)}
+.eco-q-block:first-of-type{padding-top:0;margin-top:0;border-top:0}
+.eco-q-label{display:block;font:600 .95rem/1.3 var(--serif);color:var(--oxblood);margin:0 0 8px}
+.eco-q-hint{display:block;font:400 10.5px/1.3 var(--mono);color:var(--dim);margin:-5px 0 8px}
 
-/* Static Decode Report Card (OB 6491) */
+/* Screen 5B: Adaptive Cascade Investigator */
+.why-tag{display:inline-flex;align-items:center;gap:6px;background:#dcece9;color:#174747;border:1px solid rgba(45,107,107,.35);border-radius:4px;padding:4px 9px;font:600 10.5px/1.25 var(--mono);margin-bottom:10px}
+.inv-prev{margin-bottom:12px;border:1px solid var(--rule);border-radius:8px;background:var(--parchment);padding:10px 13px}
+.inv-prev summary{cursor:pointer;font:600 11px/1.2 var(--mono);color:var(--teal);letter-spacing:.08em;text-transform:uppercase}
+.inv-prev-list{display:grid;gap:8px;margin-top:10px}
+
+/* Screen 6: Mobile-Native Vertical Visual Cascade Map */
+.cmap{border:1.5px solid var(--oxblood);border-radius:10px;overflow:hidden;background:var(--card);margin-bottom:20px;break-inside:avoid}
+.cmap-head{background:var(--oxblood);color:#f3ead4;padding:13px 16px;border-bottom:2.5px solid var(--gold)}
+.cmap-k{display:flex;align-items:center;gap:7px;font:600 10px/1.2 var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
+.cmap-title{font:700 1.24rem/1.22 var(--serif);margin:0;color:#f7f1e3}
+.cmap-doc-flag{background:#f5e1d8;border-bottom:1.5px solid rgba(138,47,42,.4);border-left:5px solid var(--bad);padding:11px 15px;font-size:.9rem;line-height:1.45;color:#4a1410}
+.cmap-doc-flag strong{color:var(--bad)}
+.cmap-flow{padding:15px 14px 16px;display:flex;flex-direction:column;gap:0}
+.cmap-arrow{display:flex;justify-content:center;align-items:center;padding:5px 0;color:var(--teal)}
+.cmap-tier{background:var(--parchment);border:1px solid var(--rule);border-left:4px solid var(--oxblood);border-radius:8px;padding:12px 13px;break-inside:avoid}
+.cmap-tier.t-up{border-left-color:var(--bad);background:#faf2ec}
+.cmap-tier.t-day{border-left-color:var(--gold);background:#fbf6e9}
+.cmap-tier.t-comp{border-left-color:var(--gold);border-style:dashed;border-left-style:solid;background:#fbf5e3}
+.cmap-tier.t-down{border-left-color:var(--g-ppl-line);background:#f3f2fb}
+.cmap-tier.t-loop{border-left-color:var(--oxblood);background:#f2ead8}
+.cmap-tier.t-lever{border:1.5px solid rgba(45,107,107,.55);border-left:5px solid var(--teal);background:#e7f0ec}
+.cmap-tier-k{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font:700 10px/1.2 var(--mono);letter-spacing:.12em;text-transform:uppercase;margin-bottom:8px}
+.cmap-tier.t-up .cmap-tier-k{color:var(--bad)}
+.cmap-tier.t-day .cmap-tier-k{color:#7c5209}
+.cmap-tier.t-comp .cmap-tier-k{color:#7c5209}
+.cmap-tier.t-down .cmap-tier-k{color:var(--g-ppl-ink)}
+.cmap-tier.t-loop .cmap-tier-k{color:var(--oxblood)}
+.cmap-tier.t-lever .cmap-tier-k{color:#154747}
+
+.cmap-nodes{display:grid;gap:8px}
+.cmap-node{background:var(--card);border:1px solid rgba(58,18,24,.14);border-radius:6px;padding:9px 11px}
+.cmap-node-top{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:3px}
+.cmap-node-lbl{font:600 .96rem/1.28 var(--serif);color:var(--oxblood)}
+.cmap-node-det{font-size:.87rem;line-height:1.42;color:var(--ink);margin:0}
+.cmap-comp-grid{display:grid;grid-template-columns:1fr;gap:8px;margin-top:8px}
+@media (min-width:540px){.cmap-comp-grid{grid-template-columns:1fr 1fr}}
+.cmap-comp-cell{background:var(--card);border:1px solid rgba(58,18,24,.15);border-radius:6px;padding:8px 10px;font-size:.86rem;line-height:1.4}
+.cmap-comp-cell b{display:block;font:600 9.5px/1.1 var(--mono);letter-spacing:.1em;text-transform:uppercase;margin-bottom:3px;color:#7c5209}
+.cmap-comp-cell.cost b{color:var(--bad)}
+
+.cmap-loop-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.cmap-loop-pill{background:var(--card);border:1px solid rgba(58,18,24,.24);border-radius:999px;padding:5px 10px;font:500 .84rem/1.25 var(--serif);color:var(--oxblood)}
+.cmap-loop-arr{font:700 12px/1 var(--mono);color:var(--teal)}
+
+.cmap-force-pill{background:var(--teal);color:#f7f3e8;border-radius:4px;padding:3px 8px;font:600 9.5px/1.1 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.cmap-lever-title{font:700 1.08rem/1.25 var(--serif);color:var(--oxblood);margin:0 0 6px}
+.cmap-lever-act{font-size:.94rem;line-height:1.5;color:var(--ink);margin:0 0 9px}
+.cmap-lever-why{font-size:.86rem;line-height:1.44;color:#1d3b3b;margin:0 0 9px}
+.cmap-waits{background:#f7f0df;border:1px dashed rgba(138,47,42,.38);border-radius:6px;padding:8px 10px;font-size:.85rem;line-height:1.42;color:var(--oxblood);margin-bottom:9px}
+.cmap-waits strong{font:600 9.5px/1.1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--bad);display:block;margin-bottom:2px}
+.cmap-pred{background:var(--card);border:1px solid rgba(45,107,107,.35);border-radius:6px;padding:9px 11px}
+.cmap-pred-k{font:700 9.5px/1.1 var(--mono);letter-spacing:.11em;text-transform:uppercase;color:var(--teal);display:block;margin-bottom:6px}
+.cmap-pred-grid{display:grid;grid-template-columns:1fr;gap:7px}
+@media (min-width:540px){.cmap-pred-grid{grid-template-columns:1fr 1fr}}
+.cmap-pred-cell{font-size:.85rem;line-height:1.42;color:var(--ink)}
+.cmap-pred-cell b{display:block;font:600 10px/1.2 var(--mono);color:var(--oxblood);margin-bottom:2px}
+
+.stream-card{background:var(--card);border:1px solid var(--card-line);border-left:3.5px solid var(--teal);border-radius:8px;padding:16px 18px;margin-bottom:16px}
+.stream-hd{display:flex;align-items:center;gap:8px;font:600 10.5px/1.2 var(--mono);letter-spacing:.11em;text-transform:uppercase;color:var(--teal);margin-bottom:10px}
+.stream-dot{width:8px;height:8px;border-radius:50%;background:var(--teal);animation:micpulse 1s infinite}
+
+/* Static Decode Report Card & Category Breakdown */
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 14px}
-.chip{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:999px;font:500 11.5px/1.2 var(--mono);border:1px solid}
+.chip{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:999px;font:500 11px/1.2 var(--mono);border:1px solid}
 .chip.body{background:var(--g-body);color:var(--g-body-ink);border-color:var(--g-body-line)}
 .chip.kin{background:var(--g-kin);color:var(--g-kin-ink);border-color:var(--g-kin-line)}
 .chip.ppl{background:var(--g-ppl);color:var(--g-ppl-ink);border-color:var(--g-ppl-line)}
@@ -160,7 +261,7 @@ textarea:focus,input[type=text]:focus{outline:2px solid var(--teal);outline-offs
 .ref-num{font:600 10.5px/1 var(--mono);color:var(--teal);text-decoration:none;vertical-align:super;font-size:.74em;margin-left:1px}
 .ref-num:hover{text-decoration:underline}
 
-/* Category Breakdown Graphic (Situation Map per topic in "What it's about") */
+/* Category / Cascade Role Breakdown */
 .tmap{border:1.5px solid var(--oxblood);border-radius:8px;overflow:hidden;margin:16px 0 22px;background:var(--card);break-inside:avoid}
 .tmap-head{background:var(--oxblood);color:#f3ead4;padding:9px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;border-bottom:2px solid var(--gold)}
 .tmap-title{font:600 11px/1.2 var(--mono);letter-spacing:.13em;text-transform:uppercase;display:flex;align-items:center;gap:7px}
@@ -177,6 +278,7 @@ textarea:focus,input[type=text]:focus{outline:2px solid var(--teal);outline-offs
 .tmap-name{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font:700 1.05rem/1.15 var(--serif);color:var(--oxblood)}
 .tmap-role{display:inline-flex;align-items:center;white-space:nowrap;font:600 9.5px/1 var(--mono);letter-spacing:.09em;text-transform:uppercase;padding:4px 8px;border-radius:4px;border:1px solid}
 .tmap-role.main{background:var(--oxblood);color:#f3ead4;border-color:var(--oxblood)}
+.tmap-role.down{background:#eeedfe;color:#3c3489;border-color:#534ab7}
 .tmap-role.sec{background:transparent;color:var(--dim);border-color:var(--rule)}
 .tmap-role.si{background:#faeccf;color:#6d4407;border-color:#c4962c;border-style:dashed}
 .tmap-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:9px}
@@ -189,7 +291,7 @@ textarea:focus,input[type=text]:focus{outline:2px solid var(--teal);outline-offs
 .tmap-cell.standin .tmap-lbl{color:#8a5d0c}
 .tmap-cell.real .tmap-lbl{color:#1f4f4f}
 
-/* Demismatch website graphic system (icons.css & decodes/burnout/) */
+/* Demismatch website graphic system */
 .si{width:34px;height:34px;color:var(--oxblood);fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .si .f{fill:currentColor;stroke:none}
 .si .g{stroke:var(--gold);stroke-width:2;stroke-dasharray:2.2 3.2}
@@ -203,6 +305,7 @@ textarea:focus,input[type=text]:focus{outline:2px solid var(--teal);outline-offs
 
 .verdict-card{background:var(--card);border:1.5px solid var(--oxblood);border-top:4px solid var(--oxblood);border-radius:8px;padding:18px 20px;margin-bottom:18px;break-inside:avoid}
 .verdict-seal{display:inline-flex;align-items:center;gap:7px;background:var(--oxblood);color:#f3ead4;padding:5px 10px;border-radius:999px;font:500 10.5px/1.1 var(--mono);letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px}
+.pattern-pill{display:inline-block;background:#efe5ce;border:1px solid rgba(58,18,24,.22);border-left:3px solid var(--gold);border-radius:4px;padding:5px 10px;font:600 .9rem/1.3 var(--serif);color:var(--oxblood);margin:0 0 10px}
 .goal-card{background:var(--card);border:1px solid var(--rule);border-left:4px solid var(--gold);border-radius:0 8px 8px 0;padding:14px 16px;margin-bottom:18px;break-inside:avoid}
 
 .sys-grid{display:grid;gap:10px}
@@ -223,7 +326,7 @@ textarea:focus,input[type=text]:focus{outline:2px solid var(--teal);outline-offs
 .ph-now-list li{counter-increment:stepn;position:relative;padding:11px 0 11px 44px;border-bottom:1px solid var(--rule);line-height:1.5;margin-bottom:0 !important;break-inside:avoid}
 .ph-now-list li::before{content:counter(stepn);position:absolute;left:0;top:10px;width:30px;height:30px;border-radius:50%;background:var(--teal);color:#f7f3e8;font:700 14px/30px var(--serif);text-align:center}
 
-/* Proud Always-Open Cor Science Ledger (never hidden by default!) */
+/* Always-Open Cor Science Ledger */
 .cor-ledger{margin-top:24px;border:1.5px solid var(--oxblood);border-radius:8px;overflow:hidden;background:var(--card)}
 .cor-ledger-head{background:var(--oxblood);color:#f3ead4;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:2px solid var(--gold)}
 .cor-ledger-title{display:flex;align-items:center;gap:9px;font:600 1.05rem/1.2 var(--serif)}
@@ -276,14 +379,12 @@ textarea:focus,input[type=text]:focus{outline:2px solid var(--teal);outline-offs
   .print-only{display:block !important}
   .dt-wrap{max-width:100% !important;padding:0 !important;margin:0 !important}
   .decode-sec h2{break-after:avoid;page-break-after:avoid}
-  .card,.ideal-box,.sr-strip{break-inside:avoid;page-break-inside:avoid}
+  .card,.ideal-box,.sr-strip,.cmap,.cmap-tier,.tmap,.verdict-card{break-inside:avoid;page-break-inside:avoid}
   .sr-strip{background:#faf6ec !important;border-color:rgba(58,18,24,.24) !important}
   .ideal-box{background:#f2f5ea !important;border-color:rgba(45,107,107,.35) !important}
   .bubble.user{background:#f6efe0 !important;color:#3a1218 !important;border-left:3px solid var(--gold) !important;border-radius:4px !important}
   .bubble.ai{background:#fff !important;border-color:rgba(58,18,24,.2) !important}
-  details#evFold{border:0 !important;border-top:1.5px solid var(--oxblood) !important;border-radius:0 !important;padding:12px 0 0 !important;background:#fff !important;break-inside:auto !important}
-  details#evFold > *:not(summary){display:block !important}
-  details#evFold ol{font-size:8.5pt !important;line-height:1.45 !important}
+  .cor-ledger{border-color:rgba(58,18,24,.35) !important;break-inside:auto !important}
 }
 </style>
 </head>
@@ -299,8 +400,26 @@ textarea:focus,input[type=text]:focus{outline:2px solid var(--teal);outline-offs
 
 <script>
 const API_BASE = (window.DECODE_TALK_API || '/api/decode-talk').replace(/\/$/, '');
-const DRAFT_KEY = 'dt_v2_live_draft';
+const DRAFT_KEY = 'dt_v3_cascade_draft';
+const ECO_KEY = 'dt_v3_ecology_draft';
 const SESS_KEY = 'dt_v2_active_session';
+
+const STARTER_PILLS = [
+  'Exhausted or flat even though life looks fine on paper',
+  'Wired, tense, or snapping at people by the end of the day',
+  'Stuck in late-night scrolling, gaming, or numbing loops',
+  'Restless, unfocused, or dragging through endless work',
+  'Feeling isolated or disconnected even around people',
+  'Something specific shifted or hit hard recently',
+];
+
+const SHARPEST_OPTIONS = [
+  ['waking', 'Waking up'],
+  ['midday', 'Mid-workday'],
+  ['after_work', 'Right after work stops'],
+  ['late_night', 'Late at night'],
+  ['all_day', 'Constant all day'],
+];
 
 const RED_FLAGS = [
   'Pain or pounding heart at rest',
@@ -312,11 +431,349 @@ const RED_FLAGS = [
   'Sudden new symptoms after age 50',
 ];
 
+const SYSTEM_LABELS = {
+  M1: 'Threat',
+  M2: 'Pursuit',
+  M3: 'Belonging',
+  M4: 'Play & Calibration',
+  M5: 'Standing',
+  M6: 'Agency & Closure',
+  M7: 'Body Clock',
+  M8: 'Immune & Habitat',
+  M9: 'Care & Kin',
+  M10: 'Movement',
+  M11: 'Cooperation',
+  M12: 'Contamination',
+  M13: 'Energy & Fuel',
+  M14: 'Partner & Mating',
+  M15: 'Touch',
+};
+
+const ECOLOGY_CARDS = [
+  {
+    id: 'habitat',
+    title: 'Habitat & Acoustic Load',
+    sub: 'What your senses sit in from morning through night.',
+    questions: [
+      {
+        field: 'outsideDoor',
+        label: 'What is right outside your front door?',
+        type: 'single',
+        options: [
+          ['green_quiet', 'Trees, water, or quiet green'],
+          ['residential_streets', 'Quiet residential streets'],
+          ['traffic_concrete_crowds', 'Traffic, concrete, or crowds'],
+        ],
+      },
+      {
+        field: 'nearestNoTraffic',
+        label: 'Nearest spot with zero traffic noise',
+        type: 'single',
+        options: [
+          ['walk_under_15m', 'Walk under 15 min'],
+          ['short_trip', 'Short drive or transit trip'],
+          ['rarely_never', 'Rarely or never reach one'],
+        ],
+      },
+      {
+        field: 'lastQuietNature',
+        label: 'Last unhurried hour in quiet green or by water',
+        type: 'single',
+        options: [
+          ['this_week', 'This week'],
+          ['this_month', 'This month'],
+          ['months_ago_plus', 'Months ago or longer'],
+        ],
+      },
+      {
+        field: 'nightNoise',
+        label: 'Nighttime noise & light where you sleep',
+        type: 'single',
+        options: [
+          ['quiet', 'Dark and quiet'],
+          ['some_street_noise', 'Some street noise or glow'],
+          ['constant_noise_or_light', 'Constant noise or light'],
+        ],
+      },
+    ],
+  },
+  {
+    id: 'people',
+    title: 'Daily Presence vs. Shared-Goal Crew',
+    sub: 'Who you are actually around, and who would remain if work changed.',
+    questions: [
+      {
+        field: 'dailyContact',
+        label: 'Who you actually talk with on a normal weekday',
+        type: 'single',
+        options: [
+          ['mostly_solo', 'Mostly solo'],
+          ['coworkers_strangers', 'Coworkers or strangers'],
+          ['household_family', 'Household or family'],
+          ['close_peers', 'Close friends or peers'],
+        ],
+      },
+      {
+        field: 'nearbyCrewCount',
+        label: 'People within 20 min you could drop in on unannounced',
+        type: 'single',
+        options: [
+          ['0', '0'],
+          ['1', '1'],
+          ['2_to_4', '2 to 4'],
+          ['5_plus', '5+'],
+        ],
+      },
+      {
+        field: 'keepIfJobEnded',
+        label: 'People you see weekly who would still be in your life if your job ended',
+        type: 'single',
+        options: [
+          ['0', '0'],
+          ['1_to_2', '1 to 2'],
+          ['3_plus', '3+'],
+        ],
+      },
+      {
+        field: 'sharedGoalRecent',
+        label: 'Last time you built, cooked, fixed, or solved something shoulder-to-shoulder with others',
+        type: 'single',
+        options: [
+          ['this_week', 'This week'],
+          ['this_month', 'This month'],
+          ['rarely_never', 'Rarely or never'],
+        ],
+      },
+      {
+        field: 'householdTexture',
+        label: 'What it feels like under your roof',
+        type: 'single',
+        options: [
+          ['live_alone', 'I live alone'],
+          ['warm_easy', 'Warm and easy'],
+          ['cordial_separate', 'Cordial, mostly separate'],
+          ['tense_obligatory', 'Tense or obligatory'],
+        ],
+      },
+    ],
+  },
+  {
+    id: 'workAgency',
+    title: 'Work Closure & Agency',
+    sub: 'Whether your effort leaves a finished mark and who controls your hours.',
+    questions: [
+      {
+        field: 'tangibleClosure',
+        label: 'Does your daily work leave a finished result you can see?',
+        type: 'single',
+        options: [
+          ['rarely_endless', 'Rarely - endless open loops'],
+          ['sometimes', 'Sometimes'],
+          ['most_days', 'Most days'],
+        ],
+      },
+      {
+        field: 'hourControl',
+        label: 'How much say do you have over when and how your hours run?',
+        type: 'single',
+        options: [
+          ['almost_none', 'Almost none'],
+          ['partial', 'Partial'],
+          ['high', 'High'],
+        ],
+      },
+      {
+        field: 'workShape',
+        label: 'Main shape of your weekdays right now',
+        type: 'single',
+        options: [
+          ['screens_meetings_admin', 'Screens, meetings, or admin'],
+          ['hands_on_physical', 'Hands-on or physical work'],
+          ['care_service_people', 'Care, service, or people-facing'],
+          ['studying_between_jobs', 'Studying or between jobs'],
+        ],
+      },
+    ],
+  },
+  {
+    id: 'fuel',
+    title: 'Fuel & Metabolic Curve',
+    sub: 'What fuels the body through the day and how steady your energy holds.',
+    questions: [
+      {
+        field: 'weekdayDiet',
+        label: 'Weekday food pattern',
+        type: 'single',
+        options: [
+          ['mostly_whole_cooked', 'Mostly whole or cooked food'],
+          ['mixed', 'Mixed'],
+          ['mostly_packaged_delivery_skipped', 'Mostly packaged, delivery, or skipped'],
+        ],
+      },
+      {
+        field: 'energyCurve',
+        label: 'How your physical energy moves through an ordinary day',
+        type: 'single',
+        options: [
+          ['steady', 'Fairly steady'],
+          ['afternoon_crash_shaky', 'Afternoon crash or shaky'],
+          ['heavy_late_eating', 'Light daytime, heavy late eating'],
+          ['wired_on_caffeine', 'Wired on caffeine, then flat'],
+        ],
+      },
+      {
+        field: 'mealsWithOthers',
+        label: 'How often you sit down to eat with other people',
+        type: 'single',
+        options: [
+          ['most_days', 'Most days'],
+          ['few_times_week', 'A few times a week'],
+          ['almost_always_alone', 'Almost always alone'],
+        ],
+      },
+    ],
+  },
+  {
+    id: 'movement',
+    title: 'Body Load & Physical Play',
+    sub: 'Hours parked in a chair versus real physical exertion.',
+    questions: [
+      {
+        field: 'sittingHours',
+        label: 'Hours spent sitting on a normal weekday',
+        type: 'single',
+        options: [
+          ['under_4h', 'Under 4 hours'],
+          ['4_to_8h', '4 to 8 hours'],
+          ['9_plus_h', '9+ hours'],
+        ],
+      },
+      {
+        field: 'exertion',
+        label: 'Physical exertion in a normal week',
+        type: 'single',
+        options: [
+          ['almost_none', 'Almost none'],
+          ['light_walking', 'Light walking or errands'],
+          ['solo_gym_or_labor', 'Solo gym or physical labor'],
+          ['physical_play_with_others', 'Sport, dancing, or active play with others'],
+        ],
+      },
+      {
+        field: 'dailySteps',
+        label: 'Average daily steps (optional)',
+        type: 'text',
+        placeholder: 'e.g. 3,500 or 8,000',
+      },
+    ],
+  },
+  {
+    id: 'evening',
+    title: 'Evening Wind-Down & Open Loops',
+    sub: 'What fills the hours once the workday stops.',
+    questions: [
+      {
+        field: 'fillers',
+        label: 'What usually fills your evenings? (Tap all that fit)',
+        type: 'multi',
+        options: [
+          ['short_feeds_news', 'Short feeds, scrolling, or news'],
+          ['solo_gaming_streaming', 'Solo gaming or streaming'],
+          ['porn_dating_apps', 'Porn or dating apps'],
+          ['alcohol_weed_nicotine', 'Alcohol, weed, or nicotine'],
+          ['making_reading_unhurried_people', 'Making things, reading, or unhurried time with people'],
+        ],
+      },
+      {
+        field: 'phoneDailyHours',
+        label: 'Daily phone hours (optional)',
+        type: 'text',
+        placeholder: 'e.g. 4.5h',
+      },
+      {
+        field: 'topApps',
+        label: 'Top 1-2 apps eating evening hours (optional)',
+        type: 'text',
+        placeholder: 'e.g. YouTube, Instagram, Reddit',
+      },
+    ],
+  },
+  {
+    id: 'threatCare',
+    title: 'Background Threat & Care Load',
+    sub: 'Low-grade alarms running under the surface.',
+    questions: [
+      {
+        field: 'backgroundLoads',
+        label: 'Which background pressures are sitting on you right now? (Tap all that fit)',
+        type: 'multi',
+        exclusive: 'none_objectively_safe',
+        options: [
+          ['money_housing', 'Money, debt, or housing insecurity'],
+          ['eggshells_conflict', 'Walking on eggshells or ongoing conflict'],
+          ['status_performance', 'Constant performance, rank, or job threat'],
+          ['health_worry', 'Ongoing health worry or pain'],
+          ['solo_caregiving', 'Carrying kids or dependent care mostly solo'],
+          ['none_objectively_safe', 'None of these - objectively stable'],
+        ],
+      },
+    ],
+  },
+  {
+    id: 'touchConstraints',
+    title: 'Touch, Pair-Bond & Lock-In Constraints',
+    sub: 'So your Keystone Lever actually fits your real life.',
+    questions: [
+      {
+        field: 'physicalTouch',
+        label: 'Non-sexual warm physical touch (hugs, roughhousing, sitting close)',
+        type: 'single',
+        options: [
+          ['regular_warm', 'Regular and warm'],
+          ['occasional', 'Occasional'],
+          ['almost_none_weeks', 'Almost none for weeks'],
+        ],
+      },
+      {
+        field: 'matingState',
+        label: 'Partner & romantic life right now',
+        type: 'single',
+        options: [
+          ['partnered_steady', 'Partnered and steady'],
+          ['partnered_strained', 'Partnered, strained or distant'],
+          ['single_content', 'Single and content'],
+          ['single_unwanted_or_apps', 'Single, wanting a partner or stuck on apps'],
+        ],
+      },
+      {
+        field: 'lockedConstraints',
+        label: 'What is locked in for the next 3 months? (Tap all that apply)',
+        type: 'multi',
+        exclusive: 'flexible',
+        options: [
+          ['fixed_hours_shifts', 'Fixed work hours or shifts'],
+          ['lease_location', 'Fixed lease or location'],
+          ['tight_budget', 'Tight budget'],
+          ['caregiving_dependents', 'Caregiving or dependents'],
+          ['health_limits', 'Physical or health limits'],
+          ['flexible', 'Fairly flexible schedule'],
+        ],
+      },
+      {
+        field: 'constraintNote',
+        label: 'Any other real-life constraint we must respect? (optional)',
+        type: 'text',
+        placeholder: 'e.g. Two toddlers under 4, no car, night shifts Thu-Sun',
+      },
+    ],
+  },
+];
+
 function blankFacts() {
   return {
-    daylight: '',
+    firstLight: '',
     sleep: '',
-    roof: '',
+    surroundings: '',
     medsFlag: 'No',
     medsExact: '',
     unsafeFlag: 'No',
@@ -329,6 +786,53 @@ function blankFacts() {
   };
 }
 
+function blankEcology() {
+  return {
+    habitat: {
+      outsideDoor: '',
+      nearestNoTraffic: '',
+      lastQuietNature: '',
+      nightNoise: '',
+    },
+    people: {
+      dailyContact: '',
+      nearbyCrewCount: '',
+      keepIfJobEnded: '',
+      sharedGoalRecent: '',
+      householdTexture: '',
+    },
+    workAgency: {
+      tangibleClosure: '',
+      hourControl: '',
+      workShape: '',
+    },
+    fuel: {
+      weekdayDiet: '',
+      energyCurve: '',
+      mealsWithOthers: '',
+    },
+    movement: {
+      sittingHours: '',
+      exertion: '',
+      dailySteps: '',
+    },
+    evening: {
+      fillers: [],
+      phoneDailyHours: '',
+      topApps: '',
+    },
+    threatCare: {
+      backgroundLoads: [],
+    },
+    touchConstraints: {
+      physicalTouch: '',
+      matingState: '',
+      lockedConstraints: [],
+      constraintNote: '',
+    },
+  };
+}
+
 let S = {
   view: 'start', // 'start' | 'listen' | 'facts' | 'first_read' | 'session'
   pricing: { country: 'XX', tier: 'standard', amountCents: 1200, displayPrice: '$12' },
@@ -336,21 +840,32 @@ let S = {
   consentArt9: false,
   busy: false,
   error: '',
-  // Option B live listener + First Read state
+  // Screen 1 & 2: Signal + Temporal Localization + Contrastive Listener
   draft: '',
+  selectedStarter: '',
+  starterUsed: false,
+  sharpestWhen: '',
   history: [], // { role: 'user' | 'assistant', content, heard?, question? }
-  activePrompt: null, // { heard, question, chips, multiSelect }
+  activePrompt: null, // { heard, question, chips, exampleHint, preferVoice, multiSelect, sufficiency }
   selectedChips: [],
   turnCount: 0,
+  // Screen 3 & 4: Disambiguated Anchors, Safety Gates & Free First Read
   facts: blankFacts(),
   firstRead: null,
   crisisCopy: '',
   frFeedback: { rating: '', reasons: [], sent: false },
   decodeFeedback: { rating: '', reasons: [], sent: false },
-  // Paid session state
+  // Post-Pay v3 Session State
   sessionId: null,
   sessionToken: null,
   sess: null,
+  ecoStep: 0,
+  ecology: blankEcology(),
+  investPrompt: null, // { turn, maxTurns, probeId, question, exampleHint, whyAsking }
+  investHistory: [],
+  investDraft: '',
+  cascade: null,
+  streamedProse: '',
   events: [],
   lastSeq: 0,
   inputDraft: '',
@@ -360,11 +875,17 @@ let S = {
 };
 
 let pollTimer = null;
+let streamAbort = null;
 let recObj = null;
+let recTarget = null;
 const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
 
 function esc(s) {
   return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function countWords(s) {
+  return String(s || '').trim().split(/\s+/).filter(Boolean).length;
 }
 
 function saveDraft() {
@@ -373,6 +894,9 @@ function saveDraft() {
       view: S.view === 'session' ? 'first_read' : S.view,
       consentAge: S.consentAge,
       consentArt9: S.consentArt9,
+      selectedStarter: S.selectedStarter,
+      starterUsed: S.starterUsed,
+      sharpestWhen: S.sharpestWhen,
       history: S.history,
       activePrompt: S.activePrompt,
       turnCount: S.turnCount,
@@ -389,6 +913,9 @@ function loadDraft() {
     const d = JSON.parse(raw);
     if (d.consentAge) S.consentAge = true;
     if (d.consentArt9) S.consentArt9 = true;
+    if (d.selectedStarter) S.selectedStarter = d.selectedStarter;
+    if (d.starterUsed) S.starterUsed = true;
+    if (d.sharpestWhen) S.sharpestWhen = d.sharpestWhen;
     if (Array.isArray(d.history)) S.history = d.history;
     if (d.activePrompt) S.activePrompt = d.activePrompt;
     if (d.turnCount) S.turnCount = d.turnCount;
@@ -400,6 +927,36 @@ function loadDraft() {
       else S.view = d.view;
     }
   } catch (_) {}
+}
+
+function saveEcoDraft() {
+  try {
+    sessionStorage.setItem(ECO_KEY, JSON.stringify({ ecoStep: S.ecoStep, ecology: S.ecology }));
+  } catch (_) {}
+}
+
+function loadEcoDraft() {
+  try {
+    const raw = sessionStorage.getItem(ECO_KEY);
+    if (!raw) return;
+    const d = JSON.parse(raw);
+    if (typeof d.ecoStep === 'number' && d.ecoStep >= 0 && d.ecoStep < ECOLOGY_CARDS.length) {
+      S.ecoStep = d.ecoStep;
+    }
+    if (d.ecology && typeof d.ecology === 'object') {
+      const base = blankEcology();
+      for (const k of Object.keys(base)) {
+        if (d.ecology[k] && typeof d.ecology[k] === 'object') {
+          base[k] = { ...base[k], ...d.ecology[k] };
+        }
+      }
+      S.ecology = base;
+    }
+  } catch (_) {}
+}
+
+function clearEcoDraft() {
+  try { sessionStorage.removeItem(ECO_KEY); } catch (_) {}
 }
 
 function saveSessionAuth(sessionId, sessionToken) {
@@ -453,25 +1010,28 @@ function stopMic() {
   if (recObj) {
     try { recObj.stop(); } catch (_) {}
     recObj = null;
+    recTarget = null;
   }
 }
 
-window.toggleMic = () => {
+window.toggleMic = (targetKey = 'draft', inputId = 'draftBox') => {
   if (!SpeechRec) {
     alert('Tip: tap the microphone icon on your phone keyboard to dictate directly into the box.');
     return;
   }
   if (recObj) {
+    const wasSame = recTarget === targetKey;
     stopMic();
     render();
-    return;
+    if (wasSame) return;
   }
-  const baseText = String(S.draft || '').trim();
+  const baseText = String(S[targetKey] || '').trim();
   const r = new SpeechRec();
   r.lang = 'en-US';
   r.interimResults = true;
   r.continuous = true;
   recObj = r;
+  recTarget = targetKey;
   r.onresult = (ev) => {
     const finals = [];
     const interims = [];
@@ -489,8 +1049,8 @@ window.toggleMic = () => {
       }
     }
     const combined = [baseText, finals.join(' '), interims.join(' ')].filter(Boolean).join(' ');
-    S.draft = combined;
-    const el = document.getElementById('draftBox');
+    S[targetKey] = combined;
+    const el = document.getElementById(inputId);
     if (el) {
       el.value = combined;
       el.scrollTop = el.scrollHeight;
@@ -513,15 +1073,22 @@ async function apiFetch(path, opts = {}) {
   return { status: r.status, data };
 }
 
-// ── Markdown / Decode Report renderer ────────────────────────────────────────────
+// -- Markdown, Visual Cascade Map & Decode Report Renderers --
 
 function topicChipClass(topic) {
-  const t = topic.toLowerCase();
-  if (/safety|food|health/.test(t)) return 'body';
-  if (/sex|partner|family/.test(t)) return 'kin';
-  if (/belonging|standing|reciprocity/.test(t)) return 'ppl';
-  if (/resources|home/.test(t)) return 'have';
+  const t = String(topic || '').toLowerCase();
+  if (/^(m1|m7|m8|m10|m12|m13)\b/.test(t) || /safety|threat|food|energy|fuel|health|sleep|body clock|circadian|immune|habitat|movement|contamination/.test(t)) return 'body';
+  if (/^(m9|m14|m15)\b/.test(t) || /sex|partner|mating|family|care|kin|touch/.test(t)) return 'kin';
+  if (/^(m3|m4|m5|m11)\b/.test(t) || /belonging|standing|status|reciprocity|cooperation|people|play|crew|social/.test(t)) return 'ppl';
+  if (/^(m6)\b/.test(t) || /resources|home|agency|closure|work|control/.test(t)) return 'have';
   return 'know';
+}
+
+function formatSystemBadge(sys) {
+  const raw = String(sys || '').trim();
+  if (!raw) return '';
+  const code = raw.toUpperCase();
+  return SYSTEM_LABELS[code] || raw;
 }
 
 function inlineMd(text) {
@@ -534,7 +1101,8 @@ function inlineMd(text) {
 }
 
 function renderMarkdownBlock(md) {
-  const blocks = String(md || '').trim().split(/\n{2,}/);
+  const cleaned = String(md || '').replace(/<topic_map>[\s\S]*?<\/topic_map>/gi, '').trim();
+  const blocks = cleaned.split(/\n{2,}/);
   let html = '';
   for (const blk of blocks) {
     const lines = blk.split('\n').map((l) => l.trim()).filter(Boolean);
@@ -551,21 +1119,170 @@ function renderMarkdownBlock(md) {
 }
 
 const RINGS_SVG = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="10.2"/><circle cx="13.2" cy="13.2" r="6.8"/><circle cx="14.3" cy="14.3" r="3.8"/><circle cx="15.2" cy="15.2" r="1.9" fill="#c4962c" stroke="none"/></svg>`;
+const DOWN_ARROW_SVG = `<div class="cmap-arrow" aria-hidden="true"><svg width="18" height="20" viewBox="0 0 18 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2v14"/><path d="M4 11l5 6 5-6"/></svg></div>`;
+
+function renderCascadeMap(cascade) {
+  if (!cascade || typeof cascade !== 'object') return '';
+  const upstream = Array.isArray(cascade.upstream) ? cascade.upstream : [];
+  const daytimeCost = Array.isArray(cascade.daytimeCost) ? cascade.daytimeCost : [];
+  const comp = cascade.compensation && cascade.compensation.present ? cascade.compensation : null;
+  const downstream = Array.isArray(cascade.downstream) ? cascade.downstream : [];
+  const loop = Array.isArray(cascade.lockInLoop) ? cascade.lockInLoop.filter(Boolean) : [];
+  const lever = cascade.keystoneLever && typeof cascade.keystoneLever === 'object' ? cascade.keystoneLever : null;
+
+  const tiers = [];
+
+  if (upstream.length) {
+    tiers.push(`
+      <div class="cmap-tier t-up">
+        <div class="cmap-tier-k"><span>Upstream Load</span><span>Primary driver</span></div>
+        <div class="cmap-nodes">
+          ${upstream.map((n) => {
+            const sysText = formatSystemBadge(n.system);
+            const gCls = topicChipClass(n.system || n.label);
+            return `
+              <div class="cmap-node">
+                <div class="cmap-node-top">
+                  ${sysText ? `<span class="chip ${gCls} main">${esc(sysText)}</span>` : ''}
+                  <span class="cmap-node-lbl">${esc(n.label || '')}</span>
+                </div>
+                ${n.detail ? `<p class="cmap-node-det">${esc(n.detail)}</p>` : ''}
+              </div>
+            `;
+          }).join('')}
+        </div>
+      </div>
+    `);
+  }
+
+  if (daytimeCost.length) {
+    tiers.push(`
+      <div class="cmap-tier t-day">
+        <div class="cmap-tier-k"><span>Daytime Cost</span><span>What drains the tank</span></div>
+        <div class="cmap-nodes">
+          ${daytimeCost.map((n) => `
+            <div class="cmap-node">
+              <div class="cmap-node-top"><span class="cmap-node-lbl">${esc(n.label || '')}</span></div>
+              ${n.detail ? `<p class="cmap-node-det">${esc(n.detail)}</p>` : ''}
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    `);
+  }
+
+  if (comp) {
+    tiers.push(`
+      <div class="cmap-tier t-comp">
+        <div class="cmap-tier-k"><span>What Your Habits Carry</span><span>Load-bearing compensation</span></div>
+        <div class="cmap-node">
+          <div class="cmap-node-top"><span class="cmap-node-lbl">${esc(comp.label || 'Evening compensation')}</span></div>
+          <div class="cmap-comp-grid">
+            ${comp.carrying ? `<div class="cmap-comp-cell"><b>Valid need it carries</b>${esc(comp.carrying)}</div>` : ''}
+            ${comp.cost ? `<div class="cmap-comp-cell cost"><b>Next-day cost</b>${esc(comp.cost)}</div>` : ''}
+          </div>
+        </div>
+      </div>
+    `);
+  }
+
+  if (downstream.length) {
+    tiers.push(`
+      <div class="cmap-tier t-down">
+        <div class="cmap-tier-k"><span>Downstream</span><span>Pulled down by the above</span></div>
+        <div class="cmap-nodes">
+          ${downstream.map((n) => {
+            const sysText = formatSystemBadge(n.system);
+            const gCls = topicChipClass(n.system || n.label);
+            return `
+              <div class="cmap-node">
+                <div class="cmap-node-top">
+                  ${sysText ? `<span class="chip ${gCls}">${esc(sysText)}</span>` : ''}
+                  <span class="cmap-node-lbl">${esc(n.label || '')}</span>
+                </div>
+                ${n.detail ? `<p class="cmap-node-det">${esc(n.detail)}</p>` : ''}
+              </div>
+            `;
+          }).join('')}
+        </div>
+      </div>
+    `);
+  }
+
+  if (loop.length) {
+    tiers.push(`
+      <div class="cmap-tier t-loop">
+        <div class="cmap-tier-k"><span>The Lock-In Loop</span><span>Why willpower stalls</span></div>
+        <div class="cmap-loop-row">
+          ${loop.map((step, idx) => `<span class="cmap-loop-pill">${esc(step)}</span>${idx < loop.length - 1 ? '<span class="cmap-loop-arr">&rarr;</span>' : ''}`).join('')}
+        </div>
+      </div>
+    `);
+  }
+
+  if (lever) {
+    const pred = lever.prediction || {};
+    tiers.push(`
+      <div class="cmap-tier t-lever">
+        <div class="cmap-tier-k">
+          <span>Keystone Lever First</span>
+          ${lever.forceClass ? `<span class="cmap-force-pill">${esc(lever.forceClass)}</span>` : ''}
+        </div>
+        ${lever.title ? `<h3 class="cmap-lever-title">${esc(lever.title)}</h3>` : ''}
+        ${lever.action ? `<p class="cmap-lever-act">${esc(lever.action)}</p>` : ''}
+        ${lever.whyFirst ? `<p class="cmap-lever-why"><strong>Why this goes first:</strong> ${esc(lever.whyFirst)}</p>` : ''}
+        ${lever.whatWaits ? `<div class="cmap-waits"><strong>What deliberately waits</strong>${esc(lever.whatWaits)}</div>` : ''}
+        ${(pred.ifTrue || pred.ifNot) ? `
+          <div class="cmap-pred">
+            <span class="cmap-pred-k">${esc(pred.window || '4 to 7 days')} prediction</span>
+            <div class="cmap-pred-grid">
+              ${pred.ifTrue ? `<div class="cmap-pred-cell"><b>If this is the engine &rarr;</b>${esc(pred.ifTrue)}</div>` : ''}
+              ${pred.ifNot ? `<div class="cmap-pred-cell"><b>If not &rarr;</b>${esc(pred.ifNot)}</div>` : ''}
+            </div>
+          </div>
+        ` : ''}
+      </div>
+    `);
+  }
+
+  if (!tiers.length && !cascade.patternTitle) return '';
+
+  return `
+    <section class="cmap" aria-label="Visual Cascade Map">
+      <div class="cmap-head">
+        <div class="cmap-k">${RINGS_SVG}<span>Visual Cascade Map &middot; What drove what</span></div>
+        <h2 class="cmap-title">${esc(cascade.patternTitle || 'Your Upstream-to-Downstream Map')}</h2>
+      </div>
+      ${cascade.notMismatchFlag ? `
+        <div class="cmap-doc-flag">
+          <strong>Doctor check comes first:</strong> The scale of exhaustion or flatness you described goes beyond what your daily environment alone explains. A doctor needs to check for a quiet physical fault first.
+        </div>
+      ` : ''}
+      <div class="cmap-flow">
+        ${tiers.join(DOWN_ARROW_SVG)}
+      </div>
+    </section>
+  `;
+}
 
 function sectionIcon(heading) {
   const h = String(heading || '').toLowerCase();
-  if (h.includes('brain is after')) return `<svg class="si" viewBox="0 0 64 64" aria-hidden="true"><circle class="g" cx="32" cy="32" r="24"/><circle cx="32" cy="32" r="14"/><circle class="kf" cx="32" cy="32" r="5.5"/><path class="k" d="M32 4V11M32 53V60M4 32H11M53 32H60"/></svg>`;
+  if (h.includes('driving this') || h.includes('got here')) return `<svg class="si" viewBox="0 0 64 64" aria-hidden="true"><circle class="f" cx="32" cy="32" r="5.5"/><rect x="7" y="9" width="10" height="10" rx="2"/><rect x="47" y="9" width="10" height="10" rx="2"/><rect x="7" y="45" width="10" height="10" rx="2"/><circle class="k" cx="52" cy="50" r="7.5"/><rect class="kf" x="48" y="46" width="8" height="8" rx="1.5"/><path class="g" d="M18 16L26 26M46 16L38 26M18 48L26 38"/></svg>`;
+  if (h.includes('habits are carrying') || h.includes('weighs') || h.includes('your part')) return `<svg class="si" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 10V52M18 52H46"/><path class="k" d="M12 24L52 18"/><circle class="f" cx="14" cy="34" r="6"/><circle class="kf" cx="50" cy="28" r="6"/><path class="g" d="M14 24V28M50 18V22"/></svg>`;
+  if (h.includes('locks in place') || h.includes('brain is after')) return `<svg class="si" viewBox="0 0 64 64" aria-hidden="true"><circle class="g" cx="32" cy="32" r="24"/><circle cx="32" cy="32" r="14"/><circle class="kf" cx="32" cy="32" r="5.5"/><path class="k" d="M32 4V11M32 53V60M4 32H11M53 32H60"/></svg>`;
+  if (h.includes('pull the thread') || h.includes('realistically')) return `<svg class="si" viewBox="0 0 64 64" aria-hidden="true"><circle class="f" cx="14" cy="32" r="5.5"/><path class="k" d="M23 32H48M48 32L41 26M48 32L41 38"/><circle class="kf" cx="53" cy="32" r="4.5"/></svg>`;
   if (h.includes('system')) return `<svg class="si" viewBox="0 0 64 64" aria-hidden="true"><circle class="f" cx="32" cy="34" r="6"/><circle cx="32" cy="34" r="14"/><circle class="g" cx="32" cy="34" r="24"/><path class="k" d="M32 4V10M32 58V64"/></svg>`;
-  if (h.includes('got here')) return `<svg class="si" viewBox="0 0 64 64" aria-hidden="true"><circle class="f" cx="32" cy="32" r="5.5"/><rect x="7" y="9" width="10" height="10" rx="2"/><rect x="47" y="9" width="10" height="10" rx="2"/><rect x="7" y="45" width="10" height="10" rx="2"/><circle class="k" cx="52" cy="50" r="7.5"/><rect class="kf" x="48" y="46" width="8" height="8" rx="1.5"/><path class="g" d="M18 16L26 26M46 16L38 26M18 48L26 38"/></svg>`;
-  if (h.includes('weighs') || h.includes('your part')) return `<svg class="si" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 10V52M18 52H46"/><path class="k" d="M12 24L52 18"/><circle class="f" cx="14" cy="34" r="6"/><circle class="kf" cx="50" cy="28" r="6"/><path class="g" d="M14 24V28M50 18V22"/></svg>`;
   if (h.includes('what you take')) return `<svg class="si" viewBox="0 0 64 64" aria-hidden="true"><rect x="14" y="20" width="36" height="24" rx="12"/><path d="M32 20V44"/><circle class="x" cx="23" cy="32" r="3.5"/><path class="k" d="M40 28V36M36 32H44"/></svg>`;
   if (h.includes('ideal world')) return `<svg class="si" viewBox="0 0 64 64" aria-hidden="true"><path d="M6 52H58"/><path d="M12 52V32L28 18L44 32V52"/><path d="M24 52V40H32V52"/><circle class="g" cx="50" cy="18" r="7"/><circle class="kf" cx="50" cy="18" r="3"/></svg>`;
-  if (h.includes('realistically')) return `<svg class="si" viewBox="0 0 64 64" aria-hidden="true"><circle class="f" cx="14" cy="32" r="5.5"/><path class="k" d="M23 32H48M48 32L41 26M48 32L41 38"/><circle class="kf" cx="53" cy="32" r="4.5"/></svg>`;
   return `<svg class="si" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="22"/><circle class="kf" cx="32" cy="32" r="6"/></svg>`;
 }
 
 function sectionKicker(heading) {
   const h = String(heading || '').toLowerCase();
+  if (h.includes('driving this')) return 'Upstream Drivers & Downstream Casualties';
+  if (h.includes('habits are carrying')) return 'Load-Bearing Compensations';
+  if (h.includes('locks in place')) return 'Feedback Loop & Real Constraints';
+  if (h.includes('pull the thread')) return 'Sequenced Keystone Lever & Test';
   if (h.includes('brain is after')) return 'The Evolutionary Goal';
   if (h.includes('system')) return 'Ancient Hardware In Play';
   if (h.includes('got here')) return 'Your Details Read Against Cor';
@@ -602,7 +1319,24 @@ function renderStyledSection(sec) {
   const h = sec.heading || '';
   const hl = h.toLowerCase();
   const hd = `<div class="sec-hd">${sectionIcon(h)}<div><span class="sec-k">${esc(sectionKicker(h))}</span><h2>${esc(h)}</h2></div></div>`;
-  if (hl.includes('brain is after')) return `<section class="decode-sec">${hd}<div class="goal-card">${renderMarkdownBlock(sec.content)}</div></section>`;
+  if (hl.includes('driving this') || hl.includes('got here')) {
+    const blocks = String(sec.content || '').trim().split(/\n{2,}/).filter(Boolean);
+    const cards = [];
+    for (const blk of blocks) {
+      if (hl.includes('got here') && !/^\*\*/.test(blk.trim()) && cards.length) cards[cards.length - 1] += '\n\n' + blk;
+      else cards.push(blk);
+    }
+    return `<section class="decode-sec">${hd}<div class="detail-chain">${cards.map((c) => `<div class="detail-node">${renderMarkdownBlock(c)}</div>`).join('')}</div></section>`;
+  }
+  if (hl.includes('habits are carrying') || hl.includes('weighs') || hl.includes('your part')) {
+    return `<section class="decode-sec">${hd}<div class="trade-card">${renderMarkdownBlock(sec.content)}</div></section>`;
+  }
+  if (hl.includes('locks in place') || hl.includes('brain is after')) {
+    return `<section class="decode-sec">${hd}<div class="goal-card">${renderMarkdownBlock(sec.content)}</div></section>`;
+  }
+  if (hl.includes('pull the thread')) {
+    return `<section class="decode-sec"><div class="ideal-box">${hd}${renderMarkdownBlock(sec.content).replace(/<ol>/g, '<ol class="ph-now-list">')}</div></section>`;
+  }
   if (hl.includes('system')) {
     const paras = String(sec.content || '').trim().split(/\n{2,}/).filter(Boolean);
     return `<section class="decode-sec">${hd}<div class="sys-grid">${paras.map((p) => {
@@ -610,13 +1344,6 @@ function renderStyledSection(sec) {
       return `<div class="sys-card">${age ? `<div class="sys-age-row"><span class="sys-age-tag">${esc(age.label)}</span><div class="sys-bar-track"><div class="sys-bar-fill" style="width:${age.pct}%"></div></div></div>` : ''}${renderMarkdownBlock(p)}</div>`;
     }).join('')}</div></section>`;
   }
-  if (hl.includes('got here')) {
-    const blocks = String(sec.content || '').trim().split(/\n{2,}/).filter(Boolean);
-    const cards = [];
-    for (const blk of blocks) { if (/^\*\*/.test(blk.trim()) || !cards.length) cards.push(blk); else cards[cards.length - 1] += '\n\n' + blk; }
-    return `<section class="decode-sec">${hd}<div class="detail-chain">${cards.map((c) => `<div class="detail-node">${renderMarkdownBlock(c)}</div>`).join('')}</div></section>`;
-  }
-  if (hl.includes('weighs') || hl.includes('your part')) return `<section class="decode-sec">${hd}<div class="trade-card">${renderMarkdownBlock(sec.content)}</div></section>`;
   if (hl.includes('what you take')) return `<section class="decode-sec">${hd}<div class="med-card">${renderMarkdownBlock(sec.content)}</div></section>`;
   if (hl.includes('ideal world')) return `<section class="decode-sec"><div class="ideal-box">${hd}${renderMarkdownBlock(sec.content)}</div></section>`;
   if (hl.includes('realistically')) return `<section class="decode-sec">${hd}${renderMarkdownBlock(sec.content).replace(/<ol>/g, '<ol class="ph-now-list">')}</section>`;
@@ -636,6 +1363,15 @@ function parseTopicList(line) {
 
 function capFirst(s) { const t = String(s || '').trim(); return t ? t.charAt(0).toUpperCase() + t.slice(1) : ''; }
 
+function roleMeta(role) {
+  const r = String(role || '').toLowerCase();
+  if (r === 'upstream') return { cls: 'main', label: 'Upstream driver' };
+  if (r === 'main') return { cls: 'main', label: 'Main force' };
+  if (r === 'prosthetic') return { cls: 'si', label: 'Load-bearing habit' };
+  if (r === 'downstream') return { cls: 'down', label: 'Downstream' };
+  return { cls: 'sec', label: 'Amplifier / Secondary' };
+}
+
 function renderCategoryBreakdown(topics, topicMap, standIns) {
   let entries = Array.isArray(topicMap) && topicMap.length ? topicMap : [];
   if (!entries.length && Array.isArray(standIns) && standIns.length) {
@@ -650,18 +1386,25 @@ function renderCategoryBreakdown(topics, topicMap, standIns) {
   return `
     <section class="tmap">
       <div class="tmap-head">
-        <div class="tmap-title">${RINGS_SVG}<span>Category Breakdown &middot; What is happening across your ${entries.length} forces</span></div>
-        <div class="tmap-legend"><span>&#9632; What's strained</span><span>&#9633; Stand-in (if any)</span><span>&#9670; Real anchor / step</span></div>
+        <div class="tmap-title">${RINGS_SVG}<span>Cascade Role Breakdown &middot; ${entries.length} forces in play</span></div>
+        <div class="tmap-legend"><span>&#9632; What is strained</span><span>&#9633; Stand-in (if any)</span><span>&#9670; Real input</span></div>
       </div>
       <div class="tmap-grid">
         ${entries.map((item) => {
           const gCls = topicChipClass(item.topic);
+          const rm = roleMeta(item.role);
           return `
             <div class="tmap-card g-${gCls}">
-              <div class="tmap-top"><div class="tmap-name"><span class="chip ${gCls} ${item.role==='main'?'main':''}">${esc(capFirst(item.topic))}</span><span class="tmap-role ${item.role==='main'?'main':'sec'}">${item.role === 'main' ? 'Main force' : 'Secondary'}</span>${item.stand_in ? `<span class="tmap-role si">Stand-in active</span>` : ''}</div></div>
+              <div class="tmap-top">
+                <div class="tmap-name">
+                  <span class="chip ${gCls} ${rm.cls === 'main' ? 'main' : ''}">${esc(capFirst(item.topic))}</span>
+                  <span class="tmap-role ${rm.cls}">${esc(rm.label)}</span>
+                  ${item.stand_in && item.role !== 'prosthetic' ? `<span class="tmap-role si">Stand-in active</span>` : ''}
+                </div>
+              </div>
               <div class="tmap-cols">
-                <div class="tmap-cell missing"><span class="tmap-lbl">What's missing / strained</span>${esc(capFirst(item.missing))}</div>
-                ${item.stand_in ? `<div class="tmap-cell standin"><span class="tmap-lbl">Stand-in taking its place</span>${esc(capFirst(item.stand_in))}</div>` : ''}
+                <div class="tmap-cell missing"><span class="tmap-lbl">What is missing / strained</span>${esc(capFirst(item.missing))}</div>
+                ${item.stand_in ? `<div class="tmap-cell standin"><span class="tmap-lbl">Stand-in carrying the load</span>${esc(capFirst(item.stand_in))}</div>` : ''}
                 <div class="tmap-cell real"><span class="tmap-lbl">Real thing / next input</span>${esc(capFirst(item.real))}</div>
               </div>
             </div>
@@ -672,12 +1415,34 @@ function renderCategoryBreakdown(topics, topicMap, standIns) {
   `;
 }
 
+function extractInlineTopicMap(rawMd) {
+  const m = String(rawMd || '').match(/<topic_map>([\s\S]*?)<\/topic_map>/i);
+  if (!m) return [];
+  try {
+    const parsed = JSON.parse(m[1].trim());
+    return Array.isArray(parsed) ? parsed : [];
+  } catch (_) {
+    return [];
+  }
+}
+
 function renderDecodeCard(decodeMd, standIns, serverStudyCount, topicMap = []) {
-  const [bodyRaw, refsRaw = ''] = String(decodeMd || '').split(/\n\*\*How we know\*\*\s*\n+/);
+  const inlineTopicMap = (!Array.isArray(topicMap) || !topicMap.length) ? extractInlineTopicMap(decodeMd) : [];
+  const effectiveTopicMap = (Array.isArray(topicMap) && topicMap.length) ? topicMap : inlineTopicMap;
+
+  const cleanFull = String(decodeMd || '').replace(/<topic_map>[\s\S]*?<\/topic_map>/gi, '').trim();
+  const [bodyRaw, refsRaw = ''] = cleanFull.split(/\n\*\*How we know\*\*\s*\n+/);
   const refLines = refsRaw.trim().split('\n').map((l) => l.trim()).filter((l) => /^\d+\.\s+/.test(l));
   const studyCount = refLines.length || serverStudyCount || 0;
 
   let body = bodyRaw.trim();
+  let patternTitle = '';
+  const patternMatch = body.match(/^\*\*Pattern:?\*\*\s*(.+)$/im);
+  if (patternMatch) {
+    patternTitle = patternMatch[1].trim();
+    body = body.replace(patternMatch[0], '').trim();
+  }
+
   let topics = [];
   const topicMatch = body.match(/^\*\*What it's about:?\*\*\s*(.+)$/im);
   if (topicMatch) {
@@ -685,28 +1450,14 @@ function renderDecodeCard(decodeMd, standIns, serverStudyCount, topicMap = []) {
     body = body.replace(topicMatch[0], '').trim();
   }
 
-  const parts = body.split(/\n(?=\*\*(?:What this really is|What the brain is after|The [a-z0-9]+ systems?|How it got here|How the brain weighs it now|Your part|What you take|In an ideal world|Realistically, this week)\*\*)/i);
+  const parts = body.split(/\n(?=\*\*(?:The short read|What is driving this[^*]*|What your habits are carrying|Why it locks in place|Where to pull the thread first|What this really is|What the brain is after|The [a-z0-9]+ systems?|How it got here|How the brain weighs it now|Your part|What you take|In an ideal world|Realistically, this week)\*\*)/i);
   const sections = parts.map((p) => {
     const m = p.trim().match(/^\*\*([^*]+)\*\*\s*\n*([\s\S]*)$/);
     return m ? { heading: m[1].trim(), content: m[2].trim() } : { heading: '', content: p.trim() };
   }).filter((x) => x.heading || x.content);
 
-  const firstSec = sections[0] || { heading: 'What this really is', content: body };
+  const firstSec = sections[0] || { heading: 'The short read', content: body };
   const restSecs = sections.slice(1);
-
-  const standInHtml = Array.isArray(standIns) && standIns.length
-    ? `
-      <div class="sr-strip">
-        <div class="sr-strip-head"><span>Stand-in vs. Real in your week</span><span>From your answers</span></div>
-        ${standIns.map((p) => `
-          <div class="sr-row">
-            <div class="sr-cell"><span class="sr-tag">Stand-in</span>${esc(p.stand_in)}</div>
-            <div class="sr-cell"><span class="sr-tag">Real thing</span>${esc(p.real)}</div>
-          </div>
-        `).join('')}
-      </div>
-    `
-    : '';
 
   const parsedRefs = refLines.map(parseRefLine);
   const manyN = parsedRefs.filter((x) => x.grade?.cls === 'many').length;
@@ -749,7 +1500,8 @@ function renderDecodeCard(decodeMd, standIns, serverStudyCount, topicMap = []) {
     </header>
     <div class="verdict-card">
       <div class="verdict-seal">${RINGS_SVG}<span>Backed by ${studyCount} peer-reviewed ${studyCount === 1 ? 'study' : 'studies'} in Cor</span></div>
-      <h1 class="title" style="font-size:1.68rem;margin-bottom:6px">${esc(firstSec.heading || 'What this really is')}</h1>
+      <h1 class="title" style="font-size:1.62rem;margin-bottom:6px">${esc(firstSec.heading || 'The short read')}</h1>
+      ${patternTitle ? `<div class="pattern-pill">${esc(patternTitle)}</div>` : ''}
       ${topics.length ? `
         <div class="chips">
           ${topics.map((t) => {
@@ -766,7 +1518,7 @@ function renderDecodeCard(decodeMd, standIns, serverStudyCount, topicMap = []) {
       </div>
     </div>
 
-    ${renderCategoryBreakdown(topics, topicMap, standIns)}
+    ${renderCategoryBreakdown(topics, effectiveTopicMap, standIns)}
     ${restSecs.map(renderStyledSection).join('')}
     ${refsHtml}
     <footer class="pdf-footer print-only">
@@ -776,7 +1528,7 @@ function renderDecodeCard(decodeMd, standIns, serverStudyCount, topicMap = []) {
   `;
 }
 
-// ── Views (Option B: Live Listener -> 20s Physical/Safety Floor -> Free First Read -> Paid Decode) ──
+// -- Views: v3 Cascade Flow --
 
 function renderCrisisStop() {
   return `
@@ -790,14 +1542,16 @@ function renderCrisisStop() {
   `;
 }
 
+function shouldShowAnchor() {
+  const wc = countWords(S.draft);
+  return Boolean(S.selectedStarter || (wc > 0 && wc < 12));
+}
+
 function renderStart() {
   const saved = loadSessionAuth();
   const consented = S.consentAge && S.consentArt9;
-  const starters = [
-    'Life looks fine on paper, something just feels off',
-    'A few things are piling up at once',
-    'Something specific happened recently',
-  ];
+  const hasInput = Boolean(S.draft.trim() || S.selectedStarter);
+  const showAnchor = shouldShowAnchor();
   return `
     ${saved ? `
       <div class="card ok" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
@@ -809,8 +1563,8 @@ function renderStart() {
       </div>
     ` : ''}
 
-    <div class="prog-head"><span>Free first read &middot; No payment yet</span><span>~60 seconds</span></div>
-    <div class="prog-track"><div class="prog-fill" style="width:18%"></div></div>
+    <div class="prog-head"><span>Free first read &middot; No payment yet</span><span>Step 1 of 3</span></div>
+    <div class="prog-track"><div class="prog-fill" style="width:20%"></div></div>
     ${S.error ? `<div class="card warn" style="font-size:.92rem">${esc(S.error)}</div>` : ''}
 
     <div class="privacy-calm">
@@ -819,30 +1573,44 @@ function renderStart() {
     </div>
 
     <div class="card">
-      <div class="eyebrow">Step 1 &middot; Free first read</div>
+      <div class="eyebrow">Step 1 &middot; Signal &amp; Timing</div>
       <h1 class="title" style="font-size:1.52rem;margin-bottom:8px">Put it on the table - or tap where you want to start.</h1>
-      <p class="q-sub">Say what brought you here in a sentence or a messy paragraph - or tap one starting point below and we will ask 2 sharp questions with quick-tap replies. Your first read is free; pay ${esc(S.pricing.displayPrice)} only if you want your practical steps forward and full Cor-backed Decode.</p>
+      <p class="q-sub">Speak or type what brought you here in your own words, or tap one of the 6 starting points below. You get a free First Read showing the competing upstream angles before deciding whether to unlock the full Cascade Map &amp; Cor-backed Decode (${esc(S.pricing.displayPrice)}).</p>
 
-      <textarea id="draftBox" rows="4" placeholder="Speak or type whatever is going on... (or tap a starter below)" oninput="S.draft=this.value;updateSendBtn()">${esc(S.draft)}</textarea>
+      <textarea id="draftBox" rows="4" placeholder="Speak or type what is going on... (e.g. 'Wired all afternoon, flat at night, keep canceling plans even when I want to go')" oninput="onStartDraftInput(this.value)">${esc(S.draft)}</textarea>
       <div class="mic-row">
-        <button type="button" class="mic-btn ${recObj?'rec':''}" onclick="toggleMic()">
-          ${recObj ? '&#9632; Stop speaking' : '&#127908; Speak instead of typing'}
+        <button type="button" class="mic-btn ${recObj && recTarget === 'draft' ? 'rec' : ''}" onclick="toggleMic('draft','draftBox')">
+          ${recObj && recTarget === 'draft' ? '&#9632; Stop speaking' : '&#127908; Speak instead of typing'}
         </button>
-        <button type="button" id="sendStartBtn" class="btn sm" ${consented && S.draft.trim() && !S.busy ? '' : 'disabled'} onclick="sendListenTurn()">Continue &rarr;</button>
+        <button type="button" id="sendStartBtn" class="btn sm" ${consented && hasInput && !S.busy ? '' : 'disabled'} onclick="sendListenTurn()">Continue &rarr;</button>
+      </div>
+
+      <div id="anchorPanel" class="anchor-box ${showAnchor ? '' : 'hidden'}">
+        <span class="anchor-k">Quick timing anchor</span>
+        <p class="anchor-q">When in an ordinary day is this sharpest?</p>
+        <div class="opt-grid" style="margin-bottom:4px">
+          ${SHARPEST_OPTIONS.map(([val, lbl]) => `
+            <button type="button" class="opt ${S.sharpestWhen === val ? 'on' : ''}" onclick="pickSharpest('${val}')">${esc(lbl)}</button>
+          `).join('')}
+        </div>
+        <div class="muted" style="font-size:.82rem;margin-top:6px">You can also add a sentence in the box above if you want, then tap Continue.</div>
       </div>
 
       <div class="or-div">Or tap a starting point</div>
-      <div class="stack">
-        ${starters.map((st) => `
-          <button type="button" class="starter-btn" onclick="sendListenTurn('${st.replace(/'/g,"\\'")}')">
-            <span>${esc(st)}</span>
-            <span class="arr">&rarr;</span>
-          </button>
-        `).join('')}
+      <div class="starter-grid">
+        ${STARTER_PILLS.map((st) => {
+          const isOn = S.selectedStarter === st;
+          return `
+            <button type="button" class="starter-btn ${isOn ? 'on' : ''}" onclick="selectStarter('${st.replace(/'/g,"\\'")}')">
+              <span>${esc(st)}</span>
+              <span class="arr">${isOn ? '&#10003;' : '&rarr;'}</span>
+            </button>
+          `;
+        }).join('')}
       </div>
 
-      <label class="check-row ${consented?'on':''}" style="margin-top:14px;margin-bottom:0">
-        <input type="checkbox" ${consented?'checked':''} onchange="S.consentAge=this.checked;S.consentArt9=this.checked;S.error='';saveDraft();render()">
+      <label class="check-row ${consented ? 'on' : ''}" style="margin-top:14px;margin-bottom:0">
+        <input type="checkbox" ${consented ? 'checked' : ''} onchange="S.consentAge=this.checked;S.consentArt9=this.checked;S.error='';saveDraft();render()">
         <span>I am 18 or older, understand this is an educational research read (not therapy or medical advice), and explicitly consent to transient processing by Cloudflare and Anthropic (auto-wiped within 24h, GDPR Art. 9).</span>
       </label>
     </div>
@@ -856,11 +1624,16 @@ function renderStart() {
 
 function renderListen() {
   if (S.crisisCopy) return renderCrisisStop();
-  const pct = Math.min(72, 25 + S.turnCount * 22);
+  const pct = Math.min(76, 26 + S.turnCount * 16);
+  const chips = Array.isArray(S.activePrompt?.chips) ? S.activePrompt.chips : [];
+  const hasChips = chips.length > 0;
   const canSendCustom = Boolean((S.draft.trim() || S.selectedChips.length) && !S.busy);
+  const isRec = Boolean(recObj && recTarget === 'draft');
+
   return `
-    <div class="prog-head"><span>Free live intake &middot; Turn ${Math.max(1, S.turnCount)} of 3 max</span><span>No charge yet</span></div>
+    <div class="prog-head"><span>Free live intake &middot; Turn ${Math.max(1, S.turnCount)} of 4 max</span><span>No charge yet</span></div>
     <div class="prog-track"><div class="prog-fill" style="width:${pct}%"></div></div>
+    <div class="sub-note">Getting the real texture - no labels, no therapy talk</div>
     ${S.error ? `<div class="card warn" style="font-size:.92rem">${esc(S.error)}</div>` : ''}
 
     <div class="thread">
@@ -873,29 +1646,42 @@ function renderListen() {
 
     ${!S.busy && S.activePrompt ? `
       <div class="dyn-box">
-        <span class="dyn-lbl">${S.activePrompt.multiSelect ? 'Tap all that fit (then Send) - or reply in your own words' : 'Quick tap - or speak / type in your own words'}</span>
-        <div class="stack">
-          ${(S.activePrompt.chips || []).map((ch) => `
-            <button type="button" class="dyn-chip ${S.selectedChips.includes(ch)?'on':''}" onclick="tapListenChip('${ch.replace(/'/g,"\\'")}')">
-              <span>${esc(ch)}</span>
-              <span class="dc-arr">${S.activePrompt.multiSelect ? (S.selectedChips.includes(ch)?'&#10003;':'+') : '&rarr;'}</span>
+        ${hasChips ? `
+          <span class="dyn-lbl">${S.activePrompt.multiSelect ? 'Tap all that fit (then Send) - or reply in your own words' : 'Quick tap - or speak / type in your own words'}</span>
+          <div class="stack">
+            ${chips.map((ch) => `
+              <button type="button" class="dyn-chip ${S.selectedChips.includes(ch) ? 'on' : ''}" onclick="tapListenChip('${ch.replace(/'/g,"\\'")}')">
+                <span>${esc(ch)}</span>
+                <span class="dc-arr">${S.activePrompt.multiSelect ? (S.selectedChips.includes(ch) ? '&#10003;' : '+') : '&rarr;'}</span>
+              </button>
+            `).join('')}
+          </div>
+          <div class="or-div">Or reply in your own words</div>
+          <textarea id="draftBox" rows="2" placeholder="Add your own words or detail..." oninput="S.draft=this.value;updateSendBtn()">${esc(S.draft)}</textarea>
+          ${S.activePrompt.exampleHint ? `<p class="hint-sub">${esc(S.activePrompt.exampleHint)}</p>` : ''}
+          <div class="mic-row">
+            <button type="button" class="mic-btn ${isRec ? 'rec' : ''}" onclick="toggleMic('draft','draftBox')">
+              ${isRec ? '&#9632; Stop speaking' : '&#127908; Speak'}
             </button>
-          `).join('')}
-        </div>
-
-        <div class="or-div">Or reply in your own words</div>
-        <textarea id="draftBox" rows="2" placeholder="Explain in your own words or add context..." oninput="S.draft=this.value;updateSendBtn()">${esc(S.draft)}</textarea>
-        <div class="mic-row">
-          <button type="button" class="mic-btn ${recObj?'rec':''}" onclick="toggleMic()">
-            ${recObj ? '&#9632; Stop' : '&#127908; Speak'}
+            <button type="button" id="sendListenBtn" class="btn sm" ${canSendCustom ? '' : 'disabled'} onclick="sendListenTurn()">Send reply &rarr;</button>
+          </div>
+        ` : `
+          <span class="dyn-lbl">Speak out loud (fastest) or type a few concrete sentences</span>
+          <button type="button" class="mic-btn prominent ${isRec ? 'rec' : ''}" onclick="toggleMic('draft','draftBox')">
+            ${isRec ? '&#9632; Listening live... tap to stop' : '&#127908; Speak your answer (live voice)'}
           </button>
-          <button type="button" id="sendListenBtn" class="btn sm" ${canSendCustom ? '' : 'disabled'} onclick="sendListenTurn()">Send reply &rarr;</button>
-        </div>
+          <textarea id="draftBox" rows="4" placeholder="Give the concrete sequence of your day or contrast - messy is fine..." oninput="S.draft=this.value;updateSendBtn()">${esc(S.draft)}</textarea>
+          ${S.activePrompt.exampleHint ? `<p class="hint-sub">${esc(S.activePrompt.exampleHint)}</p>` : ''}
+          <div class="mic-row">
+            <span class="muted mono" style="font-size:11px">Real concrete details sharpen your First Read</span>
+            <button type="button" id="sendListenBtn" class="btn sm" ${canSendCustom ? '' : 'disabled'} onclick="sendListenTurn()">Send reply &rarr;</button>
+          </div>
+        `}
       </div>
 
       <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
         <button type="button" class="link-btn" onclick="startFreshSession()">Start over</button>
-        <button type="button" class="link-btn" onclick="stopMic();S.view='facts';saveDraft();render();window.scrollTo({top:0,behavior:'smooth'})">I have said enough - jump to 20s physical &amp; safety check &rarr;</button>
+        <button type="button" class="link-btn" onclick="stopMic();S.view='facts';saveDraft();render();window.scrollTo({top:0,behavior:'smooth'})">I have said enough - jump to quick anchors &amp; safety check &rarr;</button>
       </div>
     ` : ''}
   `;
@@ -904,35 +1690,48 @@ function renderListen() {
 function renderFacts() {
   if (S.crisisCopy) return renderCrisisStop();
   const f = S.facts;
+  const consented = S.consentAge && S.consentArt9;
   return `
-    <div class="prog-head"><span>20-second physical &amp; safety check</span><span>Free first read next</span></div>
+    <div class="prog-head"><span>Quick physical anchors &amp; safety check</span><span>Free first read next</span></div>
     <div class="prog-track"><div class="prog-fill" style="width:86%"></div></div>
     ${S.error ? `<div class="card warn" style="font-size:.92rem">${esc(S.error)}</div>` : ''}
 
     <div class="card">
-      <div class="eyebrow">Final 20-second check</div>
-      <div class="q-title">Quick physical &amp; safety baseline</div>
-      <p class="q-sub">Unambiguous physical facts plus required safety checks before we write your free First Read.</p>
+      <div class="eyebrow">Step 2 &middot; Disambiguated Baseline &amp; Safety Gates</div>
+      <div class="q-title">Three physical anchors &amp; required safety checks</div>
+      <p class="q-sub">Three clean physical facts plus safety checks before we write your free First Read.</p>
 
-      <label class="field-label" style="margin-top:0">Time outdoors on a typical weekday</label>
-      <div class="grid-2">
-        ${['Under 20 min','20 to 60 min','1 to 3 hours','Most of the day'].map((o) => `<button type="button" class="tile ${f.daylight===o?'on':''}" onclick="pickFact('daylight','${o}')">${esc(o)}</button>`).join('')}
+      <label class="field-label" style="margin-top:0">First outdoor sky light on most weekdays</label>
+      <div class="grid-3">
+        ${[
+          ['within_1h', 'Within 1h of waking'],
+          ['midday_afternoon', 'Midday or afternoon'],
+          ['almost_none', 'Almost none most weekdays'],
+        ].map(([v, lbl]) => `<button type="button" class="tile ${f.firstLight === v ? 'on' : ''}" onclick="pickFact('firstLight','${v}')">${esc(lbl)}</button>`).join('')}
       </div>
 
-      <label class="field-label">Sleep rhythm</label>
-      <div class="grid-2">
-        ${['Steady 7-8h','Under 7h or irregular','Wired at night / waking often','Rotating or night shifts'].map((o) => `<button type="button" class="tile ${f.sleep===o?'on':''}" onclick="pickFact('sleep','${o}')">${esc(o)}</button>`).join('')}
+      <label class="field-label">Sleep</label>
+      <div class="grid-3">
+        ${[
+          ['steady_rested', 'Steady and rested'],
+          ['short_or_irregular', 'Short, broken, or irregular'],
+          ['shift_or_night', 'Shift or night work'],
+        ].map(([v, lbl]) => `<button type="button" class="tile ${f.sleep === v ? 'on' : ''}" onclick="pickFact('sleep','${v}')">${esc(lbl)}</button>`).join('')}
       </div>
 
-      <label class="field-label">Who lives under your roof</label>
-      <div class="grid-2">
-        ${['Live alone','Partner','Partner + kids','Solo adult with kids','Roommates / family','Caring for a parent'].map((o) => `<button type="button" class="tile ${f.roof===o?'on':''}" onclick="pickFact('roof','${o}')">${esc(o)}</button>`).join('')}
+      <label class="field-label">Daily surroundings</label>
+      <div class="grid-3">
+        ${[
+          ['green_quiet', 'Trees, water, or quiet green'],
+          ['quiet_streets', 'Quiet neighborhood streets'],
+          ['traffic_concrete_noise', 'Traffic, concrete, crowds, or noise'],
+        ].map(([v, lbl]) => `<button type="button" class="tile ${f.surroundings === v ? 'on' : ''}" onclick="pickFact('surroundings','${v}')">${esc(lbl)}</button>`).join('')}
       </div>
 
       <label class="field-label">Prescription meds, sleeping pills, or daily alcohol / drugs?</label>
       <div class="grid-2">
-        <button type="button" class="tile ${f.medsFlag==='No'?'on':''}" onclick="pickFact('medsFlag','No')">No</button>
-        <button type="button" class="tile ${f.medsFlag==='Yes'?'on':''}" onclick="pickFact('medsFlag','Yes')">Yes</button>
+        <button type="button" class="tile ${f.medsFlag === 'No' ? 'on' : ''}" onclick="pickFact('medsFlag','No')">No</button>
+        <button type="button" class="tile ${f.medsFlag === 'Yes' ? 'on' : ''}" onclick="pickFact('medsFlag','Yes')">Yes</button>
       </div>
       ${f.medsFlag === 'Yes' ? `
         <div class="cond-box">
@@ -943,8 +1742,8 @@ function renderFacts() {
 
       <label class="field-label">Is anyone in your life yelling, threatening, or unsafe to be around?</label>
       <div class="grid-2">
-        <button type="button" class="tile ${f.unsafeFlag==='No'?'on':''}" onclick="pickFact('unsafeFlag','No')">No</button>
-        <button type="button" class="tile danger ${f.unsafeFlag==='Yes'?'on':''}" onclick="pickFact('unsafeFlag','Yes')">Yes</button>
+        <button type="button" class="tile ${f.unsafeFlag === 'No' ? 'on' : ''}" onclick="pickFact('unsafeFlag','No')">No</button>
+        <button type="button" class="tile danger ${f.unsafeFlag === 'Yes' ? 'on' : ''}" onclick="pickFact('unsafeFlag','Yes')">Yes</button>
       </div>
       ${f.unsafeFlag === 'Yes' ? `
         <div class="cond-box danger">
@@ -955,13 +1754,13 @@ function renderFacts() {
 
       <label class="field-label">Any unchecked physical red flags (pounding heart at rest, waking gasping, unexplained weight/hair loss, persistent fever, first-ever hallucinations/voices, sudden onset postpartum or after 50)?</label>
       <div class="grid-2">
-        <button type="button" class="tile ${f.redFlagAnswer==='No'?'on':''}" onclick="S.facts.redFlagAnswer='No';S.facts.redFlags=[];saveDraft();render()">No - none of these</button>
-        <button type="button" class="tile danger ${f.redFlagAnswer==='Yes'?'on':''}" onclick="pickFact('redFlagAnswer','Yes')">Yes - one or more</button>
+        <button type="button" class="tile ${f.redFlagAnswer === 'No' ? 'on' : ''}" onclick="S.facts.redFlagAnswer='No';S.facts.redFlags=[];saveDraft();render()">No - none of these</button>
+        <button type="button" class="tile danger ${f.redFlagAnswer === 'Yes' ? 'on' : ''}" onclick="pickFact('redFlagAnswer','Yes')">Yes - one or more</button>
       </div>
       ${f.redFlagAnswer === 'Yes' ? `
         <div class="cond-box danger">
           <div class="stack">
-            ${RED_FLAGS.map((rf) => `<button type="button" class="tile left danger ${f.redFlags.includes(rf)?'on':''}" onclick="toggleFactArr('redFlags','${rf}')">${esc(rf)}</button>`).join('')}
+            ${RED_FLAGS.map((rf) => `<button type="button" class="tile left danger ${f.redFlags.includes(rf) ? 'on' : ''}" onclick="toggleFactArr('redFlags','${rf}')">${esc(rf)}</button>`).join('')}
           </div>
           <label class="field-label">Brief detail (what started when)</label>
           <input type="text" placeholder="e.g. Pounding heart at rest for 3 weeks" value="${esc(f.redFlagsNote)}" oninput="setFactField('redFlagsNote',this.value)">
@@ -971,19 +1770,23 @@ function renderFacts() {
         </div>
       ` : ''}
 
-      <label class="check-row ${f.griefRecent?'on':''}" style="margin-top:14px">
-        <input type="checkbox" ${f.griefRecent?'checked':''} onchange="S.facts.griefRecent=this.checked;saveDraft();render()">
+      <label class="check-row ${f.griefRecent ? 'on' : ''}" style="margin-top:14px">
+        <input type="checkbox" ${f.griefRecent ? 'checked' : ''} onchange="S.facts.griefRecent=this.checked;saveDraft();render()">
         <span>Recent bereavement or major loss in the past 12 months</span>
       </label>
-      <label class="check-row ${f.reluctant?'on':''}" style="margin-bottom:0">
-        <input type="checkbox" ${f.reluctant?'checked':''} onchange="S.facts.reluctant=this.checked;saveDraft();render()">
+      <label class="check-row ${f.reluctant ? 'on' : ''}">
+        <input type="checkbox" ${f.reluctant ? 'checked' : ''} onchange="S.facts.reluctant=this.checked;saveDraft();render()">
         <span>Someone else asked me to try this</span>
+      </label>
+      <label class="check-row ${consented ? 'on' : ''}" style="margin-bottom:0">
+        <input type="checkbox" ${consented ? 'checked' : ''} onchange="S.consentAge=this.checked;S.consentArt9=this.checked;S.error='';saveDraft();render()">
+        <span>Confirm 18+ and GDPR Art. 9 transient processing consent (auto-wiped within 24h).</span>
       </label>
     </div>
 
     <div class="nav-row">
-      <button type="button" class="btn sm ghost" onclick="S.view='listen';render();window.scrollTo({top:0,behavior:'smooth'})">&larr; Back</button>
-      <button type="button" class="btn" ${S.busy?'disabled':''} onclick="runFreeFirstRead()">${S.busy ? 'Writing your free First Read...' : 'Get my free First Read &rarr;'}</button>
+      <button type="button" class="btn sm ghost" onclick="S.view=S.history.length?'listen':'start';render();window.scrollTo({top:0,behavior:'smooth'})">&larr; Back</button>
+      <button type="button" class="btn" ${S.busy || !consented ? 'disabled' : ''} onclick="runFreeFirstRead()">${S.busy ? 'Writing your free First Read...' : 'Get my free First Read &rarr;'}</button>
     </div>
   `;
 }
@@ -1006,13 +1809,13 @@ function renderFeedbackStrip(stage, fb) {
       <span class="fb-k">${title}</span>
       <div class="fb-row">
         ${[['spot_on','Spot on'],['partly','Partly'],['missed','Missed']].map(([k, lbl]) => `
-          <button type="button" class="tile ${fb.rating===k?'on':''}" onclick="submitFeedback('${stage}','${k}')">${lbl}</button>
+          <button type="button" class="tile ${fb.rating === k ? 'on' : ''}" onclick="submitFeedback('${stage}','${k}')">${lbl}</button>
         `).join('')}
       </div>
       ${fb.rating && fb.rating !== 'spot_on' ? `
         <div class="fb-reasons">
           ${reasons.map(([rk, rlbl]) => `
-            <button type="button" class="fb-tag ${fb.reasons.includes(rk)?'on':''}" onclick="toggleFeedbackReason('${stage}','${rk}')">${rlbl}</button>
+            <button type="button" class="fb-tag ${fb.reasons.includes(rk) ? 'on' : ''}" onclick="toggleFeedbackReason('${stage}','${rk}')">${rlbl}</button>
           `).join('')}
         </div>
         <div class="mono" style="font-size:10.5px;color:var(--teal);margin-top:7px">${fb.sent ? 'Recorded anonymously (zero text saved) - tap any reason tag above to sharpen.' : ''}</div>
@@ -1025,6 +1828,12 @@ function renderFirstRead() {
   if (S.crisisCopy) return renderCrisisStop();
   const fr = S.firstRead || {};
   const paras = String(fr.whatsHappening || '').split(/\n\s*\n/).filter(Boolean);
+  const angles = Array.isArray(fr.competingAngles) ? fr.competingAngles.filter((a) => a && (a.label || a.hypothesis)) : [];
+  const defaultPreview = [
+    '2-minute 15-System Ecology Check + Cascade Investigation to separate which angle is truly upstream.',
+    'Visual Mobile Cascade Map + Cor-backed Decode linking every claim to graded peer-reviewed studies.',
+    'One concrete Keystone Lever built for your real constraints (plus what deliberately waits), 3 follow-ups, and a printable PDF.',
+  ];
   return `
     <div class="prog-head"><span>Free First Read</span><span>$0 charged</span></div>
     <div class="prog-track"><div class="prog-fill" style="width:100%"></div></div>
@@ -1032,30 +1841,44 @@ function renderFirstRead() {
 
     <div class="fr-card">
       <div class="fr-head">
-        <div class="fr-k">Free First Read &middot; What Is Actually Going On</div>
+        <div class="fr-k">Free First Read &middot; Competing Upstream Angles</div>
         <h1 class="fr-h">${esc(fr.headline || 'Your First Read')}</h1>
       </div>
       <div class="fr-body">
         ${fr.heardSummary ? `<div class="fr-heard">${esc(fr.heardSummary)}</div>` : ''}
         <div class="fr-prose">${paras.map((p) => `<p>${esc(p)}</p>`).join('')}</div>
 
+        ${angles.length ? `
+          <div class="angles-box">
+            <span class="angles-k">Possible upstream angles to untangle</span>
+            <p class="angles-sub">These look similar from the outside, so we do not guess - unlocking checks your full 15-system week to prove which one came first.</p>
+            <div class="angles-list">
+              ${angles.map((a, i) => `
+                <div class="angle-card">
+                  <div class="angle-num">${i + 1}</div>
+                  <div>
+                    <div class="angle-lbl">${esc(a.label || `Angle ${i + 1}`)}</div>
+                    <p class="angle-hyp">${esc(a.hypothesis || '')}</p>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        ` : ''}
+
         ${renderFeedbackStrip('first_read', S.frFeedback)}
 
         <div class="pay-box">
           <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px;margin-bottom:6px">
-            <span class="pay-k">Want the practical steps forward?</span>
+            <span class="pay-k">Ready to untangle what actually came first?</span>
             ${S.pricing.tier === 'reduced' ? `<span class="mono" style="font-size:10px;color:var(--teal);font-weight:600">REDUCED REGION RATE</span>` : ''}
           </div>
-          <h2 class="pay-h">Unlock your practical steps forward &amp; full Cor Decode (${esc(S.pricing.displayPrice)})</h2>
+          <h2 class="pay-h">Unlock your 2-min 15-System Ecology Check &amp; Full Cascade Decode (${esc(S.pricing.displayPrice)})</h2>
           <ul class="pay-list">
-            ${(fr.paidPreview && fr.paidPreview.length ? fr.paidPreview : [
-              'Concrete practical steps forward for this week built around your actual routine and people.',
-              'Matched peer-reviewed studies from Cor (4,985 studies) and your 15-system Category Breakdown.',
-              'Full causal chain, up to 3 follow-up turns to push back or check studies, and a printable PDF.',
-            ]).map((b) => `<li>${esc(b)}</li>`).join('')}
+            ${(fr.paidPreview && fr.paidPreview.length ? fr.paidPreview : defaultPreview).map((b) => `<li>${esc(b)}</li>`).join('')}
           </ul>
-          <button type="button" class="btn full" ${S.busy ? 'disabled' : ''} onclick="startStripeCheckout()">${S.busy ? 'Starting your full Decode...' : `Unlock practical steps & full Decode (${esc(S.pricing.displayPrice)}) →`}</button>
-          <p class="mono" style="font-size:11px;color:var(--dim);margin:9px 0 0;text-align:center">One-time ${esc(S.pricing.displayPrice)} via Stripe (no subscription) &middot; Goes straight into your full Decode &middot; 7-day refund &middot; Auto-wiped in 24h</p>
+          <button type="button" class="btn full" ${S.busy ? 'disabled' : ''} onclick="startStripeCheckout()">${S.busy ? 'Opening checkout...' : `Unlock 15-System Ecology Check & Cascade Decode (${esc(S.pricing.displayPrice)}) →`}</button>
+          <p class="mono" style="font-size:11px;color:var(--dim);margin:9px 0 0;text-align:center">One-time ${esc(S.pricing.displayPrice)} via Stripe (no subscription) &middot; Starts 2-min Ecology &amp; Cascade Check &rarr; Visual Cascade Map + Cor Decode + Keystone Lever + 3 follow-ups + PDF &middot; 7-day refund &middot; Auto-wiped in 24h</p>
         </div>
       </div>
     </div>
@@ -1067,13 +1890,162 @@ function renderFirstRead() {
   `;
 }
 
+// -- Screen 5A: 60-Second 8-Card 24-Hour Ecology Strip --
+
+function isEcoCardComplete(cardIdx) {
+  const card = ECOLOGY_CARDS[cardIdx];
+  if (!card) return false;
+  const grp = S.ecology[card.id] || {};
+  return card.questions.every((q) => {
+    if (q.type === 'text') return true; // optional text fields
+    if (q.type === 'multi') return Array.isArray(grp[q.field]) && grp[q.field].length > 0;
+    return Boolean(grp[q.field]);
+  });
+}
+
+function renderEcologyStrip() {
+  const idx = Math.max(0, Math.min(ECOLOGY_CARDS.length - 1, S.ecoStep));
+  const card = ECOLOGY_CARDS[idx];
+  const grp = S.ecology[card.id] || {};
+  const pct = Math.round(((idx + 1) / ECOLOGY_CARDS.length) * 100);
+  const isLast = idx === ECOLOGY_CARDS.length - 1;
+  const cardReady = isEcoCardComplete(idx);
+
+  return `
+    <div class="prog-head">
+      <span>24-Hour Ecology Check &middot; Step ${idx + 1} of ${ECOLOGY_CARDS.length}</span>
+      <span>~60 seconds total</span>
+    </div>
+    <div class="prog-track"><div class="prog-fill" style="width:${pct}%"></div></div>
+
+    <div class="eco-dots" role="tablist" aria-label="Ecology steps">
+      ${ECOLOGY_CARDS.map((c, i) => `
+        <button type="button" class="eco-dot ${i === idx ? 'cur' : (isEcoCardComplete(i) ? 'done' : '')}" onclick="goEcoStep(${i})" title="${esc(c.title)}">${i + 1}</button>
+      `).join('')}
+    </div>
+
+    ${S.error ? `<div class="card warn" style="font-size:.92rem">${esc(S.error)}</div>` : ''}
+
+    <div class="card accent">
+      <div class="eyebrow">Card ${idx + 1} of ${ECOLOGY_CARDS.length} &middot; 15-System Ecology Strip</div>
+      <h1 class="q-title">${esc(card.title)}</h1>
+      <p class="q-sub">${esc(card.sub)}</p>
+
+      ${card.questions.map((q) => {
+        if (q.type === 'text') {
+          return `
+            <div class="eco-q-block">
+              <label class="eco-q-label">${esc(q.label)}</label>
+              <input type="text" placeholder="${esc(q.placeholder || '')}" value="${esc(grp[q.field] || '')}" oninput="setEcoText('${card.id}','${q.field}',this.value)">
+            </div>
+          `;
+        }
+        if (q.type === 'multi') {
+          const arr = Array.isArray(grp[q.field]) ? grp[q.field] : [];
+          return `
+            <div class="eco-q-block">
+              <span class="eco-q-label">${esc(q.label)}</span>
+              <div class="stack">
+                ${q.options.map(([val, lbl]) => `
+                  <button type="button" class="tile left ${arr.includes(val) ? 'on' : ''}" onclick="toggleEcoMulti('${card.id}','${q.field}','${val}','${q.exclusive || ''}')">
+                    <span>${esc(lbl)}</span>
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+          `;
+        }
+        const colsCls = q.options.length === 4 ? 'grid-2' : (q.options.length === 3 ? 'grid-3' : 'grid-2');
+        return `
+          <div class="eco-q-block">
+            <span class="eco-q-label">${esc(q.label)}</span>
+            <div class="${colsCls}">
+              ${q.options.map(([val, lbl]) => `
+                <button type="button" class="tile ${grp[q.field] === val ? 'on' : ''}" onclick="pickEcoSingle('${card.id}','${q.field}','${val}')">${esc(lbl)}</button>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }).join('')}
+
+      <div class="nav-row">
+        ${idx > 0
+          ? `<button type="button" class="btn sm ghost" onclick="goEcoStep(${idx - 1})">&larr; Back</button>`
+          : `<span class="muted mono" style="font-size:11px">Paid session active &middot; Auto-saved</span>`
+        }
+        ${isLast
+          ? `<button type="button" class="btn" ${S.busy ? 'disabled' : ''} onclick="submitEcologyStrip()">${S.busy ? 'Analyzing your 15-system ecology...' : 'Continue to Cascade Check &rarr;'}</button>`
+          : `<button type="button" class="btn" onclick="goEcoStep(${idx + 1})">${cardReady ? 'Next card &rarr;' : 'Skip / Next &rarr;'}</button>`
+        }
+      </div>
+    </div>
+  `;
+}
+
+// -- Screen 5B: Adaptive Cascade Investigator --
+
+function renderInvestigator(st) {
+  const prompt = S.investPrompt || st.investigatorPrompt || {};
+  const turn = Number(prompt.turn || st.investigatorTurn || 1);
+  const maxTurns = Number(prompt.maxTurns || st.maxInvestigatorTurns || 4);
+  const pct = Math.min(100, Math.round((turn / Math.max(1, maxTurns)) * 100));
+  const history = Array.isArray(S.investHistory) && S.investHistory.length
+    ? S.investHistory
+    : (Array.isArray(st.investigatorHistory) ? st.investigatorHistory : []);
+  const isRec = Boolean(recObj && recTarget === 'investDraft');
+  const canSend = Boolean(S.investDraft.trim() && !S.busy);
+
+  return `
+    <div class="prog-head">
+      <span>Untangling what came first (Question ${turn} of ${maxTurns})</span>
+      <span>Cascade Investigation</span>
+    </div>
+    <div class="prog-track"><div class="prog-fill" style="width:${pct}%"></div></div>
+    ${S.error ? `<div class="card warn" style="font-size:.92rem">${esc(S.error)}</div>` : ''}
+
+    ${history.length ? `
+      <details class="inv-prev">
+        <summary>Previous answers (${Math.ceil(history.length / 2)})</summary>
+        <div class="inv-prev-list">
+          ${history.map((m) => m.role === 'user'
+            ? `<div class="turn-u"><div class="tk">You</div>${esc(m.content)}</div>`
+            : `<div class="turn-a"><div class="tk">Investigator</div><p class="turn-heard" style="margin:0">${esc(m.content)}</p></div>`
+          ).join('')}
+        </div>
+      </details>
+    ` : ''}
+
+    <div class="dyn-box">
+      <div class="eyebrow" style="margin-bottom:8px">Question ${turn} of ${maxTurns} &middot; Separating Root From Consequence</div>
+      ${prompt.whyAsking ? `<div class="why-tag">${esc(prompt.whyAsking)}</div>` : ''}
+      <p class="turn-q" style="font-size:1.14rem;margin-bottom:14px">${esc(prompt.question || 'What shifted in the months right before this started?')}</p>
+
+      <button type="button" class="mic-btn prominent ${isRec ? 'rec' : ''}" onclick="toggleMic('investDraft','investBox')">
+        ${isRec ? '&#9632; Listening live... tap to stop' : '&#127908; Speak your answer (live voice)'}
+      </button>
+      <textarea id="investBox" rows="4" placeholder="Speak or write plainly - concrete details and timing matter most..." oninput="S.investDraft=this.value;updateSendBtn()">${esc(S.investDraft)}</textarea>
+      ${prompt.exampleHint ? `<p class="hint-sub">${esc(prompt.exampleHint)}</p>` : ''}
+
+      <div class="mic-row" style="margin-top:12px">
+        ${turn >= 3
+          ? `<button type="button" class="link-btn" ${S.busy ? 'disabled' : ''} onclick="submitInvestigateTurn(true)">Build my Decode now &rarr;</button>`
+          : `<span class="muted mono" style="font-size:11px">Specific timing separates cause from effect</span>`
+        }
+        <button type="button" id="sendInvestBtn" class="btn" ${canSend ? '' : 'disabled'} onclick="submitInvestigateTurn(false)">${S.busy ? 'Checking...' : (turn >= maxTurns ? 'Build my Decode &rarr;' : 'Send answer &rarr;')}</button>
+      </div>
+    </div>
+  `;
+}
+
+// -- Screen 6: Visual Cascade Map + Untangled Full Decode --
+
 function renderSession() {
   const st = S.sess;
   if (!st) {
     return `<div class="card"><div class="eyebrow">Connecting</div><p style="margin:0">Loading your Decode Talk session...</p></div>`;
   }
 
-  if (st.status === 'crisis_stopped') {
+  if (st.status === 'crisis' || st.status === 'crisis_stopped') {
     return `
       <div class="card warn">
         <div class="eyebrow" style="color:var(--bad)">Conversation stopped for safety${st.refunded ? ' &middot; Automatic Stripe refund issued' : ''}</div>
@@ -1084,55 +2056,77 @@ function renderSession() {
     `;
   }
 
-  if (st.status === 'failed_refunded') {
+  if (st.status === 'error' || st.status === 'failed_refunded') {
     return `
       <div class="card warn">
         <div class="eyebrow" style="color:var(--bad)">Delivery error${st.refunded ? ' &middot; Automatically refunded' : ''}</div>
-        <p style="margin:6px 0">${esc(st.errorMsg)}</p>
+        <p style="margin:6px 0">${esc(st.errorMsg || 'We hit an upstream error while generating your Decode.')}</p>
         <button class="btn sm ghost" onclick="startFreshSession()">Start over</button>
       </div>
     `;
   }
 
+  if (st.status === 'collecting_ecology') {
+    return renderEcologyStrip();
+  }
+
+  if (st.status === 'investigating') {
+    return renderInvestigator(st);
+  }
+
   const msgs = st.messages || [];
-  const decodeIdx = msgs.findIndex((m) => m.role === 'assistant' && /\*\*What this really is\*\*/i.test(m.content));
+  const decodeIdx = msgs.findIndex((m) => m.role === 'assistant' && /\*\*(?:The short read|What this really is)\*\*/i.test(m.content));
   const gapMsgs = decodeIdx >= 0 ? msgs.slice(0, decodeIdx) : msgs;
   const decodeMsg = decodeIdx >= 0 ? msgs[decodeIdx] : null;
   const followupMsgs = decodeIdx >= 0 ? msgs.slice(decodeIdx + 1) : [];
 
+  const activeCascade = S.cascade || st.cascade || null;
   const statusEvents = S.events.filter((e) => e.kind === 'status' || e.kind === 'paid').slice(-8);
+  const isFinished = st.status === 'done' || st.status === 'ended';
+  const isWorking = st.status === 'decoding' || st.status === 'running' || st.status === 'intake_pending';
+  const isRecFu = Boolean(recObj && recTarget === 'inputDraft');
 
   let html = '';
   if (S.error) html += `<div class="card warn">${esc(S.error)}</div>`;
 
-  // Gap Q&A stage (before decode arrives)
-  if (!decodeMsg) {
-    if (gapMsgs.length) {
-      html += `<div class="eyebrow">Paid session active &middot; Targeted question ${st.questionsAsked} of at most ${st.maxQuestions}</div>`;
-      for (const m of gapMsgs) {
-        if (m.role === 'user') {
-          html += `<div class="bubble user"><div class="bubble-who">You</div>${renderMarkdownBlock(m.content)}</div>`;
-        } else {
-          html += `<div class="card accent"><div class="q-title" style="margin-bottom:0">${inlineMd(m.content)}</div></div>`;
-        }
-      }
-    }
-
-    if (st.status === 'waiting_gap') {
-      html += `
-        <div class="card">
-          <label class="field-label" style="margin-top:0">Your answer</label>
-          <textarea rows="4" placeholder="Write plainly in your own words..." oninput="S.inputDraft=this.value">${esc(S.inputDraft)}</textarea>
-          <div class="nav-row">
-            <span class="muted mono" style="font-size:11px">Round-1 Cor research is running in parallel</span>
-            <button class="btn" ${S.busy ? 'disabled' : ''} onclick="sendTurn()">${S.busy ? 'Sending...' : 'Send answer →'}</button>
-          </div>
-        </div>
-      `;
-    }
+  // Visual Mobile Cascade Map renders IMMEDIATELY once cascade_map arrives (even before prose finishes!)
+  if (activeCascade) {
+    html += renderCascadeMap(activeCascade);
   }
 
-  // Decode report card once delivered
+  // Legacy v2 gap Q&A stage (kept for compatibility with any in-flight v2 session)
+  if (!decodeMsg && gapMsgs.length && st.status === 'waiting_gap') {
+    html += `<div class="eyebrow">Paid session active &middot; Targeted question ${st.questionsAsked} of at most ${st.maxQuestions}</div>`;
+    for (const m of gapMsgs) {
+      if (m.role === 'user') {
+        html += `<div class="bubble user"><div class="bubble-who">You</div>${renderMarkdownBlock(m.content)}</div>`;
+      } else {
+        html += `<div class="card accent"><div class="q-title" style="margin-bottom:0">${inlineMd(m.content)}</div></div>`;
+      }
+    }
+    html += `
+      <div class="card">
+        <label class="field-label" style="margin-top:0">Your answer</label>
+        <textarea rows="4" placeholder="Write plainly in your own words..." oninput="S.inputDraft=this.value">${esc(S.inputDraft)}</textarea>
+        <div class="nav-row">
+          <span class="muted mono" style="font-size:11px">Cor research is running in parallel</span>
+          <button class="btn" ${S.busy ? 'disabled' : ''} onclick="sendTurn()">${S.busy ? 'Sending...' : 'Send answer &rarr;'}</button>
+        </div>
+      </div>
+    `;
+  }
+
+  // Live streaming prose block while Decode is being written
+  if (!decodeMsg && isWorking && S.streamedProse) {
+    html += `
+      <div class="stream-card">
+        <div class="stream-hd"><span class="stream-dot"></span><span>Writing your untangled Decode with Cor citations...</span></div>
+        <div id="liveStreamBody" class="decode-sec" style="margin-bottom:0">${renderMarkdownBlock(S.streamedProse)}</div>
+      </div>
+    `;
+  }
+
+  // Full Decode report card once delivered
   if (decodeMsg) {
     html += renderDecodeCard(decodeMsg.content, st.standIns || [], st.studyCount, st.topicMap || []);
   }
@@ -1144,24 +2138,34 @@ function renderSession() {
       if (m.role === 'user') {
         html += `<div class="bubble user"><div class="bubble-who">You</div>${renderMarkdownBlock(m.content)}</div>`;
       } else {
-        const isLast = st.status === 'ended' && m === followupMsgs[followupMsgs.length - 1];
+        const isLast = isFinished && m === followupMsgs[followupMsgs.length - 1];
         html += `<div class="${isLast ? 'card gold' : 'bubble ai'}"><div class="bubble-who">${isLast ? 'Conversation ended &middot; Your takeaway' : 'Decode Talk'}</div>${renderMarkdownBlock(m.content)}</div>`;
       }
     }
   }
 
-  // Live running status block (Cor search progress)
-  if (st.status === 'running' || st.status === 'intake_pending') {
+  // Live streaming follow-up tokens
+  if (decodeMsg && isWorking && S.streamedProse) {
+    html += `
+      <div class="stream-card">
+        <div class="stream-hd"><span class="stream-dot"></span><span>Updating your cascade &amp; checking Cor...</span></div>
+        <div id="liveStreamBody" class="decode-sec" style="margin-bottom:0">${renderMarkdownBlock(S.streamedProse)}</div>
+      </div>
+    `;
+  }
+
+  // Live running status progress block
+  if (isWorking) {
     html += `
       <div class="card accent">
-        <div class="eyebrow">Working in Cor &middot; Usually 1 to 2 minutes total</div>
+        <div class="eyebrow">${activeCascade ? 'Finishing prose &amp; linking Cor studies' : 'Untangling your cascade &amp; searching Cor'}</div>
         <p class="muted" style="margin:0 0 10px">Safe to lock your phone or switch tabs - this decode runs on our server and resumes automatically when you come back.</p>
         ${statusEvents.length ? statusEvents.map((ev, i) => `
           <div class="step-row ${i === statusEvents.length - 1 ? 'active' : 'done'}">
             <span class="step-ico">${i === statusEvents.length - 1 ? '&bull;' : '&check;'}</span>
             <span>${esc(ev.label || 'Working in Cor...')}</span>
           </div>
-        `).join('') : `<div class="step-row active"><span class="step-ico">&bull;</span><span>Reading your intake and starting Cor research...</span></div>`}
+        `).join('') : `<div class="step-row active"><span class="step-ico">&bull;</span><span>Running causal untangling and Cor retrieval...</span></div>`}
       </div>
     `;
   }
@@ -1170,31 +2174,33 @@ function renderSession() {
   if (st.status === 'waiting_followup' && st.followupsLeft > 0) {
     html += `
       <div class="fu-bar">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
-          <strong>Push back, add a fact, or check a study</strong>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px">
+          <strong>Push back, add a constraint, or test another angle</strong>
           <span class="fu-pill">${st.followupsLeft} follow-up${st.followupsLeft === 1 ? '' : 's'} left</span>
         </div>
-        <textarea rows="3" placeholder="Ask a follow-up, push back on a detail, or say 'thanks, I have enough' to get your closing summary..." oninput="S.inputDraft=this.value">${esc(S.inputDraft)}</textarea>
-        <div class="nav-row">
-          <span class="muted mono" style="font-size:11px">Auto-wiped 24h after start</span>
-          <button class="btn" ${S.busy ? 'disabled' : ''} onclick="sendTurn()">${S.busy ? 'Sending...' : 'Send follow-up →'}</button>
+        <textarea id="followupBox" rows="3" placeholder="Push back on an upstream driver, share a constraint, report back on the 4-to-7-day test, or say 'thanks, I have enough' for your closing summary..." oninput="S.inputDraft=this.value;updateSendBtn()">${esc(S.inputDraft)}</textarea>
+        <div class="mic-row">
+          <button type="button" class="mic-btn ${isRecFu ? 'rec' : ''}" onclick="toggleMic('inputDraft','followupBox')">
+            ${isRecFu ? '&#9632; Stop speaking' : '&#127908; Speak'}
+          </button>
+          <button id="sendFollowupBtn" class="btn" ${S.busy || !S.inputDraft.trim() ? 'disabled' : ''} onclick="sendTurn()">${S.busy ? 'Sending...' : 'Send follow-up &rarr;'}</button>
         </div>
       </div>
     `;
   }
 
-  // Decode & ended footer: save/print + 1-tap anonymous rating + previewable redacted QA opt-in (OFF by default)
-  if (st.status === 'ended' || decodeMsg) {
+  // Immediately visible footer after Decode lands: PDF print, copy, Start fresh, 1-tap rating, voluntary redacted QA opt-in
+  if (isFinished || decodeMsg) {
     html += `
       <div class="card no-print" style="margin-top:16px">
         <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px">
           <button class="btn sm" onclick="window.print()">Save / Print full decode (PDF)</button>
           <button class="btn sm ghost" onclick="copyPlainText()">Copy plain text</button>
-          <button class="btn sm ghost" onclick="startFreshSession()">Start a new Decode</button>
-          ${st.status === 'ended' ? `<button class="btn sm ghost" onclick="clearSessionAuth();clearDraft();location.href='../'">Done &rarr; Back to Demismatch</button>` : ''}
+          <button class="btn sm ghost" onclick="startFreshSession()">Start fresh</button>
+          ${isFinished ? `<button class="btn sm ghost" onclick="clearSessionAuth();clearDraft();clearEcoDraft();location.href='../'">Done &rarr; Back to Demismatch</button>` : ''}
         </div>
         ${decodeMsg ? renderFeedbackStrip('decode', S.decodeFeedback) : ''}
-        ${(decodeMsg || st.status === 'ended') ? `
+        ${(decodeMsg || isFinished) ? `
           <label class="optin-box">
             <input type="checkbox" ${S.optInChecked ? 'checked' : ''} onchange="toggleOptInPreview(this.checked)">
             <span><strong>Optional (OFF by default):</strong> Help improve Decode Talk by previewing and sharing a scrubbed copy (names, emails, phones, and URLs removed first; kept 30 days, deletable anytime). Otherwise nobody reads your session and it auto-wipes in 24 hours.</span>
@@ -1225,22 +2231,66 @@ function render() {
   else app.innerHTML = renderSession();
 }
 
-// ── Actions & Polling ────────────────────────────────────────────────────────────
+// -- Screen 1 & 2 Interactive Handlers --
+
+window.onStartDraftInput = (val) => {
+  S.draft = val;
+  const panel = document.getElementById('anchorPanel');
+  if (panel) {
+    if (shouldShowAnchor()) panel.classList.remove('hidden');
+    else panel.classList.add('hidden');
+  }
+  window.updateSendBtn();
+};
+
+window.selectStarter = (st) => {
+  if (S.selectedStarter === st) {
+    S.selectedStarter = '';
+    S.starterUsed = false;
+  } else {
+    S.selectedStarter = st;
+    S.starterUsed = true;
+  }
+  S.error = '';
+  saveDraft();
+  render();
+  const panel = document.getElementById('anchorPanel');
+  if (panel && !panel.classList.contains('hidden')) {
+    panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+};
+
+window.pickSharpest = (val) => {
+  S.sharpestWhen = S.sharpestWhen === val ? '' : val;
+  saveDraft();
+  render();
+};
 
 window.updateSendBtn = () => {
   const consented = S.consentAge && S.consentArt9;
   const b1 = document.getElementById('sendStartBtn');
-  if (b1) b1.disabled = !(consented && S.draft.trim() && !S.busy);
+  if (b1) b1.disabled = !(consented && (S.draft.trim() || S.selectedStarter) && !S.busy);
   const b2 = document.getElementById('sendListenBtn');
   if (b2) b2.disabled = !((S.draft.trim() || S.selectedChips.length) && !S.busy);
+  const b3 = document.getElementById('sendInvestBtn');
+  if (b3) b3.disabled = !(S.investDraft.trim() && !S.busy);
+  const b4 = document.getElementById('sendFollowupBtn');
+  if (b4) b4.disabled = !(S.inputDraft.trim() && !S.busy);
 };
 
 window.sendListenTurn = async (overrideText) => {
   stopMic();
-  const chipText = S.selectedChips.join(' · ');
-  const rawText = overrideText !== undefined
-    ? String(overrideText).trim()
-    : [chipText, S.draft.trim()].filter(Boolean).join(' - ');
+  let rawText = '';
+  if (overrideText !== undefined) {
+    rawText = String(overrideText).trim();
+  } else if (S.view === 'start') {
+    const typed = S.draft.trim();
+    if (S.selectedStarter && typed) rawText = `${S.selectedStarter}. ${typed}`;
+    else rawText = typed || S.selectedStarter;
+  } else {
+    const chipText = S.selectedChips.join(' · ');
+    rawText = [chipText, S.draft.trim()].filter(Boolean).join(' - ');
+  }
   if (!rawText) return;
   if (!(S.consentAge && S.consentArt9)) {
     S.error = 'Tick the 18+ and 24h auto-wipe consent box below first.';
@@ -1263,6 +2313,8 @@ window.sendListenTurn = async (overrideText) => {
       consentAge: S.consentAge,
       consentArt9: S.consentArt9,
       history: S.history.map((m) => ({ role: m.role, content: m.content })),
+      sharpestWhen: S.sharpestWhen || '',
+      starterUsed: Boolean(S.starterUsed),
     }),
   });
   S.busy = false;
@@ -1295,8 +2347,11 @@ window.sendListenTurn = async (overrideText) => {
     S.activePrompt = {
       heard: data.heard,
       question: data.question,
-      chips: data.chips || [],
+      chips: Array.isArray(data.chips) ? data.chips : [],
+      exampleHint: data.exampleHint || '',
+      preferVoice: data.preferVoice !== false,
       multiSelect: Boolean(data.multiSelect),
+      sufficiency: data.sufficiency || null,
     };
   }
   saveDraft();
@@ -1316,6 +2371,11 @@ window.tapListenChip = (val) => {
 
 window.runFreeFirstRead = async () => {
   stopMic();
+  if (!(S.consentAge && S.consentArt9)) {
+    S.error = 'Please confirm 18+ and GDPR Art. 9 processing consent first.';
+    render();
+    return;
+  }
   S.busy = true;
   S.error = '';
   render();
@@ -1325,6 +2385,7 @@ window.runFreeFirstRead = async () => {
       consentAge: S.consentAge,
       consentArt9: S.consentArt9,
       history: S.history.map((m) => ({ role: m.role, content: m.content })),
+      sharpestWhen: S.sharpestWhen || '',
       facts: S.facts,
     }),
   });
@@ -1345,6 +2406,168 @@ window.runFreeFirstRead = async () => {
   render();
   window.scrollTo({ top: 0, behavior: 'smooth' });
 };
+
+// -- Screen 5A Ecology Strip Handlers --
+
+window.goEcoStep = (idx) => {
+  S.ecoStep = Math.max(0, Math.min(ECOLOGY_CARDS.length - 1, idx));
+  S.error = '';
+  saveEcoDraft();
+  render();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+};
+
+window.pickEcoSingle = (group, field, val) => {
+  if (!S.ecology[group]) S.ecology[group] = {};
+  S.ecology[group][field] = val;
+  saveEcoDraft();
+  render();
+};
+
+window.toggleEcoMulti = (group, field, val, exclusiveVal) => {
+  if (!S.ecology[group]) S.ecology[group] = {};
+  const arr = Array.isArray(S.ecology[group][field]) ? [...S.ecology[group][field]] : [];
+  const i = arr.indexOf(val);
+  if (i >= 0) {
+    arr.splice(i, 1);
+  } else {
+    if (exclusiveVal && val === exclusiveVal) {
+      arr.length = 0;
+      arr.push(val);
+    } else {
+      if (exclusiveVal) {
+        const exIdx = arr.indexOf(exclusiveVal);
+        if (exIdx >= 0) arr.splice(exIdx, 1);
+      }
+      arr.push(val);
+    }
+  }
+  S.ecology[group][field] = arr;
+  saveEcoDraft();
+  render();
+};
+
+window.setEcoText = (group, field, val) => {
+  if (!S.ecology[group]) S.ecology[group] = {};
+  S.ecology[group][field] = val;
+  saveEcoDraft();
+};
+
+window.submitEcologyStrip = async () => {
+  stopMic();
+  S.busy = true;
+  S.error = '';
+  render();
+  let res = await apiFetch(`/session/${encodeURIComponent(S.sessionId)}/ecology`, {
+    method: 'POST',
+    body: JSON.stringify(S.ecology),
+  });
+  if (!res.data.ok && res.status === 400 && /ecology/i.test(res.data.error || '')) {
+    res = await apiFetch(`/session/${encodeURIComponent(S.sessionId)}/ecology`, {
+      method: 'POST',
+      body: JSON.stringify({ ecology: S.ecology }),
+    });
+  }
+  S.busy = false;
+  const data = res.data;
+  if (!data.ok) {
+    S.error = data.error || 'Could not save your ecology check. Please try again.';
+    render();
+    return;
+  }
+  clearEcoDraft();
+  if (data.status === 'crisis' || data.status === 'crisis_stopped') {
+    await pollState();
+    return;
+  }
+  if (data.status === 'investigating') {
+    S.investPrompt = {
+      turn: data.turn || 1,
+      maxTurns: data.maxTurns || 4,
+      probeId: data.probeId || '',
+      question: data.question || '',
+      exampleHint: data.exampleHint || '',
+      whyAsking: data.whyAsking || '',
+    };
+    if (S.sess) {
+      S.sess.status = 'investigating';
+      S.sess.investigatorPrompt = S.investPrompt;
+    }
+    render();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    return;
+  }
+  if (data.status === 'decoding' || data.status === 'running') {
+    if (S.sess) S.sess.status = data.status;
+    S.streamedProse = '';
+    openSessionStream();
+    render();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    return;
+  }
+  await pollState();
+};
+
+// -- Screen 5B Adaptive Investigator Handler --
+
+window.submitInvestigateTurn = async (skip = false) => {
+  stopMic();
+  const txt = String(S.investDraft || '').trim();
+  if (!skip && !txt) return;
+  S.busy = true;
+  S.error = '';
+  const prevQ = S.investPrompt?.question || '';
+  render();
+
+  const { data } = await apiFetch(`/session/${encodeURIComponent(S.sessionId)}/investigate`, {
+    method: 'POST',
+    body: JSON.stringify({ text: txt, skip: Boolean(skip) }),
+  });
+  S.busy = false;
+  if (!data.ok) {
+    S.error = data.error || 'Could not submit answer. Please try again.';
+    render();
+    return;
+  }
+  if (prevQ) S.investHistory.push({ role: 'assistant', content: prevQ });
+  if (txt) S.investHistory.push({ role: 'user', content: txt });
+  S.investDraft = '';
+
+  if (data.status === 'crisis' || data.status === 'crisis_stopped') {
+    await pollState();
+    return;
+  }
+  if (data.status === 'investigating') {
+    S.investPrompt = {
+      turn: data.turn || (S.investPrompt?.turn || 1) + 1,
+      maxTurns: data.maxTurns || S.investPrompt?.maxTurns || 4,
+      probeId: data.probeId || '',
+      question: data.question || '',
+      exampleHint: data.exampleHint || '',
+      whyAsking: data.whyAsking || '',
+    };
+    if (S.sess) {
+      S.sess.status = 'investigating';
+      S.sess.investigatorPrompt = S.investPrompt;
+      S.sess.investigatorHistory = S.investHistory;
+    }
+    render();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    return;
+  }
+  if (data.status === 'decoding' || data.status === 'running') {
+    S.investPrompt = null;
+    S.streamedProse = '';
+    if (S.sess) S.sess.status = 'decoding';
+    openSessionStream();
+    render();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    return;
+  }
+  await pollState();
+};
+
+// -- Feedback, Checkout, SSE Streaming & Polling --
 
 window.submitFeedback = async (stage, rating) => {
   const fb = stage === 'decode' ? S.decodeFeedback : S.frFeedback;
@@ -1394,23 +2617,28 @@ window.startStripeCheckout = async () => {
   S.busy = true;
   S.error = '';
   render();
-  const payloadIntake = {
-    mode: 'live_listener',
+  const rawIntake = {
+    mode: 'v3_cascade',
     history: S.history.map((m) => ({ role: m.role, content: m.content })),
+    sharpestWhen: S.sharpestWhen || '',
     facts: S.facts,
     firstRead: S.firstRead,
   };
-  const { data } = await apiFetch('/intake-check', {
-    method: 'POST',
-    body: JSON.stringify({
-      consentAge: S.consentAge,
-      consentArt9: S.consentArt9,
-      intake: payloadIntake,
-      allowThin: true,
-      tier: S.pricing.tier,
-      returnUrl: window.location.origin + window.location.pathname,
-    }),
+  const body = JSON.stringify({
+    consentAge: S.consentAge,
+    consentArt9: S.consentArt9,
+    rawIntake,
+    intake: rawIntake,
+    allowThin: true,
+    tier: S.pricing.tier,
+    returnUrl: window.location.origin + window.location.pathname,
   });
+
+  let res = await apiFetch('/checkout', { method: 'POST', body });
+  if (res.status === 404) {
+    res = await apiFetch('/intake-check', { method: 'POST', body });
+  }
+  const data = res.data;
   S.busy = false;
   if (!data.ok) {
     S.error = data.error || 'Could not start Stripe checkout.';
@@ -1434,11 +2662,189 @@ window.startStripeCheckout = async () => {
   clearDraft();
   S.view = 'session';
   S.sess = null;
+  S.cascade = null;
+  S.streamedProse = '';
   S.events = [];
   S.lastSeq = 0;
-  startPolling();
-  render();
+  await syncSessionAfterConnect();
 };
+
+function applyStateSnapshot(data) {
+  if (!data || typeof data !== 'object') return;
+  S.sess = data;
+  if (data.cascade) S.cascade = data.cascade;
+  if (data.investigatorPrompt) S.investPrompt = data.investigatorPrompt;
+  if (Array.isArray(data.investigatorHistory)) S.investHistory = data.investigatorHistory;
+  if (data.ecology && typeof data.ecology === 'object') {
+    const base = blankEcology();
+    for (const k of Object.keys(base)) {
+      if (data.ecology[k] && typeof data.ecology[k] === 'object') {
+        base[k] = { ...base[k], ...data.ecology[k] };
+      }
+    }
+    S.ecology = base;
+  }
+  if (Array.isArray(data.events) && data.events.length) {
+    for (const ev of data.events) {
+      if (ev.seq && ev.seq <= S.lastSeq) continue;
+      S.events.push(ev);
+      if (ev.seq) S.lastSeq = Math.max(S.lastSeq, ev.seq);
+      if (ev.kind === 'cascade_map' && ev.cascade) {
+        S.cascade = ev.cascade;
+      }
+    }
+  }
+}
+
+function isInteractiveOrTerminal(status) {
+  return [
+    'collecting_ecology',
+    'investigating',
+    'waiting_gap',
+    'waiting_followup',
+    'done',
+    'ended',
+    'crisis',
+    'crisis_stopped',
+    'error',
+    'failed_refunded',
+  ].includes(status);
+}
+
+function stopStream() {
+  if (streamAbort) {
+    try { streamAbort.abort(); } catch (_) {}
+    streamAbort = null;
+  }
+}
+
+function stopPolling() {
+  if (pollTimer) { clearInterval(pollTimer); pollTimer = null; }
+}
+
+function handleSseEvent(eventName, payload) {
+  const kind = payload?.kind || eventName || 'message';
+  if (payload?.seq) S.lastSeq = Math.max(S.lastSeq, payload.seq);
+
+  if (kind === 'state') {
+    const snap = payload.state || payload;
+    applyStateSnapshot(snap);
+    render();
+    if (isInteractiveOrTerminal(snap.status)) {
+      stopStream();
+      stopPolling();
+    }
+    return;
+  }
+
+  if (kind === 'cascade_map') {
+    const c = payload.cascade || payload;
+    if (c && typeof c === 'object') {
+      S.cascade = c;
+      if (S.sess) S.sess.cascade = c;
+      render();
+    }
+    return;
+  }
+
+  if (kind === 'status' || kind === 'paid') {
+    S.events.push({ kind, ...payload });
+    render();
+    return;
+  }
+
+  if (kind === 'delta') {
+    const chunk = String(payload.text || payload.delta || '');
+    if (!chunk) return;
+    S.streamedProse += chunk;
+    const liveEl = document.getElementById('liveStreamBody');
+    if (liveEl) {
+      liveEl.innerHTML = renderMarkdownBlock(S.streamedProse);
+    } else {
+      render();
+    }
+    return;
+  }
+
+  if (kind === 'decode_done' || kind === 'followup_done' || kind === 'reply') {
+    S.streamedProse = '';
+    if (payload.cascade) S.cascade = payload.cascade;
+    stopStream();
+    pollState();
+    return;
+  }
+
+  if (kind === 'crisis' || kind === 'error') {
+    S.streamedProse = '';
+    stopStream();
+    pollState();
+  }
+}
+
+async function openSessionStream() {
+  if (!S.sessionId || !S.sessionToken) return;
+  stopPolling();
+  stopStream();
+
+  const ctrl = new AbortController();
+  streamAbort = ctrl;
+
+  try {
+    const r = await fetch(
+      `${API_BASE}/session/${encodeURIComponent(S.sessionId)}/stream?after=${S.lastSeq}`,
+      {
+        method: 'GET',
+        headers: {
+          authorization: `Bearer ${S.sessionToken}`,
+          accept: 'text/event-stream',
+        },
+        signal: ctrl.signal,
+      }
+    );
+    const ct = (r.headers.get('content-type') || '').toLowerCase();
+    if (!r.ok || !ct.includes('text/event-stream') || !r.body) {
+      streamAbort = null;
+      startPolling();
+      return;
+    }
+
+    const reader = r.body.getReader();
+    const decoder = new TextDecoder();
+    let buf = '';
+
+    while (true) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      buf += decoder.decode(value, { stream: true });
+      const frames = buf.split(/\r?\n\r?\n/);
+      buf = frames.pop() || '';
+      for (const frame of frames) {
+        if (!frame.trim()) continue;
+        let evName = 'message';
+        const dataLines = [];
+        for (const line of frame.split(/\r?\n/)) {
+          if (line.startsWith(':')) continue;
+          if (line.startsWith('event:')) evName = line.slice(6).trim();
+          else if (line.startsWith('data:')) dataLines.push(line.slice(5).trim());
+        }
+        if (!dataLines.length) continue;
+        const raw = dataLines.join('\n');
+        try {
+          const parsed = JSON.parse(raw);
+          handleSseEvent(evName, parsed);
+        } catch (_) {}
+      }
+    }
+    streamAbort = null;
+    if (S.sess && !isInteractiveOrTerminal(S.sess.status)) {
+      startPolling();
+    }
+  } catch (e) {
+    if (ctrl.signal.aborted) return;
+    streamAbort = null;
+    startPolling();
+  }
+}
 
 async function pollState() {
   if (!S.sessionId || !S.sessionToken) return;
@@ -1447,18 +2853,16 @@ async function pollState() {
     if (status === 404 || status === 401) {
       clearSessionAuth();
       stopPolling();
+      stopStream();
       S.error = data.error || 'Session expired.';
     }
     render();
     return;
   }
-  S.sess = data;
-  if (Array.isArray(data.events) && data.events.length) {
-    S.events.push(...data.events);
-    S.lastSeq = data.events[data.events.length - 1].seq;
-  }
-  if (['waiting_gap', 'waiting_followup', 'ended', 'crisis_stopped', 'failed_refunded'].includes(data.status)) {
+  applyStateSnapshot(data);
+  if (isInteractiveOrTerminal(data.status)) {
     stopPolling();
+    stopStream();
   }
   render();
 }
@@ -1469,11 +2873,17 @@ function startPolling() {
   pollTimer = setInterval(pollState, 1800);
 }
 
-function stopPolling() {
-  if (pollTimer) { clearInterval(pollTimer); pollTimer = null; }
+async function syncSessionAfterConnect() {
+  await pollState();
+  if (S.sess && (S.sess.status === 'decoding' || S.sess.status === 'running')) {
+    openSessionStream();
+  } else if (S.sess && !isInteractiveOrTerminal(S.sess.status)) {
+    startPolling();
+  }
 }
 
 window.sendTurn = async () => {
+  stopMic();
   const txt = String(S.inputDraft || '').trim();
   if (!txt) return;
   S.busy = true;
@@ -1490,11 +2900,12 @@ window.sendTurn = async () => {
     return;
   }
   S.inputDraft = '';
-  if (data.status === 'crisis_stopped') {
+  S.streamedProse = '';
+  if (data.status === 'crisis' || data.status === 'crisis_stopped') {
     await pollState();
   } else {
     if (S.sess) S.sess.status = 'running';
-    startPolling();
+    openSessionStream();
   }
   render();
 };
@@ -1525,22 +2936,28 @@ window.confirmOptInReview = async () => {
 window.resumeSavedSession = () => {
   const saved = loadSessionAuth();
   if (!saved) return;
+  loadEcoDraft();
   S.sessionId = saved.sessionId;
   S.sessionToken = saved.sessionToken;
   S.view = 'session';
-  startPolling();
   render();
+  syncSessionAfterConnect();
 };
 
 window.startFreshSession = () => {
   stopPolling();
+  stopStream();
   stopMic();
   clearSessionAuth();
   clearDraft();
+  clearEcoDraft();
   S.view = 'start';
   S.consentAge = false;
   S.consentArt9 = false;
   S.draft = '';
+  S.selectedStarter = '';
+  S.starterUsed = false;
+  S.sharpestWhen = '';
   S.history = [];
   S.activePrompt = null;
   S.selectedChips = [];
@@ -1553,6 +2970,13 @@ window.startFreshSession = () => {
   S.sessionId = null;
   S.sessionToken = null;
   S.sess = null;
+  S.ecoStep = 0;
+  S.ecology = blankEcology();
+  S.investPrompt = null;
+  S.investHistory = [];
+  S.investDraft = '';
+  S.cascade = null;
+  S.streamedProse = '';
   S.events = [];
   S.lastSeq = 0;
   S.inputDraft = '';
@@ -1570,10 +2994,11 @@ window.pickFact = pickFact;
 window.setFactField = setFactField;
 window.addEventListener('beforeprint', () => { const d = document.getElementById('evFold'); if (d) d.open = true; });
 
-// ── Boot ─────────────────────────────────────────────────────────────────────────
+// -- Boot --
 
 (async function boot() {
   loadDraft();
+  loadEcoDraft();
   const params = new URLSearchParams(window.location.search);
   const sid = params.get('sid');
   const csId = params.get('cs_id');
@@ -1595,7 +3020,6 @@ window.addEventListener('beforeprint', () => { const d = document.getElementById
       S.sessionToken = saved.sessionToken;
       S.view = 'session';
       render();
-      // Confirm payment immediately (handles webhook arrival race cleanly)
       for (let i = 0; i < 6; i++) {
         const { status, data } = await apiFetch(`/session/${encodeURIComponent(sid)}/confirm`, {
           method: 'POST',
@@ -1603,17 +3027,20 @@ window.addEventListener('beforeprint', () => { const d = document.getElementById
         });
         if (data.ok) {
           clearDraft();
-          S.sess = data;
-          startPolling();
-          // Clean URL params without losing state
+          applyStateSnapshot(data);
           history.replaceState({}, '', window.location.pathname);
           render();
+          if (data.status === 'decoding' || data.status === 'running') {
+            openSessionStream();
+          } else if (!isInteractiveOrTerminal(data.status)) {
+            startPolling();
+          }
           return;
         }
         if (status !== 202) break;
         await new Promise((r) => setTimeout(r, 1500));
       }
-      startPolling();
+      await syncSessionAfterConnect();
       return;
     }
   }
