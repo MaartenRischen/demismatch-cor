@@ -700,8 +700,8 @@ const ECOLOGY_CARDS = [
       },
       {
         field: 'workShape',
-        label: 'What fills most of your weekdays?',
-        type: 'single',
+        label: 'What fills most of your weekdays? (Pick all that fit)',
+        type: 'multi',
         options: [
           ['screens_meetings_admin', 'Screens, meetings, or admin'],
           ['hands_on_physical', 'Hands-on or physical work'],
@@ -736,8 +736,9 @@ const ECOLOGY_CARDS = [
       },
       {
         field: 'energyCurve',
-        label: 'How does your energy hold across the day?',
-        type: 'single',
+        label: 'How does your energy hold across the day? (Pick all that fit)',
+        type: 'multi',
+        exclusive: 'steady',
         options: [
           ['steady', 'Fairly steady'],
           ['low_all_day', 'Low or flat all day'],
@@ -781,8 +782,9 @@ const ECOLOGY_CARDS = [
       },
       {
         field: 'exertion',
-        label: 'Physical movement in a normal week',
-        type: 'single',
+        label: 'Physical movement in a normal week (Pick all that fit)',
+        type: 'multi',
+        exclusive: 'almost_none',
         options: [
           ['almost_none', 'Almost none'],
           ['light_walking', 'Light walking or errands'],
@@ -930,7 +932,7 @@ const ECOLOGY_CARDS = [
 function blankFacts() {
   return {
     firstLight: '',
-    sleep: '',
+    sleep: [],
     surroundings: '',
     basicsNote: '',
     medsFlag: '',
@@ -965,18 +967,18 @@ function blankEcology() {
     workAgency: {
       tangibleClosure: '',
       hourControl: '',
-      workShape: '',
+      workShape: [],
       workNote: '',
     },
     fuel: {
       weekdayDiet: '',
-      energyCurve: '',
+      energyCurve: [],
       mealsWithOthers: '',
       fuelNote: '',
     },
     movement: {
       sittingHours: '',
-      exertion: '',
+      exertion: [],
       dailySteps: '',
       movementNote: '',
     },
@@ -1010,7 +1012,7 @@ let S = {
   draft: '',
   selectedStarter: '',
   starterUsed: false,
-  sharpestWhen: '',
+  sharpestWhen: [],
   history: [], // { role: 'user' | 'assistant', content, heard?, question? }
   activePrompt: null, // { heard, question, chips, exampleHint, preferVoice, multiSelect, sufficiency }
   selectedChips: [],
@@ -1101,7 +1103,8 @@ function loadDraft() {
     if (typeof d.draft === 'string') S.draft = d.draft;
     if (d.selectedStarter) S.selectedStarter = d.selectedStarter;
     if (d.starterUsed) S.starterUsed = true;
-    if (d.sharpestWhen) S.sharpestWhen = d.sharpestWhen;
+    if (Array.isArray(d.sharpestWhen)) S.sharpestWhen = d.sharpestWhen;
+    else if (d.sharpestWhen) S.sharpestWhen = [d.sharpestWhen];
     if (d.anchorRevealed) S.anchorRevealed = true;
     if (Array.isArray(d.history)) S.history = d.history;
     if (d.activePrompt) S.activePrompt = d.activePrompt;
@@ -1111,7 +1114,10 @@ function loadDraft() {
     if (typeof d.ydayDiffNote === 'string') S.ydayDiffNote = d.ydayDiffNote;
     if (typeof d.ydayNormal === 'boolean') S.ydayNormal = d.ydayNormal;
     if (d.turnCount) S.turnCount = d.turnCount;
-    if (d.facts) S.facts = { ...blankFacts(), ...d.facts };
+    if (d.facts) {
+      S.facts = { ...blankFacts(), ...d.facts };
+      if (typeof S.facts.sleep === 'string') S.facts.sleep = S.facts.sleep ? [S.facts.sleep] : [];
+    }
     if (d.firstRead) S.firstRead = d.firstRead;
     if (typeof d.crisisCopy === 'string') S.crisisCopy = d.crisisCopy;
     if (d.view && ['start', 'listen', 'facts', 'first_read'].includes(d.view)) {
@@ -1149,6 +1155,15 @@ function loadEcoDraft() {
       }
       if (typeof base.people.dailyContact === 'string') {
         base.people.dailyContact = base.people.dailyContact ? [base.people.dailyContact] : [];
+      }
+      if (typeof base.workAgency.workShape === 'string') {
+        base.workAgency.workShape = base.workAgency.workShape ? [base.workAgency.workShape] : [];
+      }
+      if (typeof base.fuel.energyCurve === 'string') {
+        base.fuel.energyCurve = base.fuel.energyCurve ? [base.fuel.energyCurve] : [];
+      }
+      if (typeof base.movement.exertion === 'string') {
+        base.movement.exertion = base.movement.exertion ? [base.movement.exertion] : [];
       }
       S.ecology = base;
     }
@@ -1815,10 +1830,10 @@ function renderStart() {
 
       <div id="anchorPanel" class="anchor-box ${showAnchor ? '' : 'hidden'}">
         <span class="anchor-k">Timing (optional)</span>
-        <p class="anchor-q">When in a normal day do you feel this most?</p>
+        <p class="anchor-q">When in a normal day do you feel this most? <span class="q-opt">(Pick all that fit)</span></p>
         <div class="opt-grid">
           ${SHARPEST_OPTIONS.map(([val, lbl]) => `
-            <button type="button" class="opt ${S.sharpestWhen === val ? 'on' : ''}" onclick="pickSharpest('${val}')">${esc(lbl)}</button>
+            <button type="button" class="opt ${Array.isArray(S.sharpestWhen) && S.sharpestWhen.includes(val) ? 'on' : ''}" onclick="pickSharpest('${val}')">${esc(lbl)}</button>
           `).join('')}
         </div>
       </div>
@@ -2063,13 +2078,13 @@ function renderFacts() {
       </div>
 
       <div class="sec-div">
-        <label class="field-label" style="margin-top:0">How has your sleep been lately?</label>
+        <label class="field-label" style="margin-top:0">How has your sleep been lately? <span class="q-opt">(Pick all that fit)</span></label>
         <div class="stack">
           ${[
             ['steady_rested', 'Steady and rested'],
             ['short_or_irregular', 'Short, broken, or irregular'],
             ['shift_or_night', 'Shift or night schedule'],
-          ].map(([v, lbl]) => `<button type="button" class="tile ${f.sleep === v ? 'on' : ''}" onclick="pickFact('sleep','${v}')">${esc(lbl)}</button>`).join('')}
+          ].map(([v, lbl]) => `<button type="button" class="tile ${Array.isArray(f.sleep) && f.sleep.includes(v) ? 'on' : ''}" onclick="toggleSleepFact('${v}')">${esc(lbl)}</button>`).join('')}
         </div>
       </div>
 
@@ -2673,7 +2688,33 @@ window.selectStarter = (st) => {
 };
 
 window.pickSharpest = (val) => {
-  S.sharpestWhen = S.sharpestWhen === val ? '' : val;
+  if (!Array.isArray(S.sharpestWhen)) S.sharpestWhen = S.sharpestWhen ? [S.sharpestWhen] : [];
+  const i = S.sharpestWhen.indexOf(val);
+  if (i >= 0) {
+    S.sharpestWhen.splice(i, 1);
+  } else if (val === 'all_day') {
+    S.sharpestWhen = ['all_day'];
+  } else {
+    S.sharpestWhen = S.sharpestWhen.filter((x) => x !== 'all_day');
+    S.sharpestWhen.push(val);
+  }
+  saveDraft();
+  render();
+};
+
+window.toggleSleepFact = (val) => {
+  if (!Array.isArray(S.facts.sleep)) S.facts.sleep = S.facts.sleep ? [S.facts.sleep] : [];
+  const i = S.facts.sleep.indexOf(val);
+  if (i >= 0) {
+    S.facts.sleep.splice(i, 1);
+  } else {
+    if (val === 'steady_rested') {
+      S.facts.sleep = S.facts.sleep.filter((x) => x !== 'short_or_irregular');
+    } else if (val === 'short_or_irregular') {
+      S.facts.sleep = S.facts.sleep.filter((x) => x !== 'steady_rested');
+    }
+    S.facts.sleep.push(val);
+  }
   saveDraft();
   render();
 };
@@ -3425,7 +3466,7 @@ window.startFreshSession = (skipConfirm = false) => {
   S.draft = '';
   S.selectedStarter = '';
   S.starterUsed = false;
-  S.sharpestWhen = '';
+  S.sharpestWhen = [];
   S.anchorRevealed = false;
   S.history = [];
   S.activePrompt = null;
