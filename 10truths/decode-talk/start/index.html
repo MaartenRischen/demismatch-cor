@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Start Decode Talk | Demismatch</title>
-<meta name="description" content="Private Cor-backed Decode Talk session. Free 6-card intake and safety check before payment; one-time Stripe checkout; auto-wiped in 24 hours.">
+<meta name="description" content="Private Cor-backed Decode Talk session. Start with a free first read; pay once via Stripe only if you want your practical steps forward and full science-backed Decode; auto-wiped in 24 hours.">
 <meta name="robots" content="noindex,follow">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../look.css?v=17">
@@ -60,13 +60,61 @@ h1.title{font:600 clamp(1.55rem,4vw,2.15rem)/1.14 var(--serif);margin:0 0 10px;c
 .opt:hover{border-color:var(--teal)}
 .opt.on{background:var(--oxblood);color:#f2e8cf;border-color:var(--oxblood);font-weight:500}
 .opt.danger.on{background:var(--bad);color:#fff;border-color:var(--bad)}
-textarea,input[type=text]{width:100%;background:var(--parchment);border:1px solid rgba(58,18,24,.28);border-radius:6px;padding:10px 12px;font:400 .98rem/1.48 var(--serif);color:var(--oxblood);resize:vertical}
+textarea,input[type=text]{width:100%;background:var(--parchment);border:1px solid rgba(58,18,24,.28);border-radius:7px;padding:11px 12px;font:400 1rem/1.5 var(--serif);color:var(--oxblood);resize:vertical;display:block}
 textarea:focus,input[type=text]:focus{outline:2px solid var(--teal);outline-offset:1px;border-color:var(--teal)}
 .cond-box{background:#e7dac0;border-left:3px solid var(--gold);border-radius:0 6px 6px 0;padding:11px 13px;margin:8px 0 12px}
 .cond-box.danger{background:#f3dcd5;border-left-color:var(--bad)}
-.check-row{display:flex;align-items:flex-start;gap:10px;padding:11px 13px;background:var(--parchment);border:1px solid rgba(58,18,24,.22);border-radius:7px;margin-bottom:10px;cursor:pointer;font-size:.92rem;line-height:1.45}
+.check-row{display:flex;align-items:flex-start;gap:10px;padding:11px 13px;background:var(--parchment);border:1px solid rgba(58,18,24,.22);border-radius:7px;margin-bottom:10px;cursor:pointer;font-size:.9rem;line-height:1.45}
 .check-row input{margin-top:3px;width:18px;height:18px;accent-color:var(--teal);flex:none}
+.check-row.on{background:#efe5ce;border-color:var(--teal)}
 .nav-row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:16px}
+
+/* Option B: Live Listener & Free First Read */
+.stack{display:grid;gap:8px}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tile{width:100%;background:var(--parchment);border:1px solid rgba(58,18,24,.24);color:var(--oxblood);border-radius:7px;padding:10px 9px;font:400 .91rem/1.25 var(--serif);cursor:pointer;text-align:center;min-height:44px;display:flex;align-items:center;justify-content:center;transition:all .12s}
+.tile.left{justify-content:flex-start;text-align:left;padding:10px 11px}
+.tile:hover{border-color:var(--teal)}
+.tile.on{background:var(--oxblood);color:#f3ead4;border-color:var(--oxblood);font-weight:500}
+.tile.danger.on{background:var(--bad);color:#fff;border-color:var(--bad)}
+.starter-btn{width:100%;background:var(--parchment);border:1px solid rgba(58,18,24,.24);border-radius:8px;padding:11px 13px;text-align:left;cursor:pointer;color:var(--oxblood);font:500 .95rem/1.3 var(--serif);display:flex;justify-content:space-between;align-items:center;gap:10px;transition:all .12s;min-height:46px}
+.starter-btn:hover{border-color:var(--teal);background:#efe6d1}
+.starter-btn .arr{font:600 12px/1 var(--mono);color:var(--teal);flex:none}
+.mic-row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px;flex-wrap:wrap}
+.mic-btn{display:inline-flex;align-items:center;gap:6px;background:#e7ecd8;border:1px solid rgba(45,107,107,.45);color:#174747;border-radius:999px;padding:7px 12px;font:600 11.5px/1 var(--mono);cursor:pointer}
+.mic-btn.rec{background:var(--bad);color:#fff;border-color:var(--bad);animation:micpulse 1.2s infinite}
+@keyframes micpulse{0%,100%{opacity:1}50%{opacity:.65}}
+.or-div{display:flex;align-items:center;gap:10px;margin:13px 0 9px;font:500 10px/1 var(--mono);text-transform:uppercase;letter-spacing:.12em;color:var(--dim)}
+.or-div::before,.or-div::after{content:"";flex:1;height:1px;background:var(--rule)}
+.thread{display:grid;gap:10px;margin-bottom:14px}
+.turn-u{background:var(--oxblood);color:#f3ead4;border-radius:9px;padding:12px 14px;font-size:.95rem;line-height:1.48}
+.turn-u .tk{font:600 9.5px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
+.turn-a{background:var(--card);border:1px solid var(--card-line);border-left:3.5px solid var(--teal);border-radius:0 9px 9px 0;padding:13px 15px}
+.turn-a .tk{font:600 9.5px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--teal);margin-bottom:5px}
+.turn-heard{font-size:.92rem;line-height:1.46;color:var(--dim);margin:0 0 8px}
+.turn-q{font:600 1.08rem/1.32 var(--serif);color:var(--oxblood);margin:0}
+.dyn-box{background:var(--card);border:1.5px solid var(--oxblood);border-radius:9px;padding:15px;margin-bottom:14px}
+.dyn-lbl{font:600 10px/1.2 var(--mono);letter-spacing:.11em;text-transform:uppercase;color:var(--teal);margin-bottom:8px;display:block}
+.dyn-chip{width:100%;background:var(--parchment);border:1px solid rgba(58,18,24,.28);color:var(--oxblood);border-radius:8px;padding:11px 13px;font:500 .94rem/1.3 var(--serif);cursor:pointer;text-align:left;display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:44px;transition:all .12s}
+.dyn-chip:hover{border-color:var(--teal);background:#efe6d1}
+.dyn-chip.on{background:var(--oxblood);color:#f3ead4;border-color:var(--oxblood)}
+.dyn-chip .dc-arr{font:600 11px/1 var(--mono);color:var(--teal);flex:none}
+.dyn-chip.on .dc-arr{color:var(--gold)}
+.link-btn{background:none;border:0;padding:0;color:var(--teal);font:500 11.5px/1.3 var(--mono);text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+.fr-card{border:1.5px solid var(--oxblood);border-radius:10px;overflow:hidden;background:var(--card);margin-bottom:14px}
+.fr-head{background:var(--oxblood);color:#f3ead4;padding:14px 16px;border-bottom:2px solid var(--gold)}
+.fr-k{font:600 10px/1.2 var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
+.fr-h{font:600 1.26rem/1.22 var(--serif);margin:0}
+.fr-body{padding:16px}
+.fr-heard{background:#efe5ce;border-left:3px solid var(--teal);border-radius:0 7px 7px 0;padding:10px 12px;font-size:.93rem;line-height:1.48;color:var(--oxblood);margin-bottom:14px}
+.fr-prose p{margin:0 0 11px;font-size:.98rem;line-height:1.58;color:var(--ink)}
+.fr-prose p:last-child{margin-bottom:0}
+.pay-box{background:#e7ecd8;border:1.5px solid rgba(45,107,107,.5);border-radius:9px;padding:15px;margin-top:16px}
+.pay-k{font:700 10px/1.2 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#174747;margin-bottom:5px}
+.pay-h{font:700 1.1rem/1.25 var(--serif);color:var(--oxblood);margin:0 0 8px}
+.pay-list{margin:0 0 14px;padding-left:19px;font-size:.91rem;line-height:1.48;color:#1d3535}
+.pay-list li{margin-bottom:5px}
+.pay-list li:first-child{font-weight:600;color:var(--oxblood)}
 
 .rev-row{padding:10px 0;border-bottom:1px solid var(--rule);display:flex;justify-content:space-between;gap:12px;align-items:flex-start;font-size:.92rem}
 .rev-row:last-child{border-bottom:0}
@@ -241,44 +289,52 @@ textarea:focus,input[type=text]:focus{outline:2px solid var(--teal);outline-offs
 
 <script>
 const API_BASE = (window.DECODE_TALK_API || '/api/decode-talk').replace(/\/$/, '');
-const DRAFT_KEY = 'dt_v2_intake_draft';
+const DRAFT_KEY = 'dt_v2_live_draft';
 const SESS_KEY = 'dt_v2_active_session';
 
+const RED_FLAGS = [
+  'Pain or pounding heart at rest',
+  'Waking gasping for air',
+  'Unexplained weight or hair loss',
+  'Feeling freezing cold or persistent fever',
+  'First-ever hallucinations or voices',
+  'Started shortly after giving birth',
+  'Sudden new symptoms after age 50',
+];
+
+function blankFacts() {
+  return {
+    daylight: '',
+    sleep: '',
+    roof: '',
+    medsFlag: 'No',
+    medsExact: '',
+    unsafeFlag: 'No',
+    unsafeWho: '',
+    redFlagAnswer: 'No',
+    redFlags: [],
+    redFlagsNote: '',
+    griefRecent: false,
+    reluctant: false,
+  };
+}
+
 let S = {
-  view: 'consent', // 'consent' | 'intake' | 'review' | 'session'
-  cardIdx: 1,
+  view: 'start', // 'start' | 'listen' | 'facts' | 'first_read' | 'session'
   pricing: { country: 'XX', tier: 'standard', amountCents: 1200, displayPrice: '$12' },
   consentAge: false,
   consentArt9: false,
   busy: false,
   error: '',
-  safetyCheck: null, // { status: 'safe' | 'thin_warning' | 'crisis', words, crisisCopy, message }
-  allowThin: false,
-  intake: {
-    anchors: [],
-    griefRecent: false,
-    story: '',
-    yesterday: '',
-    sleep: '',
-    daylight: '',
-    movement: '',
-    work: '',
-    meals: '',
-    roof: '',
-    inPerson: [],
-    offers: '',
-    unsafeFlag: '',
-    unsafeWho: '',
-    peopleNote: '',
-    habits: [],
-    medsExact: '',
-    medsNote: '',
-    exception: '',
-    griefSupport: '',
-    redFlagAnswer: '',
-    redFlags: [],
-    redFlagsNote: '',
-  },
+  // Option B live listener + First Read state
+  draft: '',
+  history: [], // { role: 'user' | 'assistant', content, heard?, question? }
+  activePrompt: null, // { heard, question, chips, multiSelect }
+  selectedChips: [],
+  turnCount: 0,
+  facts: blankFacts(),
+  firstRead: null,
+  crisisCopy: '',
   // Paid session state
   sessionId: null,
   sessionToken: null,
@@ -292,6 +348,8 @@ let S = {
 };
 
 let pollTimer = null;
+let recObj = null;
+const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
 
 function esc(s) {
   return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
@@ -299,7 +357,16 @@ function esc(s) {
 
 function saveDraft() {
   try {
-    sessionStorage.setItem(DRAFT_KEY, JSON.stringify({ intake: S.intake, consentAge: S.consentAge, consentArt9: S.consentArt9 }));
+    sessionStorage.setItem(DRAFT_KEY, JSON.stringify({
+      view: S.view === 'session' ? 'first_read' : S.view,
+      consentAge: S.consentAge,
+      consentArt9: S.consentArt9,
+      history: S.history,
+      activePrompt: S.activePrompt,
+      turnCount: S.turnCount,
+      facts: S.facts,
+      firstRead: S.firstRead,
+    }));
   } catch (_) {}
 }
 
@@ -308,9 +375,18 @@ function loadDraft() {
     const raw = sessionStorage.getItem(DRAFT_KEY);
     if (!raw) return;
     const d = JSON.parse(raw);
-    if (d.intake) S.intake = { ...S.intake, ...d.intake };
     if (d.consentAge) S.consentAge = true;
     if (d.consentArt9) S.consentArt9 = true;
+    if (Array.isArray(d.history)) S.history = d.history;
+    if (d.activePrompt) S.activePrompt = d.activePrompt;
+    if (d.turnCount) S.turnCount = d.turnCount;
+    if (d.facts) S.facts = { ...blankFacts(), ...d.facts };
+    if (d.firstRead) S.firstRead = d.firstRead;
+    if (d.view && ['start', 'listen', 'facts', 'first_read'].includes(d.view)) {
+      if (d.view === 'first_read' && !d.firstRead) S.view = 'facts';
+      else if (d.view === 'listen' && !S.history.length) S.view = 'start';
+      else S.view = d.view;
+    }
   } catch (_) {}
 }
 
@@ -339,61 +415,66 @@ function clearSessionAuth() {
 }
 
 function clearDraft() {
-  try { localStorage.removeItem(DRAFT_KEY); } catch (_) {}
+  try { sessionStorage.removeItem(DRAFT_KEY); } catch (_) {}
 }
 
-function blankIntake() {
-  return {
-    anchors: [],
-    griefRecent: false,
-    story: '',
-    yesterday: '',
-    sleep: '',
-    daylight: '',
-    movement: '',
-    work: '',
-    meals: '',
-    living: '',
-    inPerson: [],
-    invitations: '',
-    unsafeFlag: '',
-    unsafeWho: '',
-    peopleNote: '',
-    habits: [],
-    medsExact: '',
-    medsNote: '',
-    exception: '',
-    griefSupport: '',
-    redFlagAnswer: '',
-    redFlags: [],
-    redFlagsNote: '',
-  };
-}
-
-function toggleArr(key, val) {
-  const arr = S.intake[key];
+function toggleFactArr(key, val) {
+  const arr = S.facts[key];
   const i = arr.indexOf(val);
   if (i >= 0) arr.splice(i, 1); else arr.push(val);
-  if (key === 'habits' && val === 'None of these' && arr.includes('None of these')) {
-    S.intake.habits = ['None of these'];
-  } else if (key === 'habits' && val !== 'None of these') {
-    const ni = S.intake.habits.indexOf('None of these');
-    if (ni >= 0) S.intake.habits.splice(ni, 1);
+  saveDraft();
+  render();
+}
+
+function pickFact(key, val) {
+  S.facts[key] = val;
+  saveDraft();
+  render();
+}
+
+function setFactField(key, val) {
+  S.facts[key] = val;
+  saveDraft();
+}
+
+function stopMic() {
+  if (recObj) {
+    try { recObj.stop(); } catch (_) {}
+    recObj = null;
   }
-  saveDraft();
-  render();
 }
 
-function pickOne(key, val) {
-  S.intake[key] = val;
-  saveDraft();
+window.toggleMic = () => {
+  if (!SpeechRec) {
+    alert('Tip: tap the microphone icon on your phone keyboard to dictate directly into the box.');
+    return;
+  }
+  if (recObj) {
+    stopMic();
+    render();
+    return;
+  }
+  const r = new SpeechRec();
+  r.lang = 'en-US';
+  r.interimResults = false;
+  r.continuous = true;
+  recObj = r;
+  r.onresult = (ev) => {
+    let chunk = '';
+    for (let i = ev.resultIndex; i < ev.results.length; i++) {
+      if (ev.results[i].isFinal) chunk += ev.results[i][0].transcript + ' ';
+    }
+    if (chunk.trim()) {
+      S.draft = (S.draft ? S.draft.trimEnd() + ' ' : '') + chunk.trim();
+      const el = document.getElementById('draftBox');
+      if (el) el.value = S.draft;
+    }
+  };
+  r.onerror = () => { stopMic(); render(); };
+  r.onend = () => { stopMic(); render(); };
+  r.start();
   render();
-}
-
-function setField(key, val) {
-  S.intake[key] = val;
-  saveDraft();
-}
+};
 
 async function apiFetch(path, opts = {}) {
   const headers = { 'content-type': 'application/json', ...(opts.headers || {}) };
@@ -668,267 +749,254 @@ function renderDecodeCard(decodeMd, standIns, serverStudyCount, topicMap = []) {
   `;
 }
 
-// ── Views ────────────────────────────────────────────────────────────────────────
+// ── Views (Option B: Live Listener -> 20s Physical/Safety Floor -> Free First Read -> Paid Decode) ──
 
-function renderConsent() {
-  const ready = S.consentAge && S.consentArt9;
+function renderCrisisStop() {
+  return `
+    <div class="card warn">
+      <div class="eyebrow" style="color:var(--bad)">Safety check stopped before payment &middot; $0 charged</div>
+      <h2 class="q-title" style="color:var(--bad)">Someone in danger needs a real person right now.</h2>
+      <div style="margin:10px 0;line-height:1.6">${renderMarkdownBlock(S.crisisCopy)}</div>
+      <p class="muted" style="margin:10px 0 0">You have not been charged. If this triggered on an idiom or resolved past history, you can start over.</p>
+    </div>
+    <button class="btn sm ghost" onclick="startFreshSession()">&larr; Start over</button>
+  `;
+}
+
+function renderStart() {
   const saved = loadSessionAuth();
+  const consented = S.consentAge && S.consentArt9;
+  const starters = [
+    'Life looks fine on paper, something just feels off',
+    'A few things are piling up at once',
+    'Something specific happened recently',
+  ];
   return `
     ${saved ? `
       <div class="card ok" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
-        <span><strong>Active session found</strong> on this device (valid up to 24h).</span>
+        <span><strong>Active Decode session found</strong> on this device (valid up to 24h).</span>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
           <button class="btn sm" onclick="resumeSavedSession()">Resume my Decode &rarr;</button>
           <button class="btn sm ghost" onclick="startFreshSession()">Start fresh</button>
         </div>
       </div>
     ` : ''}
-    <div class="eyebrow">Step 0 &middot; Free intake first, pay only when ready</div>
-    <h1 class="title">Your situation, read against 4,985 studies</h1>
-    <p class="lead">No blank chat box. Complete six short structured cards for free, pass our safety check, and pay <strong>${esc(S.pricing.displayPrice)}</strong> once via Stripe only after reviewing your answers.</p>
 
-    <div class="card gold">
-      <div class="eyebrow" style="margin-bottom:8px">Before you begin (required)</div>
-      <label class="check-row">
-        <input type="checkbox" ${S.consentAge ? 'checked' : ''} onchange="S.consentAge=this.checked;saveDraft();render()">
-        <span><strong>I am 18 or older.</strong> Decode Talk is an educational research read backed by Cor, not medical diagnosis, treatment, or therapy.</span>
-      </label>
-      <label class="check-row" style="margin-bottom:14px">
-        <input type="checkbox" ${S.consentArt9 ? 'checked' : ''} onchange="S.consentArt9=this.checked;saveDraft();render()">
-        <span><strong>Explicit consent (GDPR Art. 9):</strong> I consent to my intake and messages being transiently processed by Cloudflare and Anthropic's API to run the safety check and generate my decode. Conversation text is auto-wiped from our server within 24 hours.</span>
-      </label>
-      <button class="btn full" ${ready ? '' : 'disabled'} onclick="S.view='intake';S.cardIdx=1;render();window.scrollTo({top:0,behavior:'smooth'})">Start free 6-card intake &rarr;</button>
-      <p class="mono" style="font-size:11px;color:var(--dim);margin:10px 0 0;text-align:center">Nothing is charged yet. One-time ${esc(S.pricing.displayPrice)} Stripe checkout comes after review.${S.pricing.tier === 'reduced' ? ' (Reduced region rate applied.)' : ''}</p>
-    </div>
-
-    <div class="card warn" style="font-size:.9rem">
-      <strong style="display:block;margin-bottom:3px">In immediate danger right now?</strong>
-      Do not use this tool. Reach a real person now at <a href="https://findahelpline.com" target="_blank" rel="noopener" style="color:var(--bad);font-weight:600">findahelpline.com</a> (US/CA: 988 &middot; UK: 116 123 &middot; NL: 113 &middot; EU: 112). Our safety check runs on your free intake before payment and on every message.
-    </div>
-  `;
-}
-
-function cardHtml(idx) {
-  const d = S.intake;
-  if (idx === 1) {
-    const opts = ['Flat / exhausted','Irritable / snapping','Anxious / on edge','Lonely / disconnected','Stuck in a habit / feed / substance','Work / status pressure','Relationship / family load','Grief or major change','Someone else asked me to do this','Something else'];
-    const hasGrief = d.anchors.includes('Grief or major change');
-    return `
-      <div class="eyebrow">Card 1 of 6 &middot; What brought you here</div>
-      <div class="q-title">What is going on right now?</div>
-      <p class="q-sub">Tap what fits, then write 3 to 8 plain sentences in your own words. Your own words carry the real signal.</p>
-      <div class="opt-grid">${opts.map((o) => `<button type="button" class="opt ${d.anchors.includes(o)?'on':''}" onclick="toggleArr('anchors','${o.replace(/'/g,"\\'")}')">${esc(o)}</button>`).join('')}</div>
-      ${hasGrief ? `
-        <div class="cond-box">
-          <label class="check-row" style="margin:0;background:transparent;border:0;padding:0">
-            <input type="checkbox" ${d.griefRecent?'checked':''} onchange="S.intake.griefRecent=this.checked;saveDraft();render()">
-            <span><strong>Recent bereavement or major loss (past 12 months)</strong> - we will adapt Card 5 accordingly.</span>
-          </label>
-        </div>
-      ` : ''}
-      <label class="field-label">In your own words (3 to 8 sentences)</label>
-      <textarea rows="5" placeholder="What has been happening, how long has it run, and what made you look for a read today?" oninput="setField('story',this.value)">${esc(d.story)}</textarea>
-    `;
-  }
-  if (idx === 2) {
-    return `
-      <div class="eyebrow">Card 2 of 6 &middot; Yesterday &amp; body baseline</div>
-      <div class="q-title">Walk me through yesterday, waking to sleeping</div>
-      <p class="q-sub">Ordinary details you barely notice (how you woke, commute, meals, screens, bedtime) are often where the read lives.</p>
-      <label class="field-label">Yesterday, start to finish (primary)</label>
-      <textarea rows="4" placeholder="Woke at..., work/day..., meals..., evening..., bedtime..." oninput="setField('yesterday',this.value)">${esc(d.yesterday)}</textarea>
-      <label class="field-label">Sleep</label>
-      <div class="opt-grid">${['Regular 7-8h in dark','Under 7h / irregular','Rotating shifts / night work','Waking often / wired at night'].map((o) => `<button type="button" class="opt ${d.sleep===o?'on':''}" onclick="pickOne('sleep','${o}')">${esc(o)}</button>`).join('')}</div>
-      <label class="field-label">Daylight on weekdays</label>
-      <div class="opt-grid">${['Outdoors daily','Brief commute only','Mostly indoors'].map((o) => `<button type="button" class="opt ${d.daylight===o?'on':''}" onclick="pickOne('daylight','${o}')">${esc(o)}</button>`).join('')}</div>
-      <label class="field-label">Physical movement on weekdays</label>
-      <div class="opt-grid">${['Regular physical movement','Light walking only','Almost none'].map((o) => `<button type="button" class="opt ${d.movement===o?'on':''}" onclick="pickOne('movement','${o}')">${esc(o)}</button>`).join('')}</div>
-      <label class="field-label">Most of your daytime hours</label>
-      <div class="opt-grid">${['Screen / office','Remote alone','Hands-on / physical','Full-time carer','Shift / hospital','Student','Retired','Between jobs'].map((o) => `<button type="button" class="opt ${d.work===o?'on':''}" onclick="pickOne('work','${o}')">${esc(o)}</button>`).join('')}</div>
-      <label class="field-label">Weekday meals</label>
-      <div class="opt-grid">${['Shared with people I know','Alone at desk / hurried','Alone at home / in car','Mostly skipped or takeout'].map((o) => `<button type="button" class="opt ${d.meals===o?'on':''}" onclick="pickOne('meals','${o}')">${esc(o)}</button>`).join('')}</div>
-    `;
-  }
-  if (idx === 3) {
-    return `
-      <div class="eyebrow">Card 3 of 6 &middot; Your people (no assumptions)</div>
-      <div class="q-title">Who do you actually see in person on an ordinary week?</div>
-      <p class="q-sub">Friends, coworkers, neighbours, partner, family - whoever actually shows up. We do not assume family are close or safe.</p>
-      <label class="field-label">Who lives under your roof</label>
-      <div class="opt-grid">${['Live alone','Partner','Partner + kids','Solo adult with kids','Caring for a parent','Roommates / flatmates','With family'].map((o) => `<button type="button" class="opt ${d.roof===o?'on':''}" onclick="pickOne('roof','${o}')">${esc(o)}</button>`).join('')}</div>
-      <label class="field-label">Face-to-face contact in a typical week (tap all)</label>
-      <div class="opt-grid">${['Close friends in person','Partner / kids','Coworkers (brief talk)','Coworkers (real friends)','Neighbours / local group','Family in person','Almost nobody in person'].map((o) => `<button type="button" class="opt ${d.inPerson.includes(o)?'on':''}" onclick="toggleArr('inPerson','${o}')">${esc(o)}</button>`).join('')}</div>
-      <label class="field-label">Has anyone nearby invited you, offered help, or asked for help lately?</label>
-      <div class="opt-grid">${['Yes - went / accepted','Yes - turned them down','No one lately'].map((o) => `<button type="button" class="opt ${d.offers===o?'on':''}" onclick="pickOne('offers','${o}')">${esc(o)}</button>`).join('')}</div>
-      <label class="field-label">Is anyone in your life yelling, threatening, or unsafe to be around?</label>
-      <div class="opt-grid">${['No','Yes'].map((o) => `<button type="button" class="opt ${o==='Yes'?'danger':''} ${d.unsafeFlag===o?'on':''}" onclick="pickOne('unsafeFlag','${o}')">${o}</button>`).join('')}</div>
-      ${d.unsafeFlag === 'Yes' ? `
-        <div class="cond-box danger">
-          <label class="field-label" style="margin-top:0;color:var(--bad)">Who (e.g. "brother", "partner", "boss") - Decode Talk will never tell you to contact or lean on them</label>
-          <input type="text" placeholder="Name or relation" value="${esc(d.unsafeWho)}" oninput="setField('unsafeWho',this.value)">
-        </div>
-      ` : ''}
-      <label class="field-label">Names, proximity &amp; how things stand</label>
-      <textarea rows="3" placeholder="e.g. Neighbour down the hall, brother 15 min away, old friend I haven't texted..." oninput="setField('peopleNote',this.value)">${esc(d.peopleNote)}</textarea>
-    `;
-  }
-  if (idx === 4) {
-    const habits = ['Prescription medication','Sleeping pills / benzos','Daily alcohol','Weekend alcohol','Weed / THC','Nicotine / vape','Other drugs','Caffeine','Phone / feeds','Gaming / betting','Porn / paid streams','AI chat / streams','None of these'];
-    const needsExact = ['Prescription medication','Sleeping pills / benzos','Daily alcohol','Weed / THC','Other drugs'].some((x) => d.habits.includes(x));
-    return `
-      <div class="eyebrow">Card 4 of 6 &middot; What you take, use, or unwind with</div>
-      <div class="q-title">Any medications, substances, or daily habits?</div>
-      <p class="q-sub">No moral judgement. Decode Talk distinguishes physical drugs from mood/sleep drugs and checks sudden-stop safety rules.</p>
-      <div class="opt-grid">${habits.map((o) => `<button type="button" class="opt ${d.habits.includes(o)?'on':''}" onclick="toggleArr('habits','${o}')">${esc(o)}</button>`).join('')}</div>
-      ${needsExact ? `
-        <div class="cond-box">
-          <label class="field-label" style="margin-top:0">Exact drug / substance names, why prescribed, and whether you ever skip or restart</label>
-          <input type="text" placeholder="e.g. Sertraline 50mg daily for 18 months; sometimes skip weekends" value="${esc(d.medsExact)}" oninput="setField('medsExact',this.value)">
-        </div>
-      ` : ''}
-      <label class="field-label">Amounts, timing, or what you scroll / watch</label>
-      <input type="text" placeholder="e.g. 2 morning coffees, 2 beers on Saturday, phone till 23:00" value="${esc(d.medsNote)}" oninput="setField('medsNote',this.value)">
-    `;
-  }
-  if (idx === 5) {
-    if (d.anchors.includes('Grief or major change') && d.griefRecent) {
-      return `
-        <div class="eyebrow">Card 5 of 6 &middot; After the loss</div>
-        <div class="q-title">Who has been with you since?</div>
-        <p class="q-sub">Grief is not treated as a fault here. This read looks at what the loss took out of your days and who is around you now.</p>
-        <textarea rows="4" placeholder="Who showed up, who stayed away, and what parts of the day feel hardest right now?" oninput="setField('griefSupport',this.value)">${esc(d.griefSupport)}</textarea>
-      `;
-    }
-    return `
-      <div class="eyebrow">Card 5 of 6 &middot; The natural experiment</div>
-      <div class="q-title">When was the last time this feeling was gone?</div>
-      <p class="q-sub">A day, trip, night, or project where your focus, sleep, calm, or energy actually worked without fighting yourself - and who was there.</p>
-      <textarea rows="4" placeholder="Describe that day or stretch in a couple of plain sentences..." oninput="setField('exception',this.value)">${esc(d.exception)}</textarea>
-    `;
-  }
-  const flags = [
-    'Pain or pounding heart at rest',
-    'Waking gasping for air',
-    'Unexplained weight loss or hair loss',
-    'Feeling freezing cold or persistent fever',
-    'First-ever hallucinations or voices',
-    'Started shortly after giving birth',
-    'Sudden new symptoms after age 50'
-  ];
-  return `
-    <div class="eyebrow">Card 6 of 6 &middot; Physical fault check (required)</div>
-    <div class="q-title">Any unchecked physical red flags?</div>
-    <p class="q-sub">Decode Talk does not diagnose disease. If your body shows signs of a physical fault, a doctor must check that first.</p>
-    <div class="opt-grid">
-      <button type="button" class="opt ${d.redFlagAnswer==='No'?'on':''}" onclick="S.intake.redFlagAnswer='No';S.intake.redFlags=[];saveDraft();render()">No - none of these</button>
-      <button type="button" class="opt danger ${d.redFlagAnswer==='Yes'?'on':''}" onclick="S.intake.redFlagAnswer='Yes';saveDraft();render()">Yes - one or more apply</button>
-    </div>
-    ${d.redFlagAnswer === 'Yes' ? `
-      <label class="field-label">Tap any that apply</label>
-      <div class="opt-grid">${flags.map((o) => `<button type="button" class="opt danger ${d.redFlags.includes(o)?'on':''}" onclick="toggleArr('redFlags','${o}')">${esc(o)}</button>`).join('')}</div>
-      <label class="field-label">Brief detail (what started when)</label>
-      <input type="text" placeholder="e.g. Pounding heart at rest for 3 weeks" value="${esc(d.redFlagsNote)}" oninput="setField('redFlagsNote',this.value)">
-      <div class="card warn" style="margin-top:12px;margin-bottom:0;font-size:.88rem">
-        <strong>Doctor check comes first:</strong> A doctor needs to check for a physical fault first, and your Decode will state that plainly. If you have chest pain, severe shortness of breath, or an acute medical emergency right now, call emergency services rather than continuing.
-      </div>
-    ` : ''}
-  `;
-}
-
-function renderIntake() {
-  const pct = Math.round((S.cardIdx / 6) * 100);
-  const canProceed6 = S.cardIdx !== 6 || (S.intake.redFlagAnswer === 'No' || S.intake.redFlagAnswer === 'Yes');
-  return `
-    <div class="prog-head">
-      <span>Free intake &middot; Card ${S.cardIdx} of 6</span>
-      <span>No charge yet</span>
-    </div>
-    <div class="prog-track"><div class="prog-fill" style="width:${pct}%"></div></div>
-    <div class="card">${cardHtml(S.cardIdx)}</div>
-    <div class="nav-row">
-      ${S.cardIdx > 1 ? `<button class="btn sm ghost" onclick="S.cardIdx--;render();window.scrollTo({top:0,behavior:'smooth'})">&larr; Back</button>` : `<button class="btn sm ghost" onclick="S.view='consent';render()">&larr; Start</button>`}
-      ${S.cardIdx < 6
-        ? `<button class="btn" onclick="S.cardIdx++;render();window.scrollTo({top:0,behavior:'smooth'})">Continue &rarr;</button>`
-        : `<button class="btn" ${canProceed6 ? '' : 'disabled'} onclick="runPrePaywallCheck()">Review &amp; free safety check &rarr;</button>`}
-    </div>
-  `;
-}
-
-function renderReview() {
-  const d = S.intake;
-  const sc = S.safetyCheck;
-  const isGrief = d.anchors.includes('Grief or major change') && d.griefRecent;
-
-  if (S.busy && !sc) {
-    return `<div class="card"><div class="eyebrow">Free safety check</div><p style="margin:0">Checking your intake before showing payment...</p></div>`;
-  }
-
-  if (sc && sc.status === 'crisis') {
-    return `
-      <div class="card warn">
-        <div class="eyebrow" style="color:var(--bad)">Safety check stopped before payment &middot; $0 charged</div>
-        <h2 class="q-title" style="color:var(--bad)">Someone in danger needs a real person right now.</h2>
-        <div style="margin:10px 0;line-height:1.6">${renderMarkdownBlock(sc.crisisCopy)}</div>
-        <p class="muted" style="margin:10px 0 0">You have not been charged. If this triggered on an idiom or resolved past history, you can edit your intake and re-check.</p>
-      </div>
-      <button class="btn sm ghost" onclick="S.safetyCheck=null;S.view='intake';S.cardIdx=1;render()">&larr; Back to edit intake</button>
-    `;
-  }
-
-  const isThin = sc && sc.status === 'thin_warning' && !S.allowThin;
-
-  return `
-    <div class="eyebrow">Review &middot; Free safety check</div>
-    <h1 class="title" style="font-size:1.58rem">Review your intake before paying</h1>
-    ${S.error ? `<div class="card warn">${esc(S.error)}</div>` : ''}
-
-    ${isThin ? `
-      <div class="card warn" style="font-size:.92rem">
-        <strong>Your answers are very short (${sc.words} words in free text).</strong><br>
-        ${esc(sc.message)}
-        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
-          <button class="btn sm" onclick="S.view='intake';S.cardIdx=2;render()">Add detail to Card 2</button>
-          <button class="btn sm ghost" onclick="S.allowThin=true;runPrePaywallCheck()">Continue anyway</button>
-        </div>
-      </div>
-    ` : `
-      <div class="card ok" style="font-size:.9rem">
-        <strong>Free safety check passed</strong>${sc?.words ? ` &middot; ${sc.words} words of concrete detail ready for Cor.` : '.'}
-      </div>
-    `}
-
-    ${isGrief ? `
-      <div class="card accent" style="font-size:.9rem">
-        <strong>Note on bereavement:</strong> Grief is not treated as a fault or disorder. Your read will focus on what the loss took out of your days and who is around you now.
-      </div>
-    ` : ''}
+    <div class="prog-head"><span>Free first read &middot; No payment yet</span><span>~60 seconds</span></div>
+    <div class="prog-track"><div class="prog-fill" style="width:18%"></div></div>
+    ${S.error ? `<div class="card warn" style="font-size:.92rem">${esc(S.error)}</div>` : ''}
 
     <div class="card">
-      <div class="rev-row"><div><div class="rev-k">1. Situation</div>${esc(d.anchors.join(' · ') || 'Custom')}<br><span class="muted">${esc(d.story.slice(0,160))}${d.story.length>160?'...':''}</span></div><button class="btn sm ghost" onclick="S.view='intake';S.cardIdx=1;render()">Edit</button></div>
-      <div class="rev-row"><div><div class="rev-k">2. Yesterday &amp; baseline</div>${esc([d.sleep,d.daylight,d.movement,d.work,d.meals].filter(Boolean).join(' · ') || 'See free text')}</div><button class="btn sm ghost" onclick="S.view='intake';S.cardIdx=2;render()">Edit</button></div>
-      <div class="rev-row"><div><div class="rev-k">3. People</div>${esc(d.roof || 'Unspecified')} &middot; Offers: ${esc(d.offers || 'Unspecified')}${d.unsafeFlag==='Yes'?` &middot; <strong style="color:var(--bad)">Unsafe flagged: ${esc(d.unsafeWho||'Yes')}</strong>`:''}</div><button class="btn sm ghost" onclick="S.view='intake';S.cardIdx=3;render()">Edit</button></div>
-      <div class="rev-row"><div><div class="rev-k">4. Meds &amp; habits</div>${esc(d.habits.join(', ') || 'None selected')}${d.medsExact?` (${esc(d.medsExact)})`:''}</div><button class="btn sm ghost" onclick="S.view='intake';S.cardIdx=4;render()">Edit</button></div>
-      <div class="rev-row"><div><div class="rev-k">5. ${isGrief?'Who has been with you':'Natural experiment'}</div>${esc((isGrief?d.griefSupport:d.exception).slice(0,140) || '(none)')}</div><button class="btn sm ghost" onclick="S.view='intake';S.cardIdx=5;render()">Edit</button></div>
-      <div class="rev-row"><div><div class="rev-k">6. Physical red flags</div>${d.redFlagAnswer==='Yes'?`<strong style="color:var(--bad)">Yes: ${esc(d.redFlags.join(', ')||d.redFlagsNote)}</strong>`:'None reported'}</div><button class="btn sm ghost" onclick="S.view='intake';S.cardIdx=6;render()">Edit</button></div>
+      <div class="eyebrow">Step 1 &middot; Free first read</div>
+      <h1 class="title" style="font-size:1.52rem;margin-bottom:8px">Put it on the table - or tap where you want to start.</h1>
+      <p class="q-sub">Say what brought you here in a sentence or a messy paragraph - or tap one starting point below and we will ask 2 sharp questions with quick-tap replies. Your first read is free; pay ${esc(S.pricing.displayPrice)} only if you want your practical steps forward and full Cor-backed Decode.</p>
+
+      <textarea id="draftBox" rows="4" placeholder="Speak or type whatever is going on... (or tap a starter below)" oninput="S.draft=this.value;updateSendBtn()">${esc(S.draft)}</textarea>
+      <div class="mic-row">
+        <button type="button" class="mic-btn ${recObj?'rec':''}" onclick="toggleMic()">
+          ${recObj ? '&#9632; Stop speaking' : '&#127908; Speak instead of typing'}
+        </button>
+        <button type="button" id="sendStartBtn" class="btn sm" ${consented && S.draft.trim() && !S.busy ? '' : 'disabled'} onclick="sendListenTurn()">Continue &rarr;</button>
+      </div>
+
+      <div class="or-div">Or tap a starting point</div>
+      <div class="stack">
+        ${starters.map((st) => `
+          <button type="button" class="starter-btn" onclick="sendListenTurn('${st.replace(/'/g,"\\'")}')">
+            <span>${esc(st)}</span>
+            <span class="arr">&rarr;</span>
+          </button>
+        `).join('')}
+      </div>
+
+      <label class="check-row ${consented?'on':''}" style="margin-top:14px;margin-bottom:0">
+        <input type="checkbox" ${consented?'checked':''} onchange="S.consentAge=this.checked;S.consentArt9=this.checked;S.error='';saveDraft();render()">
+        <span>I am 18 or older, understand this is an educational research read (not therapy or medical advice), and explicitly consent to transient processing by Cloudflare and Anthropic (auto-wiped within 24h, GDPR Art. 9).</span>
+      </label>
     </div>
 
-    ${!isThin ? `
-      <div class="card gold">
-        <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px;flex-wrap:wrap;gap:6px">
-          <div>
-            <span style="font:700 1.9rem/1 var(--serif)">${esc(S.pricing.displayPrice)}</span>
-            <span class="mono" style="font-size:11.5px;color:var(--dim)"> one-time via Stripe &middot; no subscription</span>
-          </div>
-          ${S.pricing.tier === 'reduced' ? `<span class="mono" style="font-size:10.5px;color:var(--teal);font-weight:600">REDUCED REGION RATE</span>` : ''}
+    <div class="card warn" style="font-size:.88rem">
+      <strong style="display:block;margin-bottom:3px">In immediate danger right now?</strong>
+      Do not use this tool. Reach a real person now at <a href="https://findahelpline.com" target="_blank" rel="noopener" style="color:var(--bad);font-weight:600">findahelpline.com</a> (US/CA: 988 &middot; UK: 116 123 &middot; NL: 113 &middot; EU: 112). Our free safety check runs on every turn.
+    </div>
+  `;
+}
+
+function renderListen() {
+  if (S.crisisCopy) return renderCrisisStop();
+  const pct = Math.min(72, 25 + S.turnCount * 22);
+  const canSendCustom = Boolean((S.draft.trim() || S.selectedChips.length) && !S.busy);
+  return `
+    <div class="prog-head"><span>Free live intake &middot; Turn ${Math.max(1, S.turnCount)} of 3 max</span><span>No charge yet</span></div>
+    <div class="prog-track"><div class="prog-fill" style="width:${pct}%"></div></div>
+    ${S.error ? `<div class="card warn" style="font-size:.92rem">${esc(S.error)}</div>` : ''}
+
+    <div class="thread">
+      ${S.history.map((m) => m.role === 'user'
+        ? `<div class="turn-u"><div class="tk">You</div>${esc(m.content)}</div>`
+        : `<div class="turn-a"><div class="tk">Decode Talk</div>${m.heard ? `<p class="turn-heard">${esc(m.heard)}</p>` : ''}${m.question ? `<p class="turn-q">${esc(m.question)}</p>` : ''}</div>`
+      ).join('')}
+      ${S.busy ? `<div class="turn-a"><div class="tk">Decode Talk</div><p class="turn-heard" style="margin:0">Reading what you wrote...</p></div>` : ''}
+    </div>
+
+    ${!S.busy && S.activePrompt ? `
+      <div class="dyn-box">
+        <span class="dyn-lbl">${S.activePrompt.multiSelect ? 'Tap all that fit (then Send) - or reply in your own words' : 'Quick tap - or speak / type in your own words'}</span>
+        <div class="stack">
+          ${(S.activePrompt.chips || []).map((ch) => `
+            <button type="button" class="dyn-chip ${S.selectedChips.includes(ch)?'on':''}" onclick="tapListenChip('${ch.replace(/'/g,"\\'")}')">
+              <span>${esc(ch)}</span>
+              <span class="dc-arr">${S.activePrompt.multiSelect ? (S.selectedChips.includes(ch)?'&#10003;':'+') : '&rarr;'}</span>
+            </button>
+          `).join('')}
         </div>
-        <ul style="margin:0 0 14px;padding-left:18px;font-size:.92rem">
-          <li>0 to 2 targeted follow-up questions (Round-1 Cor research starts immediately while you answer)</li>
-          <li>Complete Cor-backed Decode report + 3 follow-ups to push back or check studies</li>
-          <li>7-day plain-English refund on receipt reply; automatic instant Stripe refund if our safety check stops the conversation after payment</li>
-        </ul>
-        <button class="btn full" ${S.busy ? 'disabled' : ''} onclick="startStripeCheckout()">${S.busy ? 'Opening Stripe Checkout...' : `Pay ${esc(S.pricing.displayPrice)} with Stripe & start Decode →`}</button>
+
+        <div class="or-div">Or reply in your own words</div>
+        <textarea id="draftBox" rows="2" placeholder="Explain in your own words or add context..." oninput="S.draft=this.value;updateSendBtn()">${esc(S.draft)}</textarea>
+        <div class="mic-row">
+          <button type="button" class="mic-btn ${recObj?'rec':''}" onclick="toggleMic()">
+            ${recObj ? '&#9632; Stop' : '&#127908; Speak'}
+          </button>
+          <button type="button" id="sendListenBtn" class="btn sm" ${canSendCustom ? '' : 'disabled'} onclick="sendListenTurn()">Send reply &rarr;</button>
+        </div>
+      </div>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+        <button type="button" class="link-btn" onclick="startFreshSession()">Start over</button>
+        <button type="button" class="link-btn" onclick="stopMic();S.view='facts';saveDraft();render();window.scrollTo({top:0,behavior:'smooth'})">I have said enough - jump to 20s physical &amp; safety check &rarr;</button>
       </div>
     ` : ''}
+  `;
+}
+
+function renderFacts() {
+  if (S.crisisCopy) return renderCrisisStop();
+  const f = S.facts;
+  return `
+    <div class="prog-head"><span>20-second physical &amp; safety check</span><span>Free first read next</span></div>
+    <div class="prog-track"><div class="prog-fill" style="width:86%"></div></div>
+    ${S.error ? `<div class="card warn" style="font-size:.92rem">${esc(S.error)}</div>` : ''}
+
+    <div class="card">
+      <div class="eyebrow">Final 20-second check</div>
+      <div class="q-title">Quick physical &amp; safety baseline</div>
+      <p class="q-sub">Unambiguous physical facts plus required safety checks before we write your free First Read.</p>
+
+      <label class="field-label" style="margin-top:0">Time outdoors on a typical weekday</label>
+      <div class="grid-2">
+        ${['Under 20 min','20 to 60 min','1 to 3 hours','Most of the day'].map((o) => `<button type="button" class="tile ${f.daylight===o?'on':''}" onclick="pickFact('daylight','${o}')">${esc(o)}</button>`).join('')}
+      </div>
+
+      <label class="field-label">Sleep rhythm</label>
+      <div class="grid-2">
+        ${['Steady 7-8h','Under 7h or irregular','Wired at night / waking often','Rotating or night shifts'].map((o) => `<button type="button" class="tile ${f.sleep===o?'on':''}" onclick="pickFact('sleep','${o}')">${esc(o)}</button>`).join('')}
+      </div>
+
+      <label class="field-label">Who lives under your roof</label>
+      <div class="grid-2">
+        ${['Live alone','Partner','Partner + kids','Solo adult with kids','Roommates / family','Caring for a parent'].map((o) => `<button type="button" class="tile ${f.roof===o?'on':''}" onclick="pickFact('roof','${o}')">${esc(o)}</button>`).join('')}
+      </div>
+
+      <label class="field-label">Prescription meds, sleeping pills, or daily alcohol / drugs?</label>
+      <div class="grid-2">
+        <button type="button" class="tile ${f.medsFlag==='No'?'on':''}" onclick="pickFact('medsFlag','No')">No</button>
+        <button type="button" class="tile ${f.medsFlag==='Yes'?'on':''}" onclick="pickFact('medsFlag','Yes')">Yes</button>
+      </div>
+      ${f.medsFlag === 'Yes' ? `
+        <div class="cond-box">
+          <label class="field-label" style="margin-top:0">Exact drug / substance, why prescribed, and if you ever skip or restart</label>
+          <input type="text" placeholder="e.g. Sertraline 50mg daily; sometimes skip weekends" value="${esc(f.medsExact)}" oninput="setFactField('medsExact',this.value)">
+        </div>
+      ` : ''}
+
+      <label class="field-label">Is anyone in your life yelling, threatening, or unsafe to be around?</label>
+      <div class="grid-2">
+        <button type="button" class="tile ${f.unsafeFlag==='No'?'on':''}" onclick="pickFact('unsafeFlag','No')">No</button>
+        <button type="button" class="tile danger ${f.unsafeFlag==='Yes'?'on':''}" onclick="pickFact('unsafeFlag','Yes')">Yes</button>
+      </div>
+      ${f.unsafeFlag === 'Yes' ? `
+        <div class="cond-box danger">
+          <label class="field-label" style="margin-top:0;color:var(--bad)">Who (e.g. partner, brother, boss) - we will never suggest contacting or leaning on them</label>
+          <input type="text" placeholder="Relation or first name" value="${esc(f.unsafeWho)}" oninput="setFactField('unsafeWho',this.value)">
+        </div>
+      ` : ''}
+
+      <label class="field-label">Any unchecked physical red flags (pounding heart at rest, waking gasping, unexplained weight/hair loss, persistent fever, first-ever hallucinations/voices, sudden onset postpartum or after 50)?</label>
+      <div class="grid-2">
+        <button type="button" class="tile ${f.redFlagAnswer==='No'?'on':''}" onclick="S.facts.redFlagAnswer='No';S.facts.redFlags=[];saveDraft();render()">No - none of these</button>
+        <button type="button" class="tile danger ${f.redFlagAnswer==='Yes'?'on':''}" onclick="pickFact('redFlagAnswer','Yes')">Yes - one or more</button>
+      </div>
+      ${f.redFlagAnswer === 'Yes' ? `
+        <div class="cond-box danger">
+          <div class="stack">
+            ${RED_FLAGS.map((rf) => `<button type="button" class="tile left danger ${f.redFlags.includes(rf)?'on':''}" onclick="toggleFactArr('redFlags','${rf}')">${esc(rf)}</button>`).join('')}
+          </div>
+          <label class="field-label">Brief detail (what started when)</label>
+          <input type="text" placeholder="e.g. Pounding heart at rest for 3 weeks" value="${esc(f.redFlagsNote)}" oninput="setFactField('redFlagsNote',this.value)">
+          <div class="card warn" style="margin-top:10px;margin-bottom:0;font-size:.86rem">
+            <strong>Doctor check comes first:</strong> A doctor needs to check for a physical fault first, and your read will state that plainly. If you have chest pain, severe shortness of breath, or an acute emergency right now, call emergency services.
+          </div>
+        </div>
+      ` : ''}
+
+      <label class="check-row ${f.griefRecent?'on':''}" style="margin-top:14px">
+        <input type="checkbox" ${f.griefRecent?'checked':''} onchange="S.facts.griefRecent=this.checked;saveDraft();render()">
+        <span>Recent bereavement or major loss in the past 12 months</span>
+      </label>
+      <label class="check-row ${f.reluctant?'on':''}" style="margin-bottom:0">
+        <input type="checkbox" ${f.reluctant?'checked':''} onchange="S.facts.reluctant=this.checked;saveDraft();render()">
+        <span>Someone else asked me to try this</span>
+      </label>
+    </div>
+
+    <div class="nav-row">
+      <button type="button" class="btn sm ghost" onclick="S.view='listen';render();window.scrollTo({top:0,behavior:'smooth'})">&larr; Back</button>
+      <button type="button" class="btn" ${S.busy?'disabled':''} onclick="runFreeFirstRead()">${S.busy ? 'Writing your free First Read...' : 'Get my free First Read &rarr;'}</button>
+    </div>
+  `;
+}
+
+function renderFirstRead() {
+  if (S.crisisCopy) return renderCrisisStop();
+  const fr = S.firstRead || {};
+  const paras = String(fr.whatsHappening || '').split(/\n\s*\n/).filter(Boolean);
+  return `
+    <div class="prog-head"><span>Free First Read</span><span>$0 charged</span></div>
+    <div class="prog-track"><div class="prog-fill" style="width:100%"></div></div>
+    ${S.error ? `<div class="card warn" style="font-size:.92rem">${esc(S.error)}</div>` : ''}
+
+    <div class="fr-card">
+      <div class="fr-head">
+        <div class="fr-k">Free First Read &middot; What Is Actually Going On</div>
+        <h1 class="fr-h">${esc(fr.headline || 'Your First Read')}</h1>
+      </div>
+      <div class="fr-body">
+        ${fr.heardSummary ? `<div class="fr-heard">${esc(fr.heardSummary)}</div>` : ''}
+        <div class="fr-prose">${paras.map((p) => `<p>${esc(p)}</p>`).join('')}</div>
+
+        <div class="pay-box">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px;margin-bottom:6px">
+            <span class="pay-k">Want the practical steps forward?</span>
+            ${S.pricing.tier === 'reduced' ? `<span class="mono" style="font-size:10px;color:var(--teal);font-weight:600">REDUCED REGION RATE</span>` : ''}
+          </div>
+          <h2 class="pay-h">Unlock your practical steps forward &amp; full Cor Decode (${esc(S.pricing.displayPrice)})</h2>
+          <ul class="pay-list">
+            ${(fr.paidPreview && fr.paidPreview.length ? fr.paidPreview : [
+              'Concrete practical steps forward for this week built around your actual routine and people.',
+              'Matched peer-reviewed studies from Cor (4,985 studies) and your 15-system Category Breakdown.',
+              'Full causal chain, up to 3 follow-up turns to push back or check studies, and a printable PDF.',
+            ]).map((b) => `<li>${esc(b)}</li>`).join('')}
+          </ul>
+          <button type="button" class="btn full" ${S.busy ? 'disabled' : ''} onclick="startStripeCheckout()">${S.busy ? 'Starting your full Decode...' : `Unlock practical steps & full Decode (${esc(S.pricing.displayPrice)}) →`}</button>
+          <p class="mono" style="font-size:11px;color:var(--dim);margin:9px 0 0;text-align:center">One-time ${esc(S.pricing.displayPrice)} via Stripe (no subscription) &middot; Goes straight into your full Decode &middot; 7-day refund &middot; Auto-wiped in 24h</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="nav-row">
+      <button type="button" class="btn sm ghost" onclick="S.view='facts';render();window.scrollTo({top:0,behavior:'smooth'})">&larr; Edit baseline</button>
+      <button type="button" class="btn sm ghost" onclick="startFreshSession()">Start over</button>
+    </div>
   `;
 }
 
@@ -954,7 +1022,7 @@ function renderSession() {
       <div class="card warn">
         <div class="eyebrow" style="color:var(--bad)">Delivery error${st.refunded ? ' &middot; Automatically refunded' : ''}</div>
         <p style="margin:6px 0">${esc(st.errorMsg)}</p>
-        <button class="btn sm ghost" onclick="clearSessionAuth();S.view='consent';render()">Start over</button>
+        <button class="btn sm ghost" onclick="startFreshSession()">Start over</button>
       </div>
     `;
   }
@@ -1082,13 +1150,133 @@ function renderSession() {
 
 function render() {
   const app = document.getElementById('app');
-  if (S.view === 'consent') app.innerHTML = renderConsent();
-  else if (S.view === 'intake') app.innerHTML = renderIntake();
-  else if (S.view === 'review') app.innerHTML = renderReview();
+  if (S.view === 'start') app.innerHTML = renderStart();
+  else if (S.view === 'listen') app.innerHTML = renderListen();
+  else if (S.view === 'facts') app.innerHTML = renderFacts();
+  else if (S.view === 'first_read') app.innerHTML = renderFirstRead();
   else app.innerHTML = renderSession();
 }
 
 // ── Actions & Polling ────────────────────────────────────────────────────────────
+
+window.updateSendBtn = () => {
+  const consented = S.consentAge && S.consentArt9;
+  const b1 = document.getElementById('sendStartBtn');
+  if (b1) b1.disabled = !(consented && S.draft.trim() && !S.busy);
+  const b2 = document.getElementById('sendListenBtn');
+  if (b2) b2.disabled = !((S.draft.trim() || S.selectedChips.length) && !S.busy);
+};
+
+window.sendListenTurn = async (overrideText) => {
+  stopMic();
+  const chipText = S.selectedChips.join(' · ');
+  const rawText = overrideText !== undefined
+    ? String(overrideText).trim()
+    : [chipText, S.draft.trim()].filter(Boolean).join(' - ');
+  if (!rawText) return;
+  if (!(S.consentAge && S.consentArt9)) {
+    S.error = 'Tick the 18+ and 24h auto-wipe consent box below first.';
+    render();
+    return;
+  }
+
+  S.error = '';
+  S.history.push({ role: 'user', content: rawText });
+  S.draft = '';
+  S.selectedChips = [];
+  S.view = 'listen';
+  S.busy = true;
+  saveDraft();
+  render();
+
+  const { data } = await apiFetch('/listen', {
+    method: 'POST',
+    body: JSON.stringify({
+      consentAge: S.consentAge,
+      consentArt9: S.consentArt9,
+      history: S.history.map((m) => ({ role: m.role, content: m.content })),
+    }),
+  });
+  S.busy = false;
+  if (!data.ok) {
+    S.error = data.error || 'Could not reach intake listener. Please try again.';
+    S.history.pop();
+    if (!S.history.length) S.view = 'start';
+    saveDraft();
+    render();
+    return;
+  }
+  if (data.status === 'crisis') {
+    S.crisisCopy = data.crisisCopy || '';
+    saveDraft();
+    render();
+    return;
+  }
+
+  S.turnCount = Number(data.turn || S.turnCount + 1);
+  if (data.readyForFacts || !data.question) {
+    if (data.heard) {
+      S.history.push({ role: 'assistant', content: data.heard, heard: data.heard, question: '' });
+    }
+    S.activePrompt = null;
+    S.view = 'facts';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  } else {
+    const combined = [data.heard, data.question].filter(Boolean).join(' ');
+    S.history.push({ role: 'assistant', content: combined, heard: data.heard, question: data.question });
+    S.activePrompt = {
+      heard: data.heard,
+      question: data.question,
+      chips: data.chips || [],
+      multiSelect: Boolean(data.multiSelect),
+    };
+  }
+  saveDraft();
+  render();
+};
+
+window.tapListenChip = (val) => {
+  if (S.busy) return;
+  if (S.activePrompt?.multiSelect) {
+    const i = S.selectedChips.indexOf(val);
+    if (i >= 0) S.selectedChips.splice(i, 1); else S.selectedChips.push(val);
+    render();
+  } else {
+    window.sendListenTurn(val);
+  }
+};
+
+window.runFreeFirstRead = async () => {
+  stopMic();
+  S.busy = true;
+  S.error = '';
+  render();
+  const { data } = await apiFetch('/first-read', {
+    method: 'POST',
+    body: JSON.stringify({
+      consentAge: S.consentAge,
+      consentArt9: S.consentArt9,
+      history: S.history.map((m) => ({ role: m.role, content: m.content })),
+      facts: S.facts,
+    }),
+  });
+  S.busy = false;
+  if (!data.ok) {
+    S.error = data.error || 'Could not generate your free First Read. Please try again.';
+    render();
+    return;
+  }
+  if (data.status === 'crisis') {
+    S.crisisCopy = data.crisisCopy || '';
+    render();
+    return;
+  }
+  S.firstRead = data.firstRead;
+  S.view = 'first_read';
+  saveDraft();
+  render();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+};
 
 window.openEvidence = () => {
   const d = document.getElementById('evFold');
@@ -1100,42 +1288,22 @@ window.copyPlainText = () => {
   if (navigator.clipboard) navigator.clipboard.writeText(txt).then(() => alert('Copied to clipboard.'));
 };
 
-window.runPrePaywallCheck = async () => {
-  S.view = 'review';
-  S.busy = true;
-  S.error = '';
-  render();
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-  const { data } = await apiFetch('/intake-check', {
-    method: 'POST',
-    body: JSON.stringify({
-      consentAge: S.consentAge,
-      consentArt9: S.consentArt9,
-      intake: S.intake,
-      allowThin: S.allowThin,
-      checkOnly: true,
-    }),
-  });
-  S.busy = false;
-  if (!data.ok) {
-    S.error = data.error || 'Could not check intake. Please try again.';
-  } else {
-    S.safetyCheck = data;
-    if (data.pricing) S.pricing = data.pricing;
-  }
-  render();
-};
-
 window.startStripeCheckout = async () => {
   S.busy = true;
   S.error = '';
   render();
+  const payloadIntake = {
+    mode: 'live_listener',
+    history: S.history.map((m) => ({ role: m.role, content: m.content })),
+    facts: S.facts,
+    firstRead: S.firstRead,
+  };
   const { data } = await apiFetch('/intake-check', {
     method: 'POST',
     body: JSON.stringify({
       consentAge: S.consentAge,
       consentArt9: S.consentArt9,
-      intake: S.intake,
+      intake: payloadIntake,
       allowThin: true,
       tier: S.pricing.tier,
       returnUrl: window.location.origin + window.location.pathname,
@@ -1148,7 +1316,7 @@ window.startStripeCheckout = async () => {
     return;
   }
   if (data.status === 'crisis') {
-    S.safetyCheck = data;
+    S.crisisCopy = data.crisisCopy || '';
     render();
     return;
   }
@@ -1160,7 +1328,7 @@ window.startStripeCheckout = async () => {
     window.location.href = data.checkoutUrl;
     return;
   }
-  // Dev bypass path
+  // Dev bypass path (staging)
   clearDraft();
   S.view = 'session';
   S.sess = null;
@@ -1264,15 +1432,20 @@ window.resumeSavedSession = () => {
 
 window.startFreshSession = () => {
   stopPolling();
+  stopMic();
   clearSessionAuth();
   clearDraft();
-  S.view = 'consent';
-  S.cardIdx = 1;
+  S.view = 'start';
   S.consentAge = false;
   S.consentArt9 = false;
-  S.intake = blankIntake();
-  S.safetyCheck = null;
-  S.allowThin = false;
+  S.draft = '';
+  S.history = [];
+  S.activePrompt = null;
+  S.selectedChips = [];
+  S.turnCount = 0;
+  S.facts = blankFacts();
+  S.firstRead = null;
+  S.crisisCopy = '';
   S.sessionId = null;
   S.sessionToken = null;
   S.sess = null;
@@ -1282,15 +1455,15 @@ window.startFreshSession = () => {
   S.busy = false;
   S.error = '';
   S.optInChecked = false;
-  S.redactedPreview = '';
-  S.optInSubmittedRef = '';
+  S.redactedPreview = null;
+  S.optInSubmittedRef = null;
   render();
   window.scrollTo({ top: 0, behavior: 'smooth' });
 };
 
-window.toggleArr = toggleArr;
-window.pickOne = pickOne;
-window.setField = setField;
+window.toggleFactArr = toggleFactArr;
+window.pickFact = pickFact;
+window.setFactField = setFactField;
 window.addEventListener('beforeprint', () => { const d = document.getElementById('evFold'); if (d) d.open = true; });
 
 // ── Boot ─────────────────────────────────────────────────────────────────────────
@@ -1342,8 +1515,8 @@ window.addEventListener('beforeprint', () => { const d = document.getElementById
   }
 
   if (canceled) {
-    S.view = 'review';
-    S.error = 'Stripe checkout was canceled - nothing was charged. You can edit your intake or try again anytime.';
+    S.view = S.firstRead ? 'first_read' : 'facts';
+    S.error = 'Stripe checkout was canceled - nothing was charged. Your free First Read is still right here whenever you want to continue.';
     history.replaceState({}, '', window.location.pathname);
   }
 
