@@ -115,6 +115,19 @@ textarea:focus,input[type=text]:focus{outline:2px solid var(--teal);outline-offs
 .pay-list{margin:0 0 14px;padding-left:19px;font-size:.91rem;line-height:1.48;color:#1d3535}
 .pay-list li{margin-bottom:5px}
 .pay-list li:first-child{font-weight:600;color:var(--oxblood)}
+.privacy-calm{background:#eaf1ea;border:1px solid rgba(45,107,107,.32);border-left:4px solid var(--teal);border-radius:8px;padding:13px 15px;margin-bottom:14px;font-size:.89rem;line-height:1.48;color:#1b3838}
+.privacy-calm-hd{display:flex;align-items:center;gap:8px;font:700 11px/1.2 var(--mono);letter-spacing:.11em;text-transform:uppercase;color:var(--teal);margin-bottom:6px}
+.privacy-calm ul{margin:0;padding-left:17px}
+.privacy-calm li{margin-bottom:4px}
+.privacy-calm li:last-child{margin-bottom:0}
+.privacy-calm strong{color:var(--oxblood)}
+.privacy-calm a{color:var(--teal);font-weight:600;text-underline-offset:2px}
+.fb-strip{background:var(--parchment);border:1px solid var(--rule);border-radius:8px;padding:12px 13px;margin-top:14px}
+.fb-k{font:600 10px/1.2 var(--mono);letter-spacing:.11em;text-transform:uppercase;color:var(--dim);margin-bottom:7px;display:block}
+.fb-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.fb-reasons{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.fb-tag{background:var(--card);border:1px solid rgba(58,18,24,.22);color:var(--oxblood);border-radius:999px;padding:5px 10px;font:500 11px/1.1 var(--mono);cursor:pointer}
+.fb-tag.on{background:var(--oxblood);color:#f3ead4;border-color:var(--oxblood)}
 
 .rev-row{padding:10px 0;border-bottom:1px solid var(--rule);display:flex;justify-content:space-between;gap:12px;align-items:flex-start;font-size:.92rem}
 .rev-row:last-child{border-bottom:0}
@@ -335,6 +348,8 @@ let S = {
   facts: blankFacts(),
   firstRead: null,
   crisisCopy: '',
+  frFeedback: { rating: '', reasons: [], sent: false },
+  decodeFeedback: { rating: '', reasons: [], sent: false },
   // Paid session state
   sessionId: null,
   sessionToken: null,
@@ -786,6 +801,18 @@ function renderStart() {
     <div class="prog-track"><div class="prog-fill" style="width:18%"></div></div>
     ${S.error ? `<div class="card warn" style="font-size:.92rem">${esc(S.error)}</div>` : ''}
 
+    <div class="privacy-calm">
+      <div class="privacy-calm-hd">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <span>Private from the first word</span>
+      </div>
+      <ul>
+        <li><strong>No account, no name, and your IP address is never saved.</strong></li>
+        <li><strong>Nobody on our team reads your conversation.</strong> The free first read is never saved on our servers. If you unlock a paid Decode, it stays only in a private, locked temporary container so you do not lose it if your phone locks or Wi-Fi drops, then wipes itself automatically after 24 hours.</li>
+        <li><strong>Never used to train AI, and Stripe never sees what you write.</strong> We only keep anonymous counts unless you preview and opt in to share a scrubbed copy at the end. <a href="../privacy.html">Privacy details &rarr;</a></li>
+      </ul>
+    </div>
+
     <div class="card">
       <div class="eyebrow">Step 1 &middot; Free first read</div>
       <h1 class="title" style="font-size:1.52rem;margin-bottom:8px">Put it on the table - or tap where you want to start.</h1>
@@ -956,6 +983,39 @@ function renderFacts() {
   `;
 }
 
+function renderFeedbackStrip(stage, fb) {
+  const title = stage === 'first_read'
+    ? 'Quick anonymous check (zero text saved): How close was this First Read?'
+    : 'Quick anonymous check (zero text saved): How did this Decode land?';
+  const reasons = [
+    ['felt_generic', 'Felt generic'],
+    ['wrong_focus', 'Wrong focus'],
+    ['too_long_short', 'Too long / short'],
+    ['missed_detail', 'Missed key detail'],
+  ];
+  if (fb.sent && fb.rating === 'spot_on') {
+    return `<div class="fb-strip"><span class="fb-k" style="margin:0;color:var(--teal)">Thanks - recorded anonymously (zero text saved).</span></div>`;
+  }
+  return `
+    <div class="fb-strip">
+      <span class="fb-k">${title}</span>
+      <div class="fb-row">
+        ${[['spot_on','Spot on'],['partly','Partly'],['missed','Missed']].map(([k, lbl]) => `
+          <button type="button" class="tile ${fb.rating===k?'on':''}" onclick="submitFeedback('${stage}','${k}')">${lbl}</button>
+        `).join('')}
+      </div>
+      ${fb.rating && fb.rating !== 'spot_on' ? `
+        <div class="fb-reasons">
+          ${reasons.map(([rk, rlbl]) => `
+            <button type="button" class="fb-tag ${fb.reasons.includes(rk)?'on':''}" onclick="toggleFeedbackReason('${stage}','${rk}')">${rlbl}</button>
+          `).join('')}
+        </div>
+        <div class="mono" style="font-size:10.5px;color:var(--teal);margin-top:7px">${fb.sent ? 'Recorded anonymously (zero text saved) - tap any reason tag above to sharpen.' : ''}</div>
+      ` : ''}
+    </div>
+  `;
+}
+
 function renderFirstRead() {
   if (S.crisisCopy) return renderCrisisStop();
   const fr = S.firstRead || {};
@@ -973,6 +1033,8 @@ function renderFirstRead() {
       <div class="fr-body">
         ${fr.heardSummary ? `<div class="fr-heard">${esc(fr.heardSummary)}</div>` : ''}
         <div class="fr-prose">${paras.map((p) => `<p>${esc(p)}</p>`).join('')}</div>
+
+        ${renderFeedbackStrip('first_read', S.frFeedback)}
 
         <div class="pay-box">
           <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px;margin-bottom:6px">
@@ -1116,7 +1178,7 @@ function renderSession() {
     `;
   }
 
-  // Ended footer: save/print + previewable redacted QA opt-in (OFF by default)
+  // Decode & ended footer: save/print + 1-tap anonymous rating + previewable redacted QA opt-in (OFF by default)
   if (st.status === 'ended' || decodeMsg) {
     html += `
       <div class="card no-print" style="margin-top:16px">
@@ -1126,10 +1188,11 @@ function renderSession() {
           <button class="btn sm ghost" onclick="startFreshSession()">Start a new Decode</button>
           ${st.status === 'ended' ? `<button class="btn sm ghost" onclick="clearSessionAuth();clearDraft();location.href='../'">Done &rarr; Back to Demismatch</button>` : ''}
         </div>
-        ${st.status === 'ended' ? `
+        ${decodeMsg ? renderFeedbackStrip('decode', S.decodeFeedback) : ''}
+        ${(decodeMsg || st.status === 'ended') ? `
           <label class="optin-box">
             <input type="checkbox" ${S.optInChecked ? 'checked' : ''} onchange="toggleOptInPreview(this.checked)">
-            <span><strong>Optional (OFF by default):</strong> Preview and submit a redacted copy to help improve Decode Talk (kept 30 days, deletable anytime). Otherwise everything is auto-wiped within 24 hours.</span>
+            <span><strong>Optional (OFF by default):</strong> Help improve Decode Talk by previewing and sharing a scrubbed copy (names, emails, phones, and URLs removed first; kept 30 days, deletable anytime). Otherwise nobody reads your session and it auto-wipes in 24 hours.</span>
           </label>
           ${S.optInChecked && !S.optInSubmittedRef ? `
             <div class="redact-preview">${esc(S.redactedPreview || 'Loading redacted preview...')}</div>
@@ -1276,6 +1339,40 @@ window.runFreeFirstRead = async () => {
   saveDraft();
   render();
   window.scrollTo({ top: 0, behavior: 'smooth' });
+};
+
+window.submitFeedback = async (stage, rating) => {
+  const fb = stage === 'decode' ? S.decodeFeedback : S.frFeedback;
+  fb.rating = rating;
+  if (rating === 'spot_on') fb.reasons = [];
+  fb.sent = true;
+  render();
+  const path = (stage === 'decode' && S.sessionId && S.sessionToken)
+    ? `/session/${encodeURIComponent(S.sessionId)}/feedback`
+    : '/feedback';
+  try {
+    await apiFetch(path, {
+      method: 'POST',
+      body: JSON.stringify({ stage, rating, reasons: fb.reasons }),
+    });
+  } catch (_) {}
+};
+
+window.toggleFeedbackReason = async (stage, reason) => {
+  const fb = stage === 'decode' ? S.decodeFeedback : S.frFeedback;
+  const i = fb.reasons.indexOf(reason);
+  if (i >= 0) fb.reasons.splice(i, 1); else fb.reasons.push(reason);
+  fb.sent = true;
+  render();
+  const path = (stage === 'decode' && S.sessionId && S.sessionToken)
+    ? `/session/${encodeURIComponent(S.sessionId)}/feedback`
+    : '/feedback';
+  try {
+    await apiFetch(path, {
+      method: 'POST',
+      body: JSON.stringify({ stage, rating: fb.rating || 'partly', reasons: fb.reasons }),
+    });
+  } catch (_) {}
 };
 
 window.openEvidence = () => {
@@ -1446,6 +1543,8 @@ window.startFreshSession = () => {
   S.facts = blankFacts();
   S.firstRead = null;
   S.crisisCopy = '';
+  S.frFeedback = { rating: '', reasons: [], sent: false };
+  S.decodeFeedback = { rating: '', reasons: [], sent: false };
   S.sessionId = null;
   S.sessionToken = null;
   S.sess = null;
