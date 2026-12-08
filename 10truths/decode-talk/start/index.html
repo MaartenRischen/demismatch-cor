@@ -137,20 +137,22 @@ textarea:focus,input[type=text]:focus{outline:2px solid var(--teal);outline-offs
 
 /* Screen 2: Tap-to-Build Yesterday Reconstructor */
 .yday-wrap{margin-bottom:12px}
-.yday-mode-bar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
-.yday-mode-btn{background:transparent;border:1px solid rgba(45,107,107,.45);color:var(--teal);border-radius:999px;padding:5px 11px;font:600 10.5px/1.1 var(--mono);cursor:pointer;white-space:nowrap}
-.yday-mode-btn:hover{background:#dcece9}
-.yday-row{padding-top:12px;margin-top:12px;border-top:1px solid rgba(58,18,24,.1)}
+.field-sub{font:400 .86rem/1.44 var(--serif);color:var(--dim);margin:-3px 0 9px}
+.save-banner{background:#f3ead2;border:1px solid rgba(196,150,44,.55);border-left:4px solid var(--gold);border-radius:8px;padding:10px 13px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:.86rem;line-height:1.4;color:var(--oxblood)}
+.yday-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.yday-head-title{font:600 .96rem/1.3 var(--serif);color:var(--oxblood);margin:0}
+.yday-head-sub{font:400 .83rem/1.35 var(--serif);color:var(--dim);margin:2px 0 0}
+.yday-row{padding-top:11px;margin-top:11px;border-top:1px solid rgba(58,18,24,.1)}
 .yday-row:first-of-type{padding-top:0;margin-top:0;border-top:0}
 .yday-row-k{display:flex;justify-content:space-between;align-items:center;font:600 10px/1.2 var(--mono);letter-spacing:.11em;text-transform:uppercase;color:var(--oxblood);margin-bottom:7px}
-.yday-row-k span.yrc{color:var(--teal);font-weight:600}
 .yday-grid{display:flex;flex-wrap:wrap;gap:6px}
-.yday-tile{width:auto;background:var(--parchment);border:1px solid rgba(58,18,24,.22);color:var(--oxblood);border-radius:18px;padding:7px 12px;font:500 .84rem/1.22 var(--serif);cursor:pointer;text-align:left;min-height:36px;display:inline-flex;align-items:center;transition:all .11s}
+.yday-tile{width:auto;background:var(--parchment);border:1px solid rgba(58,18,24,.22);color:var(--oxblood);border-radius:18px;padding:6px 11px;font:500 .83rem/1.2 var(--serif);cursor:pointer;text-align:left;min-height:35px;display:inline-flex;align-items:center;transition:all .11s}
 .yday-tile:hover{border-color:var(--teal);background:#efe6d1}
 .yday-tile.on{background:var(--oxblood);color:#f3ead4;border-color:var(--oxblood);font-weight:600}
-.yday-note-in{margin-top:8px;padding:8px 10px !important;font-size:.88rem !important;background:#fbf7ed !important;border:1px solid rgba(58,18,24,.18) !important}
+.yday-note-in{margin-top:8px;padding:8px 10px !important;font-size:.9rem !important;background:#fbf7ed !important;border:1px solid rgba(58,18,24,.18) !important}
 .yday-note-in:focus{background:#fff !important;border-color:var(--teal) !important}
-.yday-norm{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:13px;padding-top:12px;border-top:1px solid rgba(58,18,24,.12)}
+.yday-extra{margin-top:12px;padding-top:12px;border-top:1px solid rgba(58,18,24,.12)}
+.yday-norm{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:12px;padding-top:12px;border-top:1px solid rgba(58,18,24,.12)}
 .yday-norm-btn{width:100%;background:var(--parchment);border:1px solid rgba(58,18,24,.22);color:var(--dim);border-radius:7px;padding:9px 8px;font:600 10.5px/1.2 var(--mono);cursor:pointer;text-align:center;min-height:40px;transition:all .11s}
 .yday-norm-btn:hover{border-color:var(--teal);color:var(--oxblood)}
 .yday-norm-btn.on{background:#dcece9;border-color:var(--teal);color:#154747}
@@ -397,7 +399,7 @@ textarea:focus,input[type=text]:focus{outline:2px solid var(--teal);outline-offs
 .optin-box input{margin-top:3px;accent-color:var(--teal);width:17px;height:17px;flex:none}
 .redact-preview{background:#e5d8bc;border:1px solid var(--rule);border-radius:6px;padding:11px 13px;margin-top:10px;font:400 11.5px/1.45 var(--mono);color:var(--oxblood);white-space:pre-wrap;max-height:260px;overflow:auto}
 
-.print-only{display:none}
+.print-only{display:none !important}
 .pdf-masthead{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;padding-bottom:12px;margin-bottom:18px;border-bottom:2px solid var(--oxblood);position:relative}
 .pdf-masthead::after{content:"";position:absolute;left:0;right:0;bottom:-5px;height:1px;background:var(--gold)}
 .pdf-brand{display:flex;align-items:center;gap:8px;font:700 18px/1 var(--serif);color:var(--oxblood)}
@@ -408,8 +410,9 @@ textarea:focus,input[type=text]:focus{outline:2px solid var(--teal);outline-offs
 @media print {
   *{-webkit-print-color-adjust:exact !important;print-color-adjust:exact !important}
   html,body{background:#fff !important;color:#1f0b0e !important;font-size:10.3pt !important;line-height:1.5 !important}
-  nav.doors,details.dstrip,.cor-strip,.no-print,.fu-bar,.nav-row{display:none !important}
+  nav.doors,details.dstrip,.cor-strip,.no-print,.fu-bar,.nav-row,.save-banner{display:none !important}
   .print-only{display:block !important}
+  .pdf-masthead.print-only,.pdf-footer.print-only{display:flex !important}
   .dt-wrap{max-width:100% !important;padding:0 !important;margin:0 !important}
   .decode-sec h2{break-after:avoid;page-break-after:avoid}
   .card,.ideal-box,.sr-strip,.cmap,.cmap-tier,.tmap,.verdict-card{break-inside:avoid;page-break-inside:avoid}
@@ -448,8 +451,8 @@ const STARTER_PILLS = [
 
 const SHARPEST_OPTIONS = [
   ['waking', 'Waking up'],
-  ['midday', 'Mid-workday'],
-  ['after_work', 'Right after work stops'],
+  ['midday', 'Midday / afternoon'],
+  ['early_evening', 'Early evening'],
   ['late_night', 'Late at night'],
   ['all_day', 'Constant all day'],
 ];
@@ -457,66 +460,59 @@ const SHARPEST_OPTIONS = [
 const YESTERDAY_ROWS = [
   {
     id: 'morning',
-    label: 'Morning',
-    placeholder: 'Or write what your morning actually looked like (optional)...',
+    label: 'After waking',
+    placeholder: 'Or write your own (optional)',
     tiles: [
-      'Stayed in bed / slept late',
-      'Woke up already tired',
-      'Woke to an alarm',
-      'Woke on my own',
-      'Phone in bed',
+      'Stayed in bed late',
+      'Woke up tired',
+      'Phone first thing',
       'Rushed start',
-      'Outside within an hour',
-      'Talked to someone in person',
-      'Night shift / slept in the day',
+      'Outside within 1h',
+      'Saw someone in person',
+      'Slept in the day',
     ],
   },
   {
     id: 'main_day',
-    label: 'Main day',
-    placeholder: 'Or write what you actually did during the day (optional)...',
+    label: 'Main part of the day',
+    placeholder: 'Or write your own (optional)',
     tiles: [
       'Home most of it',
-      'Out most of it',
       'Alone most of it',
-      'Around people most of it',
-      'Screens or desk most of it',
+      'Screens or desk',
       'On my feet / hands-on',
-      'Drifted / barely got moving',
-      'Finished something concrete',
-      'Someone else set my pace',
+      'Around people',
+      'Barely got moving',
+      'Finished a real task',
     ],
   },
   {
     id: 'food_breaks',
     label: 'Food & breaks',
-    placeholder: 'Or write what food and breaks looked like (optional)...',
+    placeholder: 'Or write your own (optional)',
     tiles: [
       'Barely ate / skipped',
-      'Coffee or energy drinks first',
+      'Caffeine first',
       'First food after noon',
       'Snacks or delivery',
-      'Sat down for a meal',
+      'Sat for a real meal',
       'Ate with someone',
-      'Ate while doing something else',
-      'Stepped outside',
       'No real break',
     ],
   },
   {
     id: 'evening',
-    label: 'Evening to bed',
-    placeholder: 'Or write how your evening and sleep went (optional)...',
+    label: 'Evening & sleep',
+    placeholder: 'Or write your own (optional)',
     tiles: [
       'On my own',
-      'With someone in person',
-      'Went out',
-      'Shows, games, or scrolling',
+      'With someone',
+      'Shows, games, feeds',
       'Worked or chores late',
-      'Drinks, weed, or something to unwind',
-      'Phone in bed',
-      'Asleep after midnight',
-      'Could not sleep / woke up at night',
+      'Alcohol or weed',
+      'Phone in bed at night',
+      'Asleep past midnight',
+      'Slept poorly / woke up',
     ],
   },
 ];
@@ -561,26 +557,17 @@ const ECOLOGY_CARDS = [
   {
     id: 'habitat',
     title: 'Surroundings & noise',
-    sub: 'What you see and hear from morning to night.',
+    sub: 'Noise, nature, and how quiet it is where you live and sleep.',
     questions: [
-      {
-        field: 'outsideDoor',
-        label: 'What is right outside your front door?',
-        type: 'single',
-        options: [
-          ['green_quiet', 'Trees, water, or quiet green'],
-          ['residential_streets', 'Quiet residential streets'],
-          ['traffic_concrete_crowds', 'Traffic, concrete, or crowds'],
-        ],
-      },
       {
         field: 'nearestNoTraffic',
         label: 'Nearest place where you cannot hear traffic',
         type: 'single',
         options: [
+          ['quiet_at_home', 'Cannot hear traffic at home'],
           ['walk_under_15m', 'Walk under 15 min'],
           ['short_trip', 'Short drive or transit trip'],
-          ['rarely_never', 'Rarely or never get to one'],
+          ['rarely_never', '30+ min away, or none nearby'],
         ],
       },
       {
@@ -605,26 +592,29 @@ const ECOLOGY_CARDS = [
       },
       {
         field: 'habitatNote',
-        label: 'Anything the options missed about where you live? (optional)',
+        label: 'Anything missed about where you live? (optional)',
         type: 'text',
-        placeholder: 'e.g. Thin walls, basement flat, travel every week, live in a van...',
+        isNote: true,
+        placeholder: 'e.g. Thin walls, van, travel',
       },
     ],
   },
   {
     id: 'people',
     title: 'People around you',
-    sub: 'Who you see each week, and who would still be there if your job changed.',
+    sub: 'Who you see each week, outside of work or school.',
     questions: [
       {
         field: 'dailyContact',
-        label: 'Who you talk with on a normal weekday',
-        type: 'single',
+        label: 'Who you talk with most weekdays (Pick all that fit)',
+        type: 'multi',
+        exclusive: 'mostly_solo',
         options: [
           ['mostly_solo', 'Mostly alone'],
-          ['coworkers_strangers', 'Coworkers or strangers'],
           ['household_family', 'Household or family'],
+          ['coworkers_strangers', 'Coworkers or classmates'],
           ['close_peers', 'Close friends'],
+          ['online_phone', 'Online or phone mostly'],
         ],
       },
       {
@@ -640,7 +630,7 @@ const ECOLOGY_CARDS = [
       },
       {
         field: 'keepIfJobEnded',
-        label: 'People you see weekly who would stay in your life if your job ended',
+        label: 'People you see weekly outside work or school',
         type: 'single',
         options: [
           ['0', '0'],
@@ -650,11 +640,12 @@ const ECOLOGY_CARDS = [
       },
       {
         field: 'sharedGoalRecent',
-        label: 'Last time you built, cooked, fixed, or solved something together with others',
+        label: 'Last time you built, cooked, fixed, or solved something with others',
         type: 'single',
         options: [
           ['this_week', 'This week'],
           ['this_month', 'This month'],
+          ['months_ago', 'Months ago'],
           ['rarely_never', 'Rarely or never'],
         ],
       },
@@ -671,30 +662,31 @@ const ECOLOGY_CARDS = [
       },
       {
         field: 'peopleNote',
-        label: 'Anything the options missed about the people in your week? (optional)',
+        label: 'Anything missed about the people in your week? (optional)',
         type: 'text',
-        placeholder: 'e.g. Long-distance partner, mostly online friends, estranged from family...',
+        isNote: true,
+        placeholder: 'e.g. Long-distance, estranged',
       },
     ],
   },
   {
     id: 'workAgency',
-    title: 'Work & control over your day',
-    sub: 'Whether your work ends in something finished, and who sets your pace.',
+    title: 'Daily work & control',
+    sub: 'Whether your days end in something finished, and who sets your pace.',
     questions: [
       {
         field: 'tangibleClosure',
-        label: 'At the end of a workday, can you point to something finished because of you?',
+        label: 'At the end of a normal day, can you point to something finished because of you?',
         type: 'single',
         options: [
-          ['rarely_endless', 'Rarely, it never finishes'],
+          ['rarely_endless', 'Rarely - it never ends'],
           ['sometimes', 'Sometimes'],
           ['most_days', 'Most days'],
         ],
       },
       {
         field: 'hourControl',
-        label: 'How much say do you have over how your hours run?',
+        label: 'How much say do you have over your daily schedule?',
         type: 'single',
         options: [
           ['almost_none', 'Almost none'],
@@ -704,20 +696,21 @@ const ECOLOGY_CARDS = [
       },
       {
         field: 'workShape',
-        label: 'What most of your weekdays look like',
+        label: 'What fills most of your weekdays?',
         type: 'single',
         options: [
           ['screens_meetings_admin', 'Screens, meetings, or admin'],
           ['hands_on_physical', 'Hands-on or physical work'],
-          ['care_service_people', 'Care, service, or dealing with people'],
-          ['studying_between_jobs', 'Studying or between jobs'],
+          ['care_service_people', 'Care, parenting, or service'],
+          ['studying_between_jobs', 'Studying, retired, or off work'],
         ],
       },
       {
         field: 'workNote',
-        label: 'Anything the options missed about your work or days? (optional)',
+        label: 'Anything missed about your work or days? (optional)',
         type: 'text',
-        placeholder: 'e.g. Unemployed, stay-at-home parent, disabled, freelance bursts...',
+        isNote: true,
+        placeholder: 'e.g. Unemployed, gigs, parent',
       },
     ],
   },
@@ -728,28 +721,29 @@ const ECOLOGY_CARDS = [
     questions: [
       {
         field: 'weekdayDiet',
-        label: 'Weekday food',
+        label: 'Most weekdays, what do you eat?',
         type: 'single',
         options: [
           ['mostly_whole_cooked', 'Mostly whole or cooked food'],
           ['mixed', 'Mixed'],
-          ['mostly_packaged_delivery_skipped', 'Mostly packaged, delivery, or skipped'],
+          ['mostly_packaged_delivery_skipped', 'Mostly packaged or delivery'],
+          ['skipped_barely', 'Often skipped or barely eat'],
         ],
       },
       {
         field: 'energyCurve',
-        label: 'How your energy holds through an ordinary day',
+        label: 'How does your energy hold across the day?',
         type: 'single',
         options: [
           ['steady', 'Fairly steady'],
+          ['low_all_day', 'Low or flat all day'],
           ['afternoon_crash_shaky', 'Afternoon crash or shaky'],
-          ['heavy_late_eating', 'Light daytime, heavy late eating'],
           ['wired_on_caffeine', 'Wired on caffeine, then flat'],
         ],
       },
       {
         field: 'mealsWithOthers',
-        label: 'How often you sit down to eat with other people',
+        label: 'How often do you sit down to eat with other people?',
         type: 'single',
         options: [
           ['most_days', 'Most days'],
@@ -759,20 +753,21 @@ const ECOLOGY_CARDS = [
       },
       {
         field: 'fuelNote',
-        label: 'Anything the options missed about food or energy? (optional)',
+        label: 'Anything missed about food or energy? (optional)',
         type: 'text',
-        placeholder: 'e.g. Barely any appetite, night-shift meals, nausea, strict diet...',
+        isNote: true,
+        placeholder: 'e.g. Low appetite, nausea',
       },
     ],
   },
   {
     id: 'movement',
     title: 'Sitting & movement',
-    sub: 'How much of the day you sit versus move.',
+    sub: 'How much of your waking day is still versus moving.',
     questions: [
       {
         field: 'sittingHours',
-        label: 'Hours spent sitting on a normal weekday',
+        label: 'Waking hours spent sitting or lying down',
         type: 'single',
         options: [
           ['under_4h', 'Under 4 hours'],
@@ -782,63 +777,69 @@ const ECOLOGY_CARDS = [
       },
       {
         field: 'exertion',
-        label: 'Physical effort in a normal week',
+        label: 'Physical movement in a normal week',
         type: 'single',
         options: [
           ['almost_none', 'Almost none'],
           ['light_walking', 'Light walking or errands'],
-          ['solo_gym_or_labor', 'Solo gym or physical labor'],
-          ['physical_play_with_others', 'Sport, dancing, or active play with others'],
+          ['solo_gym', 'Solo gym or workout'],
+          ['physical_labor', 'Physical job or labor'],
+          ['physical_play_with_others', 'Sport or active play with others'],
         ],
       },
       {
         field: 'dailySteps',
         label: 'Average daily steps (optional)',
         type: 'text',
+        inputmode: 'numeric',
         placeholder: 'e.g. 3,500 or 8,000',
       },
       {
         field: 'movementNote',
-        label: 'Anything else about movement or physical limits? (optional)',
+        label: 'Anything else about movement or limits? (optional)',
         type: 'text',
-        placeholder: 'e.g. Mostly in bed, chronic pain, wheelchair, walk the dog twice a day...',
+        isNote: true,
+        placeholder: 'e.g. Chronic pain, in bed',
       },
     ],
   },
   {
     id: 'evening',
-    title: 'Evenings',
-    sub: 'What fills the hours once work and chores stop.',
+    title: 'Evenings & wind-down',
+    sub: 'What fills the hours once obligations stop.',
     questions: [
       {
         field: 'fillers',
-        label: 'What usually fills your evenings? (Pick all that fit)',
+        label: 'What usually fills your wind-down hours? (Pick all that fit)',
         type: 'multi',
         options: [
           ['short_feeds_news', 'Short feeds, scrolling, or news'],
           ['solo_gaming_streaming', 'Solo gaming or watching shows'],
           ['porn_dating_apps', 'Porn or dating apps'],
           ['alcohol_weed_nicotine', 'Alcohol, weed, or nicotine'],
-          ['making_reading_unhurried_people', 'Making things, reading, or unhurried time with people'],
+          ['chores_care_crash', 'Chores, caregiving, or straight to bed'],
+          ['making_reading_unhurried_people', 'Making things, reading, or unhurried company'],
         ],
       },
       {
         field: 'phoneDailyHours',
         label: 'Daily phone hours (optional)',
         type: 'text',
+        inputmode: 'decimal',
         placeholder: 'e.g. 4.5h',
       },
       {
         field: 'topApps',
-        label: 'Top 1 or 2 apps in the evening (optional)',
+        label: 'Top 1 or 2 apps (optional)',
         type: 'text',
-        placeholder: 'e.g. YouTube, Instagram, Reddit',
+        placeholder: 'e.g. YouTube, IG, Reddit',
       },
       {
         field: 'eveningNote',
         label: 'Anything else about your evenings? (optional)',
         type: 'text',
-        placeholder: 'e.g. Work nights, insomnia, up with a baby, collapse right after dinner...',
+        isNote: true,
+        placeholder: 'e.g. Night shift, insomnia',
       },
     ],
   },
@@ -855,28 +856,29 @@ const ECOLOGY_CARDS = [
         options: [
           ['money_housing', 'Money, debt, or housing worry'],
           ['eggshells_conflict', 'Walking on eggshells or ongoing conflict'],
-          ['status_performance', 'Constant performance, rank, or job threat'],
+          ['status_performance', 'Job insecurity or heavy work pressure'],
           ['health_worry', 'Ongoing health worry or pain'],
           ['solo_caregiving', 'Caring for kids or relatives mostly alone'],
-          ['none_objectively_safe', 'None of these, things are stable'],
+          ['none_objectively_safe', 'None of these'],
         ],
       },
       {
         field: 'pressureNote',
-        label: 'Anything else weighing on you right now? (optional)',
+        label: 'Anything else weighing on you? (optional)',
         type: 'text',
-        placeholder: 'e.g. Breakup, grief, immigration, legal stress, feeling stuck...',
+        isNote: true,
+        placeholder: 'e.g. Breakup, grief, visa',
       },
     ],
   },
   {
     id: 'touchConstraints',
     title: 'Touch, partner & fixed limits',
-    sub: 'So the advice fits what you can and cannot change right now.',
+    sub: 'Physical closeness, relationships, and fixed limits we should work around.',
     questions: [
       {
         field: 'physicalTouch',
-        label: 'Everyday warm physical contact (hugs, sitting close, roughhousing)',
+        label: 'Everyday warm physical contact (hugs, sitting close, affectionate touch)',
         type: 'single',
         options: [
           ['regular_warm', 'Regular and warm'],
@@ -891,13 +893,14 @@ const ECOLOGY_CARDS = [
         options: [
           ['partnered_steady', 'Partnered and steady'],
           ['partnered_strained', 'Partnered, strained or distant'],
-          ['single_content', 'Single and fine with it'],
-          ['single_unwanted_or_apps', 'Single, wanting a partner or stuck on apps'],
+          ['single_content', 'Single and content'],
+          ['single_unwanted_or_apps', 'Dating or wanting a partner'],
+          ['widowed_separated', 'Widowed or recently separated'],
         ],
       },
       {
         field: 'lockedConstraints',
-        label: 'What cannot change in the next 3 months? (Pick all that apply)',
+        label: 'Practical limits over the next 3 months (Pick all that fit)',
         type: 'multi',
         exclusive: 'flexible',
         options: [
@@ -913,7 +916,8 @@ const ECOLOGY_CARDS = [
         field: 'constraintNote',
         label: 'Any other fixed limit we should know? (optional)',
         type: 'text',
-        placeholder: 'e.g. Two toddlers under 4, no car, night shifts Thu-Sun',
+        isNote: true,
+        placeholder: 'e.g. Two toddlers, no car',
       },
     ],
   },
@@ -925,11 +929,11 @@ function blankFacts() {
     sleep: '',
     surroundings: '',
     basicsNote: '',
-    medsFlag: 'No',
+    medsFlag: '',
     medsExact: '',
-    unsafeFlag: 'No',
+    unsafeFlag: '',
     unsafeWho: '',
-    redFlagAnswer: 'No',
+    redFlagAnswer: '',
     redFlags: [],
     redFlagsNote: '',
     griefRecent: false,
@@ -947,7 +951,7 @@ function blankEcology() {
       habitatNote: '',
     },
     people: {
-      dailyContact: '',
+      dailyContact: [],
       nearbyCrewCount: '',
       keepIfJobEnded: '',
       sharedGoalRecent: '',
@@ -1009,8 +1013,8 @@ let S = {
   yday: blankYday(),
   ydayNotes: blankYdayNotes(),
   ydayDiffNote: '',
-  ydayFreeform: false,
   ydayNormal: true,
+  anchorRevealed: false,
   turnCount: 0,
   // Screen 3 & 4: Disambiguated Anchors, Safety Gates & Free First Read
   facts: blankFacts(),
@@ -1051,25 +1055,30 @@ function countWords(s) {
   return String(s || '').trim().split(/\s+/).filter(Boolean).length;
 }
 
+const MIC_SVG = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><line x1="12" y1="17" x2="12" y2="21"/><line x1="8" y1="21" x2="16" y2="21"/></svg>`;
+
 function saveDraft() {
   try {
     sessionStorage.setItem(DRAFT_KEY, JSON.stringify({
       view: S.view === 'session' ? 'first_read' : S.view,
       consentAge: S.consentAge,
       consentArt9: S.consentArt9,
+      draft: S.draft,
       selectedStarter: S.selectedStarter,
       starterUsed: S.starterUsed,
       sharpestWhen: S.sharpestWhen,
+      anchorRevealed: S.anchorRevealed,
       history: S.history,
       activePrompt: S.activePrompt,
+      selectedChips: S.selectedChips,
       yday: S.yday,
       ydayNotes: S.ydayNotes,
       ydayDiffNote: S.ydayDiffNote,
-      ydayFreeform: S.ydayFreeform,
       ydayNormal: S.ydayNormal,
       turnCount: S.turnCount,
       facts: S.facts,
       firstRead: S.firstRead,
+      crisisCopy: S.crisisCopy,
     }));
   } catch (_) {}
 }
@@ -1081,19 +1090,22 @@ function loadDraft() {
     const d = JSON.parse(raw);
     if (d.consentAge) S.consentAge = true;
     if (d.consentArt9) S.consentArt9 = true;
+    if (typeof d.draft === 'string') S.draft = d.draft;
     if (d.selectedStarter) S.selectedStarter = d.selectedStarter;
     if (d.starterUsed) S.starterUsed = true;
     if (d.sharpestWhen) S.sharpestWhen = d.sharpestWhen;
+    if (d.anchorRevealed) S.anchorRevealed = true;
     if (Array.isArray(d.history)) S.history = d.history;
     if (d.activePrompt) S.activePrompt = d.activePrompt;
+    if (Array.isArray(d.selectedChips)) S.selectedChips = d.selectedChips;
     if (d.yday && typeof d.yday === 'object') S.yday = { ...blankYday(), ...d.yday };
     if (d.ydayNotes && typeof d.ydayNotes === 'object') S.ydayNotes = { ...blankYdayNotes(), ...d.ydayNotes };
     if (typeof d.ydayDiffNote === 'string') S.ydayDiffNote = d.ydayDiffNote;
-    if (typeof d.ydayFreeform === 'boolean') S.ydayFreeform = d.ydayFreeform;
     if (typeof d.ydayNormal === 'boolean') S.ydayNormal = d.ydayNormal;
     if (d.turnCount) S.turnCount = d.turnCount;
     if (d.facts) S.facts = { ...blankFacts(), ...d.facts };
     if (d.firstRead) S.firstRead = d.firstRead;
+    if (typeof d.crisisCopy === 'string') S.crisisCopy = d.crisisCopy;
     if (d.view && ['start', 'listen', 'facts', 'first_read'].includes(d.view)) {
       if (d.view === 'first_read' && !d.firstRead) S.view = 'facts';
       else if (d.view === 'listen' && !S.history.length) S.view = 'start';
@@ -1104,15 +1116,19 @@ function loadDraft() {
 
 function saveEcoDraft() {
   try {
-    sessionStorage.setItem(ECO_KEY, JSON.stringify({ ecoStep: S.ecoStep, ecology: S.ecology }));
+    localStorage.setItem(ECO_KEY, JSON.stringify({ ecoStep: S.ecoStep, ecology: S.ecology, savedAt: Date.now() }));
   } catch (_) {}
 }
 
 function loadEcoDraft() {
   try {
-    const raw = sessionStorage.getItem(ECO_KEY);
+    const raw = localStorage.getItem(ECO_KEY) || sessionStorage.getItem(ECO_KEY);
     if (!raw) return;
     const d = JSON.parse(raw);
+    if (d.savedAt && Date.now() - d.savedAt > 24 * 60 * 60 * 1000) {
+      clearEcoDraft();
+      return;
+    }
     if (typeof d.ecoStep === 'number' && d.ecoStep >= 0 && d.ecoStep < ECOLOGY_CARDS.length) {
       S.ecoStep = d.ecoStep;
     }
@@ -1123,13 +1139,25 @@ function loadEcoDraft() {
           base[k] = { ...base[k], ...d.ecology[k] };
         }
       }
+      if (typeof base.people.dailyContact === 'string') {
+        base.people.dailyContact = base.people.dailyContact ? [base.people.dailyContact] : [];
+      }
       S.ecology = base;
     }
   } catch (_) {}
 }
 
 function clearEcoDraft() {
-  try { sessionStorage.removeItem(ECO_KEY); } catch (_) {}
+  try { localStorage.removeItem(ECO_KEY); sessionStorage.removeItem(ECO_KEY); } catch (_) {}
+}
+
+function syncOutsideDoorFromFacts() {
+  if (!S.ecology.habitat) S.ecology.habitat = {};
+  if (S.ecology.habitat.outsideDoor) return;
+  const sur = S.facts?.surroundings;
+  if (sur === 'green_quiet') S.ecology.habitat.outsideDoor = 'green_quiet';
+  else if (sur === 'quiet_streets') S.ecology.habitat.outsideDoor = 'residential_streets';
+  else if (sur === 'traffic_concrete_noise') S.ecology.habitat.outsideDoor = 'traffic_concrete_crowds';
 }
 
 function saveSessionAuth(sessionId, sessionToken) {
@@ -1399,7 +1427,6 @@ function renderCascadeMap(cascade) {
       <div class="cmap-tier t-lever">
         <div class="cmap-tier-k">
           <span>What to change first</span>
-          ${lever.forceClass ? `<span class="cmap-force-pill">${esc(lever.forceClass)}</span>` : ''}
         </div>
         ${lever.title ? `<h3 class="cmap-lever-title">${esc(lever.title)}</h3>` : ''}
         ${lever.action ? `<p class="cmap-lever-act">${esc(lever.action)}</p>` : ''}
@@ -1428,7 +1455,7 @@ function renderCascadeMap(cascade) {
       </div>
       ${cascade.notMismatchFlag ? `
         <div class="cmap-doc-flag">
-          <strong>Doctor check comes first:</strong> The scale of exhaustion or flatness you described goes beyond what your daily environment alone explains. A doctor needs to check for a quiet physical fault first.
+          <strong>Doctor check comes first:</strong> What you described goes beyond what your daily environment alone explains. A doctor needs to check for a physical cause first.
         </div>
       ` : ''}
       <div class="cmap-flow">
@@ -1669,10 +1696,10 @@ function renderDecodeCard(decodeMd, standIns, serverStudyCount, topicMap = [], h
   return `
     <header class="pdf-masthead print-only">
       <div class="pdf-brand">${RINGS_SVG}<span>Demismatch &middot; Decode Talk</span></div>
-      <div class="pdf-meta">Private Decode &middot; ${studyCount} peer-reviewed studies in Cor<br>${esc(today)} &middot; cor.demismatch.com</div>
+      <div class="pdf-meta">Private full read &middot; ${studyCount} peer-reviewed studies<br>${esc(today)} &middot; cor.demismatch.com</div>
     </header>
     <div class="verdict-card">
-      <div class="verdict-seal">${RINGS_SVG}<span>Backed by ${studyCount} peer-reviewed ${studyCount === 1 ? 'study' : 'studies'} in Cor</span></div>
+      ${studyCount ? `<div class="verdict-seal">${RINGS_SVG}<span>Backed by ${studyCount} peer-reviewed ${studyCount === 1 ? 'study' : 'studies'}</span></div>` : ''}
       <h1 class="title" style="font-size:1.58rem;margin-bottom:6px">${esc(firstSec.heading || 'The short read')}</h1>
       ${patternTitle && !hasCascadeAbove ? `<div class="pattern-pill">${esc(patternTitle)}</div>` : ''}
       ${topics.length ? `
@@ -1686,7 +1713,7 @@ function renderDecodeCard(decodeMd, standIns, serverStudyCount, topicMap = [], h
       ` : ''}
       <div class="decode-sec" style="margin-bottom:4px">${renderMarkdownBlock(firstSec.content)}</div>
       <div class="no-print" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px">
-        <button class="btn sm ghost" onclick="window.print()">Print / Save PDF (includes all studies)</button>
+        <button class="btn sm ghost" onclick="window.print()">Save or print PDF</button>
         ${studyCount ? `<button class="btn sm ghost" onclick="openEvidence()">Jump to ${studyCount} studies &darr;</button>` : ''}
       </div>
     </div>
@@ -1695,7 +1722,7 @@ function renderDecodeCard(decodeMd, standIns, serverStudyCount, topicMap = [], h
     ${restSecs.map(renderStyledSection).join('')}
     ${refsHtml}
     <footer class="pdf-footer print-only">
-      <span>Decode Talk is an educational research read backed by Cor (7,032 findings, 5,074 studies), not medical diagnosis or therapy.</span>
+      <span>Decode Talk is an educational research read backed by peer-reviewed studies in Cor (7,032 findings, 5,074 studies), not medical diagnosis or therapy.</span>
       <span>demismatch.com/decode-talk</span>
     </footer>
   `;
@@ -1706,18 +1733,17 @@ function renderDecodeCard(decodeMd, standIns, serverStudyCount, topicMap = [], h
 function renderCrisisStop() {
   return `
     <div class="card warn">
-      <div class="eyebrow" style="color:var(--bad)">Safety check stopped before payment &middot; $0 charged</div>
-      <h2 class="q-title" style="color:var(--bad)">Someone in danger needs a real person right now.</h2>
+      <div class="eyebrow" style="color:var(--bad)">Safety check stopped</div>
+      <h2 class="q-title" style="color:var(--bad)">Please talk with a real person right now.</h2>
       <div style="margin:10px 0;line-height:1.6">${renderMarkdownBlock(S.crisisCopy)}</div>
-      <p class="muted" style="margin:10px 0 0">You have not been charged. If this triggered on an idiom or resolved past history, you can start over.</p>
+      <p class="muted" style="margin:10px 0 0">Nothing was charged. If we misread what you wrote, you can start over below.</p>
     </div>
-    <button class="btn sm ghost" onclick="startFreshSession()">&larr; Start over</button>
+    <button class="btn sm ghost" onclick="startFreshSession(true)">&larr; Start over</button>
   `;
 }
 
 function shouldShowAnchor() {
-  const wc = countWords(S.draft);
-  return Boolean(S.selectedStarter || (wc > 0 && wc < 12));
+  return Boolean(S.selectedStarter || S.anchorRevealed);
 }
 
 function renderStart() {
@@ -1727,41 +1753,44 @@ function renderStart() {
   const showAnchor = shouldShowAnchor();
   const isRec = Boolean(recObj && recTarget === 'draft');
   const helperMsg = !hasInput
-    ? 'Type, speak, or tap one starting point above to begin.'
-    : (!consented ? 'Tick the 18+ privacy box above to continue.' : '');
+    ? 'Write, speak, or pick one line above to begin.'
+    : (!consented ? 'Tick the 18+ consent box above to continue.' : '');
 
   return `
     ${saved ? `
       <div class="card ok" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
-        <span><strong>Active Decode session found</strong> on this device (valid up to 24h).</span>
+        <span><strong>Paid session saved</strong> on this device (kept for 24h).</span>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
-          <button class="btn sm" onclick="resumeSavedSession()">Resume my Decode &rarr;</button>
-          <button class="btn sm ghost" onclick="startFreshSession()">Start fresh</button>
+          <button class="btn sm" onclick="resumeSavedSession()">Resume session &rarr;</button>
+          <button class="btn sm ghost" onclick="startFreshSession()">Start over</button>
         </div>
       </div>
     ` : ''}
 
-    <div class="prog-head"><span>Free first read &middot; No payment yet</span><span>Step 1 of 3</span></div>
-    <div class="prog-track"><div class="prog-fill" style="width:20%"></div></div>
+    <div class="prog-head"><span>Step 1 of 3 &middot; Start</span><span>Free first read</span></div>
+    <div class="prog-track"><div class="prog-fill" style="width:25%"></div></div>
     ${S.error ? `<div class="card warn" style="font-size:.9rem">${esc(S.error)}</div>` : ''}
 
     <div class="privacy-calm">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-      <div><strong>We take privacy extremely seriously.</strong> Built to strict EU GDPR (Art. 9) standards: no account, no name, and your IP is never saved. Nobody reads what you write, nothing trains AI, and sessions wipe automatically within 24h. <a href="../privacy.html">Full details &rarr;</a></div>
+      <div><strong>Private by design (EU GDPR Art. 9).</strong> No account, no name, and your IP is never saved. No human reads what you write unless you opt in at the end, nothing trains AI, and everything wipes within 24h. <a href="../privacy.html">Details &rarr;</a></div>
     </div>
 
     <div class="card">
-      <div class="eyebrow">Step 1 of 3</div>
       <h1 class="title">What brought you here?</h1>
-      <p class="q-sub">Say it in your own words or pick one below. You get a free first read first; pay ${esc(S.pricing.displayPrice)} only if you want the full breakdown, linked studies, and what to change first.</p>
+      <p class="q-sub">Write or speak in your own words, or pick the closest line below. Your first read is free - pay ${esc(S.pricing.displayPrice)} later only if you want the full read.</p>
 
       <textarea id="draftBox" rows="3" placeholder="e.g. 'Wired all afternoon, flat at night, keep canceling plans even when I want to go'" oninput="onStartDraftInput(this.value)">${esc(S.draft)}</textarea>
-      <div class="mic-row">
-        <button type="button" class="mic-btn ${isRec ? 'rec' : ''}" onclick="toggleMic('draft','draftBox')">
-          ${isRec ? '&#9632; Stop speaking' : '&#127908; Speak instead of typing'}
-        </button>
-        ${S.draft.trim() ? `<span class="muted mono" style="font-size:10.5px">${countWords(S.draft)} word${countWords(S.draft) === 1 ? '' : 's'}</span>` : ''}
-      </div>
+      ${(SpeechRec || S.draft.trim()) ? `
+        <div class="mic-row">
+          ${SpeechRec ? `
+            <button type="button" class="mic-btn ${isRec ? 'rec' : ''}" onclick="toggleMic('draft','draftBox')">
+              ${isRec ? '&#9632; Stop speaking' : `${MIC_SVG} Speak instead of typing`}
+            </button>
+          ` : '<span></span>'}
+          ${S.draft.trim() ? `<span class="muted mono" style="font-size:10.5px">${countWords(S.draft)} word${countWords(S.draft) === 1 ? '' : 's'}</span>` : ''}
+        </div>
+      ` : ''}
 
       <div class="or-div">Or pick one to start</div>
       <div class="starter-grid">
@@ -1770,7 +1799,7 @@ function renderStart() {
           return `
             <button type="button" class="starter-btn ${isOn ? 'on' : ''}" onclick="selectStarter('${st.replace(/'/g,"\\'")}')">
               <span>${esc(st)}</span>
-              <span class="arr">${isOn ? '&#10003;' : '+'}</span>
+              <span class="arr">${isOn ? '&#10003;' : '&#9675;'}</span>
             </button>
           `;
         }).join('')}
@@ -1798,7 +1827,7 @@ function renderStart() {
 
     <div class="card warn" style="font-size:.86rem">
       <strong style="display:block;margin-bottom:3px">In immediate danger right now?</strong>
-      Do not use this tool. Reach a real person now at <a href="https://findahelpline.com" target="_blank" rel="noopener" style="color:var(--bad);font-weight:600">findahelpline.com</a> (US/CA: 988 &middot; UK: 116 123 &middot; NL: 113 &middot; EU: 112). Our free safety check runs on every turn.
+      Do not use this tool. Reach a real person now at <a href="https://findahelpline.com" target="_blank" rel="noopener" style="color:var(--bad);font-weight:600">findahelpline.com</a> (US/CA: 988 &middot; UK: 116 123 &middot; NL: 113 &middot; EU: 112).
     </div>
   `;
 }
@@ -1819,12 +1848,11 @@ function ydayNotesCount() {
 }
 
 function ydayHasContent() {
-  return ydayTapCount() > 0 || ydayNotesCount() > 0 || Boolean(String(S.ydayDiffNote || '').trim());
+  return ydayTapCount() > 0 || ydayNotesCount() > 0 || Boolean(String(S.ydayDiffNote || '').trim()) || Boolean(S.draft.trim());
 }
 
 function assembleYesterdayReply() {
   const typed = S.draft.trim();
-  if (S.ydayFreeform || !ydayHasContent()) return typed;
   const rowParts = [];
   for (const row of YESTERDAY_ROWS) {
     const picks = Array.isArray(S.yday[row.id]) ? S.yday[row.id] : [];
@@ -1835,36 +1863,37 @@ function assembleYesterdayReply() {
       rowParts.push(`${row.label}: ${seg}`);
     }
   }
-  const dayTag = S.ydayNormal ? 'normal day' : 'not a normal day';
-  let msg = `Yesterday (${dayTag}) - ${rowParts.join('. ')}.`;
   const diffNote = !S.ydayNormal ? String(S.ydayDiffNote || '').trim() : '';
+  if (!rowParts.length && !diffNote) return typed;
+  const dayTag = S.ydayNormal ? 'normal day' : 'not a normal day';
+  let msg = `Yesterday (${dayTag}) - ${rowParts.join('. ') || 'described below'}.`;
   if (diffNote) msg += ` What made it different: ${diffNote}.`;
-  if (typed) msg += ` Details: ${typed}`;
+  if (typed) msg += ` Extra detail: ${typed}`;
   return msg;
 }
 
 function renderListen() {
   if (S.crisisCopy) return renderCrisisStop();
-  const pct = Math.min(76, 26 + S.turnCount * 16);
+  const pct = Math.min(72, 42 + Math.max(0, S.turnCount - 1) * 10);
   const chips = Array.isArray(S.activePrompt?.chips) ? S.activePrompt.chips : [];
   const hasChips = chips.length > 0;
-  const isYdayTurn = isYesterdayPrompt();
-  const showYesterday = isYdayTurn && !S.ydayFreeform;
+  const showYesterday = Boolean(S.activePrompt) && isYesterdayPrompt();
   const canSendCustom = Boolean((S.draft.trim() || S.selectedChips.length || (showYesterday && ydayHasContent())) && !S.busy);
   const isRec = Boolean(recObj && recTarget === 'draft');
 
   // Keep the latest assistant question front-and-center; fold earlier turns cleanly on mobile
   const earlierTurns = S.history.length > 2 ? S.history.slice(0, -2) : [];
+  const earlierUserCount = earlierTurns.filter((m) => m.role === 'user').length;
   const recentTurns = S.history.length > 2 ? S.history.slice(-2) : S.history;
 
   return `
-    <div class="prog-head"><span>Free check-in &middot; Question ${Math.max(1, S.turnCount)} of 4</span><span>No charge yet</span></div>
+    <div class="prog-head"><span>Step 2 of 3 &middot; Quick follow-up</span><span>Free first read</span></div>
     <div class="prog-track"><div class="prog-fill" style="width:${pct}%"></div></div>
     ${S.error ? `<div class="card warn" style="font-size:.9rem">${esc(S.error)}</div>` : ''}
 
     ${earlierTurns.length ? `
       <details class="inv-prev">
-        <summary>Earlier questions (${Math.ceil(earlierTurns.length / 2)})</summary>
+        <summary>Earlier answers (${earlierUserCount || 1})</summary>
         <div class="inv-prev-list">
           ${earlierTurns.map((m) => m.role === 'user'
             ? `<div class="turn-u"><div class="tk">You</div>${esc(m.content)}</div>`
@@ -1882,33 +1911,54 @@ function renderListen() {
       ${S.busy ? `<div class="turn-a"><div class="tk">Decode Talk</div><p class="turn-heard" style="margin:0">Reading what you wrote...</p></div>` : ''}
     </div>
 
+    ${!S.busy && !S.activePrompt ? `
+      <div class="dyn-box">
+        <p class="yday-head-title" style="margin-bottom:6px">Ready for the quick basics &amp; safety check</p>
+        <p class="yday-head-sub" style="margin-bottom:12px">You can continue straight ahead, or add one more detail first.</p>
+        <textarea id="draftBox" rows="2" placeholder="Optional - add anything you want to clarify..." oninput="S.draft=this.value;saveDraft();updateSendBtn()">${esc(S.draft)}</textarea>
+        <div class="cta-foot">
+          ${S.draft.trim()
+            ? `<button type="button" id="sendListenBtn" class="btn full" onclick="sendListenTurn()">Add detail &amp; continue &rarr;</button>`
+            : `<button type="button" class="btn full" onclick="S.view='facts';saveDraft();render();window.scrollTo({top:0,behavior:'smooth'})">Continue to basics &amp; safety &rarr;</button>`
+          }
+        </div>
+      </div>
+      <div class="foot-links">
+        <button type="button" class="link-btn" onclick="startFreshSession()">Start over</button>
+      </div>
+    ` : ''}
+
     ${!S.busy && S.activePrompt ? `
       <div class="dyn-box">
         ${hasChips ? `
-          <span class="dyn-lbl">${S.activePrompt.multiSelect ? 'Tap all that fit, or reply in your own words' : 'Quick tap, or speak / type in your own words'}</span>
+          <span class="dyn-lbl">${S.activePrompt.multiSelect ? 'Pick all that fit, or write below' : 'Pick one, or write below'}</span>
           <div class="stack">
             ${chips.map((ch) => `
               <button type="button" class="dyn-chip ${S.selectedChips.includes(ch) ? 'on' : ''}" onclick="tapListenChip('${ch.replace(/'/g,"\\'")}')">
                 <span>${esc(ch)}</span>
-                <span class="dc-arr">${S.activePrompt.multiSelect ? (S.selectedChips.includes(ch) ? '&#10003;' : '+') : '&rarr;'}</span>
+                <span class="dc-arr">${S.selectedChips.includes(ch) ? '&#10003;' : '&#9675;'}</span>
               </button>
             `).join('')}
           </div>
-          <div class="or-div">Or reply in your own words</div>
-          <textarea id="draftBox" rows="2" placeholder="Add your own words or detail..." oninput="S.draft=this.value;updateSendBtn()">${esc(S.draft)}</textarea>
+          <div class="or-div">Or add your own words</div>
+          <textarea id="draftBox" rows="2" placeholder="Add your own words or detail..." oninput="S.draft=this.value;saveDraft();updateSendBtn()">${esc(S.draft)}</textarea>
           ${S.activePrompt.exampleHint ? `<p class="hint-sub">${esc(S.activePrompt.exampleHint)}</p>` : ''}
-          <div class="mic-row">
-            <button type="button" class="mic-btn ${isRec ? 'rec' : ''}" onclick="toggleMic('draft','draftBox')">
-              ${isRec ? '&#9632; Stop speaking' : '&#127908; Speak'}
-            </button>
-          </div>
+          ${SpeechRec ? `
+            <div class="mic-row">
+              <button type="button" class="mic-btn ${isRec ? 'rec' : ''}" onclick="toggleMic('draft','draftBox')">
+                ${isRec ? '&#9632; Stop speaking' : `${MIC_SVG} Speak`}
+              </button>
+            </div>
+          ` : ''}
           <div class="cta-foot">
-            <button type="button" id="sendListenBtn" class="btn full" ${canSendCustom ? '' : 'disabled'} onclick="sendListenTurn()">Send reply &rarr;</button>
+            <button type="button" id="sendListenBtn" class="btn full" ${canSendCustom ? '' : 'disabled'} onclick="sendListenTurn()">Continue &rarr;</button>
           </div>
         ` : showYesterday ? `
-          <div class="yday-mode-bar">
-            <span class="dyn-lbl" style="margin:0">Tap what fits, skip what does not, or write under any part</span>
-            <button type="button" class="yday-mode-btn" onclick="setYdayFreeform(true)">Just speak or write it</button>
+          <div class="yday-head">
+            <div>
+              <p class="yday-head-title">Tap what fits yesterday</p>
+              <p class="yday-head-sub">Skip anything that does not fit, or type your own note under any part.</p>
+            </div>
           </div>
           <div class="yday-wrap">
             ${YESTERDAY_ROWS.map((row) => {
@@ -1916,7 +1966,7 @@ function renderListen() {
               const noteVal = String(S.ydayNotes[row.id] || '');
               return `
                 <div class="yday-row">
-                  <div class="yday-row-k"><span>${esc(row.label)}</span>${picks.length || noteVal.trim() ? `<span class="yrc">${picks.length ? `${picks.length} picked` : 'note added'}</span>` : ''}</div>
+                  <div class="yday-row-k"><span>${esc(row.label)}</span></div>
                   <div class="yday-grid">
                     ${row.tiles.map((t) => `
                       <button type="button" class="yday-tile ${picks.includes(t) ? 'on' : ''}" onclick="toggleYdayTile('${row.id}','${t.replace(/'/g,"\\'")}')">${esc(t)}</button>
@@ -1931,22 +1981,29 @@ function renderListen() {
               <button type="button" class="yday-norm-btn ${!S.ydayNormal ? 'on' : ''}" onclick="setYdayNormal(false)">Not a normal day</button>
             </div>
             ${!S.ydayNormal ? `
-              <input type="text" class="yday-note-in" style="margin-top:8px" placeholder="What made yesterday different? (optional)" value="${esc(S.ydayDiffNote)}" oninput="S.ydayDiffNote=this.value;saveDraft();updateSendBtn()">
+              <input type="text" class="yday-note-in" style="margin-top:8px" placeholder="What was different?" value="${esc(S.ydayDiffNote)}" oninput="S.ydayDiffNote=this.value;saveDraft();updateSendBtn()">
             ` : ''}
+            <div class="yday-extra">
+              ${SpeechRec ? `
+                <button type="button" class="mic-btn prominent ${isRec ? 'rec' : ''}" style="margin-bottom:8px" onclick="toggleMic('draft','draftBox')">
+                  ${isRec ? '&#9632; Listening... tap to stop' : `${MIC_SVG} Speak yesterday instead (or add detail)`}
+                </button>
+              ` : ''}
+              <textarea id="draftBox" rows="2" placeholder="Anything else about yesterday? (optional)" oninput="S.draft=this.value;saveDraft();updateSendBtn()">${esc(S.draft)}</textarea>
+            </div>
           </div>
 
           <div class="cta-foot">
             <button type="button" id="sendListenBtn" class="btn full" ${canSendCustom ? '' : 'disabled'} onclick="sendListenTurn()">Continue &rarr;</button>
           </div>
         ` : `
-          <div class="yday-mode-bar">
-            <span class="dyn-lbl" style="margin:0">Speak (fastest) or type in your own words</span>
-            ${isYdayTurn ? `<button type="button" class="yday-mode-btn" onclick="setYdayFreeform(false)">Use quick taps instead</button>` : ''}
-          </div>
-          <button type="button" class="mic-btn prominent ${isRec ? 'rec' : ''}" onclick="toggleMic('draft','draftBox')">
-            ${isRec ? '&#9632; Listening... tap to stop' : '&#127908; Speak your answer'}
-          </button>
-          <textarea id="draftBox" rows="3" placeholder="Specific times, places, or examples help most..." oninput="S.draft=this.value;updateSendBtn()">${esc(S.draft)}</textarea>
+          <span class="dyn-lbl">${SpeechRec ? 'Speak or type in your own words' : 'Write in your own words'}</span>
+          ${SpeechRec ? `
+            <button type="button" class="mic-btn prominent ${isRec ? 'rec' : ''}" onclick="toggleMic('draft','draftBox')">
+              ${isRec ? '&#9632; Listening... tap to stop' : `${MIC_SVG} Speak your answer`}
+            </button>
+          ` : ''}
+          <textarea id="draftBox" rows="3" placeholder="Specific times, places, or examples help most..." oninput="S.draft=this.value;saveDraft();updateSendBtn()">${esc(S.draft)}</textarea>
           ${S.activePrompt.exampleHint ? `<p class="hint-sub">${esc(S.activePrompt.exampleHint)}</p>` : ''}
           <div class="cta-foot">
             <button type="button" id="sendListenBtn" class="btn full" ${canSendCustom ? '' : 'disabled'} onclick="sendListenTurn()">Continue &rarr;</button>
@@ -1956,7 +2013,7 @@ function renderListen() {
 
       <div class="foot-links">
         <button type="button" class="link-btn" onclick="startFreshSession()">Start over</button>
-        <button type="button" class="link-btn" onclick="stopMic();S.view='facts';saveDraft();render();window.scrollTo({top:0,behavior:'smooth'})">Skip to basics &amp; safety &rarr;</button>
+        <button type="button" class="link-btn" onclick="stopMic();S.view='facts';saveDraft();render();window.scrollTo({top:0,behavior:'smooth'})">Skip questions &rarr;</button>
       </div>
     ` : ''}
   `;
@@ -1966,9 +2023,15 @@ function renderFacts() {
   if (S.crisisCopy) return renderCrisisStop();
   const f = S.facts;
   const consented = S.consentAge && S.consentArt9;
+  const safetyAnswered = Boolean(f.medsFlag && f.unsafeFlag && f.redFlagAnswer);
+  const canSubmit = Boolean(consented && safetyAnswered && !S.busy);
+  const helperMsg = !safetyAnswered
+    ? 'Tap Yes or No on the 3 health & safety questions above to continue.'
+    : (!consented ? 'Tick the 18+ consent box above to continue.' : '');
+
   return `
-    <div class="prog-head"><span>Step 2 of 3 &middot; Basics &amp; safety</span><span>Free first read next</span></div>
-    <div class="prog-track"><div class="prog-fill" style="width:82%"></div></div>
+    <div class="prog-head"><span>Step 3 of 3 &middot; Basics &amp; safety</span><span>Free first read</span></div>
+    <div class="prog-track"><div class="prog-fill" style="width:85%"></div></div>
     ${S.error ? `<div class="card warn" style="font-size:.9rem">${esc(S.error)}</div>` : ''}
 
     <div class="card">
@@ -1977,30 +2040,30 @@ function renderFacts() {
       <p class="q-sub">A few plain physical facts before your free first read.</p>
 
       <div class="sec-div">
-        <label class="field-label" style="margin-top:0">First outdoor sky light on most weekdays</label>
-        <div class="grid-3">
+        <label class="field-label" style="margin-top:0">When do you first get outdoor daylight?</label>
+        <div class="stack">
           ${[
-            ['within_1h', 'Within 1h of waking'],
-            ['midday_afternoon', 'Midday or afternoon'],
-            ['almost_none', 'Almost none most weekdays'],
+            ['within_1h', 'Within 1 hour of waking'],
+            ['midday_afternoon', 'Late morning or afternoon'],
+            ['almost_none', 'Almost none most days'],
           ].map(([v, lbl]) => `<button type="button" class="tile ${f.firstLight === v ? 'on' : ''}" onclick="pickFact('firstLight','${v}')">${esc(lbl)}</button>`).join('')}
         </div>
       </div>
 
       <div class="sec-div">
         <label class="field-label" style="margin-top:0">Sleep</label>
-        <div class="grid-3">
+        <div class="stack">
           ${[
             ['steady_rested', 'Steady and rested'],
             ['short_or_irregular', 'Short, broken, or irregular'],
-            ['shift_or_night', 'Shift or night work'],
+            ['shift_or_night', 'Shift or night schedule'],
           ].map(([v, lbl]) => `<button type="button" class="tile ${f.sleep === v ? 'on' : ''}" onclick="pickFact('sleep','${v}')">${esc(lbl)}</button>`).join('')}
         </div>
       </div>
 
       <div class="sec-div">
-        <label class="field-label" style="margin-top:0">Daily surroundings</label>
-        <div class="grid-3">
+        <label class="field-label" style="margin-top:0">Daily surroundings outside your door</label>
+        <div class="stack">
           ${[
             ['green_quiet', 'Trees, water, or quiet green'],
             ['quiet_streets', 'Quiet neighborhood streets'],
@@ -2010,47 +2073,51 @@ function renderFacts() {
       </div>
 
       <div class="sec-div">
-        <label class="field-label" style="margin-top:0">Anything different or missing above? (optional)</label>
-        <input type="text" placeholder="e.g. Night shifts, mostly in bed, split sleep, live in a dorm or van..." value="${esc(f.basicsNote || '')}" oninput="setFactField('basicsNote',this.value)">
+        <label class="field-label" style="margin-top:0">Anything different or missing? (optional)</label>
+        <input type="text" placeholder="e.g. Night shift, split sleep" value="${esc(f.basicsNote || '')}" oninput="setFactField('basicsNote',this.value)">
       </div>
     </div>
 
     <div class="card">
-      <div class="eyebrow">Safety check</div>
-      <div class="q-title">Health &amp; safety questions</div>
+      <div class="eyebrow">Required safety check</div>
+      <div class="q-title">Three health &amp; safety questions</div>
+      <p class="q-sub">Tap Yes or No on each so your read handles medical and safety limits properly.</p>
 
       <div class="sec-div">
         <label class="field-label" style="margin-top:0">Prescription meds, sleeping pills, or daily alcohol / drugs?</label>
         <div class="grid-2">
-          <button type="button" class="tile ${f.medsFlag === 'No' ? 'on' : ''}" onclick="pickFact('medsFlag','No')">No</button>
+          <button type="button" class="tile ${f.medsFlag === 'No' ? 'on' : ''}" onclick="S.facts.medsFlag='No';S.facts.medsExact='';saveDraft();render()">No</button>
           <button type="button" class="tile ${f.medsFlag === 'Yes' ? 'on' : ''}" onclick="pickFact('medsFlag','Yes')">Yes</button>
         </div>
         ${f.medsFlag === 'Yes' ? `
           <div class="cond-box">
-            <label class="field-label" style="margin-top:0">Exact drug / substance, why prescribed, and if you ever skip or restart</label>
-            <input type="text" placeholder="e.g. Sertraline 50mg daily; sometimes skip weekends" value="${esc(f.medsExact)}" oninput="setFactField('medsExact',this.value)">
+            <label class="field-label" style="margin-top:0">What you take, why, and if you ever skip or restart</label>
+            <textarea rows="2" placeholder="e.g. Sertraline 50mg daily; sometimes skip weekends" oninput="setFactField('medsExact',this.value)">${esc(f.medsExact)}</textarea>
           </div>
         ` : ''}
       </div>
 
       <div class="sec-div">
-        <label class="field-label" style="margin-top:0">Is anyone in your life yelling, threatening, or unsafe to be around?</label>
+        <label class="field-label" style="margin-top:0">Is anyone in your life threatening, abusive, or unsafe to be around?</label>
         <div class="grid-2">
-          <button type="button" class="tile ${f.unsafeFlag === 'No' ? 'on' : ''}" onclick="pickFact('unsafeFlag','No')">No</button>
+          <button type="button" class="tile ${f.unsafeFlag === 'No' ? 'on' : ''}" onclick="S.facts.unsafeFlag='No';S.facts.unsafeWho='';saveDraft();render()">No</button>
           <button type="button" class="tile danger ${f.unsafeFlag === 'Yes' ? 'on' : ''}" onclick="pickFact('unsafeFlag','Yes')">Yes</button>
         </div>
         ${f.unsafeFlag === 'Yes' ? `
           <div class="cond-box danger">
-            <label class="field-label" style="margin-top:0;color:var(--bad)">Who (e.g. partner, brother, boss) - we will never suggest contacting or leaning on them</label>
-            <input type="text" placeholder="Relation or first name" value="${esc(f.unsafeWho)}" oninput="setFactField('unsafeWho',this.value)">
+            <label class="field-label" style="margin-top:0;color:var(--bad)">Who (relationship only - no names needed)</label>
+            <p class="field-sub">We will never suggest contacting or leaning on them.</p>
+            <input type="text" placeholder="e.g. Partner, brother, boss" value="${esc(f.unsafeWho)}" oninput="setFactField('unsafeWho',this.value)">
+            <p class="muted" style="margin:8px 0 0;font-size:.82rem">If you are not safe right now, <a href="https://findahelpline.com" target="_blank" rel="noopener" style="color:var(--bad);font-weight:600">findahelpline.com</a> connects you with a real person free.</p>
           </div>
         ` : ''}
       </div>
 
       <div class="sec-div">
-        <label class="field-label" style="margin-top:0">Any unchecked physical symptoms (pounding heart at rest, waking gasping, unexplained weight/hair loss, persistent fever, first-ever hallucinations/voices, sudden onset postpartum or after 50)?</label>
+        <label class="field-label" style="margin-top:0">Any physical symptoms not yet seen by a doctor?</label>
+        <p class="field-sub">Pounding heart at rest, waking gasping for air, unexplained weight or hair loss, persistent fever, new hallucinations or voices, or sudden onset postpartum or after age 50.</p>
         <div class="grid-2">
-          <button type="button" class="tile ${f.redFlagAnswer === 'No' ? 'on' : ''}" onclick="S.facts.redFlagAnswer='No';S.facts.redFlags=[];saveDraft();render()">No - none of these</button>
+          <button type="button" class="tile ${f.redFlagAnswer === 'No' ? 'on' : ''}" onclick="S.facts.redFlagAnswer='No';S.facts.redFlags=[];S.facts.redFlagsNote='';saveDraft();render()">No - none of these</button>
           <button type="button" class="tile danger ${f.redFlagAnswer === 'Yes' ? 'on' : ''}" onclick="pickFact('redFlagAnswer','Yes')">Yes - one or more</button>
         </div>
         ${f.redFlagAnswer === 'Yes' ? `
@@ -2059,15 +2126,16 @@ function renderFacts() {
               ${RED_FLAGS.map((rf) => `<button type="button" class="tile left danger ${f.redFlags.includes(rf) ? 'on' : ''}" onclick="toggleFactArr('redFlags','${rf}')">${esc(rf)}</button>`).join('')}
             </div>
             <label class="field-label">Brief detail (what started when)</label>
-            <input type="text" placeholder="e.g. Pounding heart at rest for 3 weeks" value="${esc(f.redFlagsNote)}" oninput="setFactField('redFlagsNote',this.value)">
+            <input type="text" placeholder="e.g. Racing heart for 3 wks" value="${esc(f.redFlagsNote)}" oninput="setFactField('redFlagsNote',this.value)">
             <div class="card warn" style="margin-top:10px;margin-bottom:0;font-size:.85rem">
-              <strong>Doctor check comes first:</strong> A doctor needs to check for a physical fault first, and your read will state that plainly. If you have chest pain, severe shortness of breath, or an acute emergency right now, call emergency services.
+              <strong>Doctor check comes first:</strong> A doctor needs to check for a physical cause first, and your read will state that plainly. If you have chest pain, severe shortness of breath, or an emergency right now, call emergency services.
             </div>
           </div>
         ` : ''}
       </div>
 
       <div class="sec-div">
+        <label class="field-label" style="margin-top:0">Optional context</label>
         <label class="check-row ${f.griefRecent ? 'on' : ''}">
           <input type="checkbox" ${f.griefRecent ? 'checked' : ''} onchange="S.facts.griefRecent=this.checked;saveDraft();render()">
           <span>Recent bereavement or major loss in the past 12 months</span>
@@ -2077,17 +2145,18 @@ function renderFacts() {
           <span>Someone else asked me to try this</span>
         </label>
         ${consented ? `
-          <div class="consent-ok-line">&#10003; 18+ and GDPR Art. 9 transient processing confirmed</div>
+          <div class="consent-ok-line">&#10003; 18+ and GDPR Art. 9 processing confirmed</div>
         ` : `
           <label class="check-row" style="margin-top:10px;margin-bottom:0">
             <input type="checkbox" onchange="S.consentAge=this.checked;S.consentArt9=this.checked;S.error='';saveDraft();render()">
-            <span>Confirm 18+ and GDPR Art. 9 transient processing consent (auto-wiped within 24h).</span>
+            <span>I am 18+ and consent to transient processing by Cloudflare and Anthropic (auto-wiped within 24h, GDPR Art. 9).</span>
           </label>
         `}
       </div>
 
       <div class="cta-foot">
-        <button type="button" class="btn full" ${S.busy || !consented ? 'disabled' : ''} onclick="runFreeFirstRead()">${S.busy ? 'Writing your free first read...' : 'Get my free first read &rarr;'}</button>
+        <button type="button" class="btn full" ${canSubmit ? '' : 'disabled'} onclick="runFreeFirstRead()">${S.busy ? 'Writing your free first read...' : (S.firstRead ? 'Update my free first read &rarr;' : 'Get my free first read &rarr;')}</button>
+        ${helperMsg ? `<p class="cta-hint">${esc(helperMsg)}</p>` : ''}
       </div>
     </div>
 
@@ -2108,7 +2177,7 @@ function renderFeedbackStrip(stage, fb) {
     ['missed_detail', 'Missed key detail'],
   ];
   if (fb.sent && fb.rating === 'spot_on') {
-    return `<div class="fb-strip"><span class="fb-k" style="margin:0;color:var(--teal)">Thanks - recorded anonymously (zero text saved).</span></div>`;
+    return `<div class="fb-strip"><span class="fb-k" style="margin:0;color:var(--teal)">Thanks - saved anonymously (no text saved).</span></div>`;
   }
   return `
     <div class="fb-strip">
@@ -2124,7 +2193,7 @@ function renderFeedbackStrip(stage, fb) {
             <button type="button" class="fb-tag ${fb.reasons.includes(rk) ? 'on' : ''}" onclick="toggleFeedbackReason('${stage}','${rk}')">${rlbl}</button>
           `).join('')}
         </div>
-        <div class="mono" style="font-size:10.5px;color:var(--teal);margin-top:7px">${fb.sent ? 'Recorded anonymously (zero text saved) - tap any reason tag above to sharpen.' : ''}</div>
+        <div class="mono" style="font-size:10.5px;color:var(--teal);margin-top:7px">${fb.sent ? 'Saved anonymously - tap any tag above if you want.' : ''}</div>
       ` : ''}
     </div>
   `;
@@ -2136,28 +2205,27 @@ function renderFirstRead() {
   const paras = String(fr.whatsHappening || '').split(/\n\s*\n/).filter(Boolean);
   const angles = Array.isArray(fr.competingAngles) ? fr.competingAngles.filter((a) => a && (a.label || a.hypothesis)) : [];
   const defaultPreview = [
-    'A 2-minute check across your whole week (noise, nature, people, work, food, sleep, habits, and fixed limits) to see what came first.',
-    'A clear map of how your week connects, plus the full read with every claim linked to peer-reviewed studies in Cor.',
-    'The single highest-impact thing to change first, what to leave alone for now, 3 follow-ups, and a printable PDF.',
+    'A 2-minute check of your ordinary week plus 3 to 4 short timing questions to find what came first.',
+    'A clear map of how your week connects, with every claim linked to peer-reviewed studies.',
+    'The one thing to change first that fits your actual limits, what to leave alone, 3 follow-up questions, and a printable PDF.',
   ];
   return `
-    <div class="prog-head"><span>Free first read</span><span>$0 charged</span></div>
+    <div class="prog-head"><span>Your free first read</span><span>$0 charged</span></div>
     <div class="prog-track"><div class="prog-fill" style="width:100%"></div></div>
     ${S.error ? `<div class="card warn" style="font-size:.92rem">${esc(S.error)}</div>` : ''}
 
     <div class="fr-card">
       <div class="fr-head">
-        <div class="fr-k">Free first read</div>
         <h1 class="fr-h">${esc(fr.headline || 'Your first read')}</h1>
       </div>
       <div class="fr-body">
-        ${fr.heardSummary ? `<div class="fr-heard">${esc(fr.heardSummary)}</div>` : ''}
+        ${fr.heardSummary ? `<div class="fr-heard"><span class="mono" style="display:block;font-size:9.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--teal);margin-bottom:3px">What you shared</span>${esc(fr.heardSummary)}</div>` : ''}
         <div class="fr-prose">${paras.map((p) => `<p>${esc(p)}</p>`).join('')}</div>
 
         ${angles.length ? `
           <div class="angles-box">
             <span class="angles-k">What could be driving this</span>
-            <p class="angles-sub">Different causes can produce the same feeling. The full read checks the rest of your week first so it does not aim at the wrong thing.</p>
+            <p class="angles-sub">Different causes can produce the same feeling. The full read checks the rest of your week first so the advice targets the real cause.</p>
             <div class="angles-list">
               ${angles.map((a, i) => `
                 <div class="angle-card">
@@ -2174,15 +2242,15 @@ function renderFirstRead() {
 
         <div class="pay-box">
           <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px;margin-bottom:6px">
-            <span class="pay-k">Want to find out what came first?</span>
-            ${S.pricing.tier === 'reduced' ? `<span class="mono" style="font-size:10px;color:var(--teal);font-weight:600">REDUCED REGION RATE</span>` : ''}
+            <span class="pay-k">Want to know what is actually driving this?</span>
+            ${S.pricing.tier === 'reduced' ? `<span class="mono" style="font-size:10px;color:var(--teal);font-weight:600">Regional price</span>` : ''}
           </div>
-          <h2 class="pay-h">Get the full read (${esc(S.pricing.displayPrice)})</h2>
+          <h2 class="pay-h">What the full read adds</h2>
           <ul class="pay-list">
             ${(fr.paidPreview && fr.paidPreview.length ? fr.paidPreview : defaultPreview).map((b) => `<li>${esc(b)}</li>`).join('')}
           </ul>
           <button type="button" class="btn full" ${S.busy ? 'disabled' : ''} onclick="startStripeCheckout()">${S.busy ? 'Opening checkout...' : `Get the full read (${esc(S.pricing.displayPrice)}) →`}</button>
-          <p class="mono" style="font-size:10.5px;color:var(--dim);margin:9px 0 0;text-align:center">One-time ${esc(S.pricing.displayPrice)} via Stripe (no subscription) &middot; 2-min week check &rarr; full read + linked studies + 3 follow-ups + PDF &middot; 7-day refund &middot; Auto-wiped in 24h</p>
+          <p class="mono" style="font-size:10.5px;color:var(--dim);margin:9px 0 0;text-align:center;line-height:1.55">One-time ${esc(S.pricing.displayPrice)} via Stripe - No subscription<br>7-day refund - Auto-wipes in 24h (save your PDF)</p>
         </div>
 
         ${renderFeedbackStrip('first_read', S.frFeedback)}
@@ -2196,22 +2264,23 @@ function renderFirstRead() {
   `;
 }
 
-// -- Screen 5A: 60-Second 8-Card 24-Hour Ecology Strip --
+// -- Screen 5A: 8-Card Ordinary Week Check --
 
 function isEcoCardComplete(cardIdx) {
   const card = ECOLOGY_CARDS[cardIdx];
   if (!card) return false;
   const grp = S.ecology[card.id] || {};
-  const hasNote = card.questions.some((q) => q.type === 'text' && String(grp[q.field] || '').trim().length > 0);
+  const hasNote = card.questions.some((q) => q.isNote && String(grp[q.field] || '').trim().length > 0);
   if (hasNote) return true;
   return card.questions.every((q) => {
-    if (q.type === 'text') return true; // optional text fields
+    if (q.type === 'text') return true;
     if (q.type === 'multi') return Array.isArray(grp[q.field]) && grp[q.field].length > 0;
     return Boolean(grp[q.field]);
   });
 }
 
 function renderEcologyStrip() {
+  syncOutsideDoorFromFacts();
   const idx = Math.max(0, Math.min(ECOLOGY_CARDS.length - 1, S.ecoStep));
   const card = ECOLOGY_CARDS[idx];
   const grp = S.ecology[card.id] || {};
@@ -2221,22 +2290,21 @@ function renderEcologyStrip() {
 
   return `
     <div class="prog-head">
-      <span>Your ordinary week &middot; Step ${idx + 1} of ${ECOLOGY_CARDS.length}</span>
-      <span>About 1 minute</span>
+      <span>Your ordinary week &middot; ${idx + 1} of ${ECOLOGY_CARDS.length}</span>
+      <span>About 2 minutes</span>
     </div>
     <div class="prog-track"><div class="prog-fill" style="width:${pct}%"></div></div>
 
-    <div class="eco-dots" role="tablist" aria-label="Ecology steps">
+    <div class="eco-dots" role="tablist" aria-label="Week check steps">
       ${ECOLOGY_CARDS.map((c, i) => {
         const done = isEcoCardComplete(i);
-        return `<button type="button" class="eco-dot ${i === idx ? 'cur' : (done ? 'done' : '')}" onclick="goEcoStep(${i})" title="${esc(c.title)}">${done && i !== idx ? '&#10003;' : (i + 1)}</button>`;
+        return `<button type="button" role="tab" aria-selected="${i === idx}" class="eco-dot ${i === idx ? 'cur' : (done ? 'done' : '')}" onclick="goEcoStep(${i})" title="${esc(c.title)}">${done && i !== idx ? '&#10003;' : (i + 1)}</button>`;
       }).join('')}
     </div>
 
     ${S.error ? `<div class="card warn" style="font-size:.92rem">${esc(S.error)}</div>` : ''}
 
     <div class="card accent">
-      <div class="eyebrow">Part ${idx + 1} of ${ECOLOGY_CARDS.length}</div>
       <h1 class="q-title">${esc(card.title)}</h1>
       <p class="q-sub">${esc(card.sub)}</p>
 
@@ -2245,7 +2313,7 @@ function renderEcologyStrip() {
           return `
             <div class="eco-q-block">
               <label class="eco-q-label">${esc(q.label)}</label>
-              <input type="text" placeholder="${esc(q.placeholder || '')}" value="${esc(grp[q.field] || '')}" oninput="setEcoText('${card.id}','${q.field}',this.value)">
+              <input type="text" ${q.inputmode ? `inputmode="${q.inputmode}"` : ''} placeholder="${esc(q.placeholder || '')}" value="${esc(grp[q.field] || '')}" oninput="setEcoText('${card.id}','${q.field}',this.value)">
             </div>
           `;
         }
@@ -2265,13 +2333,14 @@ function renderEcologyStrip() {
           `;
         }
         const isShortSeg = q.options.every(([, lbl]) => lbl.length <= 8);
-        const colsCls = isShortSeg ? 'grid-seg' : (q.options.length === 4 ? 'grid-2' : (q.options.length === 3 ? 'grid-3' : 'grid-2'));
+        const isCompactPair = q.options.length === 4 && q.options.every(([, lbl]) => lbl.length <= 22);
+        const colsCls = isShortSeg ? 'grid-seg' : (isCompactPair ? 'grid-2' : 'stack');
         return `
           <div class="eco-q-block">
             <span class="eco-q-label">${esc(q.label)}</span>
             <div class="${colsCls}">
               ${q.options.map(([val, lbl]) => `
-                <button type="button" class="tile ${grp[q.field] === val ? 'on' : ''}" onclick="pickEcoSingle('${card.id}','${q.field}','${val}')">${esc(lbl)}</button>
+                <button type="button" class="tile ${colsCls === 'stack' ? 'left' : ''} ${grp[q.field] === val ? 'on' : ''}" onclick="pickEcoSingle('${card.id}','${q.field}','${val}')">${esc(lbl)}</button>
               `).join('')}
             </div>
           </div>
@@ -2281,18 +2350,18 @@ function renderEcologyStrip() {
       <div class="nav-row">
         ${idx > 0
           ? `<button type="button" class="btn sm ghost" onclick="goEcoStep(${idx - 1})">&larr; Back</button>`
-          : `<span class="muted mono" style="font-size:11px">Paid session active &middot; Auto-saved</span>`
+          : `<span class="muted mono" style="font-size:11px">Progress auto-saved</span>`
         }
         ${isLast
-          ? `<button type="button" class="btn" ${S.busy ? 'disabled' : ''} onclick="submitEcologyStrip()">${S.busy ? 'Reviewing your week...' : 'Continue &rarr;'}</button>`
-          : `<button type="button" class="btn" onclick="goEcoStep(${idx + 1})">${cardReady ? 'Next &rarr;' : 'Skip / Next &rarr;'}</button>`
+          ? `<button type="button" class="btn" ${S.busy ? 'disabled' : ''} onclick="submitEcologyStrip()">${S.busy ? 'Reviewing your week...' : 'Finish week check &rarr;'}</button>`
+          : `<button type="button" class="btn" onclick="goEcoStep(${idx + 1})">${cardReady ? 'Next &rarr;' : 'Skip this part &rarr;'}</button>`
         }
       </div>
     </div>
   `;
 }
 
-// -- Screen 5B: Adaptive Cascade Investigator --
+// -- Screen 5B: Adaptive Timing Questions --
 
 function renderInvestigator(st) {
   const prompt = S.investPrompt || st.investigatorPrompt || {};
@@ -2302,20 +2371,21 @@ function renderInvestigator(st) {
   const history = Array.isArray(S.investHistory) && S.investHistory.length
     ? S.investHistory
     : (Array.isArray(st.investigatorHistory) ? st.investigatorHistory : []);
+  const userAnsCount = history.filter((m) => m.role === 'user').length;
   const isRec = Boolean(recObj && recTarget === 'investDraft');
   const canSend = Boolean(S.investDraft.trim() && !S.busy);
 
   return `
     <div class="prog-head">
-      <span>Finding what came first &middot; Question ${turn} of ${maxTurns}</span>
-      <span>Almost done</span>
+      <span>Final questions &middot; ${turn} of ${maxTurns}</span>
+      <span>${turn >= maxTurns - 1 ? 'Almost done' : `Up to ${maxTurns} short questions`}</span>
     </div>
     <div class="prog-track"><div class="prog-fill" style="width:${pct}%"></div></div>
     ${S.error ? `<div class="card warn" style="font-size:.92rem">${esc(S.error)}</div>` : ''}
 
-    ${history.length ? `
+    ${userAnsCount > 0 ? `
       <details class="inv-prev">
-        <summary>Previous answers (${Math.ceil(history.length / 2)})</summary>
+        <summary>Earlier answers (${userAnsCount})</summary>
         <div class="inv-prev-list">
           ${history.map((m) => m.role === 'user'
             ? `<div class="turn-u"><div class="tk">You</div>${esc(m.content)}</div>`
@@ -2326,42 +2396,45 @@ function renderInvestigator(st) {
     ` : ''}
 
     <div class="dyn-box">
-      <div class="eyebrow" style="margin-bottom:8px">Question ${turn} of ${maxTurns}</div>
       ${prompt.whyAsking ? `<div class="why-tag">${esc(prompt.whyAsking)}</div>` : ''}
       <p class="turn-q" style="font-size:1.14rem;margin-bottom:14px">${esc(prompt.question || 'What changed in the months right before this started?')}</p>
 
-      <button type="button" class="mic-btn prominent ${isRec ? 'rec' : ''}" onclick="toggleMic('investDraft','investBox')">
-        ${isRec ? '&#9632; Listening... tap to stop' : '&#127908; Speak your answer'}
-      </button>
-      <textarea id="investBox" rows="4" placeholder="Write or speak plainly - timing and concrete details matter most..." oninput="S.investDraft=this.value;updateSendBtn()">${esc(S.investDraft)}</textarea>
+      ${SpeechRec ? `
+        <button type="button" class="mic-btn prominent ${isRec ? 'rec' : ''}" onclick="toggleMic('investDraft','investBox')">
+          ${isRec ? '&#9632; Listening... tap to stop' : `${MIC_SVG} Speak your answer`}
+        </button>
+      ` : ''}
+      <textarea id="investBox" rows="4" placeholder="Write or speak plainly - specific timing and details help most..." oninput="S.investDraft=this.value;updateSendBtn()">${esc(S.investDraft)}</textarea>
       ${prompt.exampleHint ? `<p class="hint-sub">${esc(prompt.exampleHint)}</p>` : ''}
 
       <div class="cta-foot">
-        <button type="button" id="sendInvestBtn" class="btn full" ${canSend ? '' : 'disabled'} onclick="submitInvestigateTurn(false)">${S.busy ? 'Checking...' : (turn >= maxTurns ? 'Write my read &rarr;' : 'Continue &rarr;')}</button>
-        <div class="foot-links" style="margin-top:10px">
-          <span class="muted mono" style="font-size:10.5px">Timing helps separate cause from effect</span>
-          ${turn >= 3 ? `<button type="button" class="link-btn" ${S.busy ? 'disabled' : ''} onclick="submitInvestigateTurn(true)">Skip &amp; write my read now &rarr;</button>` : ''}
-        </div>
+        <button type="button" id="sendInvestBtn" class="btn full" ${canSend ? '' : 'disabled'} onclick="submitInvestigateTurn(false)">${S.busy ? 'Checking...' : (turn >= maxTurns ? 'Write my full read &rarr;' : 'Continue &rarr;')}</button>
+        ${!S.investDraft.trim() && !S.busy ? `<p class="cta-hint">Write or speak a brief answer above to continue.</p>` : ''}
+        ${turn >= 3 ? `
+          <div class="foot-links" style="margin-top:10px;justify-content:flex-end">
+            <button type="button" class="link-btn" ${S.busy ? 'disabled' : ''} onclick="submitInvestigateTurn(true)">Skip &amp; write my full read now &rarr;</button>
+          </div>
+        ` : ''}
       </div>
     </div>
   `;
 }
 
-// -- Screen 6: Visual Cascade Map + Untangled Full Decode --
+// -- Screen 6: Visual Map + Full Read + Follow-ups --
 
 function renderSession() {
   const st = S.sess;
   if (!st) {
-    return `<div class="card"><div class="eyebrow">Connecting</div><p style="margin:0">Loading your Decode Talk session...</p></div>`;
+    return `<div class="card"><div class="eyebrow">Connecting</div><p style="margin:0">Loading your session...</p></div>`;
   }
 
   if (st.status === 'crisis' || st.status === 'crisis_stopped') {
     return `
       <div class="card warn">
         <div class="eyebrow" style="color:var(--bad)">Conversation stopped for safety${st.refunded ? ' &middot; Automatic Stripe refund issued' : ''}</div>
-        <h2 class="q-title" style="color:var(--bad)">Someone in danger needs a real person right now.</h2>
+        <h2 class="q-title" style="color:var(--bad)">Please talk with a real person right now.</h2>
         <div style="margin:10px 0;line-height:1.6">${renderMarkdownBlock(st.crisisCopy)}</div>
-        <p class="muted" style="margin:10px 0 0">${st.refunded ? 'Your Stripe payment has been automatically refunded in full.' : 'This conversation costs you nothing; reply to your Stripe receipt if any charge still appears.'}</p>
+        <p class="muted" style="margin:10px 0 0">${st.refunded ? 'Your Stripe payment has been automatically refunded in full.' : 'Your payment is being refunded automatically; reply to your Stripe receipt if any charge still appears.'}</p>
       </div>
     `;
   }
@@ -2371,7 +2444,7 @@ function renderSession() {
       <div class="card warn">
         <div class="eyebrow" style="color:var(--bad)">Delivery error${st.refunded ? ' &middot; Automatically refunded' : ''}</div>
         <p style="margin:6px 0">${esc(st.errorMsg || 'Something went wrong on our end while writing your read.')}</p>
-        <button class="btn sm ghost" onclick="startFreshSession()">Start over</button>
+        <button class="btn sm ghost" onclick="startFreshSession(true)">Start over</button>
       </div>
     `;
   }
@@ -2385,7 +2458,7 @@ function renderSession() {
   }
 
   const msgs = st.messages || [];
-  const decodeIdx = msgs.findIndex((m) => m.role === 'assistant' && /\*\*(?:The short read|What this really is)\*\*/i.test(m.content));
+  const decodeIdx = msgs.findIndex((m) => m.role === 'assistant' && /(?:\*\*|^#{1,3}\s*)(?:The short read|What this really is)/im.test(m.content));
   const gapMsgs = decodeIdx >= 0 ? msgs.slice(0, decodeIdx) : msgs;
   const decodeMsg = decodeIdx >= 0 ? msgs[decodeIdx] : null;
   const followupMsgs = decodeIdx >= 0 ? msgs.slice(decodeIdx + 1) : [];
@@ -2399,14 +2472,24 @@ function renderSession() {
   let html = '';
   if (S.error) html += `<div class="card warn">${esc(S.error)}</div>`;
 
-  // Visual Mobile Cascade Map renders IMMEDIATELY once cascade_map arrives (even before prose finishes!)
+  // Persistent 24h auto-wipe notice once paid read is delivered
+  if (decodeMsg) {
+    html += `
+      <div class="save-banner no-print">
+        <span><strong>Private read - wipes in 24h.</strong> Save or print your PDF before closing.</span>
+        <button type="button" class="btn sm" onclick="window.print()">Save PDF</button>
+      </div>
+    `;
+  }
+
+  // Visual Map renders immediately once cascade_map arrives
   if (activeCascade) {
     html += renderCascadeMap(activeCascade);
   }
 
   // Legacy v2 gap Q&A stage (kept for compatibility with any in-flight v2 session)
   if (!decodeMsg && gapMsgs.length && st.status === 'waiting_gap') {
-    html += `<div class="eyebrow">Paid session active &middot; Targeted question ${st.questionsAsked} of at most ${st.maxQuestions}</div>`;
+    html += `<div class="eyebrow">Paid session active &middot; Question ${st.questionsAsked} of at most ${st.maxQuestions}</div>`;
     for (const m of gapMsgs) {
       if (m.role === 'user') {
         html += `<div class="bubble user"><div class="bubble-who">You</div>${renderMarkdownBlock(m.content)}</div>`;
@@ -2419,37 +2502,53 @@ function renderSession() {
         <label class="field-label" style="margin-top:0">Your answer</label>
         <textarea rows="4" placeholder="Write plainly in your own words..." oninput="S.inputDraft=this.value">${esc(S.inputDraft)}</textarea>
         <div class="nav-row">
-          <span class="muted mono" style="font-size:11px">Cor research is running in parallel</span>
+          <span class="muted mono" style="font-size:11px">Matching studies are running in parallel</span>
           <button class="btn" ${S.busy ? 'disabled' : ''} onclick="sendTurn()">${S.busy ? 'Sending...' : 'Send answer &rarr;'}</button>
         </div>
       </div>
     `;
   }
 
-  // Live streaming prose block while Decode is being written
+  // Live status progress sits ABOVE streaming prose so it stays visible while reading
+  if (isWorking && !S.streamedProse) {
+    html += `
+      <div class="card accent">
+        <div class="eyebrow">${activeCascade ? 'Writing your full read and linking studies' : 'Sorting causes from effects &amp; checking studies'}</div>
+        <p class="muted" style="margin:0 0 10px">Safe to lock your phone or switch tabs - this runs on our server and picks right back up when you return.</p>
+        ${statusEvents.length ? statusEvents.map((ev, i) => `
+          <div class="step-row ${i === statusEvents.length - 1 ? 'active' : 'done'}">
+            <span class="step-ico">${i === statusEvents.length - 1 ? '&bull;' : '&check;'}</span>
+            <span>${esc(ev.label || 'Checking peer-reviewed studies...')}</span>
+          </div>
+        `).join('') : `<div class="step-row active"><span class="step-ico">&bull;</span><span>Checking what drives what and pulling matching studies...</span></div>`}
+      </div>
+    `;
+  }
+
+  // Live streaming prose block while full read is being written
   if (!decodeMsg && isWorking && S.streamedProse) {
     html += `
       <div class="stream-card">
-        <div class="stream-hd"><span class="stream-dot"></span><span>Writing your read with studies linked...</span></div>
+        <div class="stream-hd"><span class="stream-dot"></span><span>Writing your full read with studies linked...</span></div>
         <div id="liveStreamBody" class="decode-sec" style="margin-bottom:0">${renderMarkdownBlock(S.streamedProse)}</div>
       </div>
     `;
   }
 
-  // Full Decode report card once delivered
+  // Full read report card once delivered
   if (decodeMsg) {
     html += renderDecodeCard(decodeMsg.content, st.standIns || [], st.studyCount, st.topicMap || [], Boolean(activeCascade));
   }
 
-  // Follow-up bubbles after Decode
+  // Follow-up bubbles after full read
   if (followupMsgs.length) {
-    html += `<div class="eyebrow" style="margin-top:20px">Follow-ups</div>`;
+    html += `<div class="eyebrow" style="margin-top:20px">Follow-up questions</div>`;
     for (const m of followupMsgs) {
       if (m.role === 'user') {
         html += `<div class="bubble user"><div class="bubble-who">You</div>${renderMarkdownBlock(m.content)}</div>`;
       } else {
         const isLast = isFinished && m === followupMsgs[followupMsgs.length - 1];
-        html += `<div class="${isLast ? 'card gold' : 'bubble ai'}"><div class="bubble-who">${isLast ? 'Conversation ended &middot; Your takeaway' : 'Decode Talk'}</div>${renderMarkdownBlock(m.content)}</div>`;
+        html += `<div class="${isLast ? 'card gold' : 'bubble ai'}"><div class="bubble-who">${isLast ? 'Final summary' : 'Decode Talk'}</div>${renderMarkdownBlock(m.content)}</div>`;
       }
     }
   }
@@ -2464,22 +2563,6 @@ function renderSession() {
     `;
   }
 
-  // Live running status progress block
-  if (isWorking) {
-    html += `
-      <div class="card accent">
-        <div class="eyebrow">${activeCascade ? 'Writing the full read and linking studies' : 'Sorting causes from effects &amp; checking Cor'}</div>
-        <p class="muted" style="margin:0 0 10px">Safe to lock your phone or switch tabs - this runs on our server and picks right back up when you return.</p>
-        ${statusEvents.length ? statusEvents.map((ev, i) => `
-          <div class="step-row ${i === statusEvents.length - 1 ? 'active' : 'done'}">
-            <span class="step-ico">${i === statusEvents.length - 1 ? '&bull;' : '&check;'}</span>
-            <span>${esc(ev.label || 'Checking studies in Cor...')}</span>
-          </div>
-        `).join('') : `<div class="step-row active"><span class="step-ico">&bull;</span><span>Checking what drives what and pulling matching studies...</span></div>`}
-      </div>
-    `;
-  }
-
   // Follow-up input box when waiting for user
   if (st.status === 'waiting_followup' && st.followupsLeft > 0) {
     html += `
@@ -2488,40 +2571,46 @@ function renderSession() {
           <strong>Ask a follow-up or push back</strong>
           <span class="fu-pill">${st.followupsLeft} follow-up${st.followupsLeft === 1 ? '' : 's'} left</span>
         </div>
+        ${st.followupsLeft === 1 ? `<p class="muted" style="margin:0 0 8px;font-size:.84rem">This is your last follow-up question - the reply will close with a short summary.</p>` : ''}
         <textarea id="followupBox" rows="3" placeholder="Disagree with a point, add a detail we missed, or ask about a study..." oninput="S.inputDraft=this.value;updateSendBtn()">${esc(S.inputDraft)}</textarea>
         <div class="mic-row">
-          <button type="button" class="mic-btn ${isRecFu ? 'rec' : ''}" onclick="toggleMic('inputDraft','followupBox')">
-            ${isRecFu ? '&#9632; Stop speaking' : '&#127908; Speak'}
-          </button>
+          ${SpeechRec ? `
+            <button type="button" class="mic-btn ${isRecFu ? 'rec' : ''}" onclick="toggleMic('inputDraft','followupBox')">
+              ${isRecFu ? '&#9632; Stop speaking' : `${MIC_SVG} Speak`}
+            </button>
+          ` : '<span></span>'}
           <button id="sendFollowupBtn" class="btn" ${S.busy || !S.inputDraft.trim() ? 'disabled' : ''} onclick="sendTurn()">${S.busy ? 'Sending...' : 'Send follow-up &rarr;'}</button>
         </div>
       </div>
     `;
   }
 
-  // Immediately visible footer after Decode lands: PDF print, copy, Start fresh, 1-tap rating, voluntary redacted QA opt-in
+  // Footer after full read lands: PDF print, copy, 1-tap rating, voluntary redacted QA opt-in
   if (isFinished || decodeMsg) {
     html += `
       <div class="card no-print" style="margin-top:16px">
         <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px">
           <button class="btn sm" onclick="window.print()">Save or print PDF</button>
           <button class="btn sm ghost" onclick="copyPlainText()">Copy plain text</button>
-          <button class="btn sm ghost" onclick="startFreshSession()">Start fresh</button>
-          ${isFinished ? `<button class="btn sm ghost" onclick="clearSessionAuth();clearDraft();clearEcoDraft();location.href='../'">Done &rarr; Back to Demismatch</button>` : ''}
+          ${isFinished
+            ? `<button class="btn sm ghost" onclick="leavePaidSession()">Done &rarr; Back to Demismatch</button>`
+            : `<button class="btn sm ghost" onclick="startFreshSession()">Start over</button>`
+          }
         </div>
+        <p class="muted" style="margin:8px 0 0;font-size:.8rem">Educational research read backed by peer-reviewed studies in Cor, not medical diagnosis or therapy.</p>
         ${decodeMsg ? renderFeedbackStrip('decode', S.decodeFeedback) : ''}
         ${(decodeMsg || isFinished) ? `
           <label class="optin-box">
             <input type="checkbox" ${S.optInChecked ? 'checked' : ''} onchange="toggleOptInPreview(this.checked)">
-            <span><strong>Optional (OFF by default):</strong> Help improve Decode Talk by previewing and sharing a scrubbed copy (names, emails, phones, and URLs removed first; kept 30 days, deletable anytime). Otherwise nobody reads your session and it auto-wipes in 24 hours.</span>
+            <span><strong>Optional:</strong> Share an anonymized copy to help improve Decode Talk (names, emails, phones, and links removed first; you preview before sending). Otherwise this session auto-wipes in 24h.</span>
           </label>
           ${S.optInChecked && !S.optInSubmittedRef ? `
-            <div class="redact-preview">${esc(S.redactedPreview || 'Loading redacted preview...')}</div>
-            <div style="margin-top:8px"><button class="btn sm" onclick="confirmOptInReview()">Confirm &amp; send redacted copy</button></div>
+            <div class="redact-preview">${esc(S.redactedPreview || 'Loading anonymized preview...')}</div>
+            <div style="margin-top:8px"><button class="btn sm" onclick="confirmOptInReview()">Confirm &amp; send anonymized copy</button></div>
           ` : ''}
           ${S.optInSubmittedRef ? `
             <div class="card ok" style="margin-top:10px;margin-bottom:0;font-size:.86rem">
-              Redacted copy saved for 30 days. Reference: <strong>${esc(S.optInSubmittedRef)}</strong> (email help@demismatch.com with this reference anytime to delete early).
+              Anonymized copy saved for 30 days. Reference: <strong>${esc(S.optInSubmittedRef)}</strong> (email help@demismatch.com with this reference anytime to delete early).
             </div>
           ` : ''}
         ` : ''}
@@ -2545,11 +2634,10 @@ function render() {
 
 window.onStartDraftInput = (val) => {
   S.draft = val;
+  if (val.trim()) S.anchorRevealed = true;
+  saveDraft();
   const panel = document.getElementById('anchorPanel');
-  if (panel) {
-    if (shouldShowAnchor()) panel.classList.remove('hidden');
-    else panel.classList.add('hidden');
-  }
+  if (panel && shouldShowAnchor()) panel.classList.remove('hidden');
   window.updateSendBtn();
 };
 
@@ -2560,6 +2648,7 @@ window.selectStarter = (st) => {
   } else {
     S.selectedStarter = st;
     S.starterUsed = true;
+    S.anchorRevealed = true;
   }
   S.error = '';
   saveDraft();
@@ -2590,13 +2679,6 @@ window.setYdayNote = (rowId, val) => {
   if (window.updateSendBtn) window.updateSendBtn();
 };
 
-window.setYdayFreeform = (flag) => {
-  stopMic();
-  S.ydayFreeform = Boolean(flag);
-  saveDraft();
-  render();
-};
-
 window.setYdayNormal = (isNormal) => {
   S.ydayNormal = Boolean(isNormal);
   saveDraft();
@@ -2611,13 +2693,13 @@ window.updateSendBtn = () => {
   const h1 = document.getElementById('startHelperMsg');
   if (h1) {
     const msg = !hasInput
-      ? 'Type, speak, or tap one starting point above to begin.'
-      : (!consented ? 'Tick the 18+ privacy box above to continue.' : '');
+      ? 'Write, speak, or pick one line above to begin.'
+      : (!consented ? 'Tick the 18+ consent box above to continue.' : '');
     h1.textContent = msg;
     h1.classList.toggle('hidden', !msg);
   }
   const b2 = document.getElementById('sendListenBtn');
-  const yReady = isYesterdayPrompt() && !S.ydayFreeform && ydayHasContent();
+  const yReady = Boolean(S.activePrompt) && isYesterdayPrompt() && ydayHasContent();
   if (b2) b2.disabled = !((S.draft.trim() || S.selectedChips.length || yReady) && !S.busy);
   const b3 = document.getElementById('sendInvestBtn');
   if (b3) b3.disabled = !(S.investDraft.trim() && !S.busy);
@@ -2627,6 +2709,7 @@ window.updateSendBtn = () => {
 
 window.sendListenTurn = async (overrideText) => {
   stopMic();
+  const fromView = S.view;
   let rawText = '';
   if (overrideText !== undefined) {
     rawText = String(overrideText).trim();
@@ -2634,7 +2717,7 @@ window.sendListenTurn = async (overrideText) => {
     const typed = S.draft.trim();
     if (S.selectedStarter && typed) rawText = `${S.selectedStarter}. ${typed}`;
     else rawText = typed || S.selectedStarter;
-  } else if (isYesterdayPrompt() && !S.ydayFreeform && ydayHasContent()) {
+  } else if (S.activePrompt && isYesterdayPrompt() && ydayHasContent()) {
     rawText = assembleYesterdayReply();
   } else {
     const chipText = S.selectedChips.join(' · ');
@@ -2642,20 +2725,13 @@ window.sendListenTurn = async (overrideText) => {
   }
   if (!rawText) return;
   if (!(S.consentAge && S.consentArt9)) {
-    S.error = 'Tick the 18+ and 24h auto-wipe consent box below first.';
+    S.error = 'Tick the 18+ consent box to continue.';
     render();
     return;
   }
 
   S.error = '';
   S.history.push({ role: 'user', content: rawText });
-  S.draft = '';
-  S.selectedChips = [];
-  S.yday = blankYday();
-  S.ydayNotes = blankYdayNotes();
-  S.ydayDiffNote = '';
-  S.ydayFreeform = false;
-  S.ydayNormal = true;
   S.view = 'listen';
   S.busy = true;
   saveDraft();
@@ -2675,11 +2751,20 @@ window.sendListenTurn = async (overrideText) => {
   if (!data.ok) {
     S.error = data.error || 'Could not connect. Please try again.';
     S.history.pop();
-    if (!S.history.length) S.view = 'start';
+    if (!S.history.length || fromView === 'start') S.view = 'start';
     saveDraft();
     render();
     return;
   }
+
+  // Clear per-turn input buffers ONLY after the API succeeded so network hiccups never lose user text or taps
+  S.draft = '';
+  S.selectedChips = [];
+  S.yday = blankYday();
+  S.ydayNotes = blankYdayNotes();
+  S.ydayDiffNote = '';
+  S.ydayNormal = true;
+
   if (data.status === 'crisis') {
     S.crisisCopy = data.crisisCopy || '';
     saveDraft();
@@ -2717,10 +2802,11 @@ window.tapListenChip = (val) => {
   if (S.activePrompt?.multiSelect) {
     const i = S.selectedChips.indexOf(val);
     if (i >= 0) S.selectedChips.splice(i, 1); else S.selectedChips.push(val);
-    render();
   } else {
-    window.sendListenTurn(val);
+    S.selectedChips = S.selectedChips[0] === val ? [] : [val];
   }
+  saveDraft();
+  render();
 };
 
 window.runFreeFirstRead = async () => {
@@ -2809,6 +2895,7 @@ window.setEcoText = (group, field, val) => {
 
 window.submitEcologyStrip = async () => {
   stopMic();
+  syncOutsideDoorFromFacts();
   S.busy = true;
   S.error = '';
   render();
@@ -3298,7 +3385,21 @@ window.resumeSavedSession = () => {
   syncSessionAfterConnect();
 };
 
-window.startFreshSession = () => {
+window.leavePaidSession = () => {
+  if (!confirm('Leave this read and return to Demismatch? Save or print your PDF first - leaving clears your link to this session.')) return;
+  clearSessionAuth();
+  clearDraft();
+  clearEcoDraft();
+  location.href = '../';
+};
+
+window.startFreshSession = (skipConfirm = false) => {
+  const hasPaidSession = Boolean(S.sessionId || loadSessionAuth());
+  if (!skipConfirm && hasPaidSession) {
+    if (!confirm('Start a new session? Save or print your PDF first - starting over removes your link to this paid read.')) return;
+  } else if (!skipConfirm && (S.history.length > 0 || S.firstRead)) {
+    if (!confirm('Start over from the beginning? Your current answers will be cleared.')) return;
+  }
   stopPolling();
   stopStream();
   stopMic();
@@ -3312,13 +3413,13 @@ window.startFreshSession = () => {
   S.selectedStarter = '';
   S.starterUsed = false;
   S.sharpestWhen = '';
+  S.anchorRevealed = false;
   S.history = [];
   S.activePrompt = null;
   S.selectedChips = [];
   S.yday = blankYday();
   S.ydayNotes = blankYdayNotes();
   S.ydayDiffNote = '';
-  S.ydayFreeform = false;
   S.ydayNormal = true;
   S.turnCount = 0;
   S.facts = blankFacts();
