@@ -122,6 +122,21 @@ textarea:focus,input[type=text]:focus{outline:2px solid var(--teal);outline-offs
 .dyn-chip.on .dc-arr{color:var(--gold)}
 .link-btn{background:none;border:0;padding:0;color:var(--teal);font:500 11.5px/1.3 var(--mono);text-decoration:underline;text-underline-offset:2px;cursor:pointer}
 
+/* Screen 2: Tap-to-Build Yesterday Reconstructor */
+.yday-wrap{margin-bottom:13px}
+.yday-row{padding-top:10px;margin-top:10px;border-top:1px solid rgba(58,18,24,.1)}
+.yday-row:first-of-type{padding-top:0;margin-top:0;border-top:0}
+.yday-row-k{display:block;font:600 10px/1.2 var(--mono);letter-spacing:.11em;text-transform:uppercase;color:var(--oxblood);margin-bottom:6px}
+.yday-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.yday-tile{width:100%;background:var(--parchment);border:1px solid rgba(58,18,24,.24);color:var(--oxblood);border-radius:7px;padding:8px 9px;font:400 .86rem/1.24 var(--serif);cursor:pointer;text-align:center;min-height:40px;display:flex;align-items:center;justify-content:center;transition:all .11s}
+.yday-tile:hover{border-color:var(--teal);background:#efe6d1}
+.yday-tile.on{background:var(--oxblood);color:#f3ead4;border-color:var(--oxblood);font-weight:500}
+.yday-norm{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:12px;padding-top:11px;border-top:1px solid rgba(58,18,24,.12)}
+.yday-norm-btn{width:100%;background:var(--parchment);border:1px solid rgba(58,18,24,.24);color:var(--dim);border-radius:7px;padding:8px 9px;font:500 11px/1.2 var(--mono);cursor:pointer;text-align:center;min-height:38px;transition:all .11s}
+.yday-norm-btn:hover{border-color:var(--teal);color:var(--oxblood)}
+.yday-norm-btn.on{background:#dcece9;border-color:var(--teal);color:#154747;font-weight:600}
+.yday-prompt{font:500 .89rem/1.4 var(--serif);color:var(--oxblood);margin:0 0 8px}
+
 /* Screen 4: Free First Read + Competing Angles */
 .fr-card{border:1.5px solid var(--oxblood);border-radius:10px;overflow:hidden;background:var(--card);margin-bottom:14px}
 .fr-head{background:var(--oxblood);color:#f3ead4;padding:14px 16px;border-bottom:2px solid var(--gold)}
@@ -392,7 +407,7 @@ textarea:focus,input[type=text]:focus{outline:2px solid var(--teal);outline-offs
 
 <nav class="doors" aria-label="Demismatch"><div class="d-bar"><a class="dm" href="https://demismatch.com/"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><circle cx="13.2" cy="13.2" r="7.2"/><circle cx="14.3" cy="14.3" r="4.1"/><circle class="dot" cx="15.3" cy="15.3" r="2.1"/></svg><span>Demismatch</span></a><div class="d-links"><a href="https://demismatch.com/mismatch/">Mismatch</a><a href="https://demismatch.com/so-now-what/">What to do</a><a href="https://demismatch.com/decodes/">Decodes</a><a class="cor" href="https://cor.demismatch.com/"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><circle cx="13.2" cy="13.2" r="7.2"/><circle cx="14.3" cy="14.3" r="4.1"/><circle class="dot" cx="15.3" cy="15.3" r="2.1"/></svg>Cor</a></div><div class="d-act"><a class="dt" href="../" aria-current="page"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.3 7.6L3 21l1.4-5.2A8.5 8.5 0 1 1 21 12Z"/></svg>Decode Talk</a></div></div></nav>
 <div class="cor-strip">
-  <span>Cor &middot; 6,938 findings &middot; 4,985 studies</span>
+  <span>Cor &middot; 7,032 findings &middot; 5,074 studies</span>
   <span>Auto-wiped in 24h &middot; <a href="../privacy.html">Privacy &amp; terms</a></span>
 </div>
 
@@ -420,6 +435,72 @@ const SHARPEST_OPTIONS = [
   ['late_night', 'Late at night'],
   ['all_day', 'Constant all day'],
 ];
+
+function shuffleCopy(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    const tmp = a[i];
+    a[i] = a[j];
+    a[j] = tmp;
+  }
+  return a;
+}
+
+const YESTERDAY_ROWS = [
+  {
+    id: 'morning',
+    label: 'Morning',
+    tiles: shuffleCopy([
+      'Woke to an alarm',
+      'Woke on my own',
+      'Phone before getting up',
+      'Outside within an hour',
+      'Talked to someone in person',
+      'Rushed start',
+    ]),
+  },
+  {
+    id: 'main_day',
+    label: 'Main day',
+    tiles: shuffleCopy([
+      'Home most of it',
+      'Out most of it',
+      'Alone most of it',
+      'Around people most of it',
+      'Finished something concrete',
+      'Someone else set my pace',
+    ]),
+  },
+  {
+    id: 'food_breaks',
+    label: 'Food & breaks',
+    tiles: shuffleCopy([
+      'Sat down for a meal',
+      'Ate while doing something else',
+      'Ate with someone',
+      'First food after noon',
+      'Stepped outside for a break',
+      'No real break',
+    ]),
+  },
+  {
+    id: 'evening',
+    label: 'Evening to bed',
+    tiles: shuffleCopy([
+      'With someone in person',
+      'On my own',
+      'Shows, games, or scrolling',
+      'Went out',
+      'Phone in bed',
+      'Asleep after midnight',
+    ]),
+  },
+];
+
+function blankYday() {
+  return { morning: [], main_day: [], food_breaks: [], evening: [] };
+}
 
 const RED_FLAGS = [
   'Pain or pounding heart at rest',
@@ -848,6 +929,8 @@ let S = {
   history: [], // { role: 'user' | 'assistant', content, heard?, question? }
   activePrompt: null, // { heard, question, chips, exampleHint, preferVoice, multiSelect, sufficiency }
   selectedChips: [],
+  yday: blankYday(),
+  ydayNormal: true,
   turnCount: 0,
   // Screen 3 & 4: Disambiguated Anchors, Safety Gates & Free First Read
   facts: blankFacts(),
@@ -899,6 +982,8 @@ function saveDraft() {
       sharpestWhen: S.sharpestWhen,
       history: S.history,
       activePrompt: S.activePrompt,
+      yday: S.yday,
+      ydayNormal: S.ydayNormal,
       turnCount: S.turnCount,
       facts: S.facts,
       firstRead: S.firstRead,
@@ -918,6 +1003,8 @@ function loadDraft() {
     if (d.sharpestWhen) S.sharpestWhen = d.sharpestWhen;
     if (Array.isArray(d.history)) S.history = d.history;
     if (d.activePrompt) S.activePrompt = d.activePrompt;
+    if (d.yday && typeof d.yday === 'object') S.yday = { ...blankYday(), ...d.yday };
+    if (typeof d.ydayNormal === 'boolean') S.ydayNormal = d.ydayNormal;
     if (d.turnCount) S.turnCount = d.turnCount;
     if (d.facts) S.facts = { ...blankFacts(), ...d.facts };
     if (d.firstRead) S.firstRead = d.firstRead;
@@ -1522,7 +1609,7 @@ function renderDecodeCard(decodeMd, standIns, serverStudyCount, topicMap = []) {
     ${restSecs.map(renderStyledSection).join('')}
     ${refsHtml}
     <footer class="pdf-footer print-only">
-      <span>Decode Talk is an educational research read backed by Cor (6,938 findings, 4,985 studies), not medical diagnosis or therapy.</span>
+      <span>Decode Talk is an educational research read backed by Cor (7,032 findings, 5,074 studies), not medical diagnosis or therapy.</span>
       <span>demismatch.com/decode-talk</span>
     </footer>
   `;
@@ -1622,12 +1709,67 @@ function renderStart() {
   `;
 }
 
+function isYesterdayPrompt() {
+  const chips = Array.isArray(S.activePrompt?.chips) ? S.activePrompt.chips : [];
+  if (chips.length > 0) return false;
+  const q = String(S.activePrompt?.question || '');
+  return S.turnCount === 1 || /yesterday|waking to sleep|from waking/i.test(q);
+}
+
+function ydayTapCount() {
+  return YESTERDAY_ROWS.reduce((sum, row) => sum + (Array.isArray(S.yday[row.id]) ? S.yday[row.id].length : 0), 0);
+}
+
+function yesterdayDetailPrompt() {
+  const tapped = new Set(YESTERDAY_ROWS.flatMap((row) => Array.isArray(S.yday[row.id]) ? S.yday[row.id] : []));
+  if (tapped.has('Finished something concrete')) {
+    return 'Add one detail the taps missed - what did you finish, or how did the evening end?';
+  }
+  if (tapped.has('Someone else set my pace')) {
+    return 'Add one detail the taps missed - who or what drove your hours, or where the drain hit?';
+  }
+  if (tapped.has('Around people most of it') || tapped.has('With someone in person') || tapped.has('Talked to someone in person')) {
+    return 'Add one detail the taps missed - who were you with, and what were you actually doing?';
+  }
+  if (tapped.has('On my own') || tapped.has('Alone most of it')) {
+    return 'Add one detail the taps missed - what filled the solo stretches, or how did the evening end?';
+  }
+  if (tapped.has('Shows, games, or scrolling') || tapped.has('Phone in bed')) {
+    return 'Add one detail the taps missed - what were you watching, playing, or scrolling, and what came right before it?';
+  }
+  if (tapped.has('No real break') || tapped.has('Ate while doing something else')) {
+    return 'Add one detail the taps missed - what kept your day running without a pause?';
+  }
+  if (!S.ydayNormal) {
+    return 'Add one quick detail - what made yesterday different from a normal day?';
+  }
+  return 'Add one quick detail the taps missed - who, where, what you worked on, or how it ended (optional, voice or 1 sentence).';
+}
+
+function assembleYesterdayReply() {
+  const typed = S.draft.trim();
+  if (ydayTapCount() === 0) return typed;
+  const rowParts = [];
+  for (const row of YESTERDAY_ROWS) {
+    const picks = Array.isArray(S.yday[row.id]) ? S.yday[row.id] : [];
+    if (picks.length) {
+      rowParts.push(`${row.label}: ${picks.join(', ')}`);
+    }
+  }
+  const dayTag = S.ydayNormal ? 'normal day' : 'not a normal day';
+  let msg = `Yesterday (${dayTag}) - ${rowParts.join('. ')}.`;
+  if (typed) msg += ` Details: ${typed}`;
+  return msg;
+}
+
 function renderListen() {
   if (S.crisisCopy) return renderCrisisStop();
   const pct = Math.min(76, 26 + S.turnCount * 16);
   const chips = Array.isArray(S.activePrompt?.chips) ? S.activePrompt.chips : [];
   const hasChips = chips.length > 0;
-  const canSendCustom = Boolean((S.draft.trim() || S.selectedChips.length) && !S.busy);
+  const showYesterday = isYesterdayPrompt();
+  const yCount = showYesterday ? ydayTapCount() : 0;
+  const canSendCustom = Boolean((S.draft.trim() || S.selectedChips.length || yCount > 0) && !S.busy);
   const isRec = Boolean(recObj && recTarget === 'draft');
 
   return `
@@ -1663,6 +1805,37 @@ function renderListen() {
             <button type="button" class="mic-btn ${isRec ? 'rec' : ''}" onclick="toggleMic('draft','draftBox')">
               ${isRec ? '&#9632; Stop speaking' : '&#127908; Speak'}
             </button>
+            <button type="button" id="sendListenBtn" class="btn sm" ${canSendCustom ? '' : 'disabled'} onclick="sendListenTurn()">Send reply &rarr;</button>
+          </div>
+        ` : showYesterday ? `
+          <span class="dyn-lbl">Tap what happened yesterday (skip anything that does not fit)</span>
+          <div class="yday-wrap">
+            ${YESTERDAY_ROWS.map((row) => {
+              const picks = Array.isArray(S.yday[row.id]) ? S.yday[row.id] : [];
+              return `
+                <div class="yday-row">
+                  <span class="yday-row-k">${esc(row.label)}</span>
+                  <div class="yday-grid">
+                    ${row.tiles.map((t) => `
+                      <button type="button" class="yday-tile ${picks.includes(t) ? 'on' : ''}" onclick="toggleYdayTile('${row.id}','${t.replace(/'/g,"\\'")}')">${esc(t)}</button>
+                    `).join('')}
+                  </div>
+                </div>
+              `;
+            }).join('')}
+            <div class="yday-norm">
+              <button type="button" class="yday-norm-btn ${S.ydayNormal ? 'on' : ''}" onclick="setYdayNormal(true)">Yesterday was a normal day</button>
+              <button type="button" class="yday-norm-btn ${!S.ydayNormal ? 'on' : ''}" onclick="setYdayNormal(false)">Not a normal day</button>
+            </div>
+          </div>
+
+          <p class="yday-prompt">${esc(yesterdayDetailPrompt())}</p>
+          <button type="button" class="mic-btn prominent ${isRec ? 'rec' : ''}" onclick="toggleMic('draft','draftBox')">
+            ${isRec ? '&#9632; Listening live... tap to stop' : '&#127908; Speak a quick detail (live voice)'}
+          </button>
+          <textarea id="draftBox" rows="3" placeholder="Optional - add 1 sentence or skip straight to Send reply..." oninput="S.draft=this.value;updateSendBtn()">${esc(S.draft)}</textarea>
+          <div class="mic-row">
+            <span class="muted mono" style="font-size:11px">${yCount > 0 ? `${yCount} tile${yCount === 1 ? '' : 's'} tapped` : 'Tap tiles above or speak / type'}</span>
             <button type="button" id="sendListenBtn" class="btn sm" ${canSendCustom ? '' : 'disabled'} onclick="sendListenTurn()">Send reply &rarr;</button>
           </div>
         ` : `
@@ -2266,12 +2439,27 @@ window.pickSharpest = (val) => {
   render();
 };
 
+window.toggleYdayTile = (rowId, val) => {
+  if (!Array.isArray(S.yday[rowId])) S.yday[rowId] = [];
+  const i = S.yday[rowId].indexOf(val);
+  if (i >= 0) S.yday[rowId].splice(i, 1); else S.yday[rowId].push(val);
+  saveDraft();
+  render();
+};
+
+window.setYdayNormal = (isNormal) => {
+  S.ydayNormal = Boolean(isNormal);
+  saveDraft();
+  render();
+};
+
 window.updateSendBtn = () => {
   const consented = S.consentAge && S.consentArt9;
   const b1 = document.getElementById('sendStartBtn');
   if (b1) b1.disabled = !(consented && (S.draft.trim() || S.selectedStarter) && !S.busy);
   const b2 = document.getElementById('sendListenBtn');
-  if (b2) b2.disabled = !((S.draft.trim() || S.selectedChips.length) && !S.busy);
+  const yCount = isYesterdayPrompt() ? ydayTapCount() : 0;
+  if (b2) b2.disabled = !((S.draft.trim() || S.selectedChips.length || yCount > 0) && !S.busy);
   const b3 = document.getElementById('sendInvestBtn');
   if (b3) b3.disabled = !(S.investDraft.trim() && !S.busy);
   const b4 = document.getElementById('sendFollowupBtn');
@@ -2287,6 +2475,8 @@ window.sendListenTurn = async (overrideText) => {
     const typed = S.draft.trim();
     if (S.selectedStarter && typed) rawText = `${S.selectedStarter}. ${typed}`;
     else rawText = typed || S.selectedStarter;
+  } else if (isYesterdayPrompt() && ydayTapCount() > 0) {
+    rawText = assembleYesterdayReply();
   } else {
     const chipText = S.selectedChips.join(' · ');
     rawText = [chipText, S.draft.trim()].filter(Boolean).join(' - ');
@@ -2302,6 +2492,8 @@ window.sendListenTurn = async (overrideText) => {
   S.history.push({ role: 'user', content: rawText });
   S.draft = '';
   S.selectedChips = [];
+  S.yday = blankYday();
+  S.ydayNormal = true;
   S.view = 'listen';
   S.busy = true;
   saveDraft();
@@ -2961,6 +3153,8 @@ window.startFreshSession = () => {
   S.history = [];
   S.activePrompt = null;
   S.selectedChips = [];
+  S.yday = blankYday();
+  S.ydayNormal = true;
   S.turnCount = 0;
   S.facts = blankFacts();
   S.firstRead = null;
