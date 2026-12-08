@@ -466,21 +466,36 @@ window.toggleMic = () => {
     render();
     return;
   }
+  const baseText = String(S.draft || '').trim();
   const r = new SpeechRec();
   r.lang = 'en-US';
-  r.interimResults = false;
+  r.interimResults = true;
   r.continuous = true;
   recObj = r;
   r.onresult = (ev) => {
-    let chunk = '';
-    for (let i = ev.resultIndex; i < ev.results.length; i++) {
-      if (ev.results[i].isFinal) chunk += ev.results[i][0].transcript + ' ';
+    const finals = [];
+    const interims = [];
+    let lastFinal = '';
+    for (let i = 0; i < ev.results.length; i++) {
+      const t = String(ev.results[i]?.[0]?.transcript || '').trim();
+      if (!t) continue;
+      if (ev.results[i].isFinal) {
+        if (t !== lastFinal) {
+          finals.push(t);
+          lastFinal = t;
+        }
+      } else {
+        interims.push(t);
+      }
     }
-    if (chunk.trim()) {
-      S.draft = (S.draft ? S.draft.trimEnd() + ' ' : '') + chunk.trim();
-      const el = document.getElementById('draftBox');
-      if (el) el.value = S.draft;
+    const combined = [baseText, finals.join(' '), interims.join(' ')].filter(Boolean).join(' ');
+    S.draft = combined;
+    const el = document.getElementById('draftBox');
+    if (el) {
+      el.value = combined;
+      el.scrollTop = el.scrollHeight;
     }
+    if (window.updateSendBtn) window.updateSendBtn();
   };
   r.onerror = () => { stopMic(); render(); };
   r.onend = () => { stopMic(); render(); };
