@@ -137,20 +137,23 @@ textarea:focus,input[type=text]:focus{outline:2px solid var(--teal);outline-offs
 
 /* Screen 2: Tap-to-Build Yesterday Reconstructor */
 .yday-wrap{margin-bottom:12px}
-.yday-row{padding-top:11px;margin-top:11px;border-top:1px solid rgba(58,18,24,.1)}
+.yday-mode-bar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.yday-mode-btn{background:transparent;border:1px solid rgba(45,107,107,.45);color:var(--teal);border-radius:999px;padding:5px 11px;font:600 10.5px/1.1 var(--mono);cursor:pointer;white-space:nowrap}
+.yday-mode-btn:hover{background:#dcece9}
+.yday-row{padding-top:12px;margin-top:12px;border-top:1px solid rgba(58,18,24,.1)}
 .yday-row:first-of-type{padding-top:0;margin-top:0;border-top:0}
 .yday-row-k{display:flex;justify-content:space-between;align-items:center;font:600 10px/1.2 var(--mono);letter-spacing:.11em;text-transform:uppercase;color:var(--oxblood);margin-bottom:7px}
 .yday-row-k span.yrc{color:var(--teal);font-weight:600}
-.yday-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-.yday-tile{width:100%;background:var(--parchment);border:1px solid rgba(58,18,24,.22);color:var(--oxblood);border-radius:7px;padding:8px 8px;font:500 .85rem/1.24 var(--serif);cursor:pointer;text-align:center;min-height:42px;display:flex;align-items:center;justify-content:center;transition:all .11s}
+.yday-grid{display:flex;flex-wrap:wrap;gap:6px}
+.yday-tile{width:auto;background:var(--parchment);border:1px solid rgba(58,18,24,.22);color:var(--oxblood);border-radius:18px;padding:7px 12px;font:500 .84rem/1.22 var(--serif);cursor:pointer;text-align:left;min-height:36px;display:inline-flex;align-items:center;transition:all .11s}
 .yday-tile:hover{border-color:var(--teal);background:#efe6d1}
 .yday-tile.on{background:var(--oxblood);color:#f3ead4;border-color:var(--oxblood);font-weight:600}
-.yday-norm{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:12px;padding-top:12px;border-top:1px solid rgba(58,18,24,.12)}
+.yday-note-in{margin-top:8px;padding:8px 10px !important;font-size:.88rem !important;background:#fbf7ed !important;border:1px solid rgba(58,18,24,.18) !important}
+.yday-note-in:focus{background:#fff !important;border-color:var(--teal) !important}
+.yday-norm{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:13px;padding-top:12px;border-top:1px solid rgba(58,18,24,.12)}
 .yday-norm-btn{width:100%;background:var(--parchment);border:1px solid rgba(58,18,24,.22);color:var(--dim);border-radius:7px;padding:9px 8px;font:600 10.5px/1.2 var(--mono);cursor:pointer;text-align:center;min-height:40px;transition:all .11s}
 .yday-norm-btn:hover{border-color:var(--teal);color:var(--oxblood)}
 .yday-norm-btn.on{background:#dcece9;border-color:var(--teal);color:#154747}
-.yday-detail-box{margin-top:12px;padding-top:12px;border-top:1px solid rgba(58,18,24,.12)}
-.yday-prompt{font:500 .88rem/1.4 var(--serif);color:var(--oxblood);margin:0 0 8px}
 
 /* Screen 4: Free First Read + Competing Angles */
 .fr-card{border:1.5px solid var(--oxblood);border-radius:10px;overflow:hidden;background:var(--card);margin-bottom:14px}
@@ -451,70 +454,79 @@ const SHARPEST_OPTIONS = [
   ['all_day', 'Constant all day'],
 ];
 
-function shuffleCopy(arr) {
-  const a = arr.slice();
-  for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    const tmp = a[i];
-    a[i] = a[j];
-    a[j] = tmp;
-  }
-  return a;
-}
-
 const YESTERDAY_ROWS = [
   {
     id: 'morning',
     label: 'Morning',
-    tiles: shuffleCopy([
+    placeholder: 'Or write what your morning actually looked like (optional)...',
+    tiles: [
+      'Stayed in bed / slept late',
+      'Woke up already tired',
       'Woke to an alarm',
       'Woke on my own',
-      'Phone before getting up',
+      'Phone in bed',
+      'Rushed start',
       'Outside within an hour',
       'Talked to someone in person',
-      'Rushed start',
-    ]),
+      'Night shift / slept in the day',
+    ],
   },
   {
     id: 'main_day',
     label: 'Main day',
-    tiles: shuffleCopy([
+    placeholder: 'Or write what you actually did during the day (optional)...',
+    tiles: [
       'Home most of it',
       'Out most of it',
       'Alone most of it',
       'Around people most of it',
+      'Screens or desk most of it',
+      'On my feet / hands-on',
+      'Drifted / barely got moving',
       'Finished something concrete',
       'Someone else set my pace',
-    ]),
+    ],
   },
   {
     id: 'food_breaks',
     label: 'Food & breaks',
-    tiles: shuffleCopy([
-      'Sat down for a meal',
-      'Ate while doing something else',
-      'Ate with someone',
+    placeholder: 'Or write what food and breaks looked like (optional)...',
+    tiles: [
+      'Barely ate / skipped',
+      'Coffee or energy drinks first',
       'First food after noon',
-      'Stepped outside for a break',
+      'Snacks or delivery',
+      'Sat down for a meal',
+      'Ate with someone',
+      'Ate while doing something else',
+      'Stepped outside',
       'No real break',
-    ]),
+    ],
   },
   {
     id: 'evening',
     label: 'Evening to bed',
-    tiles: shuffleCopy([
-      'With someone in person',
+    placeholder: 'Or write how your evening and sleep went (optional)...',
+    tiles: [
       'On my own',
-      'Shows, games, or scrolling',
+      'With someone in person',
       'Went out',
+      'Shows, games, or scrolling',
+      'Worked or chores late',
+      'Drinks, weed, or something to unwind',
       'Phone in bed',
       'Asleep after midnight',
-    ]),
+      'Could not sleep / woke up at night',
+    ],
   },
 ];
 
 function blankYday() {
   return { morning: [], main_day: [], food_breaks: [], evening: [] };
+}
+
+function blankYdayNotes() {
+  return { morning: '', main_day: '', food_breaks: '', evening: '' };
 }
 
 const RED_FLAGS = [
@@ -591,6 +603,12 @@ const ECOLOGY_CARDS = [
           ['constant_noise_or_light', 'Constant noise or light'],
         ],
       },
+      {
+        field: 'habitatNote',
+        label: 'Anything the options missed about where you live? (optional)',
+        type: 'text',
+        placeholder: 'e.g. Thin walls, basement flat, travel every week, live in a van...',
+      },
     ],
   },
   {
@@ -651,6 +669,12 @@ const ECOLOGY_CARDS = [
           ['tense_obligatory', 'Tense or draining'],
         ],
       },
+      {
+        field: 'peopleNote',
+        label: 'Anything the options missed about the people in your week? (optional)',
+        type: 'text',
+        placeholder: 'e.g. Long-distance partner, mostly online friends, estranged from family...',
+      },
     ],
   },
   {
@@ -688,6 +712,12 @@ const ECOLOGY_CARDS = [
           ['care_service_people', 'Care, service, or dealing with people'],
           ['studying_between_jobs', 'Studying or between jobs'],
         ],
+      },
+      {
+        field: 'workNote',
+        label: 'Anything the options missed about your work or days? (optional)',
+        type: 'text',
+        placeholder: 'e.g. Unemployed, stay-at-home parent, disabled, freelance bursts...',
       },
     ],
   },
@@ -727,6 +757,12 @@ const ECOLOGY_CARDS = [
           ['almost_always_alone', 'Almost always alone'],
         ],
       },
+      {
+        field: 'fuelNote',
+        label: 'Anything the options missed about food or energy? (optional)',
+        type: 'text',
+        placeholder: 'e.g. Barely any appetite, night-shift meals, nausea, strict diet...',
+      },
     ],
   },
   {
@@ -761,6 +797,12 @@ const ECOLOGY_CARDS = [
         type: 'text',
         placeholder: 'e.g. 3,500 or 8,000',
       },
+      {
+        field: 'movementNote',
+        label: 'Anything else about movement or physical limits? (optional)',
+        type: 'text',
+        placeholder: 'e.g. Mostly in bed, chronic pain, wheelchair, walk the dog twice a day...',
+      },
     ],
   },
   {
@@ -792,6 +834,12 @@ const ECOLOGY_CARDS = [
         type: 'text',
         placeholder: 'e.g. YouTube, Instagram, Reddit',
       },
+      {
+        field: 'eveningNote',
+        label: 'Anything else about your evenings? (optional)',
+        type: 'text',
+        placeholder: 'e.g. Work nights, insomnia, up with a baby, collapse right after dinner...',
+      },
     ],
   },
   {
@@ -812,6 +860,12 @@ const ECOLOGY_CARDS = [
           ['solo_caregiving', 'Caring for kids or relatives mostly alone'],
           ['none_objectively_safe', 'None of these, things are stable'],
         ],
+      },
+      {
+        field: 'pressureNote',
+        label: 'Anything else weighing on you right now? (optional)',
+        type: 'text',
+        placeholder: 'e.g. Breakup, grief, immigration, legal stress, feeling stuck...',
       },
     ],
   },
@@ -870,6 +924,7 @@ function blankFacts() {
     firstLight: '',
     sleep: '',
     surroundings: '',
+    basicsNote: '',
     medsFlag: 'No',
     medsExact: '',
     unsafeFlag: 'No',
@@ -889,6 +944,7 @@ function blankEcology() {
       nearestNoTraffic: '',
       lastQuietNature: '',
       nightNoise: '',
+      habitatNote: '',
     },
     people: {
       dailyContact: '',
@@ -896,29 +952,35 @@ function blankEcology() {
       keepIfJobEnded: '',
       sharedGoalRecent: '',
       householdTexture: '',
+      peopleNote: '',
     },
     workAgency: {
       tangibleClosure: '',
       hourControl: '',
       workShape: '',
+      workNote: '',
     },
     fuel: {
       weekdayDiet: '',
       energyCurve: '',
       mealsWithOthers: '',
+      fuelNote: '',
     },
     movement: {
       sittingHours: '',
       exertion: '',
       dailySteps: '',
+      movementNote: '',
     },
     evening: {
       fillers: [],
       phoneDailyHours: '',
       topApps: '',
+      eveningNote: '',
     },
     threatCare: {
       backgroundLoads: [],
+      pressureNote: '',
     },
     touchConstraints: {
       physicalTouch: '',
@@ -945,6 +1007,9 @@ let S = {
   activePrompt: null, // { heard, question, chips, exampleHint, preferVoice, multiSelect, sufficiency }
   selectedChips: [],
   yday: blankYday(),
+  ydayNotes: blankYdayNotes(),
+  ydayDiffNote: '',
+  ydayFreeform: false,
   ydayNormal: true,
   turnCount: 0,
   // Screen 3 & 4: Disambiguated Anchors, Safety Gates & Free First Read
@@ -998,6 +1063,9 @@ function saveDraft() {
       history: S.history,
       activePrompt: S.activePrompt,
       yday: S.yday,
+      ydayNotes: S.ydayNotes,
+      ydayDiffNote: S.ydayDiffNote,
+      ydayFreeform: S.ydayFreeform,
       ydayNormal: S.ydayNormal,
       turnCount: S.turnCount,
       facts: S.facts,
@@ -1019,6 +1087,9 @@ function loadDraft() {
     if (Array.isArray(d.history)) S.history = d.history;
     if (d.activePrompt) S.activePrompt = d.activePrompt;
     if (d.yday && typeof d.yday === 'object') S.yday = { ...blankYday(), ...d.yday };
+    if (d.ydayNotes && typeof d.ydayNotes === 'object') S.ydayNotes = { ...blankYdayNotes(), ...d.ydayNotes };
+    if (typeof d.ydayDiffNote === 'string') S.ydayDiffNote = d.ydayDiffNote;
+    if (typeof d.ydayFreeform === 'boolean') S.ydayFreeform = d.ydayFreeform;
     if (typeof d.ydayNormal === 'boolean') S.ydayNormal = d.ydayNormal;
     if (d.turnCount) S.turnCount = d.turnCount;
     if (d.facts) S.facts = { ...blankFacts(), ...d.facts };
@@ -1743,44 +1814,31 @@ function ydayTapCount() {
   return YESTERDAY_ROWS.reduce((sum, row) => sum + (Array.isArray(S.yday[row.id]) ? S.yday[row.id].length : 0), 0);
 }
 
-function yesterdayDetailPrompt() {
-  const tapped = new Set(YESTERDAY_ROWS.flatMap((row) => Array.isArray(S.yday[row.id]) ? S.yday[row.id] : []));
-  if (tapped.has('Finished something concrete')) {
-    return 'Add one detail the taps missed - what did you finish, or how did the evening end?';
-  }
-  if (tapped.has('Someone else set my pace')) {
-    return 'Add one detail the taps missed - who or what drove your hours, or where the drain hit?';
-  }
-  if (tapped.has('Around people most of it') || tapped.has('With someone in person') || tapped.has('Talked to someone in person')) {
-    return 'Add one detail the taps missed - who were you with, and what were you actually doing?';
-  }
-  if (tapped.has('On my own') || tapped.has('Alone most of it')) {
-    return 'Add one detail the taps missed - what filled the solo stretches, or how did the evening end?';
-  }
-  if (tapped.has('Shows, games, or scrolling') || tapped.has('Phone in bed')) {
-    return 'Add one detail the taps missed - what were you watching, playing, or scrolling, and what came right before it?';
-  }
-  if (tapped.has('No real break') || tapped.has('Ate while doing something else')) {
-    return 'Add one detail the taps missed - what kept your day running without a pause?';
-  }
-  if (!S.ydayNormal) {
-    return 'Add one quick detail - what made yesterday different from a normal day?';
-  }
-  return 'Add one quick detail the taps missed - who, where, what you worked on, or how it ended (optional, voice or 1 sentence).';
+function ydayNotesCount() {
+  return YESTERDAY_ROWS.reduce((sum, row) => sum + (String(S.ydayNotes[row.id] || '').trim() ? 1 : 0), 0);
+}
+
+function ydayHasContent() {
+  return ydayTapCount() > 0 || ydayNotesCount() > 0 || Boolean(String(S.ydayDiffNote || '').trim());
 }
 
 function assembleYesterdayReply() {
   const typed = S.draft.trim();
-  if (ydayTapCount() === 0) return typed;
+  if (S.ydayFreeform || !ydayHasContent()) return typed;
   const rowParts = [];
   for (const row of YESTERDAY_ROWS) {
     const picks = Array.isArray(S.yday[row.id]) ? S.yday[row.id] : [];
-    if (picks.length) {
-      rowParts.push(`${row.label}: ${picks.join(', ')}`);
+    const note = String(S.ydayNotes[row.id] || '').trim();
+    if (picks.length || note) {
+      const joined = picks.join(', ');
+      const seg = joined && note ? `${joined} (${note})` : (joined || note);
+      rowParts.push(`${row.label}: ${seg}`);
     }
   }
   const dayTag = S.ydayNormal ? 'normal day' : 'not a normal day';
   let msg = `Yesterday (${dayTag}) - ${rowParts.join('. ')}.`;
+  const diffNote = !S.ydayNormal ? String(S.ydayDiffNote || '').trim() : '';
+  if (diffNote) msg += ` What made it different: ${diffNote}.`;
   if (typed) msg += ` Details: ${typed}`;
   return msg;
 }
@@ -1790,9 +1848,9 @@ function renderListen() {
   const pct = Math.min(76, 26 + S.turnCount * 16);
   const chips = Array.isArray(S.activePrompt?.chips) ? S.activePrompt.chips : [];
   const hasChips = chips.length > 0;
-  const showYesterday = isYesterdayPrompt();
-  const yCount = showYesterday ? ydayTapCount() : 0;
-  const canSendCustom = Boolean((S.draft.trim() || S.selectedChips.length || yCount > 0) && !S.busy);
+  const isYdayTurn = isYesterdayPrompt();
+  const showYesterday = isYdayTurn && !S.ydayFreeform;
+  const canSendCustom = Boolean((S.draft.trim() || S.selectedChips.length || (showYesterday && ydayHasContent())) && !S.busy);
   const isRec = Boolean(recObj && recTarget === 'draft');
 
   // Keep the latest assistant question front-and-center; fold earlier turns cleanly on mobile
@@ -1848,18 +1906,23 @@ function renderListen() {
             <button type="button" id="sendListenBtn" class="btn full" ${canSendCustom ? '' : 'disabled'} onclick="sendListenTurn()">Send reply &rarr;</button>
           </div>
         ` : showYesterday ? `
-          <span class="dyn-lbl">Tap what happened yesterday (skip anything that does not fit)</span>
+          <div class="yday-mode-bar">
+            <span class="dyn-lbl" style="margin:0">Tap what fits, skip what does not, or write under any part</span>
+            <button type="button" class="yday-mode-btn" onclick="setYdayFreeform(true)">Just speak or write it</button>
+          </div>
           <div class="yday-wrap">
             ${YESTERDAY_ROWS.map((row) => {
               const picks = Array.isArray(S.yday[row.id]) ? S.yday[row.id] : [];
+              const noteVal = String(S.ydayNotes[row.id] || '');
               return `
                 <div class="yday-row">
-                  <div class="yday-row-k"><span>${esc(row.label)}</span>${picks.length ? `<span class="yrc">${picks.length} picked</span>` : ''}</div>
+                  <div class="yday-row-k"><span>${esc(row.label)}</span>${picks.length || noteVal.trim() ? `<span class="yrc">${picks.length ? `${picks.length} picked` : 'note added'}</span>` : ''}</div>
                   <div class="yday-grid">
                     ${row.tiles.map((t) => `
                       <button type="button" class="yday-tile ${picks.includes(t) ? 'on' : ''}" onclick="toggleYdayTile('${row.id}','${t.replace(/'/g,"\\'")}')">${esc(t)}</button>
                     `).join('')}
                   </div>
+                  <input type="text" class="yday-note-in" placeholder="${esc(row.placeholder)}" value="${esc(noteVal)}" oninput="setYdayNote('${row.id}',this.value)">
                 </div>
               `;
             }).join('')}
@@ -1867,24 +1930,19 @@ function renderListen() {
               <button type="button" class="yday-norm-btn ${S.ydayNormal ? 'on' : ''}" onclick="setYdayNormal(true)">Normal day</button>
               <button type="button" class="yday-norm-btn ${!S.ydayNormal ? 'on' : ''}" onclick="setYdayNormal(false)">Not a normal day</button>
             </div>
-          </div>
-
-          <div class="yday-detail-box">
-            <p class="yday-prompt">${esc(yesterdayDetailPrompt())}</p>
-            <textarea id="draftBox" rows="2" placeholder="Optional - add a sentence or tap Continue..." oninput="S.draft=this.value;updateSendBtn()">${esc(S.draft)}</textarea>
-            <div class="mic-row">
-              <button type="button" class="mic-btn ${isRec ? 'rec' : ''}" onclick="toggleMic('draft','draftBox')">
-                ${isRec ? '&#9632; Stop speaking' : '&#127908; Speak detail'}
-              </button>
-              <span class="muted mono" style="font-size:10.5px">${yCount > 0 ? `${yCount} tile${yCount === 1 ? '' : 's'} &middot; ${S.ydayNormal ? 'normal day' : 'not typical'}` : 'Tap tiles or type / speak'}</span>
-            </div>
+            ${!S.ydayNormal ? `
+              <input type="text" class="yday-note-in" style="margin-top:8px" placeholder="What made yesterday different? (optional)" value="${esc(S.ydayDiffNote)}" oninput="S.ydayDiffNote=this.value;saveDraft();updateSendBtn()">
+            ` : ''}
           </div>
 
           <div class="cta-foot">
             <button type="button" id="sendListenBtn" class="btn full" ${canSendCustom ? '' : 'disabled'} onclick="sendListenTurn()">Continue &rarr;</button>
           </div>
         ` : `
-          <span class="dyn-lbl">Speak (fastest) or type a few sentences</span>
+          <div class="yday-mode-bar">
+            <span class="dyn-lbl" style="margin:0">Speak (fastest) or type in your own words</span>
+            ${isYdayTurn ? `<button type="button" class="yday-mode-btn" onclick="setYdayFreeform(false)">Use quick taps instead</button>` : ''}
+          </div>
           <button type="button" class="mic-btn prominent ${isRec ? 'rec' : ''}" onclick="toggleMic('draft','draftBox')">
             ${isRec ? '&#9632; Listening... tap to stop' : '&#127908; Speak your answer'}
           </button>
@@ -1949,6 +2007,11 @@ function renderFacts() {
             ['traffic_concrete_noise', 'Traffic, concrete, crowds, or noise'],
           ].map(([v, lbl]) => `<button type="button" class="tile ${f.surroundings === v ? 'on' : ''}" onclick="pickFact('surroundings','${v}')">${esc(lbl)}</button>`).join('')}
         </div>
+      </div>
+
+      <div class="sec-div">
+        <label class="field-label" style="margin-top:0">Anything different or missing above? (optional)</label>
+        <input type="text" placeholder="e.g. Night shifts, mostly in bed, split sleep, live in a dorm or van..." value="${esc(f.basicsNote || '')}" oninput="setFactField('basicsNote',this.value)">
       </div>
     </div>
 
@@ -2139,6 +2202,8 @@ function isEcoCardComplete(cardIdx) {
   const card = ECOLOGY_CARDS[cardIdx];
   if (!card) return false;
   const grp = S.ecology[card.id] || {};
+  const hasNote = card.questions.some((q) => q.type === 'text' && String(grp[q.field] || '').trim().length > 0);
+  if (hasNote) return true;
   return card.questions.every((q) => {
     if (q.type === 'text') return true; // optional text fields
     if (q.type === 'multi') return Array.isArray(grp[q.field]) && grp[q.field].length > 0;
@@ -2519,6 +2584,19 @@ window.toggleYdayTile = (rowId, val) => {
   render();
 };
 
+window.setYdayNote = (rowId, val) => {
+  S.ydayNotes[rowId] = val;
+  saveDraft();
+  if (window.updateSendBtn) window.updateSendBtn();
+};
+
+window.setYdayFreeform = (flag) => {
+  stopMic();
+  S.ydayFreeform = Boolean(flag);
+  saveDraft();
+  render();
+};
+
 window.setYdayNormal = (isNormal) => {
   S.ydayNormal = Boolean(isNormal);
   saveDraft();
@@ -2539,8 +2617,8 @@ window.updateSendBtn = () => {
     h1.classList.toggle('hidden', !msg);
   }
   const b2 = document.getElementById('sendListenBtn');
-  const yCount = isYesterdayPrompt() ? ydayTapCount() : 0;
-  if (b2) b2.disabled = !((S.draft.trim() || S.selectedChips.length || yCount > 0) && !S.busy);
+  const yReady = isYesterdayPrompt() && !S.ydayFreeform && ydayHasContent();
+  if (b2) b2.disabled = !((S.draft.trim() || S.selectedChips.length || yReady) && !S.busy);
   const b3 = document.getElementById('sendInvestBtn');
   if (b3) b3.disabled = !(S.investDraft.trim() && !S.busy);
   const b4 = document.getElementById('sendFollowupBtn');
@@ -2556,7 +2634,7 @@ window.sendListenTurn = async (overrideText) => {
     const typed = S.draft.trim();
     if (S.selectedStarter && typed) rawText = `${S.selectedStarter}. ${typed}`;
     else rawText = typed || S.selectedStarter;
-  } else if (isYesterdayPrompt() && ydayTapCount() > 0) {
+  } else if (isYesterdayPrompt() && !S.ydayFreeform && ydayHasContent()) {
     rawText = assembleYesterdayReply();
   } else {
     const chipText = S.selectedChips.join(' · ');
@@ -2574,6 +2652,9 @@ window.sendListenTurn = async (overrideText) => {
   S.draft = '';
   S.selectedChips = [];
   S.yday = blankYday();
+  S.ydayNotes = blankYdayNotes();
+  S.ydayDiffNote = '';
+  S.ydayFreeform = false;
   S.ydayNormal = true;
   S.view = 'listen';
   S.busy = true;
@@ -3235,6 +3316,9 @@ window.startFreshSession = () => {
   S.activePrompt = null;
   S.selectedChips = [];
   S.yday = blankYday();
+  S.ydayNotes = blankYdayNotes();
+  S.ydayDiffNote = '';
+  S.ydayFreeform = false;
   S.ydayNormal = true;
   S.turnCount = 0;
   S.facts = blankFacts();
