@@ -506,12 +506,14 @@ const YESTERDAY_ROWS = [
     label: 'After waking',
     placeholder: 'Or write your own (optional)',
     tiles: [
-      'Stayed in bed late',
-      'Woke up tired',
-      'Phone first thing',
-      'Rushed start',
+      'Woke up rested',
+      'Unhurried start',
       'Outside within 1h',
       'Saw someone in person',
+      'Woke up tired',
+      'Rushed start',
+      'Phone first thing',
+      'Stayed in bed late',
       'Slept in the day',
     ],
   },
@@ -520,13 +522,15 @@ const YESTERDAY_ROWS = [
     label: 'Main part of the day',
     placeholder: 'Or write your own (optional)',
     tiles: [
+      'Outdoors / out and about',
+      'On my feet / hands-on',
+      'Good focus / flow',
+      'Finished a real task',
+      'Around people',
+      'Screens or desk',
       'Home most of it',
       'Alone most of it',
-      'Screens or desk',
-      'On my feet / hands-on',
-      'Around people',
       'Barely got moving',
-      'Finished a real task',
     ],
   },
   {
@@ -534,12 +538,14 @@ const YESTERDAY_ROWS = [
     label: 'Food & breaks',
     placeholder: 'Or write your own (optional)',
     tiles: [
-      'Barely ate / skipped',
-      'Caffeine first',
-      'First food after noon',
-      'Snacks or delivery',
+      'Cooked / whole food',
       'Sat for a real meal',
       'Ate with someone',
+      'Took a real break',
+      'Caffeine first',
+      'Snacks or delivery',
+      'First food after noon',
+      'Barely ate / skipped',
       'No real break',
     ],
   },
@@ -548,8 +554,11 @@ const YESTERDAY_ROWS = [
     label: 'Evening & sleep',
     placeholder: 'Or write your own (optional)',
     tiles: [
-      'On my own',
       'With someone',
+      'Calm wind-down (read, walk, hobbies)',
+      'In bed on time',
+      'Slept well',
+      'On my own',
       'Shows, games, feeds',
       'Worked or chores late',
       'Alcohol',
@@ -645,7 +654,7 @@ const ECOLOGY_CARDS = [
   {
     id: 'people',
     title: 'People around you',
-    sub: 'Who you see each week, outside of work or school.',
+    sub: 'Who you are around each week - and how those conversations actually feel.',
     questions: [
       {
         field: 'dailyContact',
@@ -653,11 +662,23 @@ const ECOLOGY_CARDS = [
         type: 'multi',
         exclusive: 'mostly_solo',
         options: [
-          ['mostly_solo', 'Mostly alone'],
           ['household_family', 'Household or family'],
-          ['coworkers_strangers', 'Coworkers or classmates'],
           ['close_peers', 'Close friends'],
+          ['coworkers_strangers', 'Coworkers or classmates'],
           ['online_phone', 'Online or phone mostly'],
+          ['mostly_solo', 'Mostly alone'],
+        ],
+      },
+      {
+        field: 'conversationTexture',
+        label: 'How do most of your weekday conversations feel? (Pick all that fit)',
+        type: 'multi',
+        options: [
+          ['relaxed_honest', 'Relaxed, honest, easy'],
+          ['collaborative_crew', 'Collaborative - pulling the same rope'],
+          ['polite_surface', 'Mostly polite, surface-level, or small talk'],
+          ['guarded_competitive', 'Guarded, performative, or competitive'],
+          ['brief_online_rare', 'Mostly brief, online, or rare'],
         ],
       },
       {
@@ -858,12 +879,14 @@ const ECOLOGY_CARDS = [
         label: 'What usually fills your wind-down hours? (Pick all that fit)',
         type: 'multi',
         options: [
-          ['short_feeds_news', 'Short feeds, scrolling, or news'],
-          ['solo_gaming_streaming', 'Solo gaming or watching shows'],
-          ['porn_dating_apps', 'Porn or dating apps'],
-          ['alcohol_or_drugs', 'Alcohol or other drugs'],
+          ['reading_hobbies_making', 'Reading, hobbies, or making things'],
+          ['unhurried_company', 'Unhurried time with people'],
+          ['walk_workout_outdoors', 'Walk, workout, or time outside'],
           ['chores_care_crash', 'Chores, caregiving, or straight to bed'],
-          ['making_reading_unhurried_people', 'Making things, reading, or unhurried company'],
+          ['solo_gaming_streaming', 'Shows, gaming, or streaming'],
+          ['short_feeds_news', 'Short feeds, scrolling, or news'],
+          ['alcohol_or_drugs', 'Alcohol or other drugs'],
+          ['porn_dating_apps', 'Porn or dating apps'],
         ],
       },
       {
@@ -891,20 +914,20 @@ const ECOLOGY_CARDS = [
   {
     id: 'threatCare',
     title: 'Background pressure',
-    sub: 'Ongoing worries sitting in the background.',
+    sub: 'Whether anything heavy is sitting in the background, or if things feel fairly steady.',
     questions: [
       {
         field: 'backgroundLoads',
-        label: 'Which of these are weighing on you right now? (Pick all that fit)',
+        label: 'Which of these are sitting in the background right now? (Pick all that fit)',
         type: 'multi',
         exclusive: 'none_objectively_safe',
         options: [
+          ['none_objectively_safe', 'Things feel fairly steady - none of these'],
           ['money_housing', 'Money, debt, or housing worry'],
           ['eggshells_conflict', 'Walking on eggshells or ongoing conflict'],
           ['status_performance', 'Job insecurity or heavy work pressure'],
           ['health_worry', 'Ongoing health worry or pain'],
           ['solo_caregiving', 'Caring for kids or relatives mostly alone'],
-          ['none_objectively_safe', 'None of these'],
         ],
       },
       {
@@ -997,6 +1020,7 @@ function blankEcology() {
     },
     people: {
       dailyContact: [],
+      conversationTexture: [],
       nearbyCrewCount: '',
       keepIfJobEnded: '',
       sharedGoalRecent: '',
@@ -1202,6 +1226,9 @@ function loadEcoDraft() {
       }
       if (typeof base.people.dailyContact === 'string') {
         base.people.dailyContact = base.people.dailyContact ? [base.people.dailyContact] : [];
+      }
+      if (typeof base.people.conversationTexture === 'string') {
+        base.people.conversationTexture = base.people.conversationTexture ? [base.people.conversationTexture] : [];
       }
       if (typeof base.workAgency.workShape === 'string') {
         base.workAgency.workShape = base.workAgency.workShape ? [base.workAgency.workShape] : [];
