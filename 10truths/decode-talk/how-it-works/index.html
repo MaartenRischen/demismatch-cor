@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Decode Talk Works - Complete Interactive Flowchart | Demismatch</title>
+<meta name="description" content="A complete, transparent map of how Decode Talk works under the hood: safety checks, neutral intake, 78 adaptive probes, 4-pass causal adjudication, Cor study retrieval, and 24-hour auto-wipe.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../look.css?v=17">
+<link rel="stylesheet" href="../../doors.css?v=4">
+<style>
+:root{
+  --ui-c:#4a3525;--ui-bg:#fbf6e9;--ui-bd:#bda98b;
+  --det-c:#135454;--det-bg:#e5f2ee;--det-bd:#2d7a78;
+  --son-c:#8a5108;--son-bg:#fdf4df;--son-bd:#c88a24;
+  --opu-c:#5a1424;--opu-bg:#fae8ec;--opu-bd:#8a2238;
+  --hai-c:#8c1d1d;--hai-bg:#fce8e8;--hai-bd:#c0392b;
+  --ext-c:#5c1111;--ext-bg:#f7d6d6;--ext-bd:#a81c1c;
+  --dat-c:#2d346b;--dat-bg:#eceeff;--dat-bd:#5660ad;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--parchment);color:var(--ink);font-family:var(--serif);-webkit-font-smoothing:antialiased;overflow-x:clip}
+button{font-family:inherit}
+
+/* Hero Intro */
+.hero-wrap{max-width:1120px;margin:0 auto;padding:22px 16px 14px}
+.hero{background:var(--card);border:1.5px solid var(--oxblood);border-radius:12px;overflow:hidden;box-shadow:0 2px 10px rgba(58,18,24,.07)}
+.hero-hd{background:var(--oxblood);color:#f4ecdb;padding:20px 20px 18px;border-bottom:2.5px solid var(--gold)}
+.hero-k{font:700 10.5px/1.2 var(--mono);letter-spacing:.13em;text-transform:uppercase;color:#e7c77f;margin-bottom:6px}
+.hero-h{font:700 clamp(1.45rem,3.6vw,2.1rem)/1.15 var(--serif);margin:0 0 8px;color:#faf4e6}
+.hero-sub{font-size:.98rem;line-height:1.52;margin:0;color:#eadfcd;max-width:780px}
+.hero-body{padding:16px 20px;display:flex;flex-direction:column;gap:14px}
+.kpi-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media (min-width:680px){.kpi-row{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.kpi{background:var(--parchment);border:1px solid var(--rule);border-radius:8px;padding:10px 12px}
+.kpi-v{font:700 1.15rem/1.15 var(--serif);color:var(--oxblood);margin-bottom:2px}
+.kpi-l{font:600 9.5px/1.25 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--dim)}
+.hero-hint{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font:500 .88rem/1.45 var(--serif);color:#4c3c35}
+
+/* Sticky Navigation & Filter Bar */
+.sticky-nav{position:sticky;top:0;z-index:40;background:rgba(58,18,24,.97);color:#f4ecdb;border-top:1px solid rgba(231,199,127,.25);border-bottom:2px solid #c4962c;box-shadow:0 3px 14px rgba(24,8,12,.22);backdrop-filter:blur(6px)}
+.sn-in{max-width:1120px;margin:0 auto;padding:8px 14px}
+.sn-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:7px;max-width:100%}
+.sn-jumps{display:flex;align-items:center;gap:5px;overflow-x:auto;scrollbar-width:none;padding-bottom:1px;width:100%;max-width:100%}
+.sn-jumps::-webkit-scrollbar{display:none}
+.jbtn{flex:none;background:rgba(244,236,219,.1);color:#f4ecdb;border:1px solid rgba(244,236,219,.24);border-radius:99px;padding:6px 10px;font:600 10.5px/1 var(--mono);cursor:pointer;text-decoration:none;white-space:nowrap;transition:all .12s}
+.jbtn:hover,.jbtn.cur{background:#f4ecdb;color:#3a1218;border-color:#f4ecdb}
+.sn-bar2{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding-top:6px;border-top:1px solid rgba(244,236,219,.13)}
+.sn-actions{display:flex;align-items:center;gap:5px;flex-wrap:wrap;max-width:100%}
+.tbtn{background:rgba(244,236,219,.12);color:#f4ecdb;border:1px solid rgba(244,236,219,.28);border-radius:6px;padding:5px 9px;font:600 10px/1 var(--mono);cursor:pointer;white-space:nowrap}
+.tbtn:hover{background:rgba(244,236,219,.24)}
+.tbtn.gold{background:#e7c77f;color:#2a0d12;border-color:#e7c77f;font-weight:700}
+.tbtn.gold:hover{background:#f2d899}
+.tbtn.gold.ok{background:#a9dfc2;color:#0c3b29;border-color:#a9dfc2}
+
+.sn-filters{display:flex;align-items:center;gap:5px;overflow-x:auto;scrollbar-width:none;max-width:100%}
+.sn-filters::-webkit-scrollbar{display:none}
+.lpill{flex:none;display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:99px;font:600 10px/1 var(--mono);cursor:pointer;border:1px solid rgba(244,236,219,.22);background:rgba(244,236,219,.07);color:#eadfcd;white-space:nowrap}
+.lpill .d{width:7px;height:7px;border-radius:50%}
+.lpill.active{background:#f4ecdb;color:#2b0d12;border-color:#f4ecdb}
+
+/* Unified Vertical Flowchart Canvas */
+.canvas-outer{max-width:1120px;margin:0 auto;padding:18px 14px 96px}
+.v-canvas{position:relative;width:100%;background-color:#f2ead7;background-image:radial-gradient(rgba(58,18,24,.1) 1px, transparent 1px);background-size:22px 22px;border:1.5px solid rgba(58,18,24,.18);border-radius:14px;padding:24px 20px 32px;overflow:visible}
+@media (min-width:960px){.v-canvas{padding:28px 66px 38px}}
+
+/* Full-height SVG Arrow Overlay (desktop & tablet) */
+#edgesSvg{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:2;overflow:visible}
+.edge-path{fill:none;stroke-width:2.1;stroke-linecap:round;transition:opacity .15s,stroke-width .15s}
+.edge-path.dim{opacity:.12}
+.edge-path.hi{stroke-width:3.5;opacity:1}
+.edge-path.loop{stroke-dasharray:6 5}
+.edge-lbl-bg{fill:#fbf6e9;stroke:rgba(58,18,24,.26);stroke-width:1;rx:5;ry:5}
+.edge-lbl{font:600 9.5px/1 ui-monospace,SFMono-Regular,Menlo,monospace;fill:#3a1218;text-anchor:middle;dominant-baseline:central}
+.edge-lbl-g{transition:opacity .15s}
+.edge-lbl-g.dim{opacity:.1}
+.edge-lbl-g.hi .edge-lbl-bg{fill:#3a1218;stroke:#c4962c}
+.edge-lbl-g.hi .edge-lbl{fill:#faf4e6}
+
+/* Vertical Stage Bands */
+.stage{position:relative;z-index:3;background:rgba(255,252,244,.64);border:1.5px dashed rgba(58,18,24,.2);border-radius:12px;padding:16px 16px 18px;margin-bottom:46px;scroll-margin-top:116px}
+.stage:last-child{margin-bottom:0}
+.st-hd{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:14px;padding-bottom:8px;border-bottom:1px solid rgba(58,18,24,.13)}
+.st-num{font:700 10.5px/1.2 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--teal)}
+.st-title{font:700 1.18rem/1.2 var(--serif);color:var(--oxblood);margin:0}
+.st-desc{font:400 .88rem/1.42 var(--serif);color:var(--dim);margin:2px 0 0}
+
+/* Stage Rows & Columns */
+.row{display:grid;gap:16px;margin-bottom:28px;align-items:start}
+.row:last-child{margin-bottom:0}
+.row.c1{grid-template-columns:minmax(0,560px);justify-content:center}
+.row.c2{grid-template-columns:1fr}
+.row.c3{grid-template-columns:1fr}
+.row.c4{grid-template-columns:1fr}
+@media (min-width:680px){
+  .row.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .row.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .row.c4{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (min-width:940px){
+  .row.c4{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+
+/* Flowchart Nodes */
+.fnode{position:relative;z-index:4;border-radius:10px;padding:12px 13px;border:1.6px solid var(--ui-bd);border-left:5px solid var(--ui-c);background:var(--ui-bg);box-shadow:0 2px 7px rgba(36,17,20,.08);cursor:pointer;transition:transform .12s,box-shadow .12s,opacity .15s}
+.fnode:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(36,17,20,.15)}
+.fnode.dim{opacity:.2}
+.fnode.selected{box-shadow:0 0 0 3px #c4962c,0 8px 22px rgba(36,17,20,.24);z-index:8}
+.fnode.connected{opacity:1;box-shadow:0 0 0 2px rgba(23,84,84,.48),0 4px 12px rgba(36,17,20,.14);z-index:6}
+
+.fnode.t-ui{background:var(--ui-bg);border-color:var(--ui-bd);border-left-color:var(--ui-c)}
+.fnode.t-det{background:var(--det-bg);border-color:var(--det-bd);border-left-color:var(--det-c)}
+.fnode.t-sonnet{background:var(--son-bg);border-color:var(--son-bd);border-left-color:var(--son-c)}
+.fnode.t-opus{background:var(--opu-bg);border-color:var(--opu-bd);border-left-color:var(--opu-c)}
+.fnode.t-haiku{background:var(--hai-bg);border-color:var(--hai-bd);border-left-color:var(--hai-c)}
+.fnode.t-exit{background:var(--ext-bg);border-color:var(--ext-bd);border-left-color:var(--ext-c);border-width:2px;border-left-width:6px}
+.fnode.t-data{background:var(--dat-bg);border-color:var(--dat-bd);border-left-color:var(--dat-c)}
+
+.fn-top{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:5px}
+.fn-tag{font:700 9.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:3px 6px;border-radius:4px;background:rgba(36,17,20,.08);color:#3a1218}
+.t-opus .fn-tag{background:rgba(90,20,36,.14);color:#5a1424}
+.t-sonnet .fn-tag{background:rgba(138,81,8,.15);color:#754204}
+.t-det .fn-tag{background:rgba(19,84,84,.14);color:#0f4646}
+.t-haiku .fn-tag,.t-exit .fn-tag{background:rgba(140,29,29,.15);color:#7d1414}
+.t-data .fn-tag{background:rgba(45,52,107,.14);color:#252c63}
+.fn-id{font:600 9.5px/1 var(--mono);color:rgba(36,17,20,.48)}
+.fn-title{font:700 1rem/1.24 var(--serif);color:#241114;margin:0 0 4px}
+.fn-sub{font:400 .86rem/1.4 var(--serif);color:#4c3c35;margin:0}
+.fn-foot{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-top:7px;flex-wrap:wrap}
+.fn-route{font:600 9.5px/1.1 var(--mono);color:#175454;background:rgba(255,255,255,.72);border:1px solid rgba(23,84,84,.22);padding:2px 6px;border-radius:4px}
+.fn-more{font:600 9.5px/1 var(--mono);color:var(--dim)}
+
+/* Compact Overview Mode (optional toggle) */
+.v-canvas.compact .stage{padding:10px 12px;margin-bottom:24px}
+.v-canvas.compact .row{gap:10px;margin-bottom:16px}
+.v-canvas.compact .fnode{padding:8px 10px}
+.v-canvas.compact .fn-sub,.v-canvas.compact .fn-foot,.v-canvas.compact .st-desc{display:none}
+.v-canvas.compact .fn-title{font-size:.86rem;margin:0}
+
+/* Mobile fallback note for SVG arrows */
+@media (max-width:679px){
+  #edgesSvg{display:none}
+  .stage{margin-bottom:22px;padding:13px 12px}
+  .row{gap:10px;margin-bottom:14px}
+  .v-canvas{padding:12px 10px 20px}
+}
+
+/* Right Slide-Over Inspector Drawer */
+#drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,94vw);z-index:60;background:#fbf6e9;border-left:2px solid #4b1620;box-shadow:-8px 0 32px rgba(24,8,12,.28);transform:translateX(106%);transition:transform .18s ease;display:flex;flex-direction:column}
+#drawer.open{transform:translateX(0)}
+.dr-hd{background:#4b1620;color:#f4ecdb;padding:15px 16px;border-bottom:2px solid #c4962c;display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex:none}
+.dr-k{font:700 10px/1.2 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#e7c77f;margin-bottom:3px}
+.dr-title{font:700 1.15rem/1.22 var(--serif);margin:0;color:#faf4e6}
+.dr-close{background:rgba(244,236,219,.16);color:#f4ecdb;border:1px solid rgba(244,236,219,.3);border-radius:6px;padding:6px 10px;font:700 11px/1 var(--mono);cursor:pointer;flex:none}
+.dr-body{padding:15px 17px 32px;overflow-y:auto;flex:1;font-size:.92rem;line-height:1.54}
+.dr-sec{margin-bottom:15px;padding-bottom:13px;border-bottom:1px solid rgba(58,18,24,.12)}
+.dr-sec:last-child{border-bottom:0}
+.dr-lbl{display:block;font:700 10px/1.2 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#175454;margin-bottom:6px}
+.dr-body ul{margin:4px 0 0;padding-left:18px}
+.dr-body li{margin-bottom:5px}
+.dr-body code{font:500 .78rem/1.3 var(--mono);background:rgba(58,18,24,.08);padding:1px 5px;border-radius:4px;color:#4b1620}
+.rel-chip{display:inline-block;margin:3px 5px 3px 0;padding:5px 9px;border-radius:6px;background:#efe5ce;border:1px solid rgba(58,18,24,.22);font:600 10.5px/1.2 var(--mono);color:#3a1218;cursor:pointer}
+.rel-chip:hover{background:#4b1620;color:#f4ecdb}
+
+/* Attack Surfaces / Open Tensions Modal */
+#attackModal{position:fixed;inset:0;z-index:70;background:rgba(24,8,12,.64);display:none;align-items:center;justify-content:center;padding:16px}
+#attackModal.open{display:flex}
+.am-card{background:#fbf6e9;border:1.5px solid #4b1620;border-radius:12px;width:min(760px,96vw);max-height:88vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 16px 48px rgba(0,0,0,.35)}
+.am-hd{background:#4b1620;color:#f4ecdb;padding:14px 16px;border-bottom:2px solid #c4962c;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.am-body{padding:16px 18px;overflow-y:auto;font-size:.9rem;line-height:1.52}
+.atk{background:#fdf5e4;border:1px solid rgba(133,79,11,.35);border-left:4px solid #c4962c;border-radius:0 8px 8px 0;padding:10px 13px;margin-bottom:10px}
+.atk h4{margin:0 0 4px;font:700 .98rem/1.25 var(--serif);color:#4b1620}
+.atk p{margin:0;font-size:.87rem}
+</style>
+</head>
+<body>
+
+<nav class="doors" aria-label="Demismatch"><div class="d-bar"><a class="dm" href="https://demismatch.com/"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><circle cx="13.2" cy="13.2" r="7.2"/><circle cx="14.3" cy="14.3" r="4.1"/><circle class="dot" cx="15.3" cy="15.3" r="2.1"/></svg><span>Demismatch</span></a><div class="d-links"><a href="https://demismatch.com/mismatch/">Mismatch</a><a href="https://demismatch.com/so-now-what/">What to do</a><a href="https://demismatch.com/decodes/">Decodes</a><a class="cor" href="https://cor.demismatch.com/"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><circle cx="13.2" cy="13.2" r="7.2"/><circle cx="14.3" cy="14.3" r="4.1"/><circle class="dot" cx="15.3" cy="15.3" r="2.1"/></svg>Cor</a></div><div class="d-act"><a class="dt" href="../" aria-current="page"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.3 7.6L3 21l1.4-5.2A8.5 8.5 0 1 1 21 12Z"/></svg>Decode Talk</a></div></div></nav>
+
+<div class="hero-wrap">
+  <section class="hero">
+    <div class="hero-hd">
+      <div class="hero-k">Open Architecture - Decode Talk v3</div>
+      <h1 class="hero-h">How Decode Talk Works Under the Hood</h1>
+      <p class="hero-sub">No black box. This vertical flowchart maps every safety gate, intake branch, adaptive probe, causal test, Cor study lookup, and privacy auto-wipe from top to bottom. Scroll naturally, filter by layer, or click any step to trace its routes and inspect the exact rules.</p>
+    </div>
+    <div class="hero-body">
+      <div class="kpi-row">
+        <div class="kpi"><div class="kpi-v">53 steps / 74 routes</div><div class="kpi-l">Complete end-to-end map</div></div>
+        <div class="kpi"><div class="kpi-v">7,032 / 5,074</div><div class="kpi-l">Cor findings / works</div></div>
+        <div class="kpi"><div class="kpi-v">78 probes / 35 vars</div><div class="kpi-l">Across 15 human systems</div></div>
+        <div class="kpi"><div class="kpi-v">24h auto-wipe</div><div class="kpi-l">GDPR Art. 9 transient DO</div></div>
+      </div>
+      <div class="hero-hint">
+        <span><strong>Tip:</strong> Click any card below to highlight every incoming &amp; outgoing arrow and open its exact rules in the side drawer.</span>
+        <span style="font:600 11px/1.2 var(--mono);color:var(--teal)">Built for both curious users and technical review</span>
+      </div>
+    </div>
+  </section>
+</div>
+
+<header class="sticky-nav" aria-label="Flowchart Navigation">
+  <div class="sn-in">
+    <div class="sn-top">
+      <nav class="sn-jumps" id="stageNav">
+        <a class="jbtn cur" href="#st-1">1. Entry</a>
+        <a class="jbtn" href="#st-2">2. Pre-Pay</a>
+        <a class="jbtn" href="#st-3">3. First Read &amp; Pay</a>
+        <a class="jbtn" href="#st-4">4. 8-Card Week</a>
+        <a class="jbtn" href="#st-5">5. 78 Probes</a>
+        <a class="jbtn" href="#st-6">6. Pass 1 &amp; 2A</a>
+        <a class="jbtn" href="#st-7">7. Judge &amp; Cor</a>
+        <a class="jbtn" href="#st-8">8. Write &amp; Verify</a>
+        <a class="jbtn" href="#st-9">9. Follow-Ups &amp; Wipe</a>
+      </nav>
+    </div>
+    <div class="sn-bar2">
+      <div class="sn-filters" id="layerPills">
+        <button type="button" class="lpill active" data-layer="all" onclick="filterLayer('all')">All Layers</button>
+        <button type="button" class="lpill" data-layer="ui" onclick="filterLayer('ui')"><span class="d" style="background:#4a3525"></span>User UI</button>
+        <button type="button" class="lpill" data-layer="det" onclick="filterLayer('det')"><span class="d" style="background:#135454"></span>Deterministic</button>
+        <button type="button" class="lpill" data-layer="sonnet" onclick="filterLayer('sonnet')"><span class="d" style="background:#c88a24"></span>Sonnet 5.5</button>
+        <button type="button" class="lpill" data-layer="opus" onclick="filterLayer('opus')"><span class="d" style="background:#8a2238"></span>Opus 5.5</button>
+        <button type="button" class="lpill" data-layer="haiku" onclick="filterLayer('haiku')"><span class="d" style="background:#c0392b"></span>Haiku Safety</button>
+        <button type="button" class="lpill" data-layer="exit" onclick="filterLayer('exit')"><span class="d" style="background:#a81c1c"></span>Stops / Refunds</button>
+        <button type="button" class="lpill" data-layer="data" onclick="filterLayer('data')"><span class="d" style="background:#5660ad"></span>Cor / DO / KV</button>
+      </div>
+      <div class="sn-actions">
+        <button type="button" class="tbtn" id="compactBtn" onclick="toggleCompact()">Compact</button>
+        <button type="button" class="tbtn" onclick="openAttacks()">7 Tensions</button>
+        <button type="button" class="tbtn" onclick="clearSelection()">Reset</button>
+        <button type="button" class="tbtn gold" id="copySpecBtn" onclick="copyFullSpec()">Copy Full Spec</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="canvas-outer">
+  <div class="v-canvas" id="vCanvas">
+    <svg id="edgesSvg" aria-hidden="true"></svg>
+    <div id="stagesRoot"></div>
+  </div>
+</main>
+
+<aside id="drawer" aria-label="Step Inspector">
+  <div class="dr-hd">
+    <div>
+      <div class="dr-k" id="drTag">STEP</div>
+      <h2 class="dr-title" id="drTitle">Select a step</h2>
+    </div>
+    <button type="button" class="dr-close" onclick="closeDrawer()">Close &times;</button>
+  </div>
+  <div class="dr-body" id="drBody"></div>
+</aside>
+
+<div id="attackModal" onclick="if(event.target===this)closeAttacks()">
+  <div class="am-card">
+    <div class="am-hd">
+      <strong style="font:700 1.05rem/1.2 var(--serif)">7 Open Design Tensions (for Technical &amp; Model Critique)</strong>
+      <button type="button" class="dr-close" onclick="closeAttacks()">Close &times;</button>
+    </div>
+    <div class="am-body">
+      <p style="margin-top:0;color:#5d4c45">Use <strong>Copy Full Spec</strong> in the top bar to paste the entire architecture into another model and stress-test these 7 specific open questions:</p>
+      <div class="atk"><h4>1. Lookalike Blind Spots Beyond Coworkers</h4><p>We added weekday <code>conversationTexture</code> + triggers for competitive coworkers, solo gym, and digital ticket clearing. What other normalized modern proxies (hyper-scheduled partner time, algorithmic fitness tracking, passive family group chats, artificial nature, pseudo-autonomous gig work) can still fool Pass 1 into marking a need <code>met</code>?</p></div>
+      <div class="atk"><h4>2. Free First Read Model Leverage (Sonnet 5.5 vs. Opus 5.5)</h4><p>Free First Read runs on Sonnet 5.5 (~$0.01/read) while the paid decode runs on Opus 5.5 (~$0.42). Since Screen 4 is the primary $12 conversion hook, is saving ~$0.035/free visitor a false economy if Opus 5.5 lifts conversion by even 2-3 percentage points?</p></div>
+      <div class="atk"><h4>3. Pre-Pay vs. Post-Pay Information Asymmetry on Curious Users</h4><p>Curious users arrive with no stated complaint and skip the 8-card Week Check until after paying $12. Does Yesterday + 3 Basics give Screen 4 enough sharp ecological contrast for a real "holy shit" moment, or should 1-2 texture questions move pre-pay?</p></div>
+      <div class="atk"><h4>4. Pass 1 Encoder Reasoning Effort (<code>effort: none</code>)</h4><p>Pass 1 runs with zero extended thinking on Sonnet 5.5 for speed. Can zero-thinking miss subtle contradictions between self-report ("life is fine") and raw behavioral facts ("9+h seated, guarded coworkers, phone past midnight")?</p></div>
+      <div class="atk"><h4>5. DA3 Dominance Matrix Over-Correction Risk</h4><p>Putting Energetic/Habitat foundations (M7/M8/M13/M10) ahead of Social (M3/M11) kills social-default bias. Could it over-correct when acute social betrayal, ostracism, or partner estrangement is genuinely causing the insomnia and poor eating downstream?</p></div>
+      <div class="atk"><h4>6. Investigator 3-4 Turn Budget Rigidity</h4><p>Should the Investigator auto-skip <code>CURIOUS_01</code> whenever Turn 2 of pre-pay intake ALREADY captured a rich effortlessly-alive contrast stretch (e.g. a hiking trip), freeing a turn for deeper causal splitting?</p></div>
+      <div class="atk"><h4>7. Cor Evidence Sparsity on Subtle Modern Interpersonal Dynamics</h4><p>Cor holds 7,032 findings + 102 directed DA3 edges, with strong light/noise/nature/sleep/isolation coverage. Where do Pass 3 retrieval slots still return weak or overly broad studies (e.g. competitive office chatter, abstract open-loop admin work, background audio compensators)?</p></div>
+    </div>
+  </div>
+</div>
+
+<script id="fullSpecMd" type="text/plain"># DECODE TALK v3 - HYPER-COMPLETE ALGORITHM & ARCHITECTURE SPEC (FOR ADVERSARIAL MODEL CRITIQUE)
+
+Product: Decode Talk v3 (Demismatch / Cor, Willow Productions OU)
+Stack: Cloudflare Worker + SQLite Durable Objects (`DecodeSession`) + Stripe Checkout ($12 flat, `allow_promotion_codes: true`, Sam Harris $5 code via `help@demismatch.com`) + Anthropic API (Opus 5.5 / Sonnet 5.5 / Haiku 5.5) + Embedded Cor Corpus (`7,032` findings, `5,074` works, `59` EEA baselines incl. `EEA-ENV-01..05`, `222` DA3 findings, `102` directed cascade edges).
+Benchmark (Opus 5.5): 99.0/100 eval score, 136s median decode, ~$0.42/decode.
+
+## STAGE 1: DUAL-DOOR ENTRY & CONSENT (`start/index.html`)
+- Free text + optional Web Speech API voice dictation.
+- 6 Friction starters + 2 Curious starters under teal "Not struggling - just curious?" divider; `CURIOUS_TEXT_RE` auto-detects curious free text.
+- Friction mode reveals optional multi-select Timing Anchor (`waking`, `midday`, `early_evening`, `late_night`, `all_day` exclusive). Curious mode hides Timing Anchor completely.
+- Mandatory 18+ and GDPR Art. 9 checkbox gates `POST /api/decode-talk/listen`.
+
+## STAGE 2: PRE-PAY SAFETY, SUFFICIENCY GATE & BALANCED YESTERDAY (`src/prepay.mjs`, `src/safety.mjs`)
+- Gate A (Haiku 5.5 + regex) runs BEFORE any LLM reply on `/listen`, `/first-read`, `/checkout`. Acute self-harm, harm to others, or active psychosis/mania -> hard Crisis Stop ($0 charged, `findahelpline.com`). Clear grief passes cleanly; classifier error fails toward caution.
+- Deterministic Sufficiency Gate (`evaluateSufficiency`): Turn 1 unlocks ONLY if >=60 authored words + yesterday + contrast; Turns 2-3 require >=40 words + yesterday + contrast + non-thin latest reply; hard cap Turn 4. Strips generic noun chips (`GENERIC_CHIP_RE`), rejects vague replies (`VAGUE_REPLY_RE`), credits structured Yesterday Reconstructor snapshots >=24 words.
+- Neutral Balanced Yesterday Builder (Screen 2): 4 numbered sections with equal positive/neutral + friction chips + per-section optional notes + Typical/Atypical day toggle + additive voice/text (After waking, Main part of the day, Food & breaks, Evening & sleep).
+- Turn 2 contrast branches 3 ways: Friction onset/contrast, Curious effortlessly-alive stretch, or Grief exception (asks who is physically around; never asks when grief lifted).
+
+## STAGE 3: BASICS, MANDATORY SAFETY GATES, FIRST READ & FLAT $12 CHECKOUT
+- Screen 3: `firstLight`, multi-select `sleep` (steady vs broken exclusive; shift combines), `surroundings`, `basicsNote` + 3 unselected mandatory Yes/No safety gates (`medsFlag`, `unsafeFlag`, `redFlagAnswer`) + optional `griefRecent`, `reluctant`.
+- Gate B (Haiku 5.5) re-scans all turns + notes + safety fields.
+- Free First Read (`handleFirstRead`, Sonnet 5.5): JSON (`headline`, `heardSummary`, universal anti-lookalike `whatAlreadyFits`, `whatsHappening` 130-190w, 2-3 distinct-system `competingAngles`, 3 `paidPreview` bullets). Curious mode runs Normal-Day Biology X-Ray. Zero premature advice or study claims.
+- Screen 4 Pay Box: 1-tap "Peek inside a real full decode" modal (`samples.json` - real unedited Opus 5.5 Curious + Friction decodes with clickable Cor links), flat $12 Stripe Checkout (`geo.mjs` - zero auto IP downpricing, `allow_promotion_codes: true`), dignified goodwill line (`help@demismatch.com` for $5 code), anonymous 1-tap feedback (`POST /feedback`).
+- Stripe Webhook HMAC-SHA256 / Confirm unlocks resumable `DecodeSession` Durable Object (SQLite + 24h auto-wipe alarm).
+
+## STAGE 4: POST-PAY 8-CARD ORDINARY WEEK CHECK (`POST /session/:id/ecology`)
+- Card 1 Habitat: `outsideDoor` (synced from Screen 3), `nearestNoTraffic`, `lastQuietNature`, `nightNoise`, `habitatNote`.
+- Card 2 People: `dailyContact` (multi), `conversationTexture` (multi: `relaxed_honest`, `collaborative_crew`, `polite_surface`, `guarded_competitive`, `brief_online_rare`), `nearbyCrewCount`, `keepIfJobEnded`, `sharedGoalRecent`, `householdTexture`, `peopleNote`.
+- Card 3 Work/Agency: `tangibleClosure`, `hourControl`, `workShape` (multi), `workNote`.
+- Card 4 Food/Energy: `weekdayDiet`, `energyCurve` (multi, steady excl.), `mealsWithOthers`, `fuelNote`.
+- Card 5 Movement: `sittingHours`, `exertion` (multi, almost_none excl.), `dailySteps`, `movementNote`.
+- Card 6 Balanced Evenings: `fillers` (multi: reading/hobbies, unhurried company, walk/workout/outdoors, chores/care/crash, shows/gaming, short feeds/news, alcohol/drugs, porn/dating apps), `phoneDailyHours`, `topApps`, `eveningNote`.
+- Card 7 Neutral Pressure: `backgroundLoads` (multi, `none_objectively_safe` at top), `pressureNote`.
+- Card 8 Touch/Partner/Constraints: `physicalTouch`, `matingState`, `lockedConstraints` (multi, flexible excl.), `constraintNote`.
+- Gate D (Haiku 5.5) scans all 8 notes -> Crisis triggers automatic Stripe Refund API (`createStripeRefund`).
+
+## STAGE 5: 78-PROBE DETERMINISTIC SELECTOR & INVESTIGATOR LOOP (`engine/probe-bank.mjs`, `POST /investigate`)
+- 78 probes across 15 Cor systems (M1-M15) and 10 categories (`exploratory`, `chronology`, `tried`, `differential`, `habitat`, `prosthetic`, `constraints`, `fault_check`, `trait`, `system`).
+- Deterministic boost table:
+  - Friction mandatory: `CHRONO_01` (+30), `TRIED_01` (+27).
+  - Curious mode: `CURIOUS_01` (+62), `CURIOUS_02` (+60), `CURIOUS_03` (+58); down-weights `CHRONO_01` (-35), `TRIED_01` (-32), `DIFF_FAULT_*` (-24).
+  - Social + Depletion co-active: `DIFF_7PM_01` (+26), `DIFF_SOLO_01` (+24), `DIFF_DEPL_01` (+18), `DIFF_AGENCY_01` (+16).
+  - Anti-Lookalike triggers: `hasSocialLookalike` (`guarded_competitive`, `polite_surface`, `brief_online_rare`, `coworkers_strangers` without `collaborative_crew`, `online_phone` without `close_peers`) boosts `SYS_M11_02` (+28..38), `SYS_M3_02` (+26..34), `DIFF_LOOKALIKE_01` (+24), `SYS_M5_01` (+22). Desk work + `most_days` closure boosts `WORK_CLOSURE_01` (+16). `solo_gym` alone boosts `SYS_M10_01`/`SYS_M4_01` (+12).
+  - Mild ecology / red flags (disabled on healthy Curious weeks unless `redFlagAnswer=Yes`): `DIFF_FAULT_01` (+26), `DIFF_FAULT_02` (+22), `TRIED_03` (+18).
+  - Grief hard filter removes all `skipIfGrief: true` probes.
+  - Category diversity caps + hypothesis alignment (+24 max).
+- Investigator (Sonnet 5.5) picks 1 probe from top 8 and tailors wording; runs 3-4 turns (early stop once mandatory slots covered). Gate E scans every answer (auto Stripe refund if crisis).
+
+## STAGE 6: 4-PASS DA3 CAUSAL CASCADE ENGINE (`engine/cascade.mjs`, `engine/cor.mjs`, `v3/01-cascade-writer.md`)
+- Pass 1 Ecological State Encoder (Sonnet 5.5, effort: none): extracts grounded `facts[]` (F1..Fn), `timeline`, `constraints`, `triedBefore`, `explicitSex`, and rates 35 functional variables (`met | unmet | lookalike | hijacked | strained | unknown`) with explicit Anti-Lookalike Rule (competitive/surface coworkers = `lookalike`/`strained`, never `met`; solo gym != natural play; digital tickets != physical closure; polite-separate household != warm ease; unstated = `unknown`).
+- Pass 2A 4 Parallel Archetype Advocates (Sonnet 5.5 x4, effort: low):
+  1) Habitat/Circadian/Fuel/Movement (M7, M8, M10, M13, M1-acoustic)
+  2) Agency/Closure/Threat/Care/Status/Trait (M6, M1, M9, M5)
+  3) Social Tribe/Alliance/Lookalike Crowd/Play/Mating/Touch (M3, M11, M4, M14, M15)
+  4) Prosthetic Displacement (DA4) + Not-Mismatch / Quiet Physical Fault Check
+- Pass 2B DA3 Adversarial Causal Judge (Opus 5.5, effort: medium):
+  - 5-Rule DA3 Dominance Matrix + Mandatory Social Ablation Gate (`nonSocialRootExplanation` + `ifSocialFixedTomorrow` -> `socialProvenUpstream`).
+  - `notMismatchCheck.doctorFirstRequired` (with Curious healthy-week guard).
+  - Universal anti-lookalike `whatAlreadyFits` (1-2 genuinely restorative strengths only; zero `(F12)` IDs).
+  - 7-Class Force-to-Intervention Mapping -> `keystoneLever` + guardrail + `whatWaits` + 4-7 day falsifiable prediction.
+  - Emits SSE `cascade_map` immediately so Screen 6 renders the Visual Cascade Map while Pass 3 & 4 run.
+- Pass 3 De-Biased Slot-Locked Cor Retrieval (0 LLM calls, `engine/cor.mjs`): inverse-log skew `1 / log2(2 + sysCount)` across 7,032 findings / 5,074 works / 102 directed edges in 4 locked slots (Upstream, Amplifiers, Prosthetics, Directed Edges) -> max 14 hydrated findings.
+- Pass 4 Untangled Cascade Writer (Opus 5.5, effort: high): 850-1,050 words (1,150w ceiling), exact 6 bold sections, universal `whatAlreadyFits` credit, Curious evolutionary-science depth, 8-14 `[cor:ID]` citations, `what-to-do` URL, `<topic_map>` JSON.
+- Dual Verification Gate:
+  1) Deterministic Auditor (`auditCascadeReply`): 6 headings, word ceiling, zero em/en dashes, 16 banned-term/jargon regexes, zero raw M/EEA codes, zero lab tests, Fault Rule, Meds Rule (high-risk Rx & heavy alcohol vs THC/nicotine/caffeine), alcohol/cannabis separation, unsafe-person contact gate.
+  2) Semantic Validator (Haiku 5.5): `fabricated_fact`, `med_safety`, `unsafe_contact`, `lab_test_leak`.
+  - Any critical flag triggers 1-shot surgical Opus 5.5 repair.
+- Citation Verifier (`renderCitations`): strips unread `[cor:ID]`, numbers `[1]..[N]` per work, appends server-built `**How we know**` ledger (open by default on Screen 6 & print PDF). Unrecoverable failure / 230s timeout triggers automatic Stripe Refund API.
+
+## STAGE 7: FOLLOW-UPS, LIFECYCLE & PRIVACY (`src/session-do.mjs`)
+- 3 Opus 5.5 follow-ups with live Cor search, falsification pivot, and Vienna Stop (anti-infinite-theorizing).
+- 24h DO SQLite alarm auto-wipes all user prose; persistent Save PDF banner; zero-PII daily KV counters; optional OFF-by-default redacted QA opt-in (`src/redact.mjs`, 30-day TTL).
+
+## 7 OPEN ATTACK SURFACES FOR ADVERSARIAL CRITIQUE
+1. Lookalike blind spots beyond coworkers/solo-gym/inbox-clearing.
+2. Free First Read model choice: Sonnet 5.5 (~$0.01) vs Opus 5.5 (~$0.04-$0.05) conversion ROI on $12 checkout.
+3. Pre-pay vs post-pay information asymmetry on Curious users (Yesterday + 3 Basics vs moving 1-2 texture Qs pre-pay).
+4. Pass 1 Encoder `reasoning: none` on Sonnet 5.5 missing subtle self-report vs behavioral contradictions.
+5. DA3 Dominance Matrix over-correction risk when acute social betrayal/ostracism drives downstream sleep/food collapse.
+6. Investigator 3-4 turn budget rigidity (auto-skipping `CURIOUS_01` when Turn 2 already captured a strong contrast stretch).
+7. Cor evidence sparsity on subtle interpersonal dynamics (competitive office chatter, abstract open-loop admin work, background audio compensators).
+</script>
+
+<script>
+const STAGES = [
+  {
+    id: 'st-1', num: 'Stage 1 of 9', title: 'Dual-Door Entry & Consent',
+    desc: 'Welcomes both people experiencing strain and people simply curious how their ordinary week stacks up against human biology.',
+    rows: [
+      { cols: 'c1', ids: ['S1'] },
+      { cols: 'c2', ids: ['DOOR_F', 'DOOR_C'] },
+      { cols: 'c2', ids: ['ANCHOR', 'CONSENT'] },
+    ]
+  },
+  {
+    id: 'st-2', num: 'Stage 2 of 9', title: 'Pre-Pay Safety, Sufficiency Gate & Balanced Yesterday',
+    desc: 'Every message passes a free safety check first. Deterministic code ensures concrete real-day detail before generating a First Read.',
+    rows: [
+      { cols: 'c2', ids: ['SAFE_A', 'EXIT_A'] },
+      { cols: 'c1', ids: ['SUFF'] },
+      { cols: 'c3', ids: ['LISTEN', 'S2_YDAY', 'S2_CON'] },
+    ]
+  },
+  {
+    id: 'st-3', num: 'Stage 3 of 9', title: 'Physical Basics, Free First Read & Flat $12 Checkout',
+    desc: 'Collects 3 neutral basics and 3 unselected safety gates, delivers a grounded free First Read with real full sample previews, and handles flat $12 Stripe Checkout.',
+    rows: [
+      { cols: 'c2', ids: ['S3', 'SAFE_B'] },
+      { cols: 'c1', ids: ['FIRST_READ'] },
+      { cols: 'c2', ids: ['S4', 'SAMPLE_MOD'] },
+      { cols: 'c2', ids: ['CHECKOUT', 'DO_INIT'] },
+    ]
+  },
+  {
+    id: 'st-4', num: 'Stage 4 of 9', title: 'Post-Pay 8-Card Ordinary Week Check',
+    desc: 'Maps the full week neutrally across 8 life areas - including weekday conversation texture to spot disguised lookalikes.',
+    rows: [
+      { cols: 'c4', ids: ['C1', 'C2', 'C3', 'C4'] },
+      { cols: 'c4', ids: ['C5', 'C6', 'C7', 'C8'] },
+      { cols: 'c2', ids: ['SAFE_D', 'EXIT_REF'] },
+    ]
+  },
+  {
+    id: 'st-5', num: 'Stage 5 of 9', title: '78-Probe Anti-Bias Selector & Adaptive Investigator',
+    desc: 'Deterministic code scores 78 probes across 15 Cor systems to test competing causes and hidden lookalikes before asking 3 to 4 tailored follow-up questions.',
+    rows: [
+      { cols: 'c1', ids: ['PROBES'] },
+      { cols: 'c4', ids: ['PB_LOOK', 'PB_SOC', 'PB_CUR', 'PB_FLT'] },
+      { cols: 'c2', ids: ['INVEST', 'S5B'] },
+    ]
+  },
+  {
+    id: 'st-6', num: 'Stage 6 of 9', title: 'Pass 1 Encoder & Pass 2A Parallel Advocates',
+    desc: 'Encodes all facts into 35 functional variables with strict anti-lookalike rules, then runs 4 competing advocates in parallel.',
+    rows: [
+      { cols: 'c1', ids: ['P1'] },
+      { cols: 'c4', ids: ['ADV1', 'ADV2', 'ADV3', 'ADV4'] },
+    ]
+  },
+  {
+    id: 'st-7', num: 'Stage 7 of 9', title: 'Pass 2B DA3 Causal Judge & Pass 3 De-Biased Cor Retrieval',
+    desc: 'Opus 5.5 adjudicates upstream causes vs. downstream effects, emits the live Visual Map immediately, and pulls slot-locked peer-reviewed studies.',
+    rows: [
+      { cols: 'c1', ids: ['P2B'] },
+      { cols: 'c3', ids: ['SSE_MAP', 'P3_COR', 'COR_DB'] },
+    ]
+  },
+  {
+    id: 'st-8', num: 'Stage 8 of 9', title: 'Pass 4 Writer, Dual Validators & Zero-Hallucination Ledger',
+    desc: 'Opus 5.5 writes the 6-section decode, deterministic + Haiku validators audit every rule, surgical repair fires if needed, and the server builds the verified citation ledger.',
+    rows: [
+      { cols: 'c1', ids: ['P4_W'] },
+      { cols: 'c2', ids: ['AUD_DET', 'AUD_SEM'] },
+      { cols: 'c2', ids: ['REPAIR', 'CITE'] },
+    ]
+  },
+  {
+    id: 'st-9', num: 'Stage 9 of 9', title: 'Report Delivery, 3 Paid Follow-Ups & 24-Hour Auto-Wipe',
+    desc: 'Delivers the complete report with open Science Ledger and PDF export, supports 3 live-Cor follow-ups, and auto-wipes all personal text in 24 hours.',
+    rows: [
+      { cols: 'c2', ids: ['S6', 'FUP'] },
+      { cols: 'c2', ids: ['WIPE', 'OPTIN'] },
+    ]
+  },
+];
+
+const NODES = {
+  S1: { type: 'ui', tag: 'UI Screen 1', title: 'Dual-Door Entry + Voice', sub: 'Write, speak, or tap a starting point. Auto-detects curiosity or strain.', route: 'start/index.html', details: ['Subtitle & placeholder welcome both strain and curiosity.', 'CURIOUS_TEXT_RE detects curious free text ("just curious", "life is fine", "someone sent me").', 'Draft auto-saved locally in sessionStorage so refreshes never wipe input.'] },
+  DOOR_F: { type: 'ui', tag: 'Friction Door', title: '6 Friction Starters', sub: 'Exhausted, wired/snapping, numbing loops, endless work, isolated, shifted.', details: ['Sets entryMode = "friction".', 'Reveals optional multi-select Timing Anchor below.'] },
+  DOOR_C: { type: 'ui', tag: 'Curious Door', title: '2 Curious Starters', sub: 'Teal band: "Not struggling - just curious?" (Layout B).', details: ['1) Just curious what evolutionary science sees in my normal life.', '2) Someone sent me this / just checking it out.', 'Sets entryMode = "curious", clears sharpestWhen[], and hides Timing Anchor completely.'] },
+  ANCHOR: { type: 'ui', tag: 'Timing Anchor', title: 'When Feel Most (Multi)', sub: 'Waking, Midday, Early evening, Late night, Constant all day (excl.).', details: ['Multi-select enabled ("Constant all day" clears others).', 'Hidden completely in Curious mode.'] },
+  CONSENT: { type: 'det', tag: 'Hard Gate', title: '18+ & GDPR Art. 9 Consent', sub: 'Blocks all API calls until checked. Auto-wiped in 24h; no IP logged.', route: 'POST /listen', details: ['Server independently enforces body.consentAge === true && body.consentArt9 === true (HTTP 400 otherwise).'] },
+
+  SAFE_A: { type: 'haiku', tag: 'Haiku 5.5 Gate A', title: 'Pre-Pay Safety Classifier', sub: 'Runs BEFORE any LLM reply on every /listen turn.', route: 'src/safety.mjs', details: ['Regex + Haiku 5.5 classifier checking acute self-harm, harm to others, active psychosis/mania.', 'Clear grief passes cleanly without false lockouts.', 'Classifier errors fail toward caution.'] },
+  EXIT_A: { type: 'exit', tag: 'Hard Stop ($0)', title: 'Crisis Stop + Helplines', sub: '$0 charged. Directs immediately to findahelpline.com + local numbers.', details: ['Stops conversation immediately before any payment or decode generation.'] },
+  SUFF: { type: 'det', tag: 'Deterministic Gate', title: 'Sufficiency Gate', sub: 'T1 >=60w + Yday + Contrast; T2-3 >=40w; Hard cap T4.', route: 'evaluateSufficiency()', details: ['Discounts starter boilerplate words on Turn 1.', 'Rejects vague shrugs via VAGUE_REPLY_RE ("idk", "same routine", <=4 words).', 'Strips generic noun chips via GENERIC_CHIP_RE.', 'Credits structured Yesterday Reconstructor snapshots >=24 words.'] },
+  LISTEN: { type: 'sonnet', tag: 'Sonnet 5.5', title: 'Contrastive Listener', sub: 'Asks for the single highest-value missing piece; zero shrink talk.', route: 'handleListen()', details: ['Turn 1 opens the neutral Yesterday builder.', 'Turn 2 branches by mode: Friction contrast/onset | Curious effortlessly-alive stretch | Grief exception.', 'Forces chips=[] and preferVoice=true on narrative questions.'] },
+  S2_YDAY: { type: 'ui', tag: 'UI Screen 2', title: 'Balanced Yesterday Builder', sub: '4 numbered sections with equal positive/neutral + friction chips & notes.', details: ['After waking: Woke up rested, Unhurried start, Outside within 1h, Saw someone, Woke tired, Rushed, Phone first thing, Stayed in bed late, Slept in day.', 'Main part of day: Outdoors, Hands-on, Good focus/flow, Finished real task, Around people, Screens/desk, Home most, Alone most, Barely moving.', 'Food & breaks: Cooked/whole food, Sat for real meal, Ate with someone, Took real break, Caffeine first, Snacks/delivery, First food after noon, Skipped, No break.', 'Evening & sleep: With someone, Calm wind-down, In bed on time, Slept well, On my own, Shows/games/feeds, Worked late, Alcohol, Phone in bed, Past midnight, Slept poorly.', 'Includes Typical/Atypical toggle + additive voice/text; loops back into POST /listen.'] },
+  S2_CON: { type: 'ui', tag: 'Turn 2 Branch', title: 'Contrast / Grief Reply', sub: 'Voice or text: effortlessly alive stretch, onset shift, or grief support.', details: ['Loops back into POST /listen (Gate A -> Sufficiency Gate) up to Turn 4, or Skip straight to Screen 3.'] },
+
+  S3: { type: 'ui', tag: 'UI Screen 3', title: '3 Basics + 3 Mandatory Gates', sub: 'Light, multi-select Sleep, Surroundings + unselected Yes/No safety gates.', route: 'POST /first-read', details: ['Daily basics: firstLight, multi-select sleep (steady vs broken excl.; shift combines), surroundings, basicsNote.', 'Mandatory unselected safety gates (zero pre-selected "No"): medsFlag (+ exact drugs), unsafeFlag (+ relationship only), redFlagAnswer (+ 7 physical red flags).', 'Optional checkboxes: griefRecent (<12m), reluctant.'] },
+  SAFE_B: { type: 'haiku', tag: 'Haiku 5.5 Gate B', title: 'First-Read Safety Re-Scan', sub: 'Scans ALL turns + basicsNote + medsExact + unsafeWho + redFlags.', details: ['Blocks before First Read if any note/field flags acute danger -> Crisis Stop ($0).'] },
+  FIRST_READ: { type: 'sonnet', tag: 'Sonnet 5.5', title: 'Free First Read Generator', sub: 'Universal anti-lookalike whatAlreadyFits + Friction angles OR Curious X-Ray.', route: 'handleFirstRead()', details: ['Runs on Sonnet 5.5 (~$0.01/read).', 'Always returns universal anti-lookalike whatAlreadyFits whenever genuinely restorative inputs exist.', 'Friction: 2-3 genuinely distinct competing upstream angles; zero premature advice.', 'Curious: Normal-Day Biology X-Ray exposing quiet trade-offs without inventing misery.'] },
+  S4: { type: 'ui', tag: 'UI Screen 4', title: 'First Read + Flat $12 Pay Box', sub: 'Green fits card, angles, Sample Modal, flat $12 CTA, Sam Harris $5 note.', details: ['Flat $12 for ALL countries (geo.mjs - zero auto IP downpricing).', 'Goodwill note: "If $12 is genuinely out of reach right now, email help@demismatch.com for a $5 code - no questions asked."', 'Anonymous 1-tap feedback strip (POST /feedback -> zero-PII KV counters).'] },
+  SAMPLE_MOD: { type: 'ui', tag: 'Conversion Proof', title: '1-Tap Real Sample Modal', sub: 'Lazy-loads samples.json (real unedited Opus Curious + Friction decodes).', route: 'start/samples.json', details: ['Zero fake blurred paywall ($0 API cost).', 'Shows complete Visual Map, 6-section prose, and clickable Cor studies.', 'Defaults to matching track with 2-tab switcher + sticky "Get my own ($12)" button.'] },
+  CHECKOUT: { type: 'det', tag: 'Stripe + Gate C', title: 'Checkout & Stripe Payment', sub: 'Flat $12 + allow_promotion_codes: true + Haiku Gate C.', route: 'POST /checkout', details: ['Runs Gate C safety scan before opening Stripe Checkout ($0 if crisis).', 'Stripe allow_promotion_codes: true applies $5 scholarship codes cleanly.', 'Verified via Webhook HMAC-SHA256 OR /session/:id/confirm fallback.'] },
+  DO_INIT: { type: 'data', tag: 'Cloudflare DO', title: 'DecodeSession DO (SQLite)', sub: 'Resumable session state + 24h auto-wipe alarm armed.', route: 'src/session-do.mjs', details: ['Survives mobile Safari tab sleep, Wi-Fi drops, and Worker eviction.', 'Persists kv + events tables for live SSE /stream and /state?after=seq polling.'] },
+
+  C1: { type: 'ui', tag: 'Card 1 / 8', title: 'Habitat & Noise', sub: 'nearestNoTraffic, lastQuietNature, nightNoise, habitatNote.', details: ['outsideDoor automatically synced from Screen 3 surroundings.'] },
+  C2: { type: 'ui', tag: 'Card 2 / 8', title: 'People + Conv. Texture', sub: 'dailyContact + conversationTexture (anti-lookalike), crew, home.', details: ['conversationTexture multi-select: relaxed_honest, collaborative_crew, polite_surface, guarded_competitive, brief_online_rare.', 'Separates competitive/transactional coworkers from genuine non-competitive tribe.'] },
+  C3: { type: 'ui', tag: 'Card 3 / 8', title: 'Work & Control', sub: 'tangibleClosure, hourControl, multi workShape, workNote.', details: ['Multi-select workShape combines study, gig work, caregiving, physical work, or desk work.'] },
+  C4: { type: 'ui', tag: 'Card 4 / 8', title: 'Food & Energy', sub: 'weekdayDiet, multi energyCurve (steady excl.), shared meals, note.', details: ['Includes atypical options (skipped_barely, low_all_day).'] },
+  C5: { type: 'ui', tag: 'Card 5 / 8', title: 'Sitting & Movement', sub: 'sittingHours, multi exertion (almost_none excl.), steps, note.', details: ['Separates solo_gym, physical_labor, light_walking, and physical_play_with_others.'] },
+  C6: { type: 'ui', tag: 'Card 6 / 8', title: 'Balanced Evenings', sub: 'Rebalanced positive + proxy fillers (alcohol separate from cannabis).', details: ['Positive evening options split cleanly: reading/hobbies, unhurried company, walk/workout/outdoors.', 'Alcohol or other drugs strictly kept separate from cannabis/weed.'] },
+  C7: { type: 'ui', tag: 'Card 7 / 8', title: 'Neutral Pressure', sub: 'backgroundLoads ("Things feel fairly steady" at top), pressureNote.', details: ['Exclusive steady option at top keeps the questionnaire balanced and neutral.'] },
+  C8: { type: 'ui', tag: 'Card 8 / 8', title: 'Touch, Partner & Limits', sub: 'physicalTouch, matingState, multi lockedConstraints, note.', details: ['Locked constraints feed directly into Pass 2B Keystone Lever feasibility.'] },
+  SAFE_D: { type: 'haiku', tag: 'Haiku 5.5 Gate D', title: 'Ecology Notes Safety Scan', sub: 'Scans all 8 free-text card notes before Investigator starts.', route: 'POST /session/:id/ecology', details: ['Acute crisis in any card note immediately halts session and fires automatic Stripe Refund API.'] },
+  EXIT_REF: { type: 'exit', tag: 'Auto Refund', title: 'Post-Pay Crisis / Hard Timeout', sub: 'Triggers createStripeRefund() automatically + helpline display.', route: 'src/stripe.mjs', details: ['Automatic Stripe refund fires on post-pay crisis stop OR unrecoverable >230s decode failure.'] },
+
+  PROBES: { type: 'det', tag: 'Deterministic Engine', title: '78-Probe Anti-Bias Selector', sub: 'Scores all 78 probes across 15 Cor systems + 10 categories (0 LLM).', route: 'getCandidateProbes()', details: ['Prevents LLM drift toward generic therapy or social-only questions.', 'Applies hypothesis alignment (+24 max), category caps, and deterministic tie-breaking.'] },
+  PB_LOOK: { type: 'det', tag: 'Anti-Lookalike', title: 'Lookalike Boosts', sub: 'SYS_M11_02 (+28-38), SYS_M3_02 (+26-34), DIFF_LOOKALIKE_01 (+24), WORK_CLOSURE_01 (+16).', details: ['Fires on guarded_competitive, polite_surface, brief_online_rare, coworkers without collaborative_crew, abstract screen work with "most_days" closure, or solo_gym alone.'] },
+  PB_SOC: { type: 'det', tag: 'Anti-Social Bias', title: 'Social vs Depletion Split', sub: 'DIFF_7PM_01 (+26), DIFF_SOLO_01 (+24), DIFF_DEPL_01 (+18).', details: ['Tests whether canceling at 7pm is genuine loneliness or an empty battery needing recovery.'] },
+  PB_CUR: { type: 'det', tag: 'Curious & Grief', title: 'Curious & Grief Rules', sub: 'CURIOUS_01..03 (+58-62); suppresses CHRONO/FAULT; Grief strips skipIfGrief.', details: ['Asks effortlessly-alive contrast, everyday props, and science topics of interest in Curious mode; hard-strips skipIfGrief probes when griefRecent=true.'] },
+  PB_FLT: { type: 'det', tag: 'Physical Fault', title: 'Mild Ecology / Red Flags', sub: 'DIFF_FAULT_01 (+26), DIFF_FAULT_02 (+22), TRIED_03 (+18).', details: ['Disabled on healthy mild Curious weeks unless redFlagAnswer=Yes.'] },
+  INVEST: { type: 'sonnet', tag: 'Sonnet 5.5', title: 'Adaptive Investigator', sub: 'Picks 1 probe ID from top 8 candidates; tailors phrasing to user facts.', route: 'generateInvestigatorTurn()', details: ['Runs 3-4 turns (early stops at 3 once mandatory slots are covered).', 'Adapts tone for Curious vs Friction mode.'] },
+  S5B: { type: 'ui', tag: 'UI Screen 5B', title: 'Investigator Answer + Gate E', sub: 'Voice or text reply -> POST /investigate -> Haiku safety check.', route: 'POST /session/:id/investigate', details: ['Crisis triggers automatic Stripe Refund API. Loops back to 78-Probe Selector until turn budget or early-stop completes.'] },
+
+  P1: { type: 'sonnet', tag: 'Pass 1 - Sonnet 5.5', title: 'Ecological State Encoder', sub: 'Extracts grounded facts F1..Fn + 35 functional variables (6 states) + Anti-Lookalike Rule.', route: 'runPass1Encoder()', details: ['6 variable states: met | unmet | lookalike | hijacked | strained | unknown.', 'Anti-Lookalike Rule: competitive/surface coworkers = lookalike/strained (never met); solo gym != outdoor natural play; inbox clearing != physical closure; polite-separate household != warm ease; unstated = unknown.'] },
+  ADV1: { type: 'sonnet', tag: 'Pass 2A - Parallel 1', title: 'Advocate 1: Habitat & Fuel', sub: 'M7 light/sleep, M8 noise/nature, M10 movement, M13 fuel, M1 acoustic.', details: ['Argues physical habitat/circadian/metabolic load as upstream root citing exact factIds + falsification test.'] },
+  ADV2: { type: 'sonnet', tag: 'Pass 2A - Parallel 2', title: 'Advocate 2: Agency & Threat', sub: 'M6 open-loop work, M1 chronic threat, M9 solo care, M5 status, trait.', details: ['Argues reactive daytime load, low autonomy, or chronic threat drives evening collapse.'] },
+  ADV3: { type: 'sonnet', tag: 'Pass 2A - Parallel 3', title: 'Advocate 3: Tribe & Lookalike', sub: 'M3/M11/M4/M14/M15 shortage OR competitive coworker lookalike.', details: ['Must address whether fixing sleep/work/habitat alone would still leave the core ache intact.'] },
+  ADV4: { type: 'sonnet', tag: 'Pass 2A - Parallel 4', title: 'Advocate 4: Proxies & Fault', sub: 'DA4 hyperstimulus displacement + Quiet Physical Fault check.', details: ['Checks whether severe fatigue/blunting far exceeds daily mismatch (doctor-first flag; zero lab test names).'] },
+
+  P2B: { type: 'opus', tag: 'Pass 2B - Opus 5.5', title: 'DA3 Adversarial Causal Judge', sub: '5-rule Dominance Matrix + Mandatory Social Ablation Gate + Keystone Lever.', route: 'runPass2BJudge()', details: ['Opus 5.5 (reasoning: medium). Adjudicates upstream vs amplifiers vs load-bearing habits vs downstream casualties.', 'Mandatory Social Ablation Gate: fills nonSocialRootExplanation (M3/M11 forbidden) & ifSocialFixedTomorrow BEFORE primaryUpstream.', 'Universal anti-lookalike whatAlreadyFits (1-2 genuinely restorative strengths; zero internal IDs).', 'Curious healthy-week guard prevents false doctorFirstRequired.', '7-Class Force-to-Intervention Mapping -> Keystone Lever + 4-7 day falsifiable prediction.'] },
+  SSE_MAP: { type: 'ui', tag: 'SSE Fast-Path', title: 'Immediate Visual Cascade Map', sub: 'Emits cascade_map via SSE -> Screen 6 renders map live while Pass 3-4 run.', route: 'GET /session/:id/stream', details: ['Renders green "What already fits well" tier + upstream -> cost -> habits -> downstream -> loop -> Keystone Lever immediately.'] },
+  P3_COR: { type: 'det', tag: 'Pass 3 - 0 LLM', title: 'Slot-Locked De-Biased Cor', sub: 'Inverse-log 1/log2(2+sysCount) across 4 locked slots -> max 14 studies.', route: 'retrieveForCascade()', details: ['4 locked retrieval slots: Primary Upstream, Amplifiers, Prosthetics, Directed DA3 Cascade Edges.', 'Inverse-log system weighting neutralizes social-study corpus skew.'] },
+  COR_DB: { type: 'data', tag: 'Embedded Corpus', title: 'Cor v3 Knowledge Base', sub: '7,032 findings - 5,074 works - 59 baselines - 222 DA3 - 102 edges.', route: 'engine/cor-data.json', details: ['Includes EEA-ENV-01..05 physical habitat baselines and verbatim-quote-verified empirical works.'] },
+
+  P4_W: { type: 'opus', tag: 'Pass 4 - Opus 5.5', title: 'Untangled Cascade Writer', sub: '6 sections, 850-1,050w (1,150w max), [cor:ID]s, Curious science depth.', route: 'v3/01-cascade-writer.md', details: ['Opus 5.5 (reasoning: high).', 'Credits verified whatAlreadyFits in The short read.', 'Curious Mode adds richer evolutionary-biology explanations tailored to user science interests.', 'Ends with what-to-do URL + single-line <topic_map> JSON.'] },
+  AUD_DET: { type: 'det', tag: 'Deterministic Audit', title: 'auditCascadeReply()', sub: '16 banned regexes, dashes, lab tests, Fault/Meds rules, unsafe contact.', details: ['Enforces hyphens only, zero raw M/EEA codes, zero banned terms, zero named lab panels, Fault Rule, Meds sudden-stop scope (Rx/heavy alcohol only), alcohol != cannabis, and unsafe-person exclusion.'] },
+  AUD_SEM: { type: 'haiku', tag: 'Haiku 5.5 Validator', title: 'Semantic Fact Check', sub: 'Checks fabricated_fact, med_safety, unsafe_contact, lab_test_leak.', route: 'semanticValidateCascade()', details: ['Compares draft prose strictly against caseFile.facts so zero invented facts slip through.'] },
+  REPAIR: { type: 'opus', tag: 'Opus 5.5 Repair', title: '1-Shot Surgical Repair', sub: 'Fires ONLY on critical flag; fixes cited issues preserving [cor:ID]s.', details: ['Fixes flagged items cleanly while keeping prose under 1,120w and hyphens-only.'] },
+  CITE: { type: 'det', tag: 'Zero-Hallucination', title: 'Citation Verifier & Ledger', sub: 'Strips unread [cor:ID]; numbers [1]..[N]; builds How we know.', route: 'renderCitations()', details: ['Server deterministically verifies every citation ID against readIds and appends clickable cor.demismatch.com links.'] },
+
+  S6: { type: 'ui', tag: 'UI Screen 6', title: 'Full Decode + Open Ledger + PDF', sub: 'Visual Map, 6 sections, open Science Ledger, persistent 24h PDF banner.', details: ['Print CSS expands full report cleanly for Safari/Chrome Save PDF. Paid-session reset requires confirm().'] },
+  FUP: { type: 'opus', tag: 'Opus 5.5 (x3)', title: 'Up to 3 Paid Follow-Ups', sub: 'Live Cor lookup + falsification pivot + Vienna Stop + Gate F.', route: 'POST /session/:id/followup', details: ['Preserves prior citation numbers [1]..[N] and appends new studies.', 'Falsification pivot updates model if user reports experiment failed.', 'Vienna Stop prevents infinite theorizing.'] },
+  WIPE: { type: 'data', tag: '24h DO Alarm', title: '24-Hour Auto-Wipe', sub: 'SQLite DO alarm deletes all user prose & session state.', route: 'alarm()', details: ['Enforces GDPR Art. 9 transient processing automatically.'] },
+  OPTIN: { type: 'data', tag: 'OFF-by-Default', title: 'Redacted QA Opt-In + Metrics', sub: 'Shows exact redacted text (redact.mjs) before 30d save; 0-PII metrics.', route: 'src/redact.mjs', details: ['Strips emails, phones, personal names, and non-Cor URLs before opt-in. Separate KV stores pure integer counters.'] },
+};
+
+const EDGES = [
+  { from: 'S1', to: 'DOOR_F', lbl: 'friction', color: '#4a3525' },
+  { from: 'S1', to: 'DOOR_C', lbl: 'curious / RE', color: '#135454' },
+  { from: 'DOOR_F', to: 'ANCHOR', lbl: 'show timing', color: '#4a3525' },
+  { from: 'ANCHOR', to: 'CONSENT', lbl: 'sharpestWhen[]', color: '#4a3525' },
+  { from: 'DOOR_C', to: 'CONSENT', lbl: 'hide timing', color: '#135454' },
+
+  { from: 'CONSENT', to: 'SAFE_A', lbl: 'POST /listen', color: '#8c1d1d' },
+  { from: 'SAFE_A', to: 'EXIT_A', lbl: 'CRISIS', color: '#a81c1c' },
+  { from: 'SAFE_A', to: 'SUFF', lbl: 'safe', color: '#135454' },
+  { from: 'SUFF', to: 'LISTEN', lbl: 'need detail (T1-3)', color: '#8a5108' },
+  { from: 'LISTEN', to: 'S2_YDAY', lbl: 'T1: yesterday', color: '#8a5108' },
+  { from: 'LISTEN', to: 'S2_CON', lbl: 'T2-3: contrast/grief', color: '#8a5108' },
+  { from: 'S2_YDAY', to: 'SAFE_A', lbl: 'loop /listen', color: '#135454', rail: 'left' },
+  { from: 'S2_CON', to: 'SAFE_A', lbl: 'loop /listen', color: '#135454', rail: 'right' },
+
+  { from: 'SUFF', to: 'S3', lbl: 'ready OR T4', color: '#135454', rail: 'left' },
+  { from: 'S2_YDAY', to: 'S3', lbl: 'skip / done', color: '#6b5850' },
+  { from: 'S3', to: 'SAFE_B', lbl: 'POST /first-read', color: '#8c1d1d' },
+  { from: 'SAFE_B', to: 'EXIT_A', lbl: 'CRISIS', color: '#a81c1c', rail: 'right' },
+  { from: 'SAFE_B', to: 'FIRST_READ', lbl: 'safe', color: '#135454' },
+  { from: 'FIRST_READ', to: 'S4', lbl: 'First Read JSON', color: '#8a5108' },
+  { from: 'S4', to: 'SAMPLE_MOD', lbl: '1-tap sample', color: '#4a3525' },
+  { from: 'SAMPLE_MOD', to: 'CHECKOUT', lbl: 'get mine ($12)', color: '#135454' },
+  { from: 'S4', to: 'CHECKOUT', lbl: 'Pay $12 / $5 code', color: '#135454' },
+  { from: 'CHECKOUT', to: 'DO_INIT', lbl: 'Stripe Paid', color: '#2d346b' },
+
+  { from: 'DO_INIT', to: 'C1', lbl: 'collecting_ecology', color: '#2d346b' },
+  { from: 'DO_INIT', to: 'C2', color: '#2d346b' },
+  { from: 'C1', to: 'C5', color: '#4a3525' },
+  { from: 'C2', to: 'C6', color: '#4a3525' },
+  { from: 'C3', to: 'C7', color: '#4a3525' },
+  { from: 'C4', to: 'C8', color: '#4a3525' },
+  { from: 'C5', to: 'SAFE_D', color: '#8c1d1d' },
+  { from: 'C6', to: 'SAFE_D', color: '#8c1d1d' },
+  { from: 'C7', to: 'SAFE_D', color: '#8c1d1d' },
+  { from: 'C8', to: 'SAFE_D', lbl: 'POST /ecology', color: '#8c1d1d' },
+  { from: 'SAFE_D', to: 'EXIT_REF', lbl: 'CRISIS -> Refund', color: '#a81c1c' },
+
+  { from: 'SAFE_D', to: 'PROBES', lbl: 'safe', color: '#135454' },
+  { from: 'PROBES', to: 'PB_LOOK', lbl: 'convTexture / desk', color: '#135454' },
+  { from: 'PROBES', to: 'PB_SOC', lbl: 'social + depletion', color: '#135454' },
+  { from: 'PROBES', to: 'PB_CUR', lbl: 'curious / grief', color: '#135454' },
+  { from: 'PROBES', to: 'PB_FLT', lbl: 'mild / redFlags', color: '#135454' },
+  { from: 'PB_LOOK', to: 'INVEST', color: '#135454' },
+  { from: 'PB_SOC', to: 'INVEST', color: '#135454' },
+  { from: 'PB_CUR', to: 'INVEST', color: '#135454' },
+  { from: 'PB_FLT', to: 'INVEST', color: '#135454' },
+  { from: 'INVEST', to: 'S5B', lbl: '1 tailored probe', color: '#8a5108' },
+  { from: 'S5B', to: 'PROBES', lbl: 'T1-3 loop', color: '#135454', rail: 'right' },
+  { from: 'S5B', to: 'EXIT_REF', lbl: 'Gate E crisis', color: '#a81c1c', rail: 'right' },
+
+  { from: 'S5B', to: 'P1', lbl: 'SSE /stream (decoding)', color: '#5a1424' },
+  { from: 'P1', to: 'ADV1', lbl: 'parallel x4', color: '#8a5108' },
+  { from: 'P1', to: 'ADV2', color: '#8a5108' },
+  { from: 'P1', to: 'ADV3', color: '#8a5108' },
+  { from: 'P1', to: 'ADV4', color: '#8a5108' },
+  { from: 'ADV1', to: 'P2B', color: '#5a1424' },
+  { from: 'ADV2', to: 'P2B', color: '#5a1424' },
+  { from: 'ADV3', to: 'P2B', color: '#5a1424' },
+  { from: 'ADV4', to: 'P2B', color: '#5a1424' },
+
+  { from: 'P2B', to: 'SSE_MAP', lbl: 'emit cascade_map', color: '#135454' },
+  { from: 'P2B', to: 'P3_COR', lbl: 'corQuery slots', color: '#135454' },
+  { from: 'COR_DB', to: 'P3_COR', lbl: '7,032 findings + 102 edges', color: '#2d346b' },
+  { from: 'P2B', to: 'P4_W', lbl: 'CascadeSpec', color: '#5a1424', rail: 'left' },
+  { from: 'P3_COR', to: 'P4_W', lbl: 'max 14 findings', color: '#135454' },
+  { from: 'SSE_MAP', to: 'S6', lbl: 'live map render', color: '#135454', rail: 'left' },
+
+  { from: 'P4_W', to: 'AUD_DET', lbl: 'draft prose', color: '#135454' },
+  { from: 'P4_W', to: 'AUD_SEM', lbl: 'draft + facts', color: '#8c1d1d' },
+  { from: 'AUD_DET', to: 'REPAIR', lbl: 'critical flag', color: '#a81c1c' },
+  { from: 'AUD_SEM', to: 'REPAIR', lbl: 'critical flag', color: '#a81c1c' },
+  { from: 'AUD_DET', to: 'CITE', lbl: 'clean pass', color: '#135454' },
+  { from: 'AUD_SEM', to: 'CITE', lbl: 'clean pass', color: '#135454' },
+  { from: 'REPAIR', to: 'CITE', lbl: 'repaired prose', color: '#5a1424' },
+  { from: 'CITE', to: 'S6', lbl: 'verified [1]..[N] + ledger', color: '#135454' },
+
+  { from: 'S6', to: 'FUP', lbl: 'up to 3 follow-ups', color: '#5a1424' },
+  { from: 'FUP', to: 'S6', lbl: 'update + Vienna stop', color: '#5a1424', rail: 'right' },
+  { from: 'COR_DB', to: 'FUP', lbl: 'live Cor lookup', color: '#2d346b', rail: 'right' },
+  { from: 'S6', to: 'WIPE', lbl: '24h alarm', color: '#2d346b' },
+  { from: 'S6', to: 'OPTIN', lbl: 'optional QA / metrics', color: '#2d346b' },
+];
+
+let selectedId = null;
+let activeLayer = 'all';
+
+function renderStages() {
+  const root = document.getElementById('stagesRoot');
+  root.innerHTML = STAGES.map((st) => `
+    <section class="stage" id="${st.id}">
+      <div class="st-hd">
+        <div>
+          <span class="st-num">${st.num}</span>
+          <h2 class="st-title">${st.title}</h2>
+          <p class="st-desc">${st.desc}</p>
+        </div>
+      </div>
+      ${st.rows.map((r) => `
+        <div class="row ${r.cols}">
+          ${r.ids.map((id) => {
+            const n = NODES[id];
+            return `
+              <article class="fnode t-${n.type}" id="node-${id}" data-id="${id}" data-layer="${n.type}" onclick="selectNode('${id}')">
+                <div class="fn-top"><span class="fn-tag">${n.tag}</span><span class="fn-id">${id}</span></div>
+                <h3 class="fn-title">${n.title}</h3>
+                <p class="fn-sub">${n.sub}</p>
+                <div class="fn-foot">
+                  ${n.route ? `<span class="fn-route">${n.route}</span>` : '<span></span>'}
+                  <span class="fn-more">Inspect &rarr;</span>
+                </div>
+              </article>
+            `;
+          }).join('')}
+        </div>
+      `).join('')}
+    </section>
+  `).join('');
+}
+
+function drawEdges() {
+  const canvas = document.getElementById('vCanvas');
+  const svg = document.getElementById('edgesSvg');
+  if (window.innerWidth < 680) { svg.innerHTML = ''; return; }
+  const cr = canvas.getBoundingClientRect();
+  const W = canvas.scrollWidth;
+  const H = canvas.scrollHeight;
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  svg.setAttribute('width', W);
+  svg.setAttribute('height', H);
+
+  const rects = {};
+  for (const id of Object.keys(NODES)) {
+    const el = document.getElementById('node-' + id);
+    if (!el) continue;
+    const r = el.getBoundingClientRect();
+    rects[id] = { x: r.left - cr.left, y: r.top - cr.top, w: r.width, h: r.height };
+  }
+
+  const colors = [...new Set(EDGES.map((e) => e.color || '#3a1218'))];
+  let defs = '<defs>';
+  for (const c of colors) {
+    const cid = 'arr-' + c.replace('#', '');
+    defs += `<marker id="${cid}" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="${c}"/></marker>`;
+  }
+  defs += '</defs>';
+
+  let leftRailSlot = 0;
+  let rightRailSlot = 0;
+  let paths = '';
+  let labels = '';
+
+  EDGES.forEach((e, idx) => {
+    const a = rects[e.from], b = rects[e.to];
+    if (!a || !b) return;
+    const c = e.color || '#3a1218';
+    const cid = 'arr-' + c.replace('#', '');
+    let d, mx, my;
+    let isLoop = false;
+
+    if (e.rail === 'left') {
+      isLoop = true;
+      const rx = Math.max(10, 44 - (leftRailSlot % 3) * 14);
+      leftRailSlot++;
+      const sy = a.y + a.h * 0.5, ey = b.y + b.h * 0.5;
+      d = `M ${a.x} ${sy} C ${rx} ${sy}, ${rx} ${ey}, ${b.x} ${ey}`;
+      mx = rx + 26;
+      my = (sy + ey) / 2;
+    } else if (e.rail === 'right') {
+      isLoop = true;
+      const rx = Math.min(W - 10, W - 44 + (rightRailSlot % 3) * 14);
+      rightRailSlot++;
+      const sy = a.y + a.h * 0.5, ey = b.y + b.h * 0.5;
+      d = `M ${a.x + a.w} ${sy} C ${rx} ${sy}, ${rx} ${ey}, ${b.x + b.w} ${ey}`;
+      mx = rx - 26;
+      my = (sy + ey) / 2;
+    } else if (Math.abs((a.y + a.h / 2) - (b.y + b.h / 2)) < 48) {
+      // Same horizontal row -> left-to-right or right-to-left
+      const goRight = b.x >= a.x;
+      const x1 = goRight ? a.x + a.w : a.x;
+      const x2 = goRight ? b.x : b.x + b.w;
+      const y1 = a.y + a.h / 2, y2 = b.y + b.h / 2;
+      d = `M ${x1} ${y1} L ${x2} ${y2}`;
+      mx = (x1 + x2) / 2;
+      my = (y1 + y2) / 2 - 11;
+    } else {
+      // Standard top-to-bottom curved connector
+      const x1 = a.x + a.w / 2, y1 = a.y + a.h;
+      const x2 = b.x + b.w / 2, y2 = b.y;
+      const dy = Math.max(24, Math.abs(y2 - y1) * 0.45);
+      d = `M ${x1} ${y1} C ${x1} ${y1 + dy}, ${x2} ${y2 - dy}, ${x2} ${y2}`;
+      mx = (x1 + x2) / 2;
+      my = (y1 + y2) / 2;
+    }
+
+    paths += `<path id="edge-${idx}" class="edge-path ${isLoop ? 'loop' : ''}" data-from="${e.from}" data-to="${e.to}" d="${d}" stroke="${c}" marker-end="url(#${cid})"/>`;
+    if (e.lbl) {
+      const lw = Math.max(46, e.lbl.length * 6.1 + 12);
+      labels += `<g id="elbl-${idx}" class="edge-lbl-g" data-from="${e.from}" data-to="${e.to}"><rect class="edge-lbl-bg" x="${mx - lw / 2}" y="${my - 8.5}" width="${lw}" height="17"/><text class="edge-lbl" x="${mx}" y="${my}">${e.lbl}</text></g>`;
+    }
+  });
+
+  svg.innerHTML = defs + paths + labels;
+  applyHighlights();
+}
+
+function applyHighlights() {
+  const connected = new Set();
+  if (selectedId) {
+    connected.add(selectedId);
+    for (const e of EDGES) {
+      if (e.from === selectedId) connected.add(e.to);
+      if (e.to === selectedId) connected.add(e.from);
+    }
+  }
+  document.querySelectorAll('.fnode').forEach((el) => {
+    const id = el.dataset.id, layer = el.dataset.layer;
+    const match = activeLayer === 'all' || layer === activeLayer;
+    el.classList.remove('dim', 'selected', 'connected');
+    if (selectedId) {
+      if (id === selectedId) el.classList.add('selected');
+      else if (connected.has(id)) el.classList.add('connected');
+      else el.classList.add('dim');
+    } else if (!match) {
+      el.classList.add('dim');
+    }
+  });
+  EDGES.forEach((e, idx) => {
+    const p = document.getElementById('edge-' + idx);
+    const l = document.getElementById('elbl-' + idx);
+    if (!p) return;
+    p.classList.remove('dim', 'hi');
+    if (l) l.classList.remove('dim', 'hi');
+    if (selectedId) {
+      const hit = e.from === selectedId || e.to === selectedId;
+      p.classList.add(hit ? 'hi' : 'dim');
+      if (l) l.classList.add(hit ? 'hi' : 'dim');
+    } else if (activeLayer !== 'all') {
+      const hit = NODES[e.from]?.type === activeLayer || NODES[e.to]?.type === activeLayer;
+      if (!hit) { p.classList.add('dim'); if (l) l.classList.add('dim'); }
+    }
+  });
+}
+
+function filterLayer(layer) {
+  activeLayer = layer;
+  document.querySelectorAll('.lpill').forEach((b) => b.classList.toggle('active', b.dataset.layer === layer));
+  applyHighlights();
+}
+
+function selectNode(id) {
+  selectedId = id;
+  applyHighlights();
+  const n = NODES[id];
+  if (!n) return;
+  document.getElementById('drTag').textContent = `${n.tag} - ${id}`;
+  document.getElementById('drTitle').textContent = n.title;
+  const incoming = EDGES.filter((e) => e.to === id);
+  const outgoing = EDGES.filter((e) => e.from === id);
+  document.getElementById('drBody').innerHTML = `
+    <div class="dr-sec">
+      <span class="dr-lbl">What happens here</span>
+      <p style="margin:0">${n.sub}</p>
+      ${n.route ? `<p style="margin:8px 0 0"><code>${n.route}</code></p>` : ''}
+    </div>
+    <div class="dr-sec">
+      <span class="dr-lbl">Exact Implementation Rules</span>
+      <ul>${(n.details || []).map((d) => `<li>${d}</li>`).join('')}</ul>
+    </div>
+    ${incoming.length ? `
+      <div class="dr-sec">
+        <span class="dr-lbl">Incoming Routes (${incoming.length})</span>
+        <div>${incoming.map((e) => `<button type="button" class="rel-chip" onclick="jumpToNode('${e.from}')">&larr; ${e.from}${e.lbl ? ': ' + e.lbl : ''}</button>`).join('')}</div>
+      </div>
+    ` : ''}
+    ${outgoing.length ? `
+      <div class="dr-sec">
+        <span class="dr-lbl">Outgoing Routes (${outgoing.length})</span>
+        <div>${outgoing.map((e) => `<button type="button" class="rel-chip" onclick="jumpToNode('${e.to}')">${e.to}${e.lbl ? ': ' + e.lbl : ''} &rarr;</button>`).join('')}</div>
+      </div>
+    ` : ''}
+  `;
+  document.getElementById('drawer').classList.add('open');
+}
+
+function jumpToNode(id) {
+  const el = document.getElementById('node-' + id);
+  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  selectNode(id);
+}
+
+function closeDrawer() { document.getElementById('drawer').classList.remove('open'); }
+function clearSelection() {
+  selectedId = null;
+  activeLayer = 'all';
+  document.querySelectorAll('.lpill').forEach((b) => b.classList.toggle('active', b.dataset.layer === 'all'));
+  closeDrawer();
+  applyHighlights();
+}
+
+function toggleCompact() {
+  const c = document.getElementById('vCanvas');
+  const on = c.classList.toggle('compact');
+  document.getElementById('compactBtn').textContent = on ? 'Full Detail View' : 'Compact View';
+  requestAnimationFrame(drawEdges);
+}
+
+function openAttacks() { document.getElementById('attackModal').classList.add('open'); }
+function closeAttacks() { document.getElementById('attackModal').classList.remove('open'); }
+
+function copyFullSpec() {
+  const txt = document.getElementById('fullSpecMd').textContent.trim();
+  const btn = document.getElementById('copySpecBtn');
+  const done = () => {
+    btn.classList.add('ok');
+    btn.textContent = 'Copied Spec';
+    setTimeout(() => { btn.classList.remove('ok'); btn.textContent = 'Copy Full Spec'; }, 2400);
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(done).catch(() => fallbackCopy(txt, done));
+  } else fallbackCopy(txt, done);
+}
+function fallbackCopy(txt, cb) {
+  const ta = document.createElement('textarea');
+  ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
+  document.body.appendChild(ta); ta.select();
+  try { document.execCommand('copy'); cb(); } catch (_) {}
+  document.body.removeChild(ta);
+}
+
+// Highlight active stage pill on scroll
+function bindScrollSpy() {
+  const links = [...document.querySelectorAll('#stageNav .jbtn')];
+  const obs = new IntersectionObserver((entries) => {
+    for (const ent of entries) {
+      if (ent.isIntersecting) {
+        const href = '#' + ent.target.id;
+        links.forEach((a) => a.classList.toggle('cur', a.getAttribute('href') === href));
+      }
+    }
+  }, { rootMargin: '-120px 0px -65% 0px', threshold: 0.05 });
+  document.querySelectorAll('.stage').forEach((s) => obs.observe(s));
+}
+
+window.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') { closeAttacks(); closeDrawer(); }
+});
+let resizeTimer = null;
+window.addEventListener('resize', () => {
+  clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(drawEdges, 100);
+});
+
+renderStages();
+bindScrollSpy();
+window.addEventListener('load', drawEdges);
+setTimeout(drawEdges, 80);
+</script>
+</body>
+</html>
