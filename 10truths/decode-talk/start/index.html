@@ -124,6 +124,7 @@ textarea:focus,input[type=text]:focus{outline:2px solid var(--teal);outline-offs
 .or-div::before,.or-div::after{content:"";flex:1;height:1px;background:var(--rule)}
 .or-div.teal{color:var(--teal);margin-top:16px}
 .or-div.teal::before,.or-div.teal::after{background:rgba(34,93,93,.32)}
+.start-note{font:400 .86rem/1.44 var(--serif);color:var(--dim);margin:-2px 0 9px}
 .thread{display:grid;gap:10px;margin-bottom:13px}
 .turn-u{background:var(--oxblood);color:#f3ead4;border-radius:9px;padding:11px 13px;font-size:.93rem;line-height:1.45}
 .turn-u .tk{font:600 9.5px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
@@ -1874,11 +1875,26 @@ function renderStart() {
   const saved = loadSessionAuth();
   const consented = S.consentAge && S.consentArt9;
   const hasInput = Boolean(S.draft.trim() || S.selectedStarter);
+  const hasStarter = Boolean(S.selectedStarter);
+  const curiousSelected = hasStarter && CURIOUS_STARTERS.includes(S.selectedStarter);
   const showAnchor = shouldShowAnchor();
   const isRec = Boolean(recObj && recTarget === 'draft');
   const helperMsg = !hasInput
-    ? 'Write, speak, or pick one line above to begin.'
+    ? 'Pick a starting point or write/speak above to begin.'
     : (!consented ? 'Tick the 18+ consent box above to continue.' : '');
+  const ownWordsHeading = !hasStarter
+    ? 'Or start in your own words'
+    : (curiousSelected ? 'Anything specific you are curious about? (optional)' : 'Add your own details (optional)');
+  const ownWordsNote = !hasStarter
+    ? ''
+    : (curiousSelected
+      ? 'Just a starting point - add a line now if you want, or leave this blank and jump straight in.'
+      : 'Just a starting point, not a locked box - add a line now, or skip and explain your situation in your own words on the next step.');
+  const ownWordsPlaceholder = !hasStarter
+    ? "e.g. 'Wired all afternoon, flat at night' or 'Just curious what this sees in my normal week'"
+    : (curiousSelected
+      ? "Optional - e.g. 'Curious how my sleep, desk work, and evenings stack up'"
+      : 'Optional - add anything specific about your situation right away...');
 
   return `
     ${saved ? `
@@ -1902,21 +1918,9 @@ function renderStart() {
 
     <div class="card">
       <h1 class="title">What brought you here?</h1>
-      <p class="q-sub">Something feeling off, or just curious how your normal day stacks up against human biology? Write, speak, or pick below. Your first read is free - pay ${esc(S.pricing.displayPrice)} later only if you want the full read.</p>
+      <p class="q-sub">Pick a starting point below, or start in your own words underneath. Nothing is locked in - you will have space to explain your exact situation now or as we go. Your first read is free; pay ${esc(S.pricing.displayPrice)} later only if you want the full read.</p>
 
-      <textarea id="draftBox" rows="3" placeholder="e.g. 'Just curious what this sees in my normal week' or 'Wired all afternoon, flat at night'" oninput="onStartDraftInput(this.value)">${esc(S.draft)}</textarea>
-      ${(SpeechRec || S.draft.trim()) ? `
-        <div class="mic-row">
-          ${SpeechRec ? `
-            <button type="button" class="mic-btn ${isRec ? 'rec' : ''}" onclick="toggleMic('draft','draftBox')">
-              ${isRec ? '&#9632; Stop speaking' : `${MIC_SVG} Speak instead of typing`}
-            </button>
-          ` : '<span></span>'}
-          ${S.draft.trim() ? `<span class="muted mono" style="font-size:10.5px">${countWords(S.draft)} word${countWords(S.draft) === 1 ? '' : 's'}</span>` : ''}
-        </div>
-      ` : ''}
-
-      <div class="or-div">Or pick one to start</div>
+      <div class="or-div" style="margin-top:4px">Pick a starting point</div>
       <div class="starter-grid">
         ${STARTER_PILLS.map((st) => {
           const isOn = S.selectedStarter === st;
@@ -1941,6 +1945,20 @@ function renderStart() {
           `;
         }).join('')}
       </div>
+
+      <div class="or-div" style="margin-top:16px">${esc(ownWordsHeading)}</div>
+      ${ownWordsNote ? `<p class="start-note">${esc(ownWordsNote)}</p>` : ''}
+      <textarea id="draftBox" rows="3" placeholder="${esc(ownWordsPlaceholder)}" oninput="onStartDraftInput(this.value)">${esc(S.draft)}</textarea>
+      ${(SpeechRec || S.draft.trim()) ? `
+        <div class="mic-row">
+          ${SpeechRec ? `
+            <button type="button" class="mic-btn ${isRec ? 'rec' : ''}" onclick="toggleMic('draft','draftBox')">
+              ${isRec ? '&#9632; Stop speaking' : `${MIC_SVG} Speak instead of typing`}
+            </button>
+          ` : '<span></span>'}
+          ${S.draft.trim() ? `<span class="muted mono" style="font-size:10.5px">${countWords(S.draft)} word${countWords(S.draft) === 1 ? '' : 's'}</span>` : ''}
+        </div>
+      ` : ''}
 
       <div id="anchorPanel" class="anchor-box ${showAnchor ? '' : 'hidden'}">
         <span class="anchor-k">Timing (optional)</span>
@@ -2918,7 +2936,7 @@ window.updateSendBtn = () => {
   const h1 = document.getElementById('startHelperMsg');
   if (h1) {
     const msg = !hasInput
-      ? 'Write, speak, or pick one line above to begin.'
+      ? 'Pick a starting point or write/speak above to begin.'
       : (!consented ? 'Tick the 18+ consent box above to continue.' : '');
     h1.textContent = msg;
     h1.classList.toggle('hidden', !msg);
