@@ -124,7 +124,6 @@ textarea:focus,input[type=text]:focus{outline:2px solid var(--teal);outline-offs
 .or-div::before,.or-div::after{content:"";flex:1;height:1px;background:var(--rule)}
 .or-div.teal{color:var(--teal);margin-top:16px}
 .or-div.teal::before,.or-div.teal::after{background:rgba(34,93,93,.32)}
-.start-note{font:400 .86rem/1.44 var(--serif);color:var(--dim);margin:-2px 0 9px}
 .thread{display:grid;gap:10px;margin-bottom:13px}
 .turn-u{background:var(--oxblood);color:#f3ead4;border-radius:9px;padding:11px 13px;font-size:.93rem;line-height:1.45}
 .turn-u .tk{font:600 9.5px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
@@ -1074,8 +1073,9 @@ let S = {
   error: '',
   // Screen 1 & 2: Signal + Temporal Localization + Contrastive Listener
   draft: '',
-  selectedStarter: '',
+  selectedStarters: [],
   starterUsed: false,
+  starterWordCount: 0,
   entryMode: 'friction', // 'friction' | 'curious'
   sharpestWhen: [],
   history: [], // { role: 'user' | 'assistant', content, heard?, question? }
@@ -1144,8 +1144,9 @@ function saveDraft() {
       consentAge: S.consentAge,
       consentArt9: S.consentArt9,
       draft: S.draft,
-      selectedStarter: S.selectedStarter,
+      selectedStarters: S.selectedStarters,
       starterUsed: S.starterUsed,
+      starterWordCount: S.starterWordCount,
       entryMode: S.entryMode,
       sharpestWhen: S.sharpestWhen,
       anchorRevealed: S.anchorRevealed,
@@ -1172,8 +1173,11 @@ function loadDraft() {
     if (d.consentAge) S.consentAge = true;
     if (d.consentArt9) S.consentArt9 = true;
     if (typeof d.draft === 'string') S.draft = d.draft;
-    if (d.selectedStarter) S.selectedStarter = d.selectedStarter;
-    if (d.starterUsed) S.starterUsed = true;
+    if (Array.isArray(d.selectedStarters)) S.selectedStarters = d.selectedStarters.filter(Boolean);
+    else if (d.selectedStarter) S.selectedStarters = [d.selectedStarter];
+    if (d.starterUsed || S.selectedStarters.length) S.starterUsed = true;
+    if (typeof d.starterWordCount === 'number') S.starterWordCount = d.starterWordCount;
+    else if (S.selectedStarters.length) S.starterWordCount = countWords(S.selectedStarters.join(' '));
     if (d.entryMode === 'curious' || d.entryMode === 'friction') S.entryMode = d.entryMode;
     if (Array.isArray(d.sharpestWhen)) S.sharpestWhen = d.sharpestWhen;
     else if (d.sharpestWhen) S.sharpestWhen = [d.sharpestWhen];
@@ -1858,8 +1862,8 @@ function renderCrisisStop() {
 }
 
 function isCuriousEntry() {
-  if (CURIOUS_STARTERS.includes(S.selectedStarter)) return true;
-  if (STARTER_PILLS.includes(S.selectedStarter)) return false;
+  if (S.selectedStarters.some((st) => CURIOUS_STARTERS.includes(st))) return true;
+  if (S.selectedStarters.some((st) => STARTER_PILLS.includes(st))) return false;
   if (S.entryMode === 'curious') return true;
   const txt = String(S.draft || '').trim();
   if (txt && CURIOUS_TEXT_RE.test(txt)) return true;
@@ -1868,33 +1872,25 @@ function isCuriousEntry() {
 
 function shouldShowAnchor() {
   if (isCuriousEntry()) return false;
-  return Boolean(S.selectedStarter || S.anchorRevealed);
+  return Boolean(S.selectedStarters.length || S.anchorRevealed);
 }
 
 function renderStart() {
   const saved = loadSessionAuth();
   const consented = S.consentAge && S.consentArt9;
-  const hasInput = Boolean(S.draft.trim() || S.selectedStarter);
-  const hasStarter = Boolean(S.selectedStarter);
-  const curiousSelected = hasStarter && CURIOUS_STARTERS.includes(S.selectedStarter);
+  const hasInput = Boolean(S.draft.trim() || S.selectedStarters.length);
+  const hasStarter = S.selectedStarters.length > 0;
+  const curiousSelected = S.selectedStarters.some((st) => CURIOUS_STARTERS.includes(st));
   const showAnchor = shouldShowAnchor();
   const isRec = Boolean(recObj && recTarget === 'draft');
   const helperMsg = !hasInput
-    ? 'Pick a starting point or write/speak above to begin.'
+    ? 'Tap any option above or write/speak in your own words to begin.'
     : (!consented ? 'Tick the 18+ consent box above to continue.' : '');
-  const ownWordsHeading = !hasStarter
-    ? 'Or start in your own words'
-    : (curiousSelected ? 'Anything specific you are curious about? (optional)' : 'Add your own details (optional)');
-  const ownWordsNote = !hasStarter
-    ? ''
-    : (curiousSelected
-      ? 'Just a starting point - add a line now if you want, or leave this blank and jump straight in.'
-      : 'Just a starting point, not a locked box - add a line now, or skip and explain your situation in your own words on the next step.');
   const ownWordsPlaceholder = !hasStarter
-    ? "e.g. 'Wired all afternoon, flat at night' or 'Just curious what this sees in my normal week'"
+    ? 'Describe what is going on, or add detail to any picks above...'
     : (curiousSelected
-      ? "Optional - e.g. 'Curious how my sleep, desk work, and evenings stack up'"
-      : 'Optional - add anything specific about your situation right away...');
+      ? "Optional - anything specific you are curious about (e.g. sleep, desk work, evenings)..."
+      : 'Optional - add specifics about your situation (you will also have room on the next step)...');
 
   return `
     ${saved ? `
@@ -1918,16 +1914,16 @@ function renderStart() {
 
     <div class="card">
       <h1 class="title">What brought you here?</h1>
-      <p class="q-sub">Pick a starting point below, or start in your own words underneath. Nothing is locked in - you will have space to explain your exact situation now or as we go. Your first read is free; pay ${esc(S.pricing.displayPrice)} later only if you want the full read.</p>
+      <p class="q-sub">Tap anything below that sounds familiar, write or speak in your own words, or both. Your first read is free - pay ${esc(S.pricing.displayPrice)} later only if you want the full read.</p>
 
-      <div class="or-div" style="margin-top:4px">Pick a starting point</div>
+      <div class="or-div" style="margin-top:4px">Pick any that fit</div>
       <div class="starter-grid">
         ${STARTER_PILLS.map((st) => {
-          const isOn = S.selectedStarter === st;
+          const isOn = S.selectedStarters.includes(st);
           return `
             <button type="button" class="starter-btn ${isOn ? 'on' : ''}" onclick="selectStarter('${st.replace(/'/g,"\\'")}')">
               <span>${esc(st)}</span>
-              <span class="arr">${isOn ? '&#10003;' : '&#9675;'}</span>
+              <span class="arr">${isOn ? '&#10003;' : '+'}</span>
             </button>
           `;
         }).join('')}
@@ -1936,7 +1932,7 @@ function renderStart() {
       <div class="or-div teal">Not struggling - just curious?</div>
       <div class="starter-grid">
         ${CURIOUS_STARTERS.map((st) => {
-          const isOn = S.selectedStarter === st;
+          const isOn = S.selectedStarters.includes(st);
           return `
             <button type="button" class="starter-btn curious ${isOn ? 'on' : ''}" onclick="selectStarter('${st.replace(/'/g,"\\'")}')">
               <span>${esc(st)}</span>
@@ -1946,8 +1942,7 @@ function renderStart() {
         }).join('')}
       </div>
 
-      <div class="or-div" style="margin-top:16px">${esc(ownWordsHeading)}</div>
-      ${ownWordsNote ? `<p class="start-note">${esc(ownWordsNote)}</p>` : ''}
+      <div class="or-div" style="margin-top:16px">In your own words</div>
       <textarea id="draftBox" rows="3" placeholder="${esc(ownWordsPlaceholder)}" oninput="onStartDraftInput(this.value)">${esc(S.draft)}</textarea>
       ${(SpeechRec || S.draft.trim()) ? `
         <div class="mic-row">
@@ -2841,7 +2836,7 @@ function render() {
 
 window.onStartDraftInput = (val) => {
   S.draft = val;
-  if (!S.selectedStarter) {
+  if (!S.selectedStarters.length) {
     S.entryMode = CURIOUS_TEXT_RE.test(val.trim()) ? 'curious' : 'friction';
   }
   if (val.trim() && !isCuriousEntry()) S.anchorRevealed = true;
@@ -2852,28 +2847,34 @@ window.onStartDraftInput = (val) => {
 };
 
 window.selectStarter = (st) => {
-  if (S.selectedStarter === st) {
-    S.selectedStarter = '';
-    S.starterUsed = false;
-    S.entryMode = CURIOUS_TEXT_RE.test(S.draft.trim()) ? 'curious' : 'friction';
-  } else {
-    S.selectedStarter = st;
-    S.starterUsed = true;
-    const isCur = CURIOUS_STARTERS.includes(st);
-    S.entryMode = isCur ? 'curious' : 'friction';
-    if (isCur) {
-      S.sharpestWhen = [];
+  const isCur = CURIOUS_STARTERS.includes(st);
+  if (isCur) {
+    if (S.selectedStarters.includes(st)) {
+      S.selectedStarters = [];
+      S.entryMode = CURIOUS_TEXT_RE.test(S.draft.trim()) ? 'curious' : 'friction';
     } else {
+      S.selectedStarters = [st];
+      S.entryMode = 'curious';
+      S.sharpestWhen = [];
+    }
+  } else {
+    const next = S.selectedStarters.filter((x) => !CURIOUS_STARTERS.includes(x));
+    const idx = next.indexOf(st);
+    if (idx >= 0) next.splice(idx, 1);
+    else next.push(st);
+    S.selectedStarters = next;
+    if (next.length) {
+      S.entryMode = 'friction';
       S.anchorRevealed = true;
+    } else {
+      S.entryMode = CURIOUS_TEXT_RE.test(S.draft.trim()) ? 'curious' : 'friction';
     }
   }
+  S.starterUsed = S.selectedStarters.length > 0;
+  S.starterWordCount = countWords(S.selectedStarters.join(' '));
   S.error = '';
   saveDraft();
   render();
-  const panel = document.getElementById('anchorPanel');
-  if (panel && !panel.classList.contains('hidden')) {
-    panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-  }
 };
 
 window.pickSharpest = (val) => {
@@ -2930,13 +2931,13 @@ window.setYdayNormal = (isNormal) => {
 
 window.updateSendBtn = () => {
   const consented = S.consentAge && S.consentArt9;
-  const hasInput = Boolean(S.draft.trim() || S.selectedStarter);
+  const hasInput = Boolean(S.draft.trim() || S.selectedStarters.length);
   const b1 = document.getElementById('sendStartBtn');
   if (b1) b1.disabled = !(consented && hasInput && !S.busy);
   const h1 = document.getElementById('startHelperMsg');
   if (h1) {
     const msg = !hasInput
-      ? 'Pick a starting point or write/speak above to begin.'
+      ? 'Tap any option above or write/speak in your own words to begin.'
       : (!consented ? 'Tick the 18+ consent box above to continue.' : '');
     h1.textContent = msg;
     h1.classList.toggle('hidden', !msg);
@@ -2958,8 +2959,10 @@ window.sendListenTurn = async (overrideText) => {
     rawText = String(overrideText).trim();
   } else if (S.view === 'start') {
     const typed = S.draft.trim();
-    if (S.selectedStarter && typed) rawText = `${S.selectedStarter}. ${typed}`;
-    else rawText = typed || S.selectedStarter;
+    const starterText = S.selectedStarters.join('; ');
+    S.starterWordCount = countWords(starterText);
+    if (starterText && typed) rawText = `${starterText}. ${typed}`;
+    else rawText = typed || starterText;
   } else if (S.activePrompt && isYesterdayPrompt() && ydayHasContent()) {
     rawText = assembleYesterdayReply();
   } else {
@@ -2988,6 +2991,7 @@ window.sendListenTurn = async (overrideText) => {
       history: S.history.map((m) => ({ role: m.role, content: m.content })),
       sharpestWhen: S.sharpestWhen || '',
       starterUsed: Boolean(S.starterUsed),
+      starterWordCount: Number(S.starterWordCount || 0),
       entryMode: isCuriousEntry() ? 'curious' : 'friction',
     }),
   });
@@ -3693,8 +3697,9 @@ window.startFreshSession = (skipConfirm = false) => {
   S.consentAge = false;
   S.consentArt9 = false;
   S.draft = '';
-  S.selectedStarter = '';
+  S.selectedStarters = [];
   S.starterUsed = false;
+  S.starterWordCount = 0;
   S.entryMode = 'friction';
   S.sharpestWhen = [];
   S.anchorRevealed = false;
