@@ -1,0 +1,276 @@
+/* look.css - the one look for every Demismatch site. Version 2026-12-02.2
+   The look of cor.demismatch.com and demismatch.com, taken from Cor's css/tokens.css.
+   Maarten's pick of 19 Nov 2026: option A, "all Cor" (Open Brain thought 4948).
+   Every public site loads this file before its own stylesheet. A site's own stylesheet
+   uses the names below and sets no colour, typeface or text size of its own.
+   Master copy: project doc claude/look/look.css. Change the master, then copy it out.
+   Fonts sit next to this file in fonts/. */
+
+@font-face{font-family:"Spectral";font-weight:400;font-style:normal;font-display:swap;src:url(fonts/spectral-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Spectral";font-weight:400;font-style:italic;font-display:swap;src:url(fonts/spectral-latin-400-italic.woff2) format("woff2")}
+@font-face{font-family:"Spectral";font-weight:500;font-style:normal;font-display:swap;src:url(fonts/spectral-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Spectral";font-weight:600;font-style:normal;font-display:swap;src:url(fonts/spectral-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Spectral";font-weight:800;font-style:normal;font-display:swap;src:url(fonts/spectral-latin-800-normal.woff2) format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-weight:400;font-style:normal;font-display:swap;src:url(fonts/jetbrains-mono-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-weight:500;font-style:normal;font-display:swap;src:url(fonts/jetbrains-mono-latin-500-normal.woff2) format("woff2")}
+
+:root{
+  /* colours, Cor's own */
+  --oxblood:#3a1218;--oxblood-deep:#2a0c11;--oxblood-warm:#5a2a32;--oxblood-ink:#4a1e26;
+  --parchment:#ece0c4;--parchment-soft:#f2e8cf;--parchment-dark:#ddd0b0;
+  --teal:#2d6b6b;--teal-deep:#1f4f4f;--gold:#c4962c;--gold-dim:#a5801f;
+  /* what each colour is for */
+  --bg:var(--parchment);            /* every page */
+  --ink:var(--oxblood);             /* all text */
+  --dim:rgba(58,18,24,.68);         /* quiet text and quiet labels */
+  --rule:rgba(58,18,24,.2);         /* hairlines */
+  --card:var(--parchment-soft);     /* cards; no white anywhere */
+  --card-line:rgba(58,18,24,.18);
+  --band:var(--parchment-dark);     /* a light band across the page */
+  --link:var(--teal);
+  --accent:var(--gold);             /* a side rule or a small mark */
+  --good:#2d6b6b;                   /* a need that gets its answer: Cor's "resolves" */
+  --bad:#8a2f2a;                    /* a need that gets none: Cor's "fires, no resolution" */
+  /* the 13 topics, five groups (stakes pillar, 2 Dec 2026, OB 6231): fill, text, border of a topic chip.
+     The same colours on every site and on the whyyoufeelsobad.com board. */
+  --g-body:#FAECE7;--g-body-ink:#712B13;--g-body-line:#993C1D;   /* Your body: Safety, Food, Health */
+  --g-kin:#FBEAF0;--g-kin-ink:#72243E;--g-kin-line:#993556;      /* Partner and family: Sex, Partner, Family */
+  --g-ppl:#EEEDFE;--g-ppl-ink:#3C3489;--g-ppl-line:#534AB7;      /* Your people: Belonging, Standing, Reciprocity */
+  --g-have:#FAEEDA;--g-have-ink:#633806;--g-have-line:#854F0B;   /* What you have: Resources, Home */
+  --g-know:#E1F5EE;--g-know-ink:#085041;--g-know-line:#0F6E56;   /* What you know: Information, Skills */
+
+  /* typefaces: Spectral for all text and headlines, JetBrains Mono for small labels */
+  --serif:"Spectral",Georgia,"Times New Roman",serif;
+  --mono:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,monospace;
+
+  /* one type scale, Cor's */
+  --t-label:.72rem;                             /* small uppercase label, mono */
+  --t-meta:.78rem;                              /* source lines, footers, mono */
+  --t-body:1.02rem;                             /* text */
+  --t-lead:clamp(1.12rem,1.6vw,1.34rem);        /* the opening paragraph of a page */
+  --t-h3:clamp(1.18rem,2vw,1.5rem);             /* a small title */
+  --t-card:clamp(1.32rem,3vw,1.72rem);          /* the title of a card, Cor's door title */
+  --t-h2:clamp(1.7rem,3.4vw,2.5rem);            /* a section title */
+  --t-h1:clamp(2.3rem,5.4vw,4.1rem);            /* the page title */
+  --w-head:500;                                 /* headline weight */
+
+  /* one page width */
+  --max:1240px;                                 /* the page */
+  --read:760px;                                 /* a column of reading text */
+  --gut:clamp(16px,3.2vw,46px);                 /* space at the page edge */
+  --radius:6px;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{overflow-x:hidden;font:400 var(--t-body)/1.5 var(--serif);letter-spacing:.005em;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:inherit}
+h1,h2,h3{font-family:var(--serif);font-weight:var(--w-head);letter-spacing:-.012em;text-wrap:balance}
+h1{font-size:var(--t-h1);line-height:1.04}
+h2{font-size:var(--t-h2);line-height:1.1}
+h3{font-size:var(--t-h3);line-height:1.2}
+::selection{background:var(--oxblood);color:var(--parchment-soft)}
+a:focus-visible{outline:2.5px solid var(--teal);outline-offset:3px;border-radius:2px}
+
+/* parts for any page */
+.lk-label{font:500 var(--t-label)/1.35 var(--mono);letter-spacing:.14em;text-transform:uppercase}
+.lk-meta{font:400 var(--t-meta)/1.5 var(--mono);letter-spacing:.01em}
+.lk-card{background:var(--card);border:1px solid var(--card-line);border-radius:var(--radius)}
+
+/* the bar at the top of every site: Option 2 + For AI (Maarten, 8 Dec 2026).
+   Desktop (>=860px): one oxblood row (Cor mark + Demismatch left, Mismatch / Decodes / What to do / For AI,
+   Decode Talk button [muted on Cor] and crisp cream zero-JS More menu holding Home, 8 mismatch forces, Key findings,
+   Premises, Evolutionary psychology, FAQ and About).
+   Mobile (<860px): row 1 oxblood (Demismatch + Decode Talk + More), row 2 parchment (Mismatch / Decodes / What to do /
+   For AI). Zero duplicated links in the DOM.
+   Row 3 (div.dstrip): Cor foundation row under all four doors — left side links directly to cor.demismatch.com
+   ("Made from Cor ->" over "{N} graded study findings" on mobile, single line on >=640px; active "Cor · You are here"
+   on cor.demismatch.com), right side independent zero-JS <details class="ds-det"> ("Details +") opening full width.
+   The same block sits in look.css and doors.css; workspace look/bar-11.css is its source, look/bar.py writes the markup. */
+nav.doors{--dg:14px;position:relative;z-index:50;display:block;margin:0;padding:0;border:0;background:#3b1418;font-size:16px;line-height:1;letter-spacing:0;text-transform:none}
+nav.doors *,nav.doors *::before,nav.doors *::after,.dstrip *,.dstrip *::before,.dstrip *::after{box-sizing:border-box}
+nav.doors .d-bar{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center}
+nav.doors a{text-decoration:none;white-space:nowrap}
+nav.doors a.dm{grid-row:1;grid-column:1;height:46px;padding:0 0 0 var(--dg);display:flex;align-items:center;gap:7px;font:700 19px/1 Spectral,Georgia,"Times New Roman",serif;color:#efe5cf;min-width:0;border:0}
+nav.doors a.dm:hover{color:#fff6e3}
+nav.doors a.dm svg{flex:none;width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.7}
+nav.doors a.dm svg .dot{fill:#3d8585;stroke:none}
+nav.doors .d-act{grid-row:1;grid-column:2;height:46px;padding:0 var(--dg) 0 8px;display:flex;align-items:center;gap:7px}
+nav.doors a.dt{flex:none;display:inline-flex;align-items:center;gap:5px;padding:7px 10px;border:0;border-radius:5px;background:#2d6b6b;color:#f7f3e8;font:500 12.5px/1 Spectral,Georgia,"Times New Roman",serif;transition:background .14s ease}
+nav.doors a.dt:hover{background:#367d7d;color:#fff}
+nav.doors a.dt[aria-current]{box-shadow:inset 0 0 0 1.5px #c4962c}
+nav.doors a.dt.dt-muted{background:transparent;color:#e2d7be;padding:7px 4px;font-weight:400}
+nav.doors a.dt.dt-muted:hover{background:transparent;color:#fff6e3}
+nav.doors a.dt svg{flex:none;width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+nav.doors details.dmore{position:relative;flex:none}
+nav.doors details.dmore>summary{display:inline-flex;align-items:center;gap:4px;list-style:none;cursor:pointer;padding:6px 9px;border-radius:5px;background:rgba(239,229,207,.14);border:1px solid rgba(239,229,207,.28);color:#fff6e3;font:500 11.5px/1 "JetBrains Mono",ui-monospace,"SF Mono",Menlo,monospace;white-space:nowrap;user-select:none}
+nav.doors details.dmore>summary:hover{background:rgba(239,229,207,.24);border-color:rgba(239,229,207,.44);color:#fff}
+nav.doors details.dmore>summary::-webkit-details-marker{display:none}
+nav.doors details.dmore>summary::marker{content:""}
+nav.doors .dmore .dm-mo,nav.doors .dmore[open] .dm-mc{display:none}
+nav.doors .dmore[open] .dm-mo{display:inline-flex;align-items:center;gap:4px}
+nav.doors .dmore .dm-ico{font-size:12px;line-height:1}
+nav.doors .dmore-p{position:absolute;right:0;top:calc(100% + 7px);width:min(280px,calc(100vw - 24px));background:#2a0c11;color:#efe5cf;border:1px solid rgba(239,229,207,.22);border-radius:8px;box-shadow:0 16px 36px rgba(15,4,6,.44);padding:12px 14px;z-index:90;display:flex;flex-direction:column;gap:10px}
+nav.doors .dmore-g{display:flex;flex-direction:column;gap:2px}
+nav.doors .dmore-g+.dmore-g{border-top:1px solid rgba(239,229,207,.14);padding-top:10px}
+nav.doors .dmore-h{font:500 10px/1.2 "JetBrains Mono",ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;color:#b8aa88;padding:2px 8px 5px}
+nav.doors .dmore-p a{display:flex;align-items:center;justify-content:space-between;padding:7px 8px;border-radius:5px;color:#efe5cf;font:400 14.5px/1.25 Spectral,Georgia,"Times New Roman",serif}
+nav.doors .dmore-p a:hover{background:rgba(239,229,207,.11);color:#fff6e3}
+nav.doors .dmore-p a[aria-current]{background:rgba(196,150,44,.22);color:#fff6e3;font-weight:600}
+nav.doors .d-links{grid-row:2;grid-column:1 / -1;background:#f3ead8;border-bottom:1px solid #d8ccb4;height:38px;padding:0 var(--dg);display:flex;flex-wrap:nowrap;align-items:stretch;justify-content:space-between;gap:8px}
+nav.doors .d-links a{flex:none;display:flex;align-items:center;font:400 13.5px/1 Spectral,Georgia,"Times New Roman",serif;color:#3b1418;border-bottom:2px solid transparent;padding-top:2px}
+nav.doors .d-links a:hover{border-bottom-color:#c8baa0}
+nav.doors .d-links a[aria-current]{font-weight:700;border-bottom-color:#3b1418}
+nav.doors a:focus-visible,nav.doors summary:focus-visible,.dstrip a:focus-visible,.dstrip summary:focus-visible{outline:2px solid #c4962c;outline-offset:2px}
+.dstrip{--dg:14px;display:block;margin:0;padding:0;background:#efe5cf;border-bottom:1px solid #d8ccb4;color:#2f6b6b;font-size:16px;line-height:1;letter-spacing:0;text-transform:none}
+.dstrip.is-cor{background:#e6ecd9;border-bottom:2px solid #2d6b6b}
+.dstrip .ds-bar{max-width:1240px;margin:0 auto;padding:0 var(--dg);display:grid;grid-template-columns:minmax(0,1fr) 74px;align-items:start}
+.dstrip a.ds-cor{grid-column:1;grid-row:1;z-index:2;align-self:start;display:inline-flex;align-items:center;gap:9px;padding:8px 8px 8px 0;border:0;text-decoration:none;min-width:0;color:#3b1418}
+.dstrip a.ds-cor:hover{border:0}
+.dstrip a.ds-cor:hover .ds-title{color:#2d6b6b}
+.dstrip a.ds-cor svg{flex:none;width:18px;height:18px;fill:none;stroke:#2d6b6b;stroke-width:1.8}
+.dstrip a.ds-cor svg .dot{fill:#c4962c;stroke:none}
+.dstrip .ds-txt{display:flex;flex-direction:column;gap:2px;min-width:0}
+.dstrip .ds-title{display:inline-flex;align-items:center;gap:5px;font:700 14px/1.15 Spectral,Georgia,"Times New Roman",serif;color:#3b1418;white-space:nowrap;transition:color .14s ease}
+.dstrip .ds-ar{color:#2d6b6b;font-weight:600;transition:transform .14s ease}
+.dstrip a.ds-cor:hover .ds-ar{transform:translateX(2px)}
+.dstrip .ds-here{font:600 10px/1 "JetBrains Mono",ui-monospace,"SF Mono",Menlo,monospace;color:#2d6b6b;background:rgba(45,107,107,.14);padding:2px 6px;border-radius:999px;letter-spacing:.02em}
+.dstrip .ds-sep{display:none}
+.dstrip .ds-sub{font:400 11px/1.25 "JetBrains Mono",ui-monospace,"SF Mono",Menlo,monospace;color:#2f6b6b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dstrip details.ds-det{grid-column:1 / -1;grid-row:1;min-width:0}
+.dstrip details.ds-det>summary{width:max-content;margin-left:auto;min-height:48px;display:flex;align-items:center;justify-content:flex-end;list-style:none;cursor:pointer;position:relative;z-index:2;font:600 11px/1 "JetBrains Mono",ui-monospace,"SF Mono",Menlo,monospace;color:#2f6b6b;white-space:nowrap;user-select:none;padding:0}
+.dstrip details.ds-det>summary:hover{color:#1e4d4d}
+.dstrip details.ds-det>summary::-webkit-details-marker{display:none}
+.dstrip details.ds-det>summary::marker{content:""}
+.dstrip .ds-o,.dstrip details.ds-det[open] .ds-c{display:none}
+.dstrip details.ds-det[open] .ds-o{display:inline}
+.dstrip .ds-in{padding:8px 0 16px;border-top:1px solid rgba(59,20,24,.1);font:400 14px/1.5 Spectral,Georgia,"Times New Roman",serif;color:#3b1418}
+.dstrip .ds-in p,.dstrip .ds-in ol{margin:0 0 10px;max-width:46em}
+.dstrip .ds-in ol{padding-left:1.4em}
+.dstrip .ds-in li{margin:0 0 4px}
+.dstrip .ds-in a{color:#3b1418;text-decoration:underline;text-underline-offset:2px}
+.dstrip .ds-go{display:flex;flex-wrap:wrap;gap:6px 18px;margin:12px 0 0;padding:0;list-style:none}
+@media (min-width:640px){
+  .dstrip a.ds-cor{padding:0 12px 0 0;min-height:36px;gap:8px}
+  .dstrip a.ds-cor svg{width:15px;height:15px}
+  .dstrip .ds-txt{flex-direction:row;align-items:baseline;gap:8px}
+  .dstrip .ds-sep{display:inline;color:#8a7d5e;font-size:12px}
+  .dstrip details.ds-det>summary{min-height:36px}
+}
+@media (min-width:720px){
+  nav.doors,.dstrip{--dg:clamp(16px,3.2vw,46px)}
+}
+@media (min-width:860px){
+  nav.doors .d-bar{display:flex;align-items:center;height:52px;padding:0 var(--dg);gap:22px}
+  nav.doors a.dm{padding:0;height:auto;font-size:21px;margin-right:auto}
+  nav.doors a.dm svg{width:16px;height:16px}
+  nav.doors .d-links{background:none;border-bottom:0;height:100%;padding:0;justify-content:flex-end;gap:22px}
+  nav.doors .d-links a{font-size:15px;color:#e8dcc2;border-bottom:2px solid transparent}
+  nav.doors .d-links a:hover{color:#fff6e3;border-bottom-color:rgba(239,229,207,.35)}
+  nav.doors .d-links a[aria-current]{color:#fff6e3;font-weight:700;border-bottom-color:#c4962c}
+  nav.doors .d-act{padding:0;height:auto;gap:10px}
+  nav.doors a.dt{padding:7px 12px;font-size:13.5px}
+  nav.doors a.dt.dt-muted{padding:7px 4px;font-size:14px}
+  nav.doors details.dmore>summary{padding:6px 10px;font-size:12px}
+}
+@media (max-width:355px){
+  nav.doors,.dstrip{--dg:10px}
+  nav.doors a.dm{font-size:17px;gap:5px}
+  nav.doors a.dt{padding:6px 8px;font-size:11.5px;gap:4px}
+  nav.doors details.dmore>summary{padding:5px 7px;font-size:11px}
+  nav.doors .d-links a{font-size:12.5px}
+  .dstrip .ds-title{font-size:13px}
+  .dstrip .ds-sub{font-size:10px}
+}
+
+/* the Cor banner. A dark strip across the page, so it reads as a notice and never as the page's
+   headline. It is a <details>: shut it shows the headline, the text under it and a "See details +"
+   button under the text, open it shows the three checks, the paragraph and the link to Cor
+   (Maarten, 20 Nov 2026, 11:09, 11:19 and 12:51). whatreally.is resets margins of p and ol in a layer
+   above this file, so the spacing inside the strip is padding, or margin on elements that are not p or ol. */
+.cor-ban{background:var(--oxblood);color:var(--parchment-soft)}
+.cb-in{max-width:var(--max);margin:0 auto;padding:16px var(--gut) 18px}
+.cb-in[open]{padding-bottom:24px}
+.cb-in>summary{display:block;list-style:none;cursor:pointer}
+.cb-in>summary::-webkit-details-marker{display:none}
+.cb-in>summary:focus-visible{outline:2.5px solid var(--gold);outline-offset:4px;border-radius:2px}
+.cb-h{display:flex;align-items:flex-start;gap:10px;margin:0;font:600 clamp(1.15rem,2.3vw,1.6rem)/1.2 var(--serif);letter-spacing:.01em}
+.cb-h .rings{margin-top:calc(var(--t-label)*1.3 + 9px)}   /* level with the headline, under the small top line */
+.cb-h strong{display:block;font-weight:800;font-size:1.25em;line-height:1.1}   /* 27 Nov 2026: "100% HUMAN SCIENCE" is the headline */
+.cb-k{display:block;margin-bottom:6px;font:500 var(--t-label)/1.3 var(--mono);letter-spacing:.14em;color:var(--gold)}   /* the small top line above it */
+.cb-s{display:block;margin-top:3px;font-size:.78em;letter-spacing:.03em}   /* the subtitle under it */
+.cb-lead{display:block;max-width:var(--read);margin-top:10px;font:400 var(--t-body)/1.5 var(--serif)}
+.cb-lead a{color:inherit;font-weight:500;text-decoration-thickness:1px;text-underline-offset:3px}   /* 27 Nov 2026: Cor is a link in the shut view */
+.cb-more{display:inline-block;margin-top:14px;background:var(--parchment-soft);color:var(--oxblood);border:1px solid var(--parchment-soft);border-radius:4px;padding:10px 13px 9px;font:500 var(--t-label)/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
+.cb-more::after{content:" +"}
+.cb-in[open] .cb-more::after{content:" \2212"}
+.cb-in>summary:hover .cb-more{background:var(--gold);border-color:var(--gold)}
+.cb-in[open] .cb-more{background:none;color:var(--parchment-soft);border-color:rgba(242,232,207,.55)}
+.cb-in[open]>summary:hover .cb-more{background:var(--parchment-soft);border-color:var(--parchment-soft);color:var(--oxblood)}
+.cb-o,.cb-in[open] .cb-c{display:none}
+.cb-in[open] .cb-o{display:inline}
+.rings{flex:none;width:22px;height:22px;color:currentColor;fill:none;stroke:currentColor;stroke-width:1.6}
+.rings .dot{fill:var(--gold);stroke:none}
+.cb-t{margin:0;padding-top:18px;max-width:var(--read);font:400 var(--t-body)/1.5 var(--serif)}
+.cb-t a{color:inherit;font-weight:500;text-decoration-thickness:1px;text-underline-offset:3px}
+.cb-3{margin:0;padding:10px 0 0 1.7em;max-width:var(--read);list-style:decimal;font:400 var(--t-body)/1.5 var(--serif)}
+.cb-3 li{padding:4px 0 4px .3em}
+.cb-3 li::marker{font-weight:600;color:var(--gold)}
+.cb-l{margin:0;padding:8px 0 0 1.4em;max-width:var(--read);list-style:disc;font:400 var(--t-body)/1.5 var(--serif)}   /* 27 Nov 2026: links to the thinking behind the sites */
+.cb-l li{padding:3px 0 3px .2em}
+.cb-l li::marker{color:var(--gold)}
+.cb-l a{color:inherit;font-weight:500;text-decoration-thickness:1px;text-underline-offset:3px}
+.cb-go{margin:0}
+.cb-btn{display:inline-block;background:var(--parchment-soft);color:var(--oxblood);font:500 var(--t-label)/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;margin-top:18px;padding:11px 16px 10px;border-radius:4px}
+.cb-btn:hover{background:var(--gold)}
+
+/* topic chips (stakes pillar, 2 Dec 2026, OB 6231). One chip = one of the 13 topics, coloured by its group.
+   Size marks the level: .stk-main large and bold, .stk-also normal, .stk-minor small with a dashed border and no fill.
+   .stk-st is a stand-in: no fill and a solid border at every level. .stk-off dims a chip (the board).
+   Pages that do not load this file use look/chips.css, the same rules with the colours written out. */
+.stk-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 7px}
+.stk-lab{font:400 var(--t-label)/1.3 var(--mono);letter-spacing:.04em;color:var(--dim);margin-right:2px}
+.stk{display:inline-block;border:1px solid;border-radius:999px;text-decoration:none;line-height:1.25;font:400 var(--t-meta)/1.25 var(--serif);padding:3px 10px;transition:opacity .25s,filter .25s}
+a.stk:hover{text-decoration:underline}
+.stk-main{font-size:var(--t-body);font-weight:600;padding:4px 13px}
+.stk-minor{font-size:var(--t-label);padding:2px 8px;border-style:dashed}
+.stk-g-body{background:var(--g-body);color:var(--g-body-ink);border-color:var(--g-body-line)}
+.stk-g-kin{background:var(--g-kin);color:var(--g-kin-ink);border-color:var(--g-kin-line)}
+.stk-g-ppl{background:var(--g-ppl);color:var(--g-ppl-ink);border-color:var(--g-ppl-line)}
+.stk-g-have{background:var(--g-have);color:var(--g-have-ink);border-color:var(--g-have-line)}
+.stk-g-know{background:var(--g-know);color:var(--g-know-ink);border-color:var(--g-know-line)}
+.stk.stk-minor,.stk.stk-st{background:none}
+.stk.stk-st{border-style:solid}
+.stk.stk-off{opacity:.28;filter:grayscale(.6)}
+
+/* mismatch-force chips (6 Dec 2026): quiet monochrome dark-ink tags under the biological-stake row. */
+.frc-row{display:flex;flex-wrap:wrap;align-items:center;gap:5px 6px}
+.frc-lab{font:400 var(--t-label)/1.3 var(--mono);letter-spacing:.04em;color:var(--dim);margin-right:2px}
+.frc{display:inline-block;border:1px solid rgba(58,18,24,.35);border-radius:4px;background:rgba(58,18,24,.04);color:var(--ink);text-decoration:none;font:500 var(--t-label)/1.25 var(--mono);letter-spacing:.03em;padding:3px 8px;transition:border-color .2s,background-color .2s}
+a.frc:hover{border-color:var(--ink);background:rgba(58,18,24,.09);text-decoration:none}
+
+/* the foot of every page */
+.ft{width:calc(100% - 2*var(--gut));max-width:calc(var(--max) - 2*var(--gut));margin:44px auto 0;padding:18px 0 44px;border-top:1px solid var(--rule);display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 20px;font:400 var(--t-meta)/1.6 var(--mono);letter-spacing:.01em;color:var(--dim)}
+.ft a{color:var(--ink)}
+.ft .nmd{font-weight:500;color:var(--ink)}
+
+/* phones (27 Nov 2026, Maarten: the bar looked unfinished and the banner was far too big).
+   (The bar's rules all sit with the bar above: option 11, 2 Dec 2026.)
+   The banner shut: smaller type, one sentence under the headline, a smaller button. */
+@media (max-width:719px){
+  .cb-in{padding:12px var(--gut) 14px}
+  .cb-in[open]{padding-bottom:20px}
+  .cb-h{gap:9px;font-size:17px;line-height:1.25}
+  .cb-k{font-size:.62rem;letter-spacing:.06em}
+  .cb-h .rings{width:20px;height:20px;margin-top:calc(.62rem*1.3 + 8px)}
+  .cb-lead{margin:6px 0 0 29px;font-size:.9rem;line-height:1.45}
+  .cb-more{margin:9px 0 0 29px;padding:7px 10px 6px;letter-spacing:.12em}
+  .cb-t,.cb-3,.cb-l{font-size:.95rem}
+}
+
+@media (min-width:720px){
+  .cb-in{padding:20px var(--gut) 22px}
+  .cb-in[open]{padding-bottom:28px}
+  .rings{width:24px;height:24px}
+}
