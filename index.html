@@ -98,12 +98,12 @@
 .dm-sym .gd{stroke:var(--gold,#c4962c)}
 .dm-sym .gdf{fill:var(--gold,#c4962c);stroke:none}
 
-.door .dm-sym.door-sym{position:absolute;top:20px;right:22px;width:54px;height:54px;opacity:.9}
-.door-b .dm-sym.door-sym{color:var(--parchment,#ece0c4)}
+.door .dm-sym.door-sym{position:absolute;top:20px;right:22px;width:64px;height:64px;opacity:.9}
+.door-b .dm-sym.door-sym{color:var(--parchment,#ece0c4);--ink:var(--parchment,#ece0c4);--good:var(--gold,#c4962c);--card:var(--oxblood,#3a1218)}
 .door-b .dm-sym.door-sym .k{stroke:var(--gold,#c4962c)}
 .door-b .dm-sym.door-sym .kf{fill:var(--gold,#c4962c)}
 .door-b .dm-sym.door-sym .x{stroke:#e49a8d}
-@media (max-width:560px){.door .dm-sym.door-sym{width:42px;height:42px;top:16px;right:16px}}
+@media (max-width:560px){.door .dm-sym.door-sym{width:48px;height:48px;top:16px;right:16px}}
 
 </style>
 </head>
@@ -299,7 +299,7 @@
         <div class="door-grid">
 
           <a class="door door-a" href="mechanisms.html">
-            <svg class="dm-sym door-sym" data-dm-sym="cor-mechanisms" viewBox="0 0 64 64" aria-hidden="true"><circle class="f" cx="16" cy="20" r="4.5"/><circle class="f" cx="48" cy="20" r="4.5"/><circle class="f" cx="16" cy="44" r="4.5"/><circle class="f" cx="48" cy="44" r="4.5"/><path class="k" d="M21 20H43M21 44H43M16 25V39M48 25V39"/><circle class="kf" cx="32" cy="32" r="5"/></svg><span class="door-idx" aria-hidden="true">A</span>
+            <svg class="dm-sym door-sym" data-dm-sym="cor-mechanisms" viewBox="0 0 64 64" aria-hidden="true"><g stroke="none"><circle cx="10" cy="16" r="4" fill="var(--good,#2d6b6b)"/><circle cx="21" cy="16" r="4" fill="var(--ink,#3a1218)"/><circle cx="32" cy="16" r="4" fill="var(--ink,#3a1218)"/><circle cx="43" cy="16" r="4" fill="var(--good,#2d6b6b)"/><circle cx="54" cy="16" r="4" fill="var(--ink,#3a1218)"/><circle cx="10" cy="32" r="4" fill="var(--ink,#3a1218)"/><circle cx="21" cy="32" r="4" fill="var(--ink,#3a1218)"/><circle cx="32" cy="32" r="4" fill="var(--good,#2d6b6b)"/><circle cx="43" cy="32" r="4" fill="var(--ink,#3a1218)"/><circle cx="54" cy="32" r="4" fill="var(--ink,#3a1218)"/><circle cx="10" cy="48" r="4" fill="var(--ink,#3a1218)"/><circle cx="21" cy="48" r="4" fill="var(--good,#2d6b6b)"/><circle cx="32" cy="48" r="4" fill="var(--ink,#3a1218)"/><circle cx="43" cy="48" r="4" fill="var(--ink,#3a1218)"/><circle cx="54" cy="48" r="4" fill="var(--good,#2d6b6b)"/></g></svg><span class="door-idx" aria-hidden="true">A</span>
             <span class="door-kicker">Reason about the organism</span>
             <span class="door-title">The systems themselves</span>
             <span class="door-desc">
@@ -311,7 +311,7 @@
           </a>
 
           <a class="door door-b" href="derivation.html">
-            <svg class="dm-sym door-sym" data-dm-sym="route-premises" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 52H56"/><rect x="11" y="38" width="12" height="14" rx="1.5"/><rect x="26" y="38" width="12" height="14" rx="1.5"/><rect x="41" y="38" width="12" height="14" rx="1.5"/><path class="k w" d="M11 32H53"/><path d="M17 32V20H47V32"/><circle class="kf" cx="32" cy="20" r="4"/></svg><span class="door-idx" aria-hidden="true">B</span>
+            <svg class="dm-sym door-sym" data-dm-sym="route-premises" viewBox="0 0 64 64" aria-hidden="true"><g stroke="none"><path d="M37 29.1V37H49.6A11.2 11.2 0 0 1 60.8 48.2V95H50.4V153H35.2V102H28.8V153H13.6V95H3.2V48.2A11.2 11.2 0 0 1 14.4 37H27V29.1A14 14 0 1 1 37 29.1Z" transform="translate(27.82 3) scale(0.13)" fill="var(--ink,#3a1218)"/><rect x="8" y="24" width="48" height="7" rx="1.5" fill="var(--ink,#3a1218)" stroke="none" stroke-width="0"/><rect x="11" y="33" width="10" height="24" rx="1.5" fill="var(--good,#2d6b6b)" stroke="none" stroke-width="0"/><rect x="27" y="33" width="10" height="24" rx="1.5" fill="var(--good,#2d6b6b)" stroke="none" stroke-width="0"/><rect x="43" y="33" width="10" height="24" rx="1.5" fill="var(--good,#2d6b6b)" stroke="none" stroke-width="0"/><path d="M6 59H58" fill="none" stroke="var(--ink,#3a1218)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g></svg><span class="door-idx" aria-hidden="true">B</span>
             <span class="door-kicker">See how it's built</span>
             <span class="door-title">See how it's built</span>
             <span class="door-desc">
