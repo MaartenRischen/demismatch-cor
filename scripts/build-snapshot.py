@@ -1467,7 +1467,7 @@ def main():
          "reason": "Refiled on 21 Nov 2026 (one standard). High trade value and continuous chewing were recorded but nothing measured what people gave up for the plant, and pituri was chewed with alkaline ash, which puts it under Cor's purity and speed line. It stays in the atlas."},
         {"citation": "Hser 2007",
          "title": "Predicting long-term stable recovery from heroin addiction: findings from a 33-year follow-up study",
-         "reason": "Refiled on 21 Nov 2026 (one standard). The social measures dropped out only when entered beside distress and self-efficacy, which may carry the same effect, the abstract gives no sizes, and the same cohort's direct comparison went with Cor. It stays in the atlas."},
+         "reason": "Filed against DC3. The sentence of Cor: \"What the person comes back to decides (project position): people who know and need them, and a role among them.\" Psychological distress and belief that one can stay off both rest on the people around the man; the abstract does not say where either came from, and its two social measures (a spouse who uses, support from people who do not) are thin measures of who a man has around him, so it does not test the sentence. Which ethnic group did better is not given. It stays in the atlas."},
         {"citation": "Volkow et al. 2001",
          "title": "Loss of dopamine transporters in methamphetamine abusers recovers with protracted abstinence",
          "reason": "Refiled on 21 Nov 2026 (one standard). Twelve people, relapse assumed from dropping out, heavier earlier use could explain both the scan and the dropout, and nothing about what they came back to was measured. It stays in the atlas."},
@@ -2157,6 +2157,22 @@ def main():
         {"citation": "van et al. 2013",
          "title": "Efficacy of foraging enrichments to increase foraging time in Grey parrots (Psittacus erithacus erithacus)",
          "reason": "Set aside on 21 Nov 2026. The study supports the reading it was filed against (M3). It stays in the atlas."},
+        # FIXES-1212, 12 Dec 2026: refiled from counted challenge (cor-needs/completeness/AUDIT-name-sorting/07-cor-weeded.md).
+        {"citation": "Del-Ben et al. 2019",
+         "title": "Urbanicity and risk of first-episode psychosis: incidence study in Brazil.",
+         "reason": "Filed against DA1. The sentence of Cor: \"Where a signal gets its answer, as in the world humans lived in for most of their history, it is resolved long before it reaches that level.\" Cor makes no claim this study bears on: it makes no claim about psychosis beyond the fault rule (DA1, project position of 4 Dec 2026), and the study did not measure whether any signal got its answer. It stays in the atlas."},
+        {"citation": "Endo et al. 2022",
+         "title": "Psychotic experiences predict subsequent loneliness among adolescents: A population-based birth cohort study.",
+         "reason": "Filed against DA1. The sentence of Cor: \"Where a signal gets its answer, as in the world humans lived in for most of their history, it is resolved long before it reaches that level.\" Cor makes no claim this study bears on: it makes no claim about psychosis beyond the fault rule (DA1, project position of 4 Dec 2026), and the study did not measure whether any signal got its answer. It stays in the atlas."},
+        {"citation": "Schwambergová et al. 2023",
+         "title": "Pandemic elevates sensitivity to moral disgust but not pathogen disgust",
+         "reason": "Filed against DA11. The sentence of Cor: \"Within a topic, size follows the stake\". The stake here was the country's threat level, not each person's own, and disgust was measured as a trait on a questionnaire, so the study does not test the sentence. It stays in the atlas."},
+        {"citation": "Carr et al. 2022",
+         "title": "The effect of the COVID-19 pandemic on disgust sensitivity in a sample of UK adults",
+         "reason": "Filed against DA11. The sentence of Cor: \"Within a topic, size follows the stake\". The stake here was the country's threat level, not each person's own, and disgust was measured as a trait on a questionnaire, so the study does not test the sentence. It stays in the atlas."},
+        {"citation": "Stefańczyk et al. 2024",
+         "title": "Changes in perceived vulnerability to disease, resilience, and disgust sensitivity during the pandemic: a longitudinal study",
+         "reason": "Filed against DA11. The sentence of Cor: \"Within a topic, size follows the stake\". The stake here was the country's threat level, not each person's own, and disgust was measured as a trait on a questionnaire, so the study does not test the sentence. It stays in the atlas."},
     ]
     snapshot["tables"]["challenges_set_aside"] = [scrub_row(c, "challenges_set_aside") for c in set_aside]
 
