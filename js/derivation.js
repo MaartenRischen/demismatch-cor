@@ -72,20 +72,20 @@
     node.appendChild(top);
 
     if (has(f.statement)) {
-      node.appendChild(el("p", "node-statement", C.clean(f.statement)));
+      node.insertAdjacentHTML("beforeend", C.renderField(f.statement, { paraClass: "node-statement", foldClass: "cor-fold--deriv" }));
     }
 
     if (has(f.derivation)) {
       var fc = el("div", "node-forced");
       fc.appendChild(el("span", "lbl", "Forced by"));
-      fc.appendChild(el("span", "txt", C.clean(f.derivation)));
+      fc.appendChild(el("div", "txt", C.renderField(f.derivation, { paraClass: "node-txt-p", foldClass: "cor-fold--deriv" })));
       node.appendChild(fc);
     }
 
     if (has(f.scope_notes)) {
       var sc = el("div", "node-scope");
       sc.appendChild(el("span", "lbl", "Scope"));
-      sc.appendChild(el("span", "txt", C.clean(f.scope_notes)));
+      sc.appendChild(el("div", "txt", C.renderField(f.scope_notes, { paraClass: "node-txt-p", foldClass: "cor-fold--deriv" })));
       node.appendChild(sc);
     }
 
@@ -182,7 +182,7 @@
     node.appendChild(top);
 
     if (has(c.statement)) {
-      node.appendChild(el("p", "node-statement", C.clean(c.statement)));
+      node.insertAdjacentHTML("beforeend", C.renderField(c.statement, { paraClass: "node-statement", foldClass: "cor-fold--deriv" }));
     }
 
     // grounded in -> the foundational parent(s) this convergence instantiates
@@ -306,7 +306,7 @@
     ofLayer("consequence"), foundationNode, "deriv-consequence"));
   frag.appendChild(forcingConnector());
 
-  // convergences C1..C14, numeric
+  // convergences, numeric
   var convs = byCodeNum((C.convergences() || []).filter(function (c) { return has(c.code); }));
   frag.appendChild(layerBlock(
     "layer-convergence", "05", "Convergences",

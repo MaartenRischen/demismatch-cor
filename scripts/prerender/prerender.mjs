@@ -21,7 +21,7 @@ const RENDER_TIMEOUT = 15000; // hard per-selector timeout; expiry => a renderer
 /* ---- manifest: one entry per target page --------------------------------- */
 // waitFor : selectors that must be present + non-empty before capture.
 // mounts  : mount selectors ("#id") whose innerHTML is baked into the shell.
-// type    : "mechanism" (hash-loop all 15 codes) or "mindmap" (semantic fallback)
+// type    : "mechanism" (hash-loop all mechanism codes) or "mindmap" (semantic fallback)
 //           or undefined (plain innerHTML bake).
 const MANIFEST = [
   {
@@ -135,14 +135,14 @@ async function captureMounts(page, mounts, file) {
 }
 
 // Mechanism pages: capture the switcher once, then loop all codes via location.hash,
-// asserting the #view ident marker flips to each code, and assemble 15 sibling wrappers.
-async function processMechanism(page, entry, base, shellHtml) {
+// asserting the #view ident marker flips to each code, and assemble one sibling wrapper per mechanism.
+async function processMechanism(page, entry, base, shellHtml, expectedMechs) {
   const url = `${base}/${entry.file}`;
   await page.goto(url, { waitUntil: "load", timeout: RENDER_TIMEOUT });
   await waitForAll(page, entry.waitFor, entry.file);
 
   const nBtn = await page.$$eval("#switcher .mech-btn", (els) => els.length);
-  if (nBtn !== 15) throw new Error(`[${entry.file}] expected 15 switcher buttons, got ${nBtn}`);
+  if (nBtn !== expectedMechs) throw new Error(`[${entry.file}] expected ${expectedMechs} switcher buttons, got ${nBtn}`);
   const switcherHtml = await page.$eval("#switcher", (el) => el.innerHTML);
   const codes = await page.$$eval("#switcher .mech-btn", (els) => els.map((e) => e.getAttribute("data-code")));
 
@@ -170,7 +170,7 @@ async function processMechanism(page, entry, base, shellHtml) {
     views.push({ code, html: vh });
   }
 
-  // Assemble all 15 mechanisms as sibling wrappers so a no-JS fetch exposes them
+  // Assemble all mechanisms as sibling wrappers so a no-JS fetch exposes them
   // all (hash fragments aren't separate URLs to a crawler). Default visible; rest hidden.
   const assembled = "\n" + views.map((v) => {
     const hidden = v.code === entry.defaultCode ? "" : " hidden";
@@ -240,7 +240,12 @@ async function main() {
   const di = args.indexOf("--dist");
   const distArg = di >= 0 ? args[di + 1] : "dist";
   const dist = resolve(process.cwd(), distArg);
-  console.log(`Pre-render (SESSION 1, local) -> dist: ${dist}\n`);
+  const snap = JSON.parse(await readFile(join(dist, "data", "snapshot.json"), "utf8"));
+  const expectedMechs = snap && snap.counts && typeof snap.counts.mechanisms === "number"
+    ? snap.counts.mechanisms
+    : ((snap && snap.tables && snap.tables.mechanisms) ? snap.tables.mechanisms.length : 0);
+  if (!expectedMechs) throw new Error(`Could not read mechanism count from ${join(dist, "data", "snapshot.json")}`);
+  console.log(`Pre-render (SESSION 1, local) -> dist: ${dist} (snapshot mechanisms: ${expectedMechs})\n`);
 
   const { server, base } = await startServer(dist);
   const browser = await launchBrowser();
@@ -255,7 +260,7 @@ async function main() {
       const origSize = Buffer.byteLength(shellHtml, "utf8");
 
       let res;
-      if (entry.type === "mechanism") res = await processMechanism(page, entry, base, shellHtml);
+      if (entry.type === "mechanism") res = await processMechanism(page, entry, base, shellHtml, expectedMechs);
       else if (entry.type === "mindmap") res = await processMindmap(page, entry, base, shellHtml);
       else if (entry.type === "corpus") res = await processCorpus(page, entry, base, shellHtml);
       else res = await processPlain(page, entry, base, shellHtml);

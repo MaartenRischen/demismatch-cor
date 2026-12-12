@@ -80,7 +80,7 @@ def code_href(code):
     if not code:
         return None
     c = code.strip().upper()
-    if c in MECH_LAYER:                       # M1..M14, R1
+    if c in MECH_LAYER:                       # mechanisms from snapshot
         return "mechanism.html#" + c
     if c in FOUND_LAYER:                      # OF*/P*/DA*/DC*
         return "derivation.html#deriv-" + FOUND_LAYER[c]

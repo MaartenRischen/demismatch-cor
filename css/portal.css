@@ -255,7 +255,7 @@ button { font-family: inherit; cursor: pointer; color: inherit; background: none
 .gr-tag.tag-evidenced { color: var(--teal-deep); border-color: rgba(45,107,107,.5); background: rgba(45,107,107,.10); }
 .gr-tag.tag-architecture-derived { color: var(--gold-dim); border-color: rgba(165,128,31,.5); background: rgba(196,150,44,.10); }
 .gr-tag.tag-contestable, .gr-tag.tag-speculative { color: #8a2f2a; border-color: rgba(138,47,42,.45); background: rgba(138,47,42,.07); }
-.gr-tag.tag-note { color: var(--muted-warm); border-color: var(--border-soft); background: transparent; text-transform: none; letter-spacing: .04em; font-style: italic; }
+.gr-tag.tag-note { color: var(--muted-warm); border-color: var(--border-soft); background: transparent; text-transform: none; letter-spacing: .04em; font-style: italic; white-space: normal; max-width: 100%; overflow-wrap: anywhere; line-height: 1.45; }
 
 /* ---- muted context captions (preamble framing / trailing commentary) ---- */
 .grad-note { font-size: .9rem; font-weight: 300; line-height: 1.5; color: var(--oxblood-ink); max-width: 70ch; margin: 12px 0 0; }
@@ -301,7 +301,41 @@ button { font-family: inherit; cursor: pointer; color: inherit; background: none
 .card-head .dia { width: 5px; height: 5px; transform: rotate(45deg); background: var(--gold); flex: 0 0 auto; }
 .card-body { font-size: .94rem; font-weight: 300; line-height: 1.55; color: var(--oxblood-ink); }
 .card-body b { font-weight: 500; color: var(--oxblood); }
+.card-p { margin: 0; }
+.sd-p { margin: 0; font-weight: 300; font-size: .9rem; line-height: 1.5; }
 .card.span-2 { grid-column: 1 / -1; }
+
+/* ---- long-entry field fold (paragraphs 2..N stay in baked HTML) ---- */
+.cor-fold { margin-top: 10px; max-width: 66ch; }
+.cor-fold-sum {
+  list-style: none; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 7px;
+  font-family: var(--mono); font-size: .66rem; letter-spacing: .06em;
+  color: var(--teal-deep);
+  padding: 4px 10px; border: 1px solid rgba(45, 107, 107, .34); border-radius: 4px;
+  background: rgba(45, 107, 107, .06);
+  transition: background var(--dur-fast) ease, border-color var(--dur-fast) ease, color var(--dur-fast) ease;
+}
+.cor-fold-sum::-webkit-details-marker { display: none; }
+.cor-fold-sum:hover { background: rgba(45, 107, 107, .12); border-color: var(--teal); color: var(--oxblood); }
+.cor-fold-sum:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+.cor-fold-tw { font-size: .9rem; line-height: 1; transition: transform var(--dur-fast) ease; }
+.cor-fold[open] > .cor-fold-sum .cor-fold-tw { transform: rotate(90deg); }
+.cor-fold-body {
+  margin-top: 10px; padding: 10px 0 4px 14px;
+  border-left: 2px solid rgba(45, 107, 107, .32);
+  font-size: .92rem; font-weight: 300; line-height: 1.62;
+  color: var(--oxblood-ink); overflow-wrap: anywhere;
+}
+.cor-fold-body p { margin: 0 0 .85em; }
+.cor-fold-body p:last-child { margin-bottom: 0; }
+.cor-fold--hero { margin-top: 12px; }
+.cor-fold--hero .cor-fold-body { font-size: .94rem; }
+.cor-fold--deriv { margin-top: 9px; max-width: 72ch; }
+.cor-fold--deriv .cor-fold-body { font-size: .86rem; line-height: 1.58; color: var(--oxblood-warm); }
+.cor-fold--ref { max-width: none; margin: 6px 0 9px; }
+.cor-fold--ref:last-child { margin-bottom: 0; }
+.cor-fold--ref .cor-fold-body { font-size: .86rem; line-height: 1.55; }
 
 /* phylo depth - subordinate */
 .phylo { display: flex; align-items: center; gap: 14px; }

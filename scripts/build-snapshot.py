@@ -465,7 +465,10 @@ REF_ONLY_KEYS = {
 #                weaker = "Weaker in a larger test".
 #   set_aside    the records taken off the counted challenge list, grouped by reason (rules below).
 # ----------------------------------------------------------------------------
-WORKSPACE = ROOT.parent
+WORKSPACE = next(
+    (p for p in (ROOT.parent, ROOT.parent.parent) if (p / "_audit" / "fix_log.jsonl").exists()),
+    ROOT.parent,
+)
 CRIT_GROUPS = [
     # key, label, summary, pattern. Order matters: the first match wins.
     ("measured", "The study measured something else",

@@ -66,6 +66,59 @@
     }).join("<br><br>");
   }
 
+  // Split a prose field into cleaned, non-empty paragraphs on blank lines.
+  function paragraphs(v) {
+    if (v == null) return [];
+    var t = normalizeDashes(scrub(String(v)));
+    if (!t) return [];
+    return t.split(/\n{2,}/).map(function (p) { return p.trim(); }).filter(Boolean);
+  }
+
+  // Render a prose field preserving paragraphs. Single-paragraph fields render
+  // as one <p> (visually identical to short legacy entries). Multi-paragraph
+  // fields show the first paragraph openly and place paragraphs 2..N inside a
+  // <details class="cor-fold"> labelled "The studies and limits" so the full
+  // text stays in the baked HTML for no-JS readers.
+  function renderField(v, opts) {
+    opts = opts || {};
+    var ps = paragraphs(v);
+    if (!ps.length) return "";
+    var xf = typeof opts.transform === "function" ? opts.transform : null;
+    function fmt(p) {
+      var h = esc(p).replace(/\n/g, "<br>");
+      return xf ? xf(h) : h;
+    }
+    var pCls = opts.paraClass ? " class='" + esc(opts.paraClass) + "'" : "";
+    var prefix = opts.prefixHtml || "";
+    var firstHtml = "<p" + pCls + ">" + prefix + fmt(ps[0]) + "</p>";
+    if (ps.length === 1) return firstHtml;
+
+    var label = opts.foldLabel || "The studies and limits";
+    var fCls = "cor-fold" + (opts.foldClass ? " " + opts.foldClass : "");
+    var restHtml = ps.slice(1).map(function (p) {
+      return "<p>" + fmt(p) + "</p>";
+    }).join("");
+    return firstHtml +
+      "<details class='" + esc(fCls) + "'>" +
+        "<summary class='cor-fold-sum'>" +
+          "<span class='cor-fold-txt'>" + esc(label) + "</span>" +
+          "<span class='cor-fold-tw' aria-hidden='true'>&rsaquo;</span>" +
+        "</summary>" +
+        "<div class='cor-fold-body'>" + restHtml + "</div>" +
+      "</details>";
+  }
+
+  // Spell out a small count in words (0-99, matching corcounts.py); digits above.
+  var ONES = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split(" ");
+  var TENS = "twenty thirty forty fifty sixty seventy eighty ninety".split(" ");
+  function countWord(n) {
+    if (typeof n !== "number" || !isFinite(n) || n < 0) return "";
+    n = Math.floor(n);
+    if (n < 20) return ONES[n];
+    if (n < 100) return TENS[Math.floor(n / 10) - 2] + (n % 10 ? "-" + ONES[n % 10] : "");
+    return String(n);
+  }
+
   // ---- accessors ------------------------------------------------------------
   function table(name) { return (SNAP.tables && SNAP.tables[name]) || []; }
   function counts() { return SNAP.counts || {}; }
@@ -115,7 +168,7 @@
     return "derived proxy gradients: " + gradientCount() + " of " + mech + " mechanisms";
   }
 
-  // Canonical mechanism ordering: M1..M15 (numeric within prefix).
+  // Canonical mechanism ordering: numeric within prefix (M before R).
   function mechanismsOrdered() {
     return mechanisms().slice().sort(function (a, b) {
       function key(c) {
@@ -470,6 +523,9 @@
     esc: esc,
     clean: clean,
     cleanMultiline: cleanMultiline,
+    paragraphs: paragraphs,
+    renderField: renderField,
+    countWord: countWord,
     normalizeDashes: normalizeDashes,
     scrub: scrub,
     table: table,
