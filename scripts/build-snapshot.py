@@ -2160,10 +2160,10 @@ def main():
         # FIXES-1212, 12 Dec 2026: refiled from counted challenge (cor-needs/completeness/AUDIT-name-sorting/07-cor-weeded.md).
         {"citation": "Del-Ben et al. 2019",
          "title": "Urbanicity and risk of first-episode psychosis: incidence study in Brazil.",
-         "reason": "Filed against DA1. The sentence of Cor: \"Where a signal gets its answer, as in the world humans lived in for most of their history, it is resolved long before it reaches that level.\" Cor makes no claim this study bears on: it makes no claim about psychosis beyond the fault rule (DA1, project position of 4 Dec 2026), and the study did not measure whether any signal got its answer. It stays in the atlas."},
+         "reason": "Filed against a DA1 sentence on psychosis that Cor no longer holds in that form. The sentence of Cor now: \"Cor makes no claim about psychosis beyond the rule (project position, 4 Dec 2026): whoever calls it a disease has to show the fault.\" Cor makes no claim this study bears on, and the study did not measure whether any signal got its answer. It stays in the atlas."},
         {"citation": "Endo et al. 2022",
          "title": "Psychotic experiences predict subsequent loneliness among adolescents: A population-based birth cohort study.",
-         "reason": "Filed against DA1. The sentence of Cor: \"Where a signal gets its answer, as in the world humans lived in for most of their history, it is resolved long before it reaches that level.\" Cor makes no claim this study bears on: it makes no claim about psychosis beyond the fault rule (DA1, project position of 4 Dec 2026), and the study did not measure whether any signal got its answer. It stays in the atlas."},
+         "reason": "Filed against a DA1 sentence on psychosis that Cor no longer holds in that form. The sentence of Cor now: \"Cor makes no claim about psychosis beyond the rule (project position, 4 Dec 2026): whoever calls it a disease has to show the fault.\" Cor makes no claim this study bears on, and the study did not measure whether any signal got its answer. It stays in the atlas."},
         {"citation": "Schwambergová et al. 2023",
          "title": "Pandemic elevates sensitivity to moral disgust but not pathogen disgust",
          "reason": "Filed against DA11. The sentence of Cor: \"Within a topic, size follows the stake\". The stake here was the country's threat level, not each person's own, and disgust was measured as a trait on a questionnaire, so the study does not test the sentence. It stays in the atlas."},
