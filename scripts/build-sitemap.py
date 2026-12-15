@@ -31,7 +31,6 @@ ROOT_ORDER = [
     "constitutional.html",
     "programme.html",
     "objections.html",
-    "rerun.html",
     "search-logs.html",
     "mindmap.html",
 ]
