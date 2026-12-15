@@ -1,7 +1,7 @@
 /* ============================================================================
    Cor Portal v2 - mechanism detail renderer ("The Lit Cue")
-   Renders any of the 15 real mechanisms from the baked snapshot (CorData).
-   Only M14 has a derived proxy_gradient; the other 14 render the honest
+   Renders any mechanism from the baked snapshot (CorData).
+   Mechanisms without a derived proxy_gradient render the honest
    "not yet derived" null state. Never fabricates. Never white-screens.
 
    HONESTY NOTE on the M14 gradient: the database supplies five ORDINAL state
@@ -92,8 +92,8 @@
         labelCountsLine(m.code) +
       "</div>" +
       "<h1 class='ident-name'>" + clean(m.name) + "</h1>" +
-      (m.description ? "<p class='ident-desc'>" + clean(m.description) + "</p>" : "") +
-      (m.eli5 ? "<p class='eli5'><span class='tag'>In plain language</span>" + clean(m.eli5) + "</p>" : "") +
+      (m.description ? D.renderField(m.description, { paraClass: "ident-desc" }) : "") +
+      (m.eli5 ? D.renderField(m.eli5, { paraClass: "eli5", prefixHtml: "<span class='tag'>In plain language</span>" }) : "") +
     "</header>";
   }
 
@@ -125,8 +125,9 @@
   }
 
   function resolutionHero(m) {
-    var raw = dash(m.resolution_conditions || "");
-    var parsed = parseLayers(raw);
+    var ps = D.paragraphs(m.resolution_conditions || "");
+    var raw = ps.join("\n\n");
+    var parsed = ps.length ? parseLayers(ps[0]) : null;
     var inner;
     if (parsed) {
       var ladder = parsed.layers.map(function (l, i) {
@@ -137,13 +138,24 @@
       inner = (parsed.lead ? "<p class='res-text'>" + esc(parsed.lead) + ":</p>" : "") +
         "<div class='layers'>" + ladder + "</div>" +
         (parsed.trailing ? "<p class='res-trailing'>" + esc(parsed.trailing) + "</p>" : "");
-    } else {
-      inner = "<p class='res-text'>" + (raw ? esc(raw) : "<span class='chips-empty'>No resolution condition recorded.</span>") + "</p>";
+      if (ps.length > 1) {
+        var restHtml = ps.slice(1).map(function (p) {
+          return "<p>" + esc(p).replace(/\n/g, "<br>") + "</p>";
+        }).join("");
+        inner += "<details class='cor-fold cor-fold--hero'>" +
+          "<summary class='cor-fold-sum'><span class='cor-fold-txt'>The studies and limits</span><span class='cor-fold-tw' aria-hidden='true'>&rsaquo;</span></summary>" +
+          "<div class='cor-fold-body'>" + restHtml + "</div>" +
+        "</details>";
+      }
+    } else if (ps.length) {
+      inner = D.renderField(m.resolution_conditions, { paraClass: "res-text", foldClass: "cor-fold--hero" });
       // honest stub flag for genuinely thin one-line conditions on null-gradient mechanisms
-      if (raw && raw.length < 90 && !hasGradient(m)) {
+      if (raw.length < 90 && !hasGradient(m)) {
         inner += "<div class='stub-note'><span class='ic' aria-hidden='true'>&#9671;</span>" +
           "<span>Resolution condition recorded as a brief statement. Nested structure and a proxy gradient have not yet been derived for this mechanism - shown as-is, not padded.</span></div>";
       }
+    } else {
+      return "";  // an empty field prints nothing (step 5, A5)
     }
     var connector = hasGradient(m)
       ? "<p class='res-connector'><span class='pip'></span><span>The gradient below reads this same condition as a spectrum: its top level <b>is</b> this condition, and each step down supplies less of it.</span></p>"
@@ -199,12 +211,12 @@
   function gradNote(text, cls) {
     if (!text) return "";
     var t = dash(String(text))
-      .replace(/\s*\(?#\d+\)?/g, "")          // drop internal ruling refs (#1581)
+      .replace(/[ \t]*\(?#\d+\)?/g, "")          // drop internal ruling refs (#1581)
       .replace(/^\d+\s*levels?\b[\s:.-]*/i, "") // drop a bare "N levels" count prefix
-      .replace(/\s{2,}/g, " ")
+      .replace(/[ \t]{2,}/g, " ")
       .trim();
     if (!t) return "";
-    return "<p class='grad-note " + (cls || "") + "'>" + esc(t) + "</p>";
+    return D.renderField(t, { paraClass: "grad-note" + (cls ? " " + cls : "") });
   }
 
   function gradientHero(m) {
@@ -241,28 +253,28 @@
     "</section>";
   }
 
-  function nullGradient(m) {
+  // A proxy gradient stored as prose (no ranked levels to parse) shows as the stored
+  // text under its heading; an empty one prints nothing (step 5, A5, 15 Dec 2026).
+  function proseGradient(m) {
+    var t = m && m.proxy_gradient ? String(m.proxy_gradient).trim() : "";
+    if (!t) return "";
     return "<section class='gradient-wrap' aria-labelledby='grad-head'>" +
-      "<h2 class='sec-head' id='grad-head'><span class='idx'>The Lit Cue</span> <span>Proxy gradient</span></h2>" +
-      "<div class='null-grad'><div class='null-grad-row'>" +
-        "<span class='null-lamp' aria-hidden='true'>" + ringMark() + "</span>" +
-        "<div class='null-body'>" +
-          "<div class='null-kicker'>Proxy gradient</div>" +
-          "<div class='null-title'>Not yet derived for " + esc(m.code) + ".</div>" +
-          "<p class='null-expl'>A proxy gradient exists only where the resolving function can be ranked across real-to-proxy substitutes. For " + clean(m.name) + " that spectrum has <b>not been worked out yet</b> - so nothing is shown here. The resolution condition above stands on its own. As this mechanism is filled in, the slider appears on the next build.</p>" +
-          "<div class='null-meta'><span class='chip'>gradient: not yet derived</span><span class='chip'>resolution condition: recorded</span></div>" +
-        "</div>" +
-      "</div></div></section>";
+      "<h2 class='sec-head' id='grad-head'><span>Proxy gradient</span></h2>" +
+      gradNote(t, "pre") +
+    "</section>";
   }
 
   // ---- subordinate phylogenetic depth -------------------------------------
   function phyloBlock(m) {
+    // 15 Dec 2026 (step 5, A5): an entry with no age rows prints no card at all.
+    var parts = phyloParts(m);
+    if (!parts) return "";
     // 25 Nov 2026: no bar and no label is derived from one age per system (the summary field
     // phylogenetic_age). Most systems have two dated parts, and the order of systems flips with
     // the part taken. The card shows the dated parts as the age table holds them, each with its
     // own grade.
     return "<div class='card'><div class='card-head'><span class='dia'></span> Phylogenetic Depth</div>" +
-      phyloParts(m) + "</div>";
+      parts + "</div>";
   }
 
   // Sourced age per part of the system (v2_mechanism_ages), each with what it
@@ -290,18 +302,22 @@
       esc(code) + " <span style='opacity:.7'>" + esc(nameOf(code)) + "</span> <span class='ar' aria-hidden='true'>&rsaquo;</span></button>";
   }
   function cascadeGroup(label, arr) {
-    if (!arr || !arr.length) return "<div class='cascade-grp'><div class='cascade-grp-label'>" + esc(label) + "</div><div class='chips-empty'>none recorded</div></div>";
+    if (!arr || !arr.length) return "";  // an empty list prints nothing (step 5, A5)
     return "<div class='cascade-grp'><div class='cascade-grp-label'>" + esc(label) + "</div><div class='chips'>" + arr.map(cascadeChip).join("") + "</div></div>";
   }
 
   function secondaryGrid(m) {
-    var mismatch = "<div class='card'><div class='card-head'><span class='dia'></span> Mismatch Prediction</div>" +
-      "<div class='card-body'>" + (m.mismatch_prediction ? clean(m.mismatch_prediction) : "<span class='chips-empty'>not yet specified</span>") + "</div></div>";
+    var mismatch = m.mismatch_prediction
+      ? "<div class='card'><div class='card-head'><span class='dia'></span> Mismatch Prediction</div>" +
+        "<div class='card-body'>" + D.renderField(m.mismatch_prediction, { paraClass: "card-p" }) + "</div></div>"
+      : "";
 
-    var cascade = "<div class='card span-2'><div class='card-head'><span class='dia'></span> Cascade</div><div class='card-body'>" +
-      cascadeGroup("Suppresses", m.cascade_suppresses) +
+    var cascadeBody = cascadeGroup("Suppresses", m.cascade_suppresses) +
       cascadeGroup("Suppressed by", m.cascade_suppressed_by) +
-      cascadeGroup("Interacts with", m.cascade_interacts) + "</div></div>";
+      cascadeGroup("Interacts with", m.cascade_interacts);
+    var cascade = cascadeBody
+      ? "<div class='card span-2'><div class='card-head'><span class='dia'></span> Cascade</div><div class='card-body'>" + cascadeBody + "</div></div>"
+      : "";
 
     var researchers = (m.source_researchers || []).map(function (n) { return "<span class='nm'>" + clean(n) + "</span>"; }).join(", ");
     // Live evidence list preview + direct link to filtered Corpus view (#m=<CODE>)
@@ -339,19 +355,18 @@
     // findings report, each id linked to its finding in the corpus. No notes, no card.
     var sexdiff = "";
     if (m.sex_diff_notes) {
-      var sdHtml = esc(dash(m.sex_diff_notes)).replace(/\b(?:E|ext )(\d+)\b/g, "<a href='corpus.html#e=$1'>finding $1</a>");
       sexdiff = "<div class='card span-2'><div class='card-head'><span class='dia'></span> Sex differences in the findings</div><div class='card-body'>" +
-        "<p style='font-weight:300;font-size:.9rem;line-height:1.5'>" + sdHtml + "</p></div></div>";
+        D.renderField(m.sex_diff_notes, { paraClass: "sd-p" }) + "</div></div>";
     }
 
     return "<section class='secondary' aria-label='Supporting detail'>" + mismatch + phyloBlock(m) + cascade + evidence + sexdiff + "</section>";
   }
 
   // Which convergence, if any, FORCES this mechanism. Derived from the snapshot
-  // (convergences[].forces_mechanism), never a hand-kept list: exactly 5 of the
-  // 15 mechanisms are forced today and the roster moves with the DB. The other
-  // ten are grounded in convergent evidence, not entailed by it - the label has
-  // to say which, because the derivation page and both FAQs already do.
+  // (convergences[].forces_mechanism), never a hand-kept list: the forced
+  // roster moves with the DB. Mechanisms no convergence forces are grounded in
+  // convergent evidence, not entailed by it - the label has to say which,
+  // because the derivation page and both FAQs already do.
   function forcingConvergenceFor(code) {
     var rows = D.convergences ? D.convergences() : [];
     for (var i = 0; i < rows.length; i++) {
@@ -512,12 +527,12 @@
   function contextDrawer(m) {
     var rows = "";
 
-    // Forcing convergence, or - for the ten mechanisms no convergence forces -
+    // Forcing convergence, or - for mechanisms no convergence forces -
     // the convergences that ground it. Same derived rule as forcedLine().
     var convCodes = m.convergence_codes || [];
     var drawerForcing = forcingConvergenceFor(m.code);
     if (!convCodes.length) {
-      rows += drawerRow("Grounded in", "<span class='ctx-empty'>none recorded</span>");
+      // an empty list prints nothing (step 5, A5)
     } else if (drawerForcing) {
       rows += drawerRow("Forced by convergence", xchips([drawerForcing]));
       var drawerRest = convCodes.filter(function (cc) { return cc !== drawerForcing; });
@@ -536,22 +551,17 @@
 
     // Seen in (empirical demonstrations grounding this mechanism).
     var demos = demosForMechanism(m.code);
-    rows += drawerRow("Seen in (demonstrations)",
-      demos.length ? xchips(demos.map(function (d) { return d.code; })) : "<span class='ctx-empty'>none recorded</span>");
+    if (demos.length) rows += drawerRow("Seen in (demonstrations)", xchips(demos.map(function (d) { return d.code; })));
 
     // Cases (world-level narratives showing this mechanism).
     var cases = casesForMechanism(m.code);
-    var casesHtml = cases.length
-      ? cases.map(function (c) {
-          return "<a class='xref' href='case/" + esc(c.slug) + ".html'>" + esc(c.title) + "</a>";
-        }).join(" ")
-      : "<span class='ctx-empty'>none recorded</span>";
-    rows += drawerRow("Cases", casesHtml);
+    if (cases.length) rows += drawerRow("Cases", cases.map(function (c) {
+      return "<a class='xref' href='case/" + esc(c.slug) + ".html'>" + esc(c.title) + "</a>";
+    }).join(" "));
 
     // Used in (applications - A1-A6 only, A7/A8 cut and degrade to plain text).
     var apps = appsForMechanism(m.code);
-    rows += drawerRow("Used in (applications)",
-      apps.length ? xchips(apps.map(function (a) { return a.code; })) : "<span class='ctx-empty'>none recorded</span>");
+    if (apps.length) rows += drawerRow("Used in (applications)", xchips(apps.map(function (a) { return a.code; })));
 
     // Operationalization status.
     var isOps = m.code === "M3";
@@ -591,7 +601,7 @@
 
   // ---- operationalization section -----------------------------------------
   // M3 carries the one worked example (ported from the legacy
-  // operationalization/m3-attachment.html, re-skinned to v2). The other 14
+  // operationalization/m3-attachment.html, re-skinned to v2). The remaining
   // mechanisms render an honest "not yet operationalized" empty-state. Never
   // shares the gradient stage; sits well below it.
   var M3_INDICATORS = [
@@ -730,7 +740,7 @@
     var html = identHeader(m) +
       "<div class='diamond-rule tight'><span class='dia'></span></div>" +
       resolutionHero(m) +
-      (hasGradient(m) ? gradientHero(m) : nullGradient(m)) +
+      (hasGradient(m) ? gradientHero(m) : proseGradient(m)) +
       contextDrawer(m) +
       caseCallout(m) +
       operationalization(m) +
@@ -742,11 +752,15 @@
   }
 
   function renderWelcome() {
+    var mechN = (D.counts() || {}).mechanisms;
+    if (typeof mechN !== "number" || !isFinite(mechN)) mechN = (D.mechanismsOrdered() || []).length;
+    var word = D.countWord ? D.countWord(mechN) : "";
+    var heading = word ? ("The " + word + " systems") : "The systems";
     document.getElementById("view").innerHTML =
       "<div class='mech-welcome'>" +
         "<div class='mech-welcome-mark' aria-hidden='true'>" + ringMark() + "</div>" +
         "<div class='mech-welcome-eyebrow'>Mechanism explorer</div>" +
-        "<h1 class='mech-welcome-title'>The fifteen systems</h1>" +
+        "<h1 class='mech-welcome-title'>" + esc(heading) + "</h1>" +
         "<p class='mech-welcome-lead'>Each of the systems listed here produces wanting, distress, or relief in a human being. Select any one to see its resolution conditions and where modern proxies fire the cue without supplying what resolves it.</p>" +
         "<div class='mech-welcome-cues'>" +
           "<div class='mech-welcome-cue'><span class='pip'></span> Resolution conditions - what the system needs to settle</div>" +
@@ -908,6 +922,8 @@
     });
     var withGrad = mechs.filter(hasGradient).length;
     document.getElementById("rail-ct").textContent = mechs.length + " indexed";
+    var rg = document.getElementById("rail-grad");
+    if (rg) rg.textContent = "proxy gradient derived (" + withGrad + " of " + mechs.length + ")";
     var mc = document.getElementById("meta-count");
     if (mc) mc.textContent = mechs.length + " mechanisms - " + withGrad + " with derived gradient";
   }

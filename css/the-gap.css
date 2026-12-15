@@ -248,3 +248,9 @@
   .gap-card-badges { justify-content: flex-start; }
   .gap-jump, .gap-frow { grid-template-columns: 1fr; gap: 0.25rem; }
 }
+
+/* step 5 (15 Dec 2026): long baseline fields keep their paragraphs; the rest folds under "The studies and limits" */
+.gap-v .gap-p { margin: 0 0 .6em; }
+.gap-v .gap-p:last-child { margin-bottom: 0; }
+.gap-v .cor-fold { margin-top: 4px; }
+.gap-v a.cite-ext, .gap-row--now a { color: var(--teal, #2d6b6b); }

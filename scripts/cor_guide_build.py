@@ -276,9 +276,6 @@ endpart()
 
 
 # =================== PART IV — MECHANISMS ===================
-part("IV", "The Mechanisms",
-     f"{len(M)} entries — M1 to M15 (M15 is touch, code R1 until 26 Nov 2026). "
-     "This is the heart of the spec: the actual evolved machinery.")
 # 26 Nov 2026: systems are no longer grouped by tier (the field goes out of use);
 # they are listed by code, M before R, numeric within the prefix.
 def _code_key(x):
@@ -286,7 +283,14 @@ def _code_key(x):
     return (0 if code.startswith("M") else 1, int("".join(c for c in code if c.isdigit()) or 0))
 
 
-for m in sorted(M, key=_code_key):
+_sorted_m = sorted(M, key=_code_key)
+_m_span = f"{_sorted_m[0]['code']} to {_sorted_m[-1]['code']}" if _sorted_m else ""
+part("IV", "The Mechanisms",
+     f"{len(M)} entries — {_m_span} (M15 is touch, code R1 until 26 Nov 2026). "
+     "This is the heart of the spec: the actual evolved machinery.")
+
+
+for m in _sorted_m:
     rel = []
     if m.get("cascade_suppressed_by"):
         rel.append("suppressed by " + ", ".join(m["cascade_suppressed_by"]))

@@ -10,7 +10,7 @@
    ADDRESSES
      corpus.html#w=<work id>        opens that work
      corpus.html#e=<extraction id>  opens its work at that finding
-     corpus.html#m=<M1..M15>        filters to works linked to that mechanism
+     corpus.html#m=<M*>             filters to works linked to that mechanism
      corpus.html?q=<query>          pre-fills search box
 
    INTERACTION

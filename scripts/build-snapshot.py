@@ -465,7 +465,13 @@ REF_ONLY_KEYS = {
 #                weaker = "Weaker in a larger test".
 #   set_aside    the records taken off the counted challenge list, grouped by reason (rules below).
 # ----------------------------------------------------------------------------
-WORKSPACE = ROOT.parent
+# COR_WORKSPACE names the demismatch-workspace checkout to read the write log and triage files from, when the
+# site clone does not sit inside an up-to-date one (step 5 preview, 15 Dec 2026).
+import os as _os
+WORKSPACE = Path(_os.environ["COR_WORKSPACE"]) if _os.environ.get("COR_WORKSPACE") else next(
+    (p for p in (ROOT.parent, ROOT.parent.parent) if (p / "_audit" / "fix_log.jsonl").exists()),
+    ROOT.parent,
+)
 CRIT_GROUPS = [
     # key, label, summary, pattern. Order matters: the first match wins.
     ("measured", "The study measured something else",

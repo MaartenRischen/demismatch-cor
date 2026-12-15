@@ -99,7 +99,7 @@
     });
     function findingsCell(m) {
       var rows = D.mechanismLabelCounts ? D.mechanismLabelCounts(m.code) : [];
-      if (!rows.length) return '<span class="lr-tier-t3">not stated</span>';
+      if (!rows.length) return "";  // an empty cell prints nothing (step 5, A5)
       return rows.map(function (r) { return esc(r.n) + " " + esc(r.label); }).join("<br>");
     }
 
@@ -109,7 +109,7 @@
       var convs = Array.isArray(m.convergence_codes) ? m.convergence_codes : [];
       var convCell = convs.length
         ? convs.map(function (c) { return chip(c); }).join(" ")
-        : '<span class="lr-tier-t3">not stated</span>';
+        : "";  // no convergence listed prints nothing (step 5, A5)
       var isForced = Object.prototype.hasOwnProperty.call(FORCED, code);
       var groundCell = isForced
         ? '<span class="lr-tier-t1">forced</span>'

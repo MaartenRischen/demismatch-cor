@@ -19,6 +19,16 @@
   function esc(v) { return D ? D.esc(v) : String(v == null ? "" : v); }
   function clean(v) { return D ? D.clean(v) : esc(v); }
   function cleanML(v) { return D ? D.cleanMultiline(v) : esc(v); }
+  function field(v, opts) {
+    if (!v) return "";
+    opts = opts || {};
+    var o = {
+      paraClass: opts.paraClass || "ref-card-body",
+      prefixHtml: opts.prefixHtml || "",
+      foldClass: "cor-fold--ref"
+    };
+    return D && D.renderField ? D.renderField(v, o) : ('<p class="' + esc(o.paraClass) + '">' + o.prefixHtml + clean(v) + "</p>");
+  }
 
   // A code chip via CorXref (link if a surface exists, else plain text).
   function chip(code, text) {
@@ -105,7 +115,7 @@
         foundationGradeTag(f) +
         "</div>";
       var name = '<h3 class="ref-card-name">' + clean(f.name || f.code) + "</h3>";
-      var stmt = f.statement ? '<p class="ref-card-body">' + clean(f.statement) + "</p>" : "";
+      var stmt = f.statement ? field(f.statement) : "";
       return '<article class="ref-card">' + head + name + stmt + "</article>";
     }).join("");
     fill("ref-foundations-body",
@@ -136,7 +146,7 @@
       return '<article class="ref-card">' +
         head +
         '<h3 class="ref-card-name">' + clean(c.name || c.code) + "</h3>" +
-        (c.statement ? '<p class="ref-card-body">' + clean(c.statement) + "</p>" : "") +
+        (c.statement ? field(c.statement) : "") +
         (litList ? '<div class="ref-sub"><span class="ref-sub-lbl">Independent literatures</span>' + litList + "</div>" : "") +
         forces +
         "</article>";
@@ -177,8 +187,8 @@
         "</div>" +
         '<h3 class="ref-card-name">' + clean(d.name || d.code) + "</h3>" +
         metric +
-        (d.what_it_demonstrates ? '<p class="ref-card-body"><b>What it demonstrates.</b> ' + clean(d.what_it_demonstrates) + "</p>" : "") +
-        (d.narrative ? '<p class="ref-card-body">' + clean(d.narrative) + "</p>" : "") +
+        (d.what_it_demonstrates ? field(d.what_it_demonstrates, { prefixHtml: "<b>What it demonstrates.</b> " }) : "") +
+        (d.narrative ? field(d.narrative) : "") +
         grounds +
         src +
         "</article>";
@@ -280,7 +290,7 @@
       return '<article class="ref-card ref-card-wide">' +
         '<div class="ref-card-top">' + chip(a.code) + "</div>" +
         '<h3 class="ref-card-name">' + clean(a.name || a.code) + "</h3>" +
-        (a.description ? '<p class="ref-card-body">' + clean(a.description) + "</p>" : "") +
+        (a.description ? field(a.description) : "") +
         rel +
         "</article>";
     }).join("");
@@ -356,9 +366,9 @@
           (pr ? '<span class="ref-tag ref-prio ref-prio-' + esc(pr) + '">' + esc(pr) + " priority</span>" : "") +
         "</div>" +
         '<h3 class="ref-card-name">' + clean(g.name || g.code) + "</h3>" +
-        (g.what_is_missing ? '<p class="ref-card-body"><b>Missing.</b> ' + clean(g.what_is_missing) + "</p>" : "") +
-        (g.why_it_matters ? '<p class="ref-card-body"><b>Why it matters.</b> ' + clean(g.why_it_matters) + "</p>" : "") +
-        (g.current_approach ? '<p class="ref-card-body ref-muted"><b>Current approach.</b> ' + clean(g.current_approach) + "</p>" : "") +
+        (g.what_is_missing ? field(g.what_is_missing, { prefixHtml: "<b>Missing.</b> " }) : "") +
+        (g.why_it_matters ? field(g.why_it_matters, { prefixHtml: "<b>Why it matters.</b> " }) : "") +
+        (g.current_approach ? field(g.current_approach, { paraClass: "ref-card-body ref-muted", prefixHtml: "<b>Current approach.</b> " }) : "") +
         "</article>";
     }).join("");
     fill("ref-gaps-body", '<div class="ref-grid">' + html + "</div>", "No open questions recorded in this snapshot.");
@@ -379,7 +389,7 @@
           (d.cross_cutting ? '<span class="ref-tag ref-tag-cross">Cross-cutting</span>' : "") +
         "</div>" +
         '<h3 class="ref-card-name">' + clean(d.name || "Domain") + "</h3>" +
-        (d.description ? '<p class="ref-card-body">' + clean(d.description) + "</p>" : "") +
+        (d.description ? field(d.description) : "") +
         pm +
         "</article>";
     }).join("");
@@ -481,7 +491,7 @@
         return '<article class="ref-card">' +
           (grade ? '<div class="ref-card-top">' + grade + "</div>" : "") +
           (title ? '<h3 class="ref-card-name">' + clean(title) + "</h3>" : "") +
-          (body ? '<p class="ref-card-body">' + clean(body) + "</p>" : "") +
+          (body ? field(body) : "") +
           bears +
           citeHTML +
           "</article>";

@@ -1,8 +1,8 @@
 /* ============================================================================
    Cor Portal v2 - mechanism INDEX renderer.
-   Builds a scannable grid of all 15 real mechanisms from the baked snapshot
-   (CorData). Whole card links to mechanism.html#<code>. Only M14 carries the
-   derived-proxy badge. Never fabricates: every count is live, a thin field is
+   Builds a scannable grid of all mechanisms from the baked snapshot
+   (CorData). Whole card links to mechanism.html#<code>. Mechanisms with a
+   derived proxy gradient carry the badge. Never fabricates: every count is live, a thin field is
    omitted, evidence is shown with an honest "index in progress" note.
    Degrades to a calm empty state; never white-screens, never throws.
    ============================================================================ */
@@ -73,7 +73,7 @@
         }).join("") +
         (hasGradient(m)
           ? "<span class='mx-badge'><span class='pip' aria-hidden='true'></span>Proxy gradient</span>"
-          : "<span class='mx-badge mx-badge-pending'>Gradient: not yet derived</span>") +
+          : "") +  // an empty gradient prints nothing (step 5, A5)
       "</div>";
 
     var name = "<h2 class='mx-name'>" + clean(m.name || m.code) + "</h2>";

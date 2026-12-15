@@ -139,11 +139,8 @@
   }
 
   function evidenceBlock(ev) {
-    if (!ev || !ev.length) {
-      return '<div class="gap-row"><div class="gap-k">Evidence</div>' +
-        '<div class="gap-v"><p class="gap-none">No evidence link yet - the primary source is not in Cor. ' +
-        "This parameter rests on its mechanism link and the prose; full-text-pending.</p></div></div>";
-    }
+    // No linked findings prints nothing: the row's own text names its studies (step 5, A5, 15 Dec 2026).
+    if (!ev || !ev.length) return "";
     var items = ev.map(function (e) {
       var w = workForExt(e.extraction_id);
       var citeText = "";
@@ -173,8 +170,25 @@
 
   function row(k, v) {
     if (v == null || !String(v).trim()) return "";
+    var body = (D && D.renderField) ? D.renderField(v, { paraClass: "gap-p", foldClass: "cor-fold--ref" }) : cleanML(v);
     return '<div class="gap-row"><div class="gap-k">' + esc(k) + '</div>' +
-      '<div class="gap-v">' + cleanML(v) + "</div></div>";
+      '<div class="gap-v">' + body + "</div></div>";
+  }
+
+  // Maarten, 15 Dec 2026, 06:40: an empty "life now" line is never shown as "no information". The modern side of the
+  // row is in the entries it is tied to, so the card points there, by name, in one fixed line.
+  function nowPointer(p) {
+    var codes = p.mechanism_codes || [];
+    var links = codes.map(function (c) {
+      var mo = D.mechanismByCode ? D.mechanismByCode(c) : null;
+      var name = mo && mo.name ? mo.name : c;
+      return '<a href="mechanism.html#' + esc(c) + '">' + clean(name) + "</a>";
+    });
+    if (!links.length) return "";
+    var list = links.length === 1 ? links[0]
+      : links.slice(0, -1).join(", ") + " and " + links[links.length - 1];
+    return '<div class="gap-row gap-row--now"><div class="gap-k">How humans live now</div>' +
+      '<div class="gap-v"><p class="gap-p">How this goes now is in: ' + list + ".</p></div></div>";
   }
 
   // Confidence note: the rubric-v2 line stays in view; the v1 history folds.
@@ -198,7 +212,7 @@
       : "";
     var isPlain = !!PLAIN[p.code];
     var mAttr = (p.mechanism_codes || []).join(" ");
-    var gAttr = l || "ungraded";
+    var gAttr = l || "";
     return '<article class="gap-card"' + (isPlain ? ' data-plain="1"' : "") +
       ' data-grade="' + esc(gAttr) + '" data-mechs="' + esc(mAttr) + '" id="' + esc(p.code) + '">' +
       '<header class="gap-card-head">' +
@@ -211,7 +225,7 @@
       plainBlock(p) +
       mechChips(p.mechanism_codes) +
       row("How humans lived", p.eea_baseline) +
-      row("How humans live now", p.modern_default) +
+      (p.modern_default && String(p.modern_default).trim() ? row("How humans live now", p.modern_default) : nowPointer(p)) +
       row("The gap", p.gap_statement) +
       row("What counts", p.resolution_unit) +
       confidence(p) +
