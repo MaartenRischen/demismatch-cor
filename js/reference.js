@@ -25,7 +25,8 @@
     var o = {
       paraClass: opts.paraClass || "ref-card-body",
       prefixHtml: opts.prefixHtml || "",
-      foldClass: "cor-fold--ref"
+      foldClass: "cor-fold--ref",
+      claim: opts.claim
     };
     return D && D.renderField ? D.renderField(v, o) : ('<p class="' + esc(o.paraClass) + '">' + o.prefixHtml + clean(v) + "</p>");
   }
@@ -67,6 +68,8 @@
   // shows those marks, in order, in place of the one field value (which holds
   // only the first claim's grade). The marks stay in the statement text.
   function foundationGradeTag(f) {
+    // 15 Dec 2026 (Maarten, Open Brain 7933 item 4, 7940 item 12): no grade chip on a principle.
+    return "";
     var marks = D && D.gradeMarks ? D.gradeMarks(f.statement) : [];
     var label = marks.length ? marks.map(gradeLabel).join(" \u00b7 ") : (f.epistemic_grade ? gradeLabel(f.epistemic_grade) : "");
     return label ? '<span class="ref-tag ref-tag-grade">' + esc(label) + "</span>" : "";
@@ -115,7 +118,7 @@
         foundationGradeTag(f) +
         "</div>";
       var name = '<h3 class="ref-card-name">' + clean(f.name || f.code) + "</h3>";
-      var stmt = f.statement ? field(f.statement) : "";
+      var stmt = f.statement ? field(f.statement, { claim: { node: f.code, field: "statement" } }) : "";
       return '<article class="ref-card">' + head + name + stmt + "</article>";
     }).join("");
     fill("ref-foundations-body",
@@ -135,18 +138,16 @@
             return "<li>" + clean(l) + "</li>";
           }).join("") + "</ul>"
         : "";
-      // forces_mechanism is often null - only show the chip when present.
-      var forces = (c.forces_mechanism)
-        ? chipRowLabeled("Forces", [c.forces_mechanism])
-        : "";
+      // 15 Dec 2026 (Maarten, 18:02 and 18:28; Open Brain 7931, 7940 item 12): no "Forces" row and no grade chip.
+      // The convergence is shown as where separate fields of research agree, under its own stored text.
+      var forces = "";
       var head = '<div class="ref-card-top">' +
         chip(c.code) +
-        (c.epistemic_grade ? '<span class="ref-tag ref-tag-grade">' + esc(gradeLabel(c.epistemic_grade)) + "</span>" : "") +
         "</div>";
       return '<article class="ref-card">' +
         head +
         '<h3 class="ref-card-name">' + clean(c.name || c.code) + "</h3>" +
-        (c.statement ? field(c.statement) : "") +
+        (c.statement ? field(c.statement, { claim: { node: c.code, field: "statement" } }) : "") +
         (litList ? '<div class="ref-sub"><span class="ref-sub-lbl">Independent literatures</span>' + litList + "</div>" : "") +
         forces +
         "</article>";
@@ -350,7 +351,10 @@
      7. EVIDENCE / Gaps - high -> medium -> low.
      ====================================================================== */
   safe(function () {
-    var rows = D.gapsByPriority() || [];
+    // 15 Dec 2026 (Open Brain 7940 item 12): gap priority is not printed and does not order the list; code order.
+    var rows = (D.gapsByPriority() || []).slice().sort(function (a, b) {
+      return (parseInt(String(a.code).replace(/\D/g, ""), 10) || 0) - (parseInt(String(b.code).replace(/\D/g, ""), 10) || 0);
+    });
     // Reconcile the legacy hero's hardcoded "14 gaps": the count is now driven
     // live from CorData (snapshot Content-Range), surfaced as a section badge,
     // never a literal. If snapshot + legacy ever disagreed, the snapshot wins.
@@ -360,10 +364,8 @@
         ' <span class="ref-sec-count">' + esc(String(rows.length)) + "</span>");
     }
     var html = rows.map(function (g) {
-      var pr = String(g.priority || "").toLowerCase();
       return '<article class="ref-card">' +
         '<div class="ref-card-top">' + chip(g.code) +
-          (pr ? '<span class="ref-tag ref-prio ref-prio-' + esc(pr) + '">' + esc(pr) + " priority</span>" : "") +
         "</div>" +
         '<h3 class="ref-card-name">' + clean(g.name || g.code) + "</h3>" +
         (g.what_is_missing ? field(g.what_is_missing, { prefixHtml: "<b>Missing.</b> " }) : "") +
@@ -485,9 +487,8 @@
         var bears =
           chipRowLabeled("Bears on", r.mechanism_codes) +
           chipRowLabeled("Bears on", r.foundation_codes);
-        var grade = r.evidence_quality
-          ? '<span class="ref-tag ref-tag-grade">' + esc(D.gradePublic ? D.gradePublic(r.evidence_quality) : humanize(r.evidence_quality)) + "</span>"
-          : "";
+        // No grade word on a study (Open Brain 7940 item 8); the full reference stays.
+        var grade = "";
         return '<article class="ref-card">' +
           (grade ? '<div class="ref-card-top">' + grade + "</div>" : "") +
           (title ? '<h3 class="ref-card-name">' + clean(title) + "</h3>" : "") +
@@ -595,11 +596,6 @@
     }
 
     var PAPERS = [
-      {
-        href: "bridge-paper.html",
-        title: "The Optimizer Without a Target",
-        abstract: "The AI-alignment wedge: why an optimizer with no model of what resolves a human mechanism cannot be aligned by preference satisfaction alone."
-      },
       {
         href: "constitutional.html",
         title: "Constitutional",

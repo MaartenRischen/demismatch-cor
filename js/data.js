@@ -110,8 +110,10 @@
     }
     var pCls = opts.paraClass ? " class='" + esc(opts.paraClass) + "'" : "";
     var prefix = opts.prefixHtml || "";
+    // The place for the claim-count line (opts.claim = {node, field}); prints nothing until it has numbers.
+    var cl = opts.claim ? claimCountLine(opts.claim.node, opts.claim.field) : "";
     var firstHtml = "<p" + pCls + ">" + prefix + fmt(ps[0]) + "</p>";
-    if (ps.length === 1) return firstHtml;
+    if (ps.length === 1) return firstHtml + cl;
 
     var label = opts.foldLabel || "The studies and limits";
     var fCls = "cor-fold" + (opts.foldClass ? " " + opts.foldClass : "");
@@ -125,7 +127,19 @@
           "<span class='cor-fold-tw' aria-hidden='true'>&rsaquo;</span>" +
         "</summary>" +
         "<div class='cor-fold-body'>" + restHtml + "</div>" +
-      "</details>";
+      "</details>" + cl;
+  }
+
+  // One plain line per claim in place of the grade words (Maarten, 15 Dec 2026: "the tags out, claim counts in";
+  // Open Brain 7932, 7940 item 9): how many studies a claim rests on, sorted found it / found nothing / found the
+  // opposite. The numbers come from the job CLAIM-COUNTS. Until a table claim_counts is in the snapshot, with rows
+  // {node, field, line}, this prints nothing.
+  function claimCountLine(node, field) {
+    if (!node) return "";
+    var rows = (SNAP.tables && SNAP.tables.claim_counts) || [];
+    var out = rows.filter(function (r) { return r && r.node === node && (!field || r.field === field) && r.line; })
+      .map(function (r) { return "<p class='claim-count'>" + esc(r.line) + "</p>"; });
+    return out.join("");
   }
 
   // Spell out a small count in words (0-99, matching corcounts.py); digits above.
@@ -591,6 +605,7 @@
     eeaForMechanism: eeaForMechanism,
     eeaGradeCounts: eeaGradeCounts,
     gradePublic: gradePublic,
+    claimCountLine: claimCountLine,
     mechanismLabelCounts: mechanismLabelCounts,
     gradeMarks: gradeMarks,
     PUBLIC_GRADE_ORDER: PUBLIC_GRADE_ORDER,

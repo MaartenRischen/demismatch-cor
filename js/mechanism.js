@@ -78,13 +78,9 @@
   // 26 Nov 2026: no single grade and no tier per system. The header shows how
   // many of the system's findings carry each public label (rubric order, zero
   // labels left out). Nothing is rendered when the evidence tables are absent.
-  function labelCountsLine(code) {
-    var rows = D.mechanismLabelCounts ? D.mechanismLabelCounts(code) : [];
-    if (!rows.length) return "";
-    return "<span class='ident-tier'>Findings: " + rows.map(function (r) {
-      return esc(r.n) + " " + esc(r.label);
-    }).join(" &middot; ") + "</span>";
-  }
+  // 15 Dec 2026 (Maarten, "the tags out, claim counts in"; Open Brain 7932, 7940 item 8): the counts per grade word
+  // are off the page. The stored grades stay in the data, unshown.
+  function labelCountsLine(code) { return ""; }
   function identHeader(m) {
     return "<header class='ident'>" +
       "<div class='ident-top'>" +
@@ -92,7 +88,7 @@
         labelCountsLine(m.code) +
       "</div>" +
       "<h1 class='ident-name'>" + clean(m.name) + "</h1>" +
-      (m.description ? D.renderField(m.description, { paraClass: "ident-desc" }) : "") +
+      (m.description ? D.renderField(m.description, { paraClass: "ident-desc", claim: { node: m.code, field: "description" } }) : "") +
       (m.eli5 ? D.renderField(m.eli5, { paraClass: "eli5", prefixHtml: "<span class='tag'>In plain language</span>" }) : "") +
     "</header>";
   }
@@ -148,7 +144,7 @@
         "</details>";
       }
     } else if (ps.length) {
-      inner = D.renderField(m.resolution_conditions, { paraClass: "res-text", foldClass: "cor-fold--hero" });
+      inner = D.renderField(m.resolution_conditions, { paraClass: "res-text", foldClass: "cor-fold--hero", claim: { node: m.code, field: "resolution_conditions" } });
       // honest stub flag for genuinely thin one-line conditions on null-gradient mechanisms
       if (raw.length < 90 && !hasGradient(m)) {
         inner += "<div class='stub-note'><span class='ic' aria-hidden='true'>&#9671;</span>" +
@@ -199,9 +195,7 @@
           "<span class='gr-label' data-out='name'></span>" +
           "<span class='gr-state' data-out='state'></span>" +
           "<span class='gr-tag' data-out='tag'></span>" +
-          "<span class='verdict' data-out='verdict'><span class='vdot'></span> <span data-out='verdicttxt'></span></span>" +
         "</div>" +
-        "<p class='gr-gloss' data-out='gloss'></p>" +
       "</div>" +
     "</div>";
   }
@@ -266,6 +260,9 @@
 
   // ---- subordinate phylogenetic depth -------------------------------------
   function phyloBlock(m) {
+    // 15 Dec 2026 (Maarten, Open Brain 7933 item 5, 7940 item 12): the ages are not printed for now. A later job
+    // attaches the finding that states each age; until a part has its finding it is not printed.
+    return "";
     // 15 Dec 2026 (step 5, A5): an entry with no age rows prints no card at all.
     var parts = phyloParts(m);
     if (!parts) return "";
@@ -308,13 +305,13 @@
 
   function secondaryGrid(m) {
     var mismatch = m.mismatch_prediction
-      ? "<div class='card'><div class='card-head'><span class='dia'></span> Mismatch Prediction</div>" +
-        "<div class='card-body'>" + D.renderField(m.mismatch_prediction, { paraClass: "card-p" }) + "</div></div>"
+      ? "<div class='card span-2'><div class='card-head'><span class='dia'></span> Mismatch Prediction</div>" +
+        "<div class='card-body'>" + D.renderField(m.mismatch_prediction, { paraClass: "card-p", claim: { node: m.code, field: "mismatch_prediction" } }) + "</div></div>"
       : "";
 
-    var cascadeBody = cascadeGroup("Suppresses", m.cascade_suppresses) +
-      cascadeGroup("Suppressed by", m.cascade_suppressed_by) +
-      cascadeGroup("Interacts with", m.cascade_interacts);
+    // 15 Dec 2026 (Maarten, Open Brain 7933 item 4, 7940 item 12): the "holds down / held down by" lists are off the
+    // page; no finding stands behind any edge. The stored lists stay in the data.
+    var cascadeBody = "";
     var cascade = cascadeBody
       ? "<div class='card span-2'><div class='card-head'><span class='dia'></span> Cascade</div><div class='card-body'>" + cascadeBody + "</div></div>"
       : "";
@@ -330,8 +327,7 @@
         return "<li class='ev-preview-item'>" +
           "<a class='ev-preview-link' href='/corpus.html#e=" + esc(it.eid) + "'>" + clean(it.title) + "</a>" +
           "<span class='ev-preview-meta'>" +
-            (it.cite ? clean(it.cite) + " " : "") +
-            (it.grade ? "<span class='ev-preview-grade'>" + esc(it.grade) + "</span>" : "") +
+            (it.cite ? clean(it.cite) : "") +
           "</span>" +
         "</li>";
       }).join("") + "</ul>";
@@ -356,7 +352,7 @@
     var sexdiff = "";
     if (m.sex_diff_notes) {
       sexdiff = "<div class='card span-2'><div class='card-head'><span class='dia'></span> Sex differences in the findings</div><div class='card-body'>" +
-        D.renderField(m.sex_diff_notes, { paraClass: "sd-p" }) + "</div></div>";
+        D.renderField(m.sex_diff_notes, { paraClass: "sd-p", claim: { node: m.code, field: "sex_diff_notes" } }) + "</div></div>";
     }
 
     return "<section class='secondary' aria-label='Supporting detail'>" + mismatch + phyloBlock(m) + cascade + evidence + sexdiff + "</section>";
@@ -379,21 +375,13 @@
     var c = D.convergenceByCode(cc);
     return "<span class='conv'><span class='cc'>" + esc(cc) + "</span>" + (c && c.name ? " <span class='cn'>" + clean(c.name) + "</span>" : "") + "</span>";
   }
+  // 15 Dec 2026 (Maarten, 18:02 and 18:28; Open Brain 7931): no "forced", "associated" or "grounded in" label. The
+  // convergence records stay as content: where separate fields of research agree.
   function forcedLine(m) {
     var codes = m.convergence_codes || [];
     if (!codes.length) return "";
-    var forcing = forcingConvergenceFor(m.code);
-    if (!forcing) {
-      return "<div class='forced'><span class='lbl'>Grounded in</span> " +
-        codes.map(convChip).join(" ") + "</div>";
-    }
-    var rest = codes.filter(function (cc) { return cc !== forcing; });
-    var out = "<div class='forced'><span class='lbl'>Forced by convergence</span> " + convChip(forcing) + "</div>";
-    if (rest.length) {
-      out += "<div class='forced forced--also'><span class='lbl'>Also grounded in</span> " +
-        rest.map(convChip).join(" ") + "</div>";
-    }
-    return out;
+    return "<div class='forced'><span class='lbl'>Where separate fields agree</span> " +
+      codes.map(convChip).join(" ") + "</div>";
   }
 
   // ---- cross-reference chips ----------------------------------------------
@@ -529,17 +517,9 @@
 
     // Forcing convergence, or - for mechanisms no convergence forces -
     // the convergences that ground it. Same derived rule as forcedLine().
+    // No forced or grounded label (Open Brain 7931); an empty list prints nothing (step 5, A5).
     var convCodes = m.convergence_codes || [];
-    var drawerForcing = forcingConvergenceFor(m.code);
-    if (!convCodes.length) {
-      // an empty list prints nothing (step 5, A5)
-    } else if (drawerForcing) {
-      rows += drawerRow("Forced by convergence", xchips([drawerForcing]));
-      var drawerRest = convCodes.filter(function (cc) { return cc !== drawerForcing; });
-      if (drawerRest.length) rows += drawerRow("Also grounded in", xchips(drawerRest));
-    } else {
-      rows += drawerRow("Grounded in", xchips(convCodes));
-    }
+    if (convCodes.length) rows += drawerRow("Where separate fields agree", xchips(convCodes));
 
     // Evidence count - live only, linked to Corpus filtered by this mechanism.
     var ev = D.evidenceCount(m.code);
@@ -664,7 +644,7 @@
     var convChip = xchip("C5");
     var kpis = "<div class='ops-kpis'>" +
       opsKpi(m.code, "Mechanism under test") +
-      "<div class='ops-kpi'><span class='ops-kpi-v'>" + convChip + "</span><span class='ops-kpi-l'>Forcing convergence</span></div>" +
+      "<div class='ops-kpi'><span class='ops-kpi-v'>" + convChip + "</span><span class='ops-kpi-l'>Convergence</span></div>" +
       opsKpi("draft", "Evaluation status (uncalibrated)") +
       opsKpi("kappa > 0.7", "Coder reliability target") +
     "</div>";
@@ -769,7 +749,6 @@
         "<div class='mech-welcome-cues'>" +
           "<div class='mech-welcome-cue'><span class='pip'></span> Resolution conditions - what the system needs to settle</div>" +
           "<div class='mech-welcome-cue'><span class='pip'></span> Proxy gradient - the spectrum from real to counterfeit</div>" +
-          "<div class='mech-welcome-cue'><span class='pip'></span> Phylogenetic depth - how old the circuit is</div>" +
         "</div>" +
       "</div>";
   }
@@ -824,11 +803,8 @@
       tagEl.style.display = "none";
     }
 
-    var v = q("[data-out=verdict]"), vt = q("[data-out=verdicttxt]");
-    v.classList.remove("resolves", "partial", "fails");
-    v.classList.add(md.verdict);
-    vt.textContent = VERDICT_TEXT[md.verdict];
-    q("[data-out=gloss]").textContent = VERDICT_GLOSS[md.verdict];
+    // 15 Dec 2026 (Maarten, Open Brain 7933 item 4, 7940 item 12): no verdict line per rung. The site picked it from
+    // the rung's state word; the rung's own text (label, state, note) stays.
   }
 
   function wireScale(container, levels) {

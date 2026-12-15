@@ -219,31 +219,26 @@ def build():
                 L.append("  - evidence: " + str(EV_BY_FOUND[code]))
     L.append("")
 
-    # --- Convergences (forcing a mechanism vs cross-cutting) ---
+    # --- Convergences: where separate fields of research agree ---
+    # 15 Dec 2026 (Maarten, 18:02 and 18:28; Open Brain 7931, 7940 item 12): no forcing split, no arrow to a system
+    # and no grade. The stored forces_mechanism and epistemic_grade stay in the data, unshown.
     L.append("## Convergences (" + str(COUNTS.get("convergences", len(convergences))) + ")")
-    forcing = [c for c in convergences if c.get("forces_mechanism")]
-    crosscut = [c for c in convergences if not c.get("forces_mechanism")]
+
+    def _conv_key(c):
+        d = "".join(ch for ch in (c.get("code") or "") if ch.isdigit())
+        return int(d) if d else 0
 
     def conv_block(c):
         code = c["code"].upper()
         head = link(code + " - " + c.get("name", ""), "reference.html#ref-convergences")
-        fm = c.get("forces_mechanism")
-        if fm:
-            head += "  ->  " + chip(fm)
         L.append("- " + head)
-        if c.get("epistemic_grade"):
-            L.append("  - grade: " + md_escape(c["epistemic_grade"]))
         lits = c.get("independent_literatures") or []
         if lits:
             L.append("  - independent literatures")
             for lit in lits:
                 L.append("    - " + md_escape(lit))
 
-    L.append("### Forcing a mechanism (" + str(len(forcing)) + ")")
-    for c in forcing:
-        conv_block(c)
-    L.append("### Cross-cutting support (" + str(len(crosscut)) + ")")
-    for c in crosscut:
+    for c in sorted(convergences, key=_conv_key):
         conv_block(c)
     L.append("")
 
@@ -258,8 +253,7 @@ def build():
         meta = []
         if code in EV_BY_MECH:
             meta.append("evidence: " + str(EV_BY_MECH[code]))
-        if LABELS_BY_MECH.get(code):
-            meta.append("findings: " + md_escape(LABELS_BY_MECH[code]))
+        # No counts per grade word (Open Brain 7940 item 8).
         if meta:
             L.append("  - " + " - ".join(meta))
     L.append("")
@@ -275,11 +269,9 @@ def build():
             "touch_contact": "Touch & contact", "circadian_sensory": "Circadian & sensory",
             "subsistence_timeuse": "Subsistence & time-use", "diet_metabolic": "Diet & metabolic",
             "threat_safety": "Threat & safety", "information_environment": "Information environment"}
-        n_contested = sum(1 for p in eea_params if p.get("contested"))
         L.append("## The Gap (" + str(len(eea_params)) + ")")
         L.append("- " + link("Each mechanism's matched environment vs the modern default", "the-gap.html"))
-        L.append("  - Contested measured numbers held *next to* the spec, not inside it; grades foregrounded; figures illustrative, not constants")
-        L.append("  - " + str(n_contested) + " carry a contested flag")
+        L.append("  - Measured numbers held *next to* the spec, not inside it; figures illustrative, not constants")
         by_dom = {}
         for p in eea_params:
             by_dom.setdefault(p.get("domain"), []).append(p)
@@ -292,10 +284,7 @@ def build():
                 code = (p.get("code") or "").upper()
                 L.append("- " + link(code + " - " + p.get("name", ""), "the-gap.html#" + code))
                 meta = []
-                if p.get("evidence_grade"):
-                    meta.append("grade: " + md_escape(p["evidence_grade"]))
-                if p.get("contested"):
-                    meta.append("contested")
+                # No grade and no contested flag (Open Brain 7940 items 8 and 12).
                 mc = p.get("mechanism_codes") or []
                 if mc:
                     meta.append("serves " + ", ".join(chip(x) for x in mc))
@@ -374,7 +363,8 @@ def build():
     # --- Open questions ---
     if gaps:
         L.append("## Open Questions (" + str(COUNTS.get("gaps", len(gaps))) + ")")
-        for g in sorted(gaps, key=lambda x: str(x.get("priority", ""))):
+        # Code order: gap priority orders nothing on a page (15 Dec 2026, Open Brain 7940 item 12).
+        for g in sorted(gaps, key=lambda x: int("".join(ch for ch in str(x.get("code") or "") if ch.isdigit()) or 0)):
             code = (g.get("code") or "").upper()
             head = code + " - " + g.get("name", "") if code else g.get("name", "")
             L.append("- " + link(head, "reference.html#ref-gaps"))

@@ -63,7 +63,8 @@
     var ev = D.evidenceCount(m.code);
     // 26 Nov 2026: no single grade and no tier per system. The card shows how many
     // of the system's findings carry each public label (rubric order, zero labels out).
-    var labels = D.mechanismLabelCounts ? D.mechanismLabelCounts(m.code) : [];
+    // 15 Dec 2026 (Open Brain 7932, 7940 item 8): the counts per grade word are off the page.
+    var labels = [];
 
     var top =
       "<div class='mx-top'>" +
@@ -92,8 +93,8 @@
         "</div>"
       : "<div class='mx-stat'><span class='lbl'>evidence count unavailable</span></div>";
 
-    // 25 Nov 2026: no depth bars and no single age per system on the card. The dated parts of
-    // each system, with their grades, are on the system's own page.
+    // 25 Nov 2026: no depth bars and no single age per system on the card. Since 15 Dec 2026 the ages are not
+    // printed anywhere until each part has its finding (Open Brain 7933 item 5).
     var phyloRow = "";
 
     var foot = "<div class='mx-foot'>" + evRow + phyloRow + "</div>";

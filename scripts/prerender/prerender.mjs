@@ -63,13 +63,8 @@ const MANIFEST = [
     waitFor: ["#switcher .mech-btn", "#view .ident-code"],
   },
   {
-    // Paper pages (3 Dec 2026): bake the live snapshot strip and the mechanism
-    // table, so a no-JS reader (crawler, AI) never sees "Loading ...".
-    file: "bridge-paper.html",
-    waitFor: ["#bp-mech-tbody .lr-mech-name", "#bp-live-counts b"],
-    mounts: ["#bp-snapshot-date", "#bp-live-counts", "#bp-mech-tbody"],
-  },
-  {
+    // Paper pages (3 Dec 2026): bake the live snapshot strip, so a no-JS reader (crawler, AI) never sees
+    // "Loading ...". The bridge paper is off the site (15 Dec 2026, Open Brain 7940 item 11).
     file: "programme.html",
     waitFor: ["#pg-live-counts b"],
     mounts: ["#pg-snapshot-date", "#pg-live-counts"],
