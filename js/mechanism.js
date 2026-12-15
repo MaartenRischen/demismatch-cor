@@ -18,43 +18,6 @@
 
   var esc = D.esc, clean = D.clean, dash = D.normalizeDashes;
 
-  // ---- resolving-function model, keyed by the real DB state words ----------
-  // rank (0..1) is an ORDINAL bar height for the function staircase - never a
-  // measured number, never shown as a figure, never sent to ARIA. It is chosen
-  // so a SINGLE global map stays monotonic across every scale the DB uses:
-  //   Kind A  FULL > PARTIAL > MIXED > MINIMAL > ZERO
-  //   Kind B  FULL > ATTENUATED > PARTIAL > MINIMAL > DEFEATED
-  //   M9 Axis A (real supply)  FULL > REDUCED > THIN > EMPTY SHELF
-  //   M9 Axis B (fake-fix)     ZERO (and ZERO) - both at the floor
-  // The verdict is the qualitative read. The gloss is mechanism-AGNOSTIC (the
-  // old hard-coded M14 reproduction prose is gone) - per-mechanism meaning comes
-  // from each level's own label, shown verbatim in the readout.
-  var STATE_MODEL = {
-    "FULL":        { rank: 1.00, verdict: "resolves" },
-    "ATTENUATED":  { rank: 0.80, verdict: "resolves" },
-    "REDUCED":     { rank: 0.66, verdict: "resolves" },
-    "PARTIAL":     { rank: 0.58, verdict: "partial"  },
-    "MIXED":       { rank: 0.42, verdict: "partial"  },
-    "THIN":        { rank: 0.33, verdict: "partial"  },
-    "MINIMAL":     { rank: 0.20, verdict: "fails"    },
-    "ZERO":        { rank: 0.00, verdict: "fails"    },
-    "DEFEATED":    { rank: 0.00, verdict: "fails"    },
-    "EMPTY SHELF": { rank: 0.00, verdict: "fails"    },
-  };
-  function modelFor(state) {
-    return STATE_MODEL[String(state || "").toUpperCase()] || { rank: 0.0, verdict: "fails" };
-  }
-  var VERDICT_TEXT = {
-    resolves: "resolution met",
-    partial:  "partly resolved",
-    fails:    "fires, no resolution",
-  };
-  // Neutral, mechanism-agnostic readout sentence (replaces M14-specific gloss).
-  var VERDICT_GLOSS = {
-    resolves: "The need is real and (largely) supplied at this level.",
-    partial:  "The cue fires; the resolving function is only partly supplied - it resolves only conditionally.",
-    fails:    "The cue fires the same as ever, but essentially none of the resolving function is supplied.",
-  };
   // Tags that get a small evidence-status badge in the readout.
   // "EVIDENCED" is out (25 Nov 2026, Cor fix round 3, labels are not findings): a rung marked with it shows no mark.
   // The other tags are out too (26 Nov 2026, part D, labels are not findings: no rung mark is printed as Cor's
@@ -176,9 +139,10 @@
     var teal = [45, 107, 107], grey = [150, 140, 120];
     var fnCells = "", axisCells = "", hits = "";
     levels.forEach(function (l, i) {
-      var md = modelFor(l.state);
-      var h = Math.max(6, Math.round(md.rank * 100));
-      var col = lerpColor(teal, grey, 1 - md.rank);
+      // 15 Dec 2026 (captain ruling, Open Brain 7961 item 4): every rung is drawn the same height and colour. A height
+      // or shade read from the state word is the verdict in another form; the rung's label, state and note carry it.
+      var h = 60;
+      var col = lerpColor(teal, grey, 0);
       fnCells += "<span class='fn-cell' data-i='" + i + "'><span class='fn-bar' style='--h:" + h + "%;background:" + col + "'></span></span>";
       axisCells += "<span class='axis-cell' data-i='" + i + "'><span class='axis-stop'></span><span class='axis-state'>" + esc(l.state) + "</span></span>";
       hits += "<button class='hit' type='button' role='radio' data-i='" + i + "' aria-checked='" + (i === 0 ? "true" : "false") + "' tabindex='" + (i === 0 ? "0" : "-1") + "' aria-label='" + esc(l.state) + ", " + esc(dash(l.label)) + "'></button>";
@@ -772,7 +736,6 @@
     i = Math.max(0, Math.min(levels.length - 1, i));
     container._gi = i;
     var lvl = levels[i];
-    var md = modelFor(lvl.state);
     var q = function (sel) { return container.querySelector(sel); };
 
     setScaleCol(container, ".lane.fn .fn-cell", i);
