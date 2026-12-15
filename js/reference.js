@@ -609,7 +609,7 @@
       {
         href: "about.html",
         title: "About Cor",
-        abstract: "Start here. What Cor is in plain words, how the atlas was built, what its counts mean, and how to read the framework's epistemic tiers - the ordinal proxy gradient, a cue that fires without supplying what resolves it."
+        abstract: "Start here. What Cor is in plain words, how the atlas was built, what its counts mean, how to read the framework's epistemic tiers, and the one idea: a cue that fires without supplying what resolves it."
       }
     ];
     var shelf = '<div class="ref-papers-shelf">' + PAPERS.map(function (p) {

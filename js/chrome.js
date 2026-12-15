@@ -236,7 +236,6 @@
         '<span>Cor</span><span class="sep">/</span>' +
         '<span>a living atlas, built toward the specification</span>' +
         '<span class="sep">/</span><span id="foot-counts">' + esc(countSignature()) + '</span>' +
-        '<span class="sep">/</span><span data-cor-honesty></span>' +
       '</div>';
   }
 

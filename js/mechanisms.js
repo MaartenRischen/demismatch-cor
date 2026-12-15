@@ -54,7 +54,10 @@
 
   var esc = D.esc, clean = D.clean;
 
+  // 16 Dec 2026 (Maarten, Open Brain 7977; 7978 item 3): no ladder is shown, so no card carries the badge.
+  var SHOW_LADDER = false;
   function hasGradient(m) {
+    if (!SHOW_LADDER) return false;
     var pg = m && m.proxy_gradient_parsed;
     return !!(pg && ((pg.levels && pg.levels.length) || (pg.axes && pg.axes.length)));
   }

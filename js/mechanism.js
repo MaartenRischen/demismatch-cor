@@ -32,7 +32,11 @@
   }
 
   function nameOf(code) { var m = D.mechanismByCode(code); return m ? m.name : code; }
+  // 16 Dec 2026 (Maarten, 06:11, Open Brain 7977; captain 7978 item 3): no ladder is shown on Cor's pages for now.
+  // The stored field stays in the data, unshown. Set this to true only on a new ruling.
+  var SHOW_LADDER = false;
   function hasGradient(m) {
+    if (!SHOW_LADDER) return false;
     var pg = m && m.proxy_gradient_parsed;
     return !!(pg && ((pg.levels && pg.levels.length) || (pg.axes && pg.axes.length)));
   }
@@ -108,11 +112,8 @@
       }
     } else if (ps.length) {
       inner = D.renderField(m.resolution_conditions, { paraClass: "res-text", foldClass: "cor-fold--hero", claim: { node: m.code, field: "resolution_conditions" } });
-      // honest stub flag for genuinely thin one-line conditions on null-gradient mechanisms
-      if (raw.length < 90 && !hasGradient(m)) {
-        inner += "<div class='stub-note'><span class='ic' aria-hidden='true'>&#9671;</span>" +
-          "<span>Resolution condition recorded as a brief statement. Nested structure and a proxy gradient have not yet been derived for this mechanism - shown as-is, not padded.</span></div>";
-      }
+      // 16 Dec 2026 (7978 item 3): the note for a short field ("... a proxy gradient have not yet been derived ...")
+      // pointed at a ladder; it is out.
     } else {
       return "";  // an empty field prints nothing (step 5, A5)
     }
@@ -215,7 +216,7 @@
   // text under its heading; an empty one prints nothing (step 5, A5, 15 Dec 2026).
   function proseGradient(m) {
     var t = m && m.proxy_gradient ? String(m.proxy_gradient).trim() : "";
-    if (!t) return "";
+    if (!SHOW_LADDER || !t) return "";
     return "<section class='gradient-wrap' aria-labelledby='grad-head'>" +
       "<h2 class='sec-head' id='grad-head'><span>Proxy gradient</span></h2>" +
       gradNote(t, "pre") +
@@ -537,8 +538,7 @@
       "<p class='cc-body'>An AI companion delivers the surface cues of co-regulation - responsive attunement, " +
       "constant availability, apparent memory and care - without the structural function those cues evolved to mean. " +
       "M3 reads it as a co-regulator, the proxy captures the regulatory slot, and investment drifts away from real " +
-      "co-regulators who actually supply the function. The cue fires; the resolving function drains. That is this " +
-      "mechanism's proxy gradient walked out in one contemporary case.</p>" +
+      "co-regulators who actually supply the function. The cue fires; the resolving function drains.</p>" +
       "<a class='cc-link' href='case/ai-companion.html'>Read the full case &rsaquo;</a>" +
     "</aside>";
   }
@@ -693,8 +693,7 @@
     document.getElementById("view").innerHTML = html;
     // 15 Dec 2026 (step 5, captain 7907): the "Proxy gradient" note above the entry shows only on an entry that
     // has a gradient (rungs or stored prose); on the others it prints nothing (dispatch A5).
-    var rng = document.getElementById("readnote-grad");
-    if (rng) rng.hidden = !(hasGradient(m) || (m.proxy_gradient && String(m.proxy_gradient).trim()));
+    // 16 Dec 2026 (7978 item 3): the "Proxy gradient" note above the entry is out with the ladder.
     if (hasGradient(m)) wireAllScales(m);
     wireSecondary();
   }
@@ -712,7 +711,6 @@
         "<p class='mech-welcome-lead'>Each of the systems listed here produces wanting, distress, or relief in a human being. Select any one to see its resolution conditions and where modern proxies fire the cue without supplying what resolves it.</p>" +
         "<div class='mech-welcome-cues'>" +
           "<div class='mech-welcome-cue'><span class='pip'></span> Resolution conditions - what the system needs to settle</div>" +
-          "<div class='mech-welcome-cue'><span class='pip'></span> Proxy gradient - the spectrum from real to counterfeit</div>" +
         "</div>" +
       "</div>";
   }
@@ -873,10 +871,9 @@
       rail.classList.add("is-foldable");
       tgl.addEventListener("click", function () { setRailOpen(!rail.classList.contains("is-open")); });
     }
-    var rg = document.getElementById("rail-grad");
-    if (rg) rg.textContent = "proxy gradient derived (" + withGrad + " of " + mechs.length + ")";
+    // 16 Dec 2026 (7978 item 3): no count of ladders anywhere.
     var mc = document.getElementById("meta-count");
-    if (mc) mc.textContent = mechs.length + " mechanisms - " + withGrad + " with derived gradient";
+    if (mc) mc.textContent = mechs.length + " mechanisms";
   }
 
   function setRailOpen(open) {
