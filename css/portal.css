@@ -148,6 +148,20 @@ button { font-family: inherit; cursor: pointer; color: inherit; background: none
 .rail-foot .lg .sw.on { background: var(--teal); }
 .rail-foot .lg .sw.off { border: 1px solid var(--muted-warm); opacity: .55; }
 
+/* Phones (15 Dec 2026, Maarten "button", OB 7911): below the two-column width the list of entries folds behind one
+   control showing the open entry and "All N entries". Only when mechanism.js has marked the rail .is-foldable. */
+.rail-toggle { display: none; }
+@media (max-width: 919.98px) {
+  .rail.is-foldable .rail-toggle { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; text-align: left; padding: 12px 14px; border: 1px solid rgba(58,18,24,.22); border-radius: 10px; background: var(--parchment-soft); cursor: pointer; }
+  .rail-toggle-cur { font-size: 1rem; color: var(--oxblood-ink); line-height: 1.25; min-width: 0; }
+  .rail-toggle-cur .code { font-family: var(--mono); font-size: .72rem; letter-spacing: .06em; color: var(--muted-warm); margin-right: 7px; }
+  .rail-toggle-all { font-family: var(--mono); font-size: .66rem; letter-spacing: .1em; text-transform: uppercase; color: var(--teal); white-space: nowrap; }
+  .rail-toggle-all .tw { display: inline-block; margin-left: 5px; transition: transform var(--dur-fast) ease; }
+  .rail.is-open .rail-toggle-all .tw { transform: rotate(180deg); }
+  .rail.is-foldable:not(.is-open) .rail-list { display: none; }
+  .rail.is-foldable.is-open .rail-list { margin-top: 12px; }
+}
+
 /* ===================== CONTENT COLUMN ===================== */
 .content { min-width: 0; }
 

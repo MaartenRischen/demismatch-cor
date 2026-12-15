@@ -29,10 +29,15 @@
 
     <div class="layout">
       <nav class="rail" aria-label="Mechanism switcher">
-        <div class="rail-label">Mechanisms <span class="ct" id="rail-ct"></span></div>
-        <div class="switcher" id="switcher" role="tablist" aria-orientation="vertical"></div>
-        <div class="rail-foot">
-          <div class="lg"><span class="sw on"></span> <span id="rail-grad">proxy gradient derived</span></div>
+        <!-- Phones (15 Dec 2026, Maarten "button", OB 7911): the list folds behind one control; mechanism.js adds
+             .is-foldable, so without JavaScript the full list shows. Desktop is unchanged. -->
+        <button type="button" class="rail-toggle" id="rail-toggle" aria-expanded="false" aria-controls="rail-list"><span class="rail-toggle-cur" id="rail-toggle-cur"></span><span class="rail-toggle-all" id="rail-toggle-all"></span></button>
+        <div class="rail-list" id="rail-list">
+          <div class="rail-label">Mechanisms <span class="ct" id="rail-ct"></span></div>
+          <div class="switcher" id="switcher" role="tablist" aria-orientation="vertical"></div>
+          <div class="rail-foot">
+            <div class="lg"><span class="sw on"></span> <span id="rail-grad">proxy gradient derived</span></div>
+          </div>
         </div>
       </nav>
 

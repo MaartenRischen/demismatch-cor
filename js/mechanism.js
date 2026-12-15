@@ -926,13 +926,30 @@
     });
     var withGrad = mechs.filter(hasGradient).length;
     document.getElementById("rail-ct").textContent = mechs.length + " indexed";
+    // Phones (15 Dec 2026, Maarten "button", OB 7911): fold the list behind one control, count from the snapshot.
+    var rail = wrap.closest ? wrap.closest(".rail") : null, tgl = document.getElementById("rail-toggle");
+    var all = document.getElementById("rail-toggle-all");
+    if (rail && tgl && all) {
+      all.innerHTML = "All " + mechs.length + " entries<span class='tw' aria-hidden='true'>&#9662;</span>";
+      rail.classList.add("is-foldable");
+      tgl.addEventListener("click", function () { setRailOpen(!rail.classList.contains("is-open")); });
+    }
     var rg = document.getElementById("rail-grad");
     if (rg) rg.textContent = "proxy gradient derived (" + withGrad + " of " + mechs.length + ")";
     var mc = document.getElementById("meta-count");
     if (mc) mc.textContent = mechs.length + " mechanisms - " + withGrad + " with derived gradient";
   }
 
+  function setRailOpen(open) {
+    var rail = document.querySelector(".rail.is-foldable"), tgl = document.getElementById("rail-toggle");
+    if (!rail || !tgl) return;
+    rail.classList.toggle("is-open", !!open);
+    tgl.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+
   function setActive(code) {
+    var cur = document.getElementById("rail-toggle-cur"), cm = D.mechanismByCode(code);
+    if (cur && cm) cur.innerHTML = "<span class='code'>" + esc(cm.code) + "</span>" + clean(cm.name);
     document.querySelectorAll("#switcher .mech-btn").forEach(function (b) {
       var on = b.getAttribute("data-code") === code;
       b.setAttribute("aria-selected", on ? "true" : "false");
@@ -947,6 +964,7 @@
     if (!code) return;
     opts = opts || {};
     setActive(code);
+    setRailOpen(false);
     renderMechanism(code);
     try {
       if (opts.push) history.pushState({ code: code }, "", "#" + code);
@@ -1022,6 +1040,7 @@
     var isIndex = document.body.getAttribute("data-page") === "mechanisms";
     var code = h.code || (isIndex ? "M1" : "M14");
     setActive(code);
+    setRailOpen(false);
     renderMechanism(code);
     if (h.anchor && h.anchor.toUpperCase() !== code) {
       setTimeout(function () { scrollToAnchor(h.anchor); }, 0);
