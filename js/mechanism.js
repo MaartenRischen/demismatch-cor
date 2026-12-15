@@ -747,6 +747,10 @@
       secondaryGrid(m) +
       forcedLine(m);
     document.getElementById("view").innerHTML = html;
+    // 15 Dec 2026 (step 5, captain 7907): the "Proxy gradient" note above the entry shows only on an entry that
+    // has a gradient (rungs or stored prose); on the others it prints nothing (dispatch A5).
+    var rng = document.getElementById("readnote-grad");
+    if (rng) rng.hidden = !(hasGradient(m) || (m.proxy_gradient && String(m.proxy_gradient).trim()));
     if (hasGradient(m)) wireAllScales(m);
     wireSecondary();
   }
