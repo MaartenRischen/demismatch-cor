@@ -295,7 +295,7 @@ Benchmark (Opus 5.5): 99.0/100 eval score, 136s median decode, ~$0.42/decode.
 - Screen 3: `firstLight`, multi-select `sleep` (steady vs broken exclusive; shift combines), `surroundings`, `basicsNote` + 3 unselected mandatory Yes/No safety gates (`medsFlag`, `unsafeFlag`, `redFlagAnswer`) + optional `griefRecent`, `reluctant`.
 - Gate B (Haiku 5.5) re-scans all turns + notes + safety fields.
 - Free First Read (`handleFirstRead`, Sonnet 5.5): JSON (`headline`, `heardSummary`, universal anti-lookalike `whatAlreadyFits`, `whatsHappening` 130-190w, 2-3 distinct-system `competingAngles`, 3 `paidPreview` bullets). Curious mode runs Normal-Day Biology X-Ray. Zero premature advice or study claims.
-- Screen 4 Pay Box: 1-tap "Peek inside a real full decode" modal (`samples.json` - real unedited Opus 5.5 Curious + Friction decodes with clickable Cor links), flat $12 Stripe Checkout (`geo.mjs` - zero auto IP downpricing, `allow_promotion_codes: true`), dignified goodwill line (`help@demismatch.com` for $5 code), anonymous 1-tap feedback (`POST /feedback`).
+- Screen 4 Pay Box: 1-tap "See a full example" modal (`samples.json` - two examples written by hand from Cor's records, with clickable Cor links), flat $12 Stripe Checkout (`geo.mjs` - zero auto IP downpricing, `allow_promotion_codes: true`), dignified goodwill line (`help@demismatch.com` for $5 code), anonymous 1-tap feedback (`POST /feedback`).
 - Stripe Webhook HMAC-SHA256 / Confirm unlocks resumable `DecodeSession` Durable Object (SQLite + 24h auto-wipe alarm).
 
 ## STAGE 4: POST-PAY 8-CARD ORDINARY WEEK CHECK (`POST /session/:id/ecology`)
@@ -380,7 +380,7 @@ const STAGES = [
   },
   {
     id: 'st-3', num: 'Stage 3 of 9', title: 'Physical Basics, Free First Read & Flat $12 Checkout',
-    desc: 'Collects 3 neutral basics and 3 unselected safety gates, delivers a grounded free First Read with real full sample previews, and handles flat $12 Stripe Checkout.',
+    desc: 'Collects 3 neutral basics and 3 unselected safety gates, delivers a grounded free First Read with a full example to look at, and handles flat $12 Stripe Checkout.',
     rows: [
       { cols: 'c2', ids: ['S3', 'SAFE_B'] },
       { cols: 'c1', ids: ['FIRST_READ'] },
@@ -459,7 +459,7 @@ const NODES = {
   SAFE_B: { type: 'haiku', tag: 'Haiku 5.5 Gate B', title: 'First-Read Safety Re-Scan', sub: 'Scans ALL turns + basicsNote + medsExact + unsafeWho + redFlags.', details: ['Blocks before First Read if any note/field flags acute danger -> Crisis Stop ($0).'] },
   FIRST_READ: { type: 'sonnet', tag: 'Sonnet 5.5', title: 'Free First Read Generator', sub: 'Universal anti-lookalike whatAlreadyFits + Friction angles OR Curious X-Ray.', route: 'handleFirstRead()', details: ['Runs on Sonnet 5.5 (~$0.01/read).', 'Always returns universal anti-lookalike whatAlreadyFits whenever genuinely restorative inputs exist.', 'Friction: 2-3 genuinely distinct competing upstream angles; zero premature advice.', 'Curious: Normal-Day Biology X-Ray exposing quiet trade-offs without inventing misery.'] },
   S4: { type: 'ui', tag: 'UI Screen 4', title: 'First Read + Flat $12 Pay Box', sub: 'Green fits card, angles, Sample Modal, flat $12 CTA, $5 code note.', details: ['Flat $12 for ALL countries (geo.mjs - zero auto IP downpricing).', 'Goodwill note: "If $12 is genuinely out of reach right now, email help@demismatch.com for a $5 code - no questions asked."', 'Anonymous 1-tap feedback strip (POST /feedback -> zero-PII KV counters).'] },
-  SAMPLE_MOD: { type: 'ui', tag: 'Conversion Proof', title: '1-Tap Real Sample Modal', sub: 'Lazy-loads samples.json (real unedited Opus Curious + Friction decodes).', route: 'start/samples.json', details: ['Zero fake blurred paywall ($0 API cost).', 'Shows complete Visual Map, 6-section prose, and clickable Cor studies.', 'Defaults to matching track with 2-tab switcher + sticky "Get my own ($12)" button.'] },
+  SAMPLE_MOD: { type: 'ui', tag: 'Conversion Proof', title: '1-Tap Example Modal', sub: 'Lazy-loads samples.json (two examples written by hand from the records in Cor).', route: 'start/samples.json', details: ['Zero fake blurred paywall ($0 API cost).', 'Shows complete Visual Map, 6-section prose, and clickable Cor studies.', 'Defaults to matching track with 2-tab switcher + sticky "Get my own ($12)" button.'] },
   CHECKOUT: { type: 'det', tag: 'Stripe + Gate C', title: 'Checkout & Stripe Payment', sub: 'Flat $12 + allow_promotion_codes: true + Haiku Gate C.', route: 'POST /checkout', details: ['Runs Gate C safety scan before opening Stripe Checkout ($0 if crisis).', 'Stripe allow_promotion_codes: true applies $5 scholarship codes cleanly.', 'Verified via Webhook HMAC-SHA256 OR /session/:id/confirm fallback.'] },
   DO_INIT: { type: 'data', tag: 'Cloudflare DO', title: 'DecodeSession DO (SQLite)', sub: 'Resumable session state + 24h auto-wipe alarm armed.', route: 'src/session-do.mjs', details: ['Survives mobile Safari tab sleep, Wi-Fi drops, and Worker eviction.', 'Persists kv + events tables for live SSE /stream and /state?after=seq polling.'] },
 

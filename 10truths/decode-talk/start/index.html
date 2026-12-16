@@ -2614,7 +2614,7 @@ function renderFirstRead() {
           <ul class="pay-list">
             ${(fr.paidPreview && fr.paidPreview.length ? fr.paidPreview : defaultPreview).map((b) => `<li>${esc(b)}</li>`).join('')}
           </ul>
-          <button type="button" class="btn full sample-btn" onclick="openSampleModal('${curious ? 'curious' : 'friction'}')">Peek inside a real full decode (map + studies) &rarr;</button>
+          <button type="button" class="btn full sample-btn" onclick="openSampleModal('${curious ? 'curious' : 'friction'}')">See a full example (map + studies) &rarr;</button>
           <button type="button" class="btn full" ${S.busy ? 'disabled' : ''} onclick="startStripeCheckout()">${S.busy ? 'Opening checkout...' : `Get the full read (${esc(S.pricing.displayPrice)}) →`}</button>
           <p class="mono" style="font-size:10.5px;color:var(--dim);margin:9px 0 0;text-align:center;line-height:1.55">One-time ${esc(S.pricing.displayPrice)} via Stripe - No subscription<br>7-day refund - Auto-wipes in 24h (save your PDF)</p>
           <p class="goodwill-note">If ${esc(S.pricing.displayPrice)} is genuinely out of reach right now, email <a href="mailto:help@demismatch.com?subject=Decode%20Talk%20%245%20code">help@demismatch.com</a> for a $5 code - no questions asked.</p>
@@ -2635,11 +2635,11 @@ function renderFirstRead() {
 function renderSampleModal() {
   const sample = SAMPLE_CACHE && SAMPLE_CACHE[S.sampleTab] ? SAMPLE_CACHE[S.sampleTab] : null;
   return `
-    <div class="modal-bg" role="dialog" aria-modal="true" aria-label="Real full decode sample" onclick="if(event.target===this)closeSampleModal()">
+    <div class="modal-bg" role="dialog" aria-modal="true" aria-label="Full example" onclick="if(event.target===this)closeSampleModal()">
       <div class="modal-sheet">
         <div class="modal-hd">
           <div class="modal-hd-top">
-            <h2 class="modal-title">Real full decode example</h2>
+            <h2 class="modal-title">A full example</h2>
             <button type="button" class="modal-close" onclick="closeSampleModal()">Close &times;</button>
           </div>
           <div class="modal-tabs" role="tablist">
@@ -2649,12 +2649,12 @@ function renderSampleModal() {
         </div>
         <div class="modal-body" id="sampleModalBody">
           ${S.sampleLoading ? `
-            <div class="card" style="text-align:center;padding:28px 16px"><p class="muted" style="margin:0">Loading real sample decode...</p></div>
+            <div class="card" style="text-align:center;padding:28px 16px"><p class="muted" style="margin:0">Loading the example...</p></div>
           ` : S.sampleError ? `
             <div class="card warn"><p style="margin:0">${esc(S.sampleError)}</p></div>
           ` : sample ? `
             <div class="modal-banner">
-              <strong>Real unedited output (${sample.studyCount || 12} linked Cor studies):</strong> ${esc(sample.context || '')}
+              <strong>Written for this page from ${sample.studyCount || 10} studies in Cor.</strong> ${esc(sample.context || '')}
             </div>
             ${sample.cascade ? renderCascadeMap(sample.cascade) : ''}
             ${renderDecodeCard(sample.markdown, [], sample.studyCount || 0, sample.topicMap || [], Boolean(sample.cascade))}
@@ -3510,7 +3510,7 @@ window.openSampleModal = async (tab = 'friction') => {
     S.sampleLoading = true;
     render();
     try {
-      const r = await fetch('./samples.json?v=1');
+      const r = await fetch('./samples.json?v=2');
       if (!r.ok) throw new Error(`HTTP ${r.status}`);
       SAMPLE_CACHE = await r.json();
     } catch (_) {
