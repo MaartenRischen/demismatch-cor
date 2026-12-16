@@ -300,7 +300,7 @@ Benchmark (Opus 5.5): 99.0/100 eval score, 136s median decode, ~$0.42/decode.
 
 ## STAGE 4: POST-PAY 8-CARD ORDINARY WEEK CHECK (`POST /session/:id/ecology`)
 - Card 1 Habitat: `outsideDoor` (synced from Screen 3), `nearestNoTraffic`, `lastQuietNature`, `nightNoise`, `homeFacts` (multi: can be put out, no door to close, too hot or cold, same temperature, damp or dirt), `habitatNote`.
-- Card 2 People: `dailyContact` (multi), `conversationTexture` (multi: `relaxed_honest`, `collaborative_crew`, `polite_surface`, `guarded_competitive`, `brief_online_rare`), `nearbyCrewCount`, `keepIfJobEnded`, `sharedGoalRecent`, `householdTexture`, `reliedOn`, `valuedBy`, `adultPlay`, `peopleNote`.
+- Card 2 People: `dailyContact` (multi), `conversationTexture` (multi: `relaxed_honest`, `collaborative_crew`, `polite_surface`, `guarded_competitive`, `brief_online_rare`), `nearbyCrewCount`, `keepIfJobEnded`, `sharedGoalRecent`, `householdTexture`, `reliedOn`, `replaceable`, `valuedBy`, `adultPlay`, `peopleNote`.
 - Card 3 Work/Agency: `tangibleClosure`, `hourControl`, `workShape` (multi), `gettingGoodAt`, `workNote`.
 - Card 4 Food/Energy: `weekdayDiet`, `energyCurve` (multi, steady excl.), `mealsWithOthers`, `drinks`, `fuelNote`.
 - Card 5 Movement: `sittingHours`, `exertion` (multi, almost_none excl.), `dailySteps`, `pain`, `movementNote`.
@@ -464,7 +464,7 @@ const NODES = {
   DO_INIT: { type: 'data', tag: 'Cloudflare DO', title: 'DecodeSession DO (SQLite)', sub: 'Resumable session state + 24h auto-wipe alarm armed.', route: 'src/session-do.mjs', details: ['Survives mobile Safari tab sleep, Wi-Fi drops, and Worker eviction.', 'Persists kv + events tables for live SSE /stream and /state?after=seq polling.'] },
 
   C1: { type: 'ui', tag: 'Card 1 / 8', title: 'Home & Surroundings', sub: 'nearestNoTraffic, lastQuietNature, nightNoise, homeFacts, note.', details: ['outsideDoor automatically synced from Screen 3 surroundings.'] },
-  C2: { type: 'ui', tag: 'Card 2 / 8', title: 'People + Conv. Texture', sub: 'dailyContact + conversationTexture (anti-lookalike), crew, home, reliedOn, valuedBy, adultPlay.', details: ['conversationTexture multi-select: relaxed_honest, collaborative_crew, polite_surface, guarded_competitive, brief_online_rare.', 'Separates competitive/transactional coworkers from genuine non-competitive tribe.'] },
+  C2: { type: 'ui', tag: 'Card 2 / 8', title: 'People + Conv. Texture', sub: 'dailyContact + conversationTexture (anti-lookalike), crew, home, reliedOn, replaceable, valuedBy, adultPlay.', details: ['conversationTexture multi-select: relaxed_honest, collaborative_crew, polite_surface, guarded_competitive, brief_online_rare.', 'Separates competitive/transactional coworkers from genuine non-competitive tribe.'] },
   C3: { type: 'ui', tag: 'Card 3 / 8', title: 'Work & Control', sub: 'tangibleClosure, hourControl, multi workShape, gettingGoodAt, workNote.', details: ['Multi-select workShape combines study, gig work, caregiving, physical work, or desk work.'] },
   C4: { type: 'ui', tag: 'Card 4 / 8', title: 'Food, Drink & Energy', sub: 'weekdayDiet, multi energyCurve (steady excl.), shared meals, drinks, note.', details: ['Includes atypical options (skipped_barely, low_all_day).'] },
   C5: { type: 'ui', tag: 'Card 5 / 8', title: 'Sitting, Movement & Pain', sub: 'sittingHours, multi exertion (almost_none excl.), steps, pain, note.', details: ['Separates solo_gym, physical_labor, light_walking, and physical_play_with_others.'] },

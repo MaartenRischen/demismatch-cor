@@ -782,8 +782,19 @@ const ECOLOGY_CARDS = [
         options: [
           ['someone_only_me', 'Someone I know, and nobody could easily step in'],
           ['someone_replaceable', 'Someone I know, and others could step in'],
-          ['only_work', 'Only people at work'],
+          ['tasks_only', 'Things would pile up, but no person would be stuck'],
           ['nobody', 'Nobody'],
+        ],
+      },
+      {
+        field: 'replaceable',
+        label: 'Do you worry that the people who count on you could easily find someone else?',
+        type: 'single',
+        options: [
+          ['no', 'No'],
+          ['sometimes', 'Sometimes'],
+          ['often', 'Often'],
+          ['nobody_counts', 'Nobody counts on me'],
         ],
       },
       {
@@ -1107,7 +1118,7 @@ const ECOLOGY_CARDS = [
       },
       {
         field: 'rivals',
-        label: 'Do you worry about a rival, or about being easy to replace?',
+        label: 'Do you worry about a rival for your partner, or for someone you want?',
         type: 'single',
         options: [
           ['no', 'No'],
@@ -1200,6 +1211,7 @@ function blankEcology() {
       sharedGoalRecent: '',
       householdTexture: '',
       reliedOn: '',
+      replaceable: '',
       valuedBy: '',
       adultPlay: '',
       peopleNote: '',
