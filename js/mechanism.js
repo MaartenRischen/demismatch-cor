@@ -240,9 +240,8 @@
 
   // Sourced age per part of the system (v2_mechanism_ages), each with what it
   // dates. Nothing rendered when no rows exist.
-  // Held: row 21 gives no age; rows 5, 10, 15 and 25 print another age than one of their findings, and that question
-  // is open (workspace, write/ages/REPORT.md, open questions 2 and 5).
-  var AGES_HELD = { 5: 1, 10: 1, 15: 1, 21: 1, 25: 1 };
+  // Held: row 21 gives no age.
+  var AGES_HELD = { 21: 1 };
   function phyloParts(m) {
     var rows = (D.mechanismAges ? D.mechanismAges(m.code) : []).filter(function (r) { return !AGES_HELD[r.id]; });
     if (!rows.length) return "";
