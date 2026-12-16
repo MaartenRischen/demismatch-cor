@@ -112,7 +112,7 @@
         return "<li>" + clean(t) + "</li>";
       }).join("");
     }
-    return '<section class="case-contrast" aria-label="Conventional advice versus what Cor reads">' +
+    return '<section class="case-contrast" aria-label="Conventional advice versus what Cor shows">' +
       '<div class="case-contrast-col case-contrast-conv">' +
         '<h2 class="case-block-h">What conventional advice says</h2>' +
         '<ul class="case-contrast-list">' + list(s.conventional) + "</ul>" +

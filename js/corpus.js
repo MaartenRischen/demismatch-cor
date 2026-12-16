@@ -10,7 +10,7 @@
    ADDRESSES
      corpus.html#w=<work id>        opens that work
      corpus.html#e=<extraction id>  opens its work at that finding
-     corpus.html#m=<M1..M15>        filters to works linked to that mechanism
+     corpus.html#m=<M*>             filters to works linked to that mechanism
      corpus.html?q=<query>          pre-fills search box
 
    INTERACTION
@@ -472,7 +472,7 @@
       var paras = String(f.content || "").split(/\n{2,}/).map(function (p) { return '<p>' + esc(p) + '</p>'; }).join("");
       return '<li class="cx-find' + (f.id === focusId ? " focus" : "") + '" id="cx-e' + f.id + '">' +
         '<div class="f-meta"><a class="f-id" href="#e=' + f.id + '" data-e="' + f.id + '">Finding ' + f.id + '</a>' +
-        '<span class="f-grade ' + (GRADE_CLS[f.grade] || "") + '">' + esc(f.grade) + '</span>' +
+        // 15 Dec 2026 (Open Brain 7940 item 8): no grade word beside a finding; the stored grade stays in the data.
         (f.tier === "background" ? '<span class="f-tier">background</span>' : '') + '</div>' +
         paras + (f.note ? '<p class="f-note">' + esc(f.note) + '</p>' : '') + '</li>';
     }).join("") + '</ol>';

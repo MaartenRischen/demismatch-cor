@@ -65,9 +65,9 @@ async function main() {
     check(file, "#switcher data-prerendered", mountPrerendered(h, "switcher"));
     check(file, "#view data-prerendered", mountPrerendered(h, "view"));
     const btn = count(h, /class="mech-btn[ "]/g);
-    check(file, `15 mech-btn in switcher`, btn === C.mechanisms, `found ${btn}, expected ${C.mechanisms}`);
+    check(file, `${C.mechanisms} mech-btn in switcher`, btn === C.mechanisms, `found ${btn}, expected ${C.mechanisms}`);
     const wraps = count(h, /id="prerender-/g);
-    check(file, `15 prerender-* wrappers in #view`, wraps === C.mechanisms, `found ${wraps}, expected ${C.mechanisms}`);
+    check(file, `${C.mechanisms} prerender-* wrappers in #view`, wraps === C.mechanisms, `found ${wraps}, expected ${C.mechanisms}`);
     const hidden = count(h, /id="prerender-[A-Za-z0-9]+" hidden>/g);
     check(file, `exactly one wrapper visible (rest hidden)`, hidden === C.mechanisms - 1, `${hidden} hidden of ${wraps}`);
     check(file, `default wrapper #prerender-${def} present`, new RegExp(`id="prerender-${def}"[ >]`).test(h));
@@ -85,7 +85,7 @@ async function main() {
     const conv = count(h, /class="node cnode"/g);
     check("derivation.html", `convergence nodes == counts.convergences`, conv === C.convergences, `found ${conv}, expected ${C.convergences}`);
     const cells = count(h, /class="mech-cell"/g);
-    check("derivation.html", `15-cell mech grid`, cells === C.mechanisms, `found ${cells}, expected ${C.mechanisms}`);
+    check("derivation.html", `${C.mechanisms}-cell mech grid`, cells === C.mechanisms, `found ${cells}, expected ${C.mechanisms}`);
   }
 
   // --- the-gap.html ---
@@ -201,14 +201,14 @@ async function main() {
       check(e.file, `JS-on: no double-inject (${e.sel})`, domN === bakedN, `baked ${bakedN}, after-JS ${domN}`);
     }
 
-    // mechanism pages: client REPLACES the 15 baked wrappers with one live mechanism.
+    // mechanism pages: client REPLACES the baked wrappers with one live mechanism.
     for (const file of ["mechanisms.html", "mechanism.html"]) {
       await page.goto(`${base}/${file}`, { waitUntil: "load", timeout: RENDER_TIMEOUT });
       await page.waitForSelector("#view .ident-code", { state: "attached", timeout: RENDER_TIMEOUT }).catch(() => {});
       const btns = await page.$$eval("#switcher .mech-btn", (els) => els.length);
       const wraps = await page.$$eval("#view .prerender-mech", (els) => els.length);
       const identOk = await page.$eval("#view .ident-code", (el) => el.textContent.trim().length > 0).catch(() => false);
-      check(file, "JS-on: switcher still 15 buttons", btns === 15, `${btns}`);
+      check(file, `JS-on: switcher still ${C.mechanisms} buttons`, btns === C.mechanisms, `found ${btns}, expected ${C.mechanisms}`);
       check(file, "JS-on: #view rendered (ident present)", identOk);
       check(file, "JS-on: baked wrappers replaced, not appended", wraps === 0, `${wraps} prerender-mech left (expect 0)`);
     }

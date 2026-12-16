@@ -465,7 +465,13 @@ REF_ONLY_KEYS = {
 #                weaker = "Weaker in a larger test".
 #   set_aside    the records taken off the counted challenge list, grouped by reason (rules below).
 # ----------------------------------------------------------------------------
-WORKSPACE = ROOT.parent
+# COR_WORKSPACE names the demismatch-workspace checkout to read the write log and triage files from, when the
+# site clone does not sit inside an up-to-date one (step 5 preview, 15 Dec 2026).
+import os as _os
+WORKSPACE = Path(_os.environ["COR_WORKSPACE"]) if _os.environ.get("COR_WORKSPACE") else next(
+    (p for p in (ROOT.parent, ROOT.parent.parent) if (p / "_audit" / "fix_log.jsonl").exists()),
+    ROOT.parent,
+)
 CRIT_GROUPS = [
     # key, label, summary, pattern. Order matters: the first match wins.
     ("measured", "The study measured something else",
@@ -504,8 +510,8 @@ CRIT_GROUPS = [
      r"already cites|already list"),
     ("supports", "The study backs Cor",
      "The study supports the sentence of Cor it was filed against.",
-     r"supports the reading|Refiled as support|what Cor's reading predicts|fits Cor's principle|supports Cor's reading|"
-     r"fits Cor's reading|fits DA|agrees with M|fits Cor's line|goes the same way"),
+     r"supports the reading|Refiled as support|what Cor(?:'s reading)? predicts|fits Cor's principle|supports Cor's (?:reading|sentence)|"
+     r"fits Cor's (?:reading|sentence)|fits DA|agrees with M|fits Cor's line|goes the same way"),
     ("measured2", None, None,
      r"It measured|does not test|two points inside modern life|one mismatch against another|is a form|"
      r"does not measure|does not go against the reading|describes one settled village|disputes the method|"
@@ -729,6 +735,13 @@ def build_criticism(snapshot, cites):
                         if len(wc) >= 6 and len(wc & words(b)) / len(wc) >= 0.7: picked.add(c)
                 if picked: now_txt = " ".join(c for c in C if c in picked)
                 else: print(f"  ! changed sentence: no current match for {s['code']} {s['field']}", file=sys.stderr)
+            # 16 Dec 2026 (after step 5C): where Cor was rewritten since, the spec names today's sentences. They have to
+            # stand in the field word for word, so the page never prints a sentence Cor no longer holds.
+            if s.get("now_text"):
+                cur_txt = (cur_rows[0].get(s["field"]) or "") if cur_rows else ""
+                gone = [x for x in s["now_text"] if x not in cur_txt]
+                if gone: raise SystemExit(f"  ! changed sentence {s['code']} {s['field']}: now_text is not in Cor: {gone[0][:90]}")
+                now_txt = " ".join(s["now_text"])
             if s.get("now_extra"): now_txt += " " + " ".join(s["now_extra"])
             old, _ = link_ext(hit[0]); new, _ = link_ext(now_txt)
             d = datetime.fromisoformat(s["ts"].replace("Z", "+00:00"))
@@ -1012,11 +1025,11 @@ def main():
     # public count) are filtered server-side, so Content-Range counts stay core-only. The two
     # link tables are tiered through their extraction (inner embed, stripped below).
     light = {
-        "works": "select=id,title,authors,year,work_type,importance,primary_researcher_id,doi,pmid,isbn,url,journal,volume,issue,pages,in_physical_collection,tier&tier=eq.core",
-        "extractions": "select=id,work_id,mechanism_codes,foundation_codes,evidence_quality,source_type,tier&tier=eq.core",
-        "researchers": "select=id,name,tier,spec_role,institution",
-        "mechanism_evidence": "select=id,mechanism_code,extraction_id,evidence_role,v2_extractions!inner(tier)&v2_extractions.tier=eq.core",
-        "parameter_evidence": "select=*,v2_extractions!inner(tier)&v2_extractions.tier=eq.core",
+        "works": "select=id,title,authors,year,work_type,importance,primary_researcher_id,doi,pmid,isbn,url,journal,volume,issue,pages,in_physical_collection,tier&tier=eq.core&order=id",
+        "extractions": "select=id,work_id,mechanism_codes,foundation_codes,evidence_quality,source_type,tier&tier=eq.core&order=id",
+        "researchers": "select=id,name,tier,spec_role,institution&order=id",
+        "mechanism_evidence": "select=id,mechanism_code,extraction_id,evidence_role,v2_extractions!inner(tier)&v2_extractions.tier=eq.core&order=id",
+        "parameter_evidence": "select=*,v2_extractions!inner(tier)&v2_extractions.tier=eq.core&order=id",
     }
 
     for t in tables:
@@ -1024,6 +1037,12 @@ def main():
         rows, count = fetch(t, params)
         for r in rows:
             r.pop("v2_extractions", None)
+        # 15 Dec 2026 (step 5): a paged read without a stable order can return a row twice and skip another
+        # (the 09:39 UTC build held 16,065 finding rows but only 12,800 distinct ids). Every paged read above
+        # carries order=id; this stops the build if a table still comes back with a repeated id.
+        _ids = [r.get("id") for r in rows if isinstance(r, dict) and r.get("id") is not None]
+        if len(_ids) != len(set(_ids)):
+            raise SystemExit(f"  ! v2_{t}: {len(_ids)} rows but {len(set(_ids))} distinct ids: paging returned repeats; not writing a snapshot")
         snapshot["counts"][t] = count if count is not None else len(rows)
         cleaned = [scrub_row(r, t) for r in rows]
         snapshot["tables"][t] = cleaned
@@ -1154,7 +1173,7 @@ def main():
          "reason": "Refiled on 21 Nov 2026. It describes the change a drug makes in the body, which Cor states itself: a substance effect is a physical cause (OF2), and it does not decide whether a habit lasts (DC3). It stays in the atlas."},
         {"citation": "Volkow, Koob and McLellan 2016",
          "title": "Neurobiologic Advances from the Brain Disease Model of Addiction (the record that only a minority of users become addicted, more often with poor social support and few alternatives)",
-         "reason": "Refiled on 21 Nov 2026. It supports Cor's reading that what a person comes back to decides whether a habit lasts (DC3). It stays in the atlas."},
+         "reason": "Refiled on 21 Nov 2026. It supports Cor's sentence that what a person comes back to decides whether a habit lasts (DC3). It stays in the atlas."},
         {"citation": "Robinson and Berridge 1993",
          "title": "The neural basis of drug craving: an incentive-sensitization theory of addiction (the record on how long sensitisation lasts in rats)",
          "reason": "Refiled on 21 Nov 2026. It describes the change a drug makes in the body, which Cor states itself: a substance effect is a physical cause (OF2), and it does not decide whether a habit lasts (DC3). It stays in the atlas."},
@@ -1163,7 +1182,7 @@ def main():
          "reason": "Refiled on 21 Nov 2026. It describes the change a drug makes in the body, which Cor states itself: a substance effect is a physical cause (OF2), and it does not decide whether a habit lasts (DC3). It stays in the atlas."},
         {"citation": "Heilig et al. 2021",
          "title": "Addiction as a brain disease revised: why it still matters, and the need for consilience (the record on rats giving up the drug for a sweet alternative)",
-         "reason": "Refiled on 21 Nov 2026. It supports Cor's reading that what a person comes back to decides whether a habit lasts (DC3). It stays in the atlas."},
+         "reason": "Refiled on 21 Nov 2026. It supports Cor's sentence that what a person comes back to decides whether a habit lasts (DC3). It stays in the atlas."},
         {"citation": "Kosten and Baxter 2019",
          "title": "Review article: Effective management of opioid withdrawal symptoms: A gateway to opioid dependence treatment (the record on the course of opioid withdrawal)",
          "reason": "Refiled on 21 Nov 2026. It describes the change a drug makes in the body, which Cor states itself: a substance effect is a physical cause (OF2), and it does not decide whether a habit lasts (DC3). It stays in the atlas."},
@@ -1209,19 +1228,19 @@ def main():
          "reason": "Refiled on 21 Nov 2026. Cor holds this itself: what happened to a person as a child explains little of how they feel now, and genes and family carry much of the link (DA7, DA10). It stays in the atlas."},
         {"citation": "Orben and Przybylski 2019",
          "title": "Screens, Teens, and Psychological Well-Being: Evidence From Three Time-Use-Diary Studies",
-         "reason": "Refiled on 21 Nov 2026. It is what Cor's reading predicts: a feed is a stand-in, what is missing does the harm, and the hours on a feed are not the measure (DA4). It stays in the atlas."},
+         "reason": "Refiled on 21 Nov 2026. It is what Cor predicts: a feed is a stand-in, what is missing does the harm, and the hours on a feed are not the measure (DA4). It stays in the atlas."},
         {"citation": "Ivie et al. 2020",
          "title": "A meta-analysis of the association between adolescent social media use and depressive symptoms",
-         "reason": "Refiled on 21 Nov 2026. It is what Cor's reading predicts: a feed is a stand-in, what is missing does the harm, and the hours on a feed are not the measure (DA4). It stays in the atlas."},
+         "reason": "Refiled on 21 Nov 2026. It is what Cor predicts: a feed is a stand-in, what is missing does the harm, and the hours on a feed are not the measure (DA4). It stays in the atlas."},
         {"citation": "Fassi et al. 2024",
          "title": "Social Media Use and Internalizing Symptoms in Clinical and Community Adolescent Samples: A Systematic Review and Meta-Analysis",
-         "reason": "Refiled on 21 Nov 2026. It is what Cor's reading predicts: a feed is a stand-in, what is missing does the harm, and the hours on a feed are not the measure (DA4). It stays in the atlas."},
+         "reason": "Refiled on 21 Nov 2026. It is what Cor predicts: a feed is a stand-in, what is missing does the harm, and the hours on a feed are not the measure (DA4). It stays in the atlas."},
         {"citation": "Lemahieu et al. 2025",
          "title": "The effects of social media abstinence on affective well-being and life satisfaction: a systematic review and meta-analysis",
-         "reason": "Refiled on 21 Nov 2026. It is what Cor's reading predicts: a feed is a stand-in, what is missing does the harm, and the hours on a feed are not the measure (DA4). It stays in the atlas."},
+         "reason": "Refiled on 21 Nov 2026. It is what Cor predicts: a feed is a stand-in, what is missing does the harm, and the hours on a feed are not the measure (DA4). It stays in the atlas."},
         {"citation": "Valkenburg et al. 2022",
          "title": "The associations of active and passive social media use with well-being: A critical scoping review",
-         "reason": "Refiled on 21 Nov 2026. It is what Cor's reading predicts: a feed is a stand-in, what is missing does the harm, and the hours on a feed are not the measure (DA4). It stays in the atlas."},
+         "reason": "Refiled on 21 Nov 2026. It is what Cor predicts: a feed is a stand-in, what is missing does the harm, and the hours on a feed are not the measure (DA4). It stays in the atlas."},
         {"citation": "Rosenfeld 2017",
          "title": "Marriage, Choice, and Couplehood in the Age of the Internet",
          "reason": "Refiled on 21 Nov 2026. It fits Cor's principle that the medium is neutral and the conditions decide (DA4). It stays in the atlas."},
@@ -1313,10 +1332,10 @@ def main():
          "reason": "Refiled on 21 Nov 2026. A reviewer's statement, with no design that separates genes, family and recall; the review itself notes that the link with maltreatment is not specific and that no gene variant has been found. It stays in the atlas."},
         {"citation": "Infurna and Luthar 2016",
          "title": "Resilience to Major Life Stressors Is Not as Common as Thought",
-         "reason": "Refiled on 21 Nov 2026. It measured life satisfaction after losing a spouse, a marriage or a job; the sentence of Cor it was filed against is about PTSD after a frightening event. A lasting drop where the loss is not replaced fits Cor's reading of grief (M3). It stays in the atlas."},
+         "reason": "Refiled on 21 Nov 2026. It measured life satisfaction after losing a spouse, a marriage or a job; the sentence of Cor it was filed against is about PTSD after a frightening event. A lasting drop where the loss is not replaced fits what Cor says of grief (M3). It stays in the atlas."},
         {"citation": "Van der Hallen et al. 2015",
          "title": "Global processing takes time: a meta-analysis on local-global visual processing in ASD",
-         "reason": "Refiled on 21 Nov 2026. It counts against the attention-to-detail theory (ext 2190), which no sentence of Cor and no page uses. Cor's position is about advantages in a world that fits the trait; a lab test of visual processing does not measure that. It stays in the atlas."},
+         "reason": "Refiled on 21 Nov 2026. It counts against the attention-to-detail theory (ext 2190), which no sentence of Cor and no page uses. Cor's sentence is about advantages in a world that fits the trait; a lab test of visual processing does not measure that. It stays in the atlas."},
         # Objections rapid fire, 21 Nov 2026 (fixlog/2026-11-21-objections-rapid.md)
         {"citation": "Paik and Sanchagrin 2013",
          "title": "Social Isolation in America: An Artifact",
@@ -1415,8 +1434,8 @@ def main():
          "title": "Seasonal variation of manic and depressive symptoms in bipolar disorder",
          "reason": "Refiled on 21 Nov 2026 (one standard). Cor holds no sentence about which season highs come in, so an autumn peak in symptom weeks has nothing in Cor to go against. It stays in the atlas."},
         {"citation": "Fiedorowicz et al. 2026",
-         "title": "The Ottawa sunglasses at night study: a randomized controlled trial of blue-blocking glasses for mania (one record of this study; another record of it stays counted)",
-         "reason": "Refiled on 21 Nov 2026 (one standard). This is the authors' reading of the same trial already counted as record 1410, so counting it again would count one trial twice. It stays in the atlas."},
+         "title": "The Ottawa sunglasses at night study: a randomized controlled trial of blue-blocking glasses for mania (2 records)",
+         "reason": "Cor already says what the trial found. M7: \"in people hospitalised with a mania label the glasses did no more for their mania scores than lightly tinted ones.\" It stays in the atlas."},
         {"citation": "Inder et al. 2015",
          "title": "Randomized, controlled trial of interpersonal and social rhythm therapy for young people with bipolar disorder",
          "reason": "Refiled on 21 Nov 2026 (one standard). It is smaller than the trial it is set against and measured symptom scores rather than time to a new episode, so it does not test the same outcome. It stays in the atlas."},
@@ -1467,7 +1486,7 @@ def main():
          "reason": "Refiled on 21 Nov 2026 (one standard). High trade value and continuous chewing were recorded but nothing measured what people gave up for the plant, and pituri was chewed with alkaline ash, which puts it under Cor's purity and speed line. It stays in the atlas."},
         {"citation": "Hser 2007",
          "title": "Predicting long-term stable recovery from heroin addiction: findings from a 33-year follow-up study",
-         "reason": "Filed against DC3. The sentence of Cor: \"What the person comes back to decides (project position): people who know and need them, and a role among them.\" Psychological distress and belief that one can stay off both rest on the people around the man; the abstract does not say where either came from, and its two social measures (a spouse who uses, support from people who do not) are thin measures of who a man has around him, so it does not test the sentence. Which ethnic group did better is not given. It stays in the atlas."},
+         "reason": "Filed against DC3. The sentence of Cor: \"What the person comes back to decides, namely people who know them and rely on each other, and a role among them.\" Psychological distress and belief that one can stay off both rest on the people around the man; the abstract does not say where either came from, and its two social measures (a spouse who uses, support from people who do not) are thin measures of who a man has around him, so it does not test the sentence. Which ethnic group did better is not given. It stays in the atlas."},
         {"citation": "Volkow et al. 2001",
          "title": "Loss of dopamine transporters in methamphetamine abusers recovers with protracted abstinence",
          "reason": "Refiled on 21 Nov 2026 (one standard). Twelve people, relapse assumed from dropping out, heavier earlier use could explain both the scan and the dropout, and nothing about what they came back to was measured. It stays in the atlas."},
@@ -1479,7 +1498,7 @@ def main():
          "reason": "Refiled on 21 Nov 2026 (one standard). It measured an IQ score at 18 to 20, not how a person feels, so it does not test the sentence. It stays in the atlas."},
         {"citation": "Kendler et al. 2020",
          "title": "The rearing environment and risk for major depression: a Swedish national high-risk home-reared and adopted-away co-sibling control study (one record of this study; another record of it stays counted)",
-         "reason": "Refiled on 21 Nov 2026 (one standard). The benefit vanished when the adoptive home later held a depressed parent, a death or a divorce, which fits Cor's reading that the world a person lives in now does the work. It stays in the atlas."},
+         "reason": "Refiled on 21 Nov 2026 (one standard). The benefit vanished when the adoptive home later held a depressed parent, a death or a divorce, which fits Cor's sentence that the world a person lives in now does the work. It stays in the atlas."},
         {"citation": "Fraley 2002",
          "title": "Attachment stability from infancy to adulthood: meta-analysis and dynamic modeling of developmental mechanisms",
          "reason": "Refiled on 21 Nov 2026 (one standard). The earlier and smaller meta-analysis is superseded on long intervals by Pinquart 2013, which Cor holds (ext 2893). It stays in the atlas."},
@@ -1488,7 +1507,7 @@ def main():
          "reason": "Refiled on 21 Nov 2026 (one standard). It measured IQ in 7-year-olds still living in that home, not how adults feel, and a larger meta-analysis found the pattern only in the US. It stays in the atlas."},
         {"citation": "Pole 2007",
          "title": "The psychophysiology of posttraumatic stress disorder: a meta-analysis",
-         "reason": "Refiled on 21 Nov 2026 (one standard). It is about adults after mostly adult events rather than childhood, and a raised alarm after a threat fits DA7's own statement that the architecture calibrates to ongoing input. It stays in the atlas."},
+         "reason": "Refiled on 21 Nov 2026 (one standard). It is about adults after mostly adult events rather than childhood, and a raised alarm after a threat fits DA7's own statement that the organism responds to the conditions it is in, at every age. It stays in the atlas."},
         # One standard, 22 Nov 2026: Rat Park settled by an independent repeat now in Cor (fixlog/2026-11-21-one-standard.md, step 10)
         {"citation": "Petrie 1996",
          "title": "Environment is not the most important variable in determining oral morphine consumption in Wistar rats",
@@ -2160,10 +2179,10 @@ def main():
         # FIXES-1212, 12 Dec 2026: refiled from counted challenge (cor-needs/completeness/AUDIT-name-sorting/07-cor-weeded.md).
         {"citation": "Del-Ben et al. 2019",
          "title": "Urbanicity and risk of first-episode psychosis: incidence study in Brazil.",
-         "reason": "Filed against a DA1 sentence on psychosis that Cor no longer holds in that form. The sentence of Cor now: \"Cor makes no claim about psychosis beyond the rule (project position, 4 Dec 2026): whoever calls it a disease has to show the fault.\" Cor makes no claim this study bears on, and the study did not measure whether any signal got its answer. It stays in the atlas."},
+         "reason": "Filed against a DA1 sentence on psychosis that Cor no longer holds in that form. The sentence of Cor now: \"Cor makes no claim about psychosis beyond the rule: whoever calls it a disease has to show the fault.\" Cor makes no claim this study bears on, and the study did not measure whether any signal got its answer. It stays in the atlas."},
         {"citation": "Endo et al. 2022",
          "title": "Psychotic experiences predict subsequent loneliness among adolescents: A population-based birth cohort study.",
-         "reason": "Filed against a DA1 sentence on psychosis that Cor no longer holds in that form. The sentence of Cor now: \"Cor makes no claim about psychosis beyond the rule (project position, 4 Dec 2026): whoever calls it a disease has to show the fault.\" Cor makes no claim this study bears on, and the study did not measure whether any signal got its answer. It stays in the atlas."},
+         "reason": "Filed against a DA1 sentence on psychosis that Cor no longer holds in that form. The sentence of Cor now: \"Cor makes no claim about psychosis beyond the rule: whoever calls it a disease has to show the fault.\" Cor makes no claim this study bears on, and the study did not measure whether any signal got its answer. It stays in the atlas."},
         {"citation": "Schwambergová et al. 2023",
          "title": "Pandemic elevates sensitivity to moral disgust but not pathogen disgust",
          "reason": "Filed against DA11. The sentence of Cor: \"Within a topic, size follows the stake\". The stake here was the country's threat level, not each person's own, and disgust was measured as a trait on a questionnaire, so the study does not test the sentence. It stays in the atlas."},
@@ -2173,6 +2192,40 @@ def main():
         {"citation": "Stefańczyk et al. 2024",
          "title": "Changes in perceived vulnerability to disease, resilience, and disgust sensitivity during the pandemic: a longitudinal study",
          "reason": "Filed against DA11. The sentence of Cor: \"Within a topic, size follows the stake\". The stake here was the country's threat level, not each person's own, and disgust was measured as a trait on a questionnaire, so the study does not test the sentence. It stays in the atlas."},
+        # Step 5C, 16 Dec 2026: the 13 records that stopped being counted challenges (step5c/assembled/HELD.md, item 36).
+        {"citation": "Landy and Goodwin 2015",
+         "title": "Does Incidental Disgust Amplify Moral Judgment? A Meta-Analytic Review of Experimental Evidence",
+         "reason": "No sentence of Cor says that a passing feeling of disgust makes moral judgments harsher. The small effect in 50 studies disappeared after correction for publication bias. It stays in the atlas."},
+        {"citation": "Wolffgramm and Heyne 1991",
+         "title": "Social behavior, dominance, and social deprivation of rats determine drug choice",
+         "reason": "The study measured something else. The rats lived in cages throughout, so it does not show how an animal does back in the surroundings its kind lived in. It stays in the atlas."},
+        {"citation": "Balzarini et al. 2017",
+         "title": "Does exposure to erotica reduce attraction and love for romantic partners in men? Independent replications of Kenrick, Gutierres, and Goldberg (1989) study 2",
+         "reason": "Cor already says what the study found. M14: \"Brief exposure to erotica did not lower men's love or attraction for their partner in three planned replications\". It stays in the atlas."},
+        {"citation": "Burton et al. 2021",
+         "title": "Reconsidering evidence of moral contagion in online social networks",
+         "reason": "Cor already says what the study found. M11 names this re-analysis of six Twitter corpora and its inconsistent prediction, beside the later and larger test that found the effect. It stays in the atlas."},
+        {"citation": "St James-Roberts et al. 1995",
+         "title": "Supplementary carrying compared with advice to increase responsive parenting as interventions to prevent persistent infant crying",
+         "reason": "Cor already says what the study found. M9: \"Extra carrying of an already settled baby shows a split record on crying, lowering it at six weeks in an early trial and making no difference in a larger later study.\" It stays in the atlas."},
+        {"citation": "Kroshko et al. 2016",
+         "title": "Stereotypic route tracing in captive Carnivora is predicted by species-typical home range sizes and hunting styles",
+         "reason": "No sentence of Cor rests on the finding this study went against. That finding, on home range and infant deaths in caged carnivores, is on this page among the findings that did not hold. It stays in the atlas."},
+        {"citation": "Sorjonen et al. 2023",
+         "title": "Unmasking artifactual links: a reanalysis reveals no direct causal relationship between self-esteem and quality of social relations",
+         "reason": "The study measured something else. It re-analyses questionnaire scores from surveys that followed people over time, and shows that such scores cannot settle which of the two comes first. It stays in the atlas."},
+        {"citation": "Tavassoli et al. 2011",
+         "title": "Psychophysical measures of visual acuity in autism spectrum conditions",
+         "reason": "No sentence of Cor rests on the finding this study went against. That finding, on sharper eyesight in autistic people, is on this page among the findings that did not hold. It stays in the atlas."},
+        {"citation": "Nummenmaa et al. 2016",
+         "title": "Social touch modulates endogenous mu-opioid system activity in humans",
+         "reason": "Cor already says what the study found. The row on touch (EEA-TOUCH-03) says the authors took their scans to show less opioid release during a partner's touch, and that they call this unexpected. It stays in the atlas."},
+        {"citation": "Peng et al. 2020",
+         "title": "Gratitude, indebtedness, and reciprocity: an extended replication of Bartlett & DeSteno (2006)",
+         "reason": "Cor already says what the study found. M11: \"receiving help raised gratitude and owing without raising later helping time in a preregistered repeat study of university students, though 90 percent of unhelped controls helped anyway.\" It stays in the atlas."},
+        {"citation": "Mayiwar et al. 2026",
+         "title": "Revisiting Singularity and Compassion Fade: Replication and extensions of Experiments 1a and 3 in Västfjäll et al. (2014) (2 records)",
+         "reason": "No sentence of Cor rests on the findings this study went against. Those findings, on giving more to one child than to several, are on this page among the findings that did not hold. It stays in the atlas."},
     ]
     snapshot["tables"]["challenges_set_aside"] = [scrub_row(c, "challenges_set_aside") for c in set_aside]
 
@@ -2224,7 +2277,7 @@ def main():
     quote_by_ext = {}
     if ev_ext_ids:
         ids_csv = ",".join(str(i) for i in ev_ext_ids)
-        qrows, _ = fetch("extractions", "select=id,author_quote,evidence_quality,content&id=in.(" + ids_csv + ")")
+        qrows, _ = fetch("extractions", "select=id,author_quote,evidence_quality,content&order=id&id=in.(" + ids_csv + ")")
         for e in qrows:
             quote_by_ext[e.get("id")] = {
                 "author_quote": e.get("author_quote"),

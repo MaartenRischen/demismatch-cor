@@ -48,7 +48,6 @@ ROOT_FILES=(
   "the-gap.html"
   "faq.html"
   "objections.html"
-  "rerun.html"
   "search-logs.html"     # the both-ways search logs (site batch sweep 1, 1 Dec 2026)
   # redirect stubs for cut/legacy URLs (see CUTS.md in Cor Portal v2)
   "how-to-read.html"
