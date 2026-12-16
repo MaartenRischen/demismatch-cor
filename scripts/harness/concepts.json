@@ -68,7 +68,10 @@
     "cor"
    ],
    "patterns": [
-    "\\bself[- ](esteem|worth|love|care)\\b"
+    "\\bself[- ](esteem|worth|love|care)\\b",
+    "\\bself[- ]deception\\b",
+    "\\bfool(s|ed|ing)? (yourself|oneself|themselves)\\b",
+    "\\brosy view of (yourself|oneself|themselves|self)\\b"
    ],
    "attributed_ok": true
   },
@@ -92,7 +95,7 @@
   },
   {
    "id": "childhood",
-   "ours": "What happened to a person as a child explains little of how they feel now. Genes and the world they live in now explain most. The exception is deprivation far outside anything a human child evolved for.",
+   "ours": "What happened to a person as a child explains little of how they feel now. Genes and the world they live in now explain most. Deprivation far outside anything a human child evolved for is the heaviest mismatch there is, and children moved out of it recover.",
    "short": "your trauma, healing your inner child, trauma-informed",
    "why": "The mainstream trauma frame puts the cause in the past and the fix in the person.",
    "ask": "Is the cause in the person's world now?",
@@ -237,6 +240,22 @@
    ],
    "quoted_ok": true,
    "ok_near": "Keeps the Score|Inspire the Mind|Adapting Minds|Archaeology of Mind|Story of the Human Body|stored in (the|your) body|body clock|\\bfever|infection|immune|antibod"
+  },
+  {
+   "id": "farmers-as-foragers",
+   "ours": "Only peoples who live by hunting and gathering are the baseline. The Tsimane are forager-farmers; the Himba and the Maasai herd.",
+   "short": "a farming or herding people called foragers or hunter-gatherers",
+   "why": "Maarten, 10 Dec 2026, 10:25: the baseline is how humans lived before farming. Figures from farmers who also hunt were printed as forager figures.",
+   "ask": "Does this people live by hunting and gathering? If not, name what they are: forager-farmers, farmers, herders.",
+   "scopes": [
+    "page",
+    "cor"
+   ],
+   "patterns": [
+    "\\b(Tsimane|Yanomam.|Shuar|Shiwiar|Himba|Dogon|Gusii|Maasai|Turkana)\\b[^.<>]{0,50}\\b(foragers|hunter-gatherers?)\\b"
+   ],
+   "quoted_ok": true,
+   "ok_near": "not mobile foragers|not foragers|rather than foragers|partly foragers|forager-farmer|forager-horticulturalist"
   }
  ],
  "_removed": "generic-evidence (21 Nov 2026, afternoon): it flagged any page line about a job or cash study. Maarten: 'the job of any kind could produce a sense of tribe.' Form is no test; the question is what the change supplied. A regular expression cannot ask that, so the pattern is gone."
