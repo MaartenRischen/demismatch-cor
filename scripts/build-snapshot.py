@@ -472,6 +472,7 @@ WORKSPACE = Path(_os.environ["COR_WORKSPACE"]) if _os.environ.get("COR_WORKSPACE
     (p for p in (ROOT.parent, ROOT.parent.parent) if (p / "_audit" / "fix_log.jsonl").exists()),
     ROOT.parent,
 )
+CRIT_INPUTS = ROOT / "scripts" / "criticism-inputs.json"
 CRIT_GROUPS = [
     # key, label, summary, pattern. Order matters: the first match wins.
     ("measured", "The study measured something else",
@@ -694,17 +695,26 @@ def build_criticism(snapshot, cites):
         return t, ids
 
     # 1. Changed sentences.
-    changed = []
+    # The inputs come from the workspace. The daily refresh on GitHub has no workspace, so a build that has one saves
+    # the fields used here in scripts/criticism-inputs.json, and a build without one reads that file (17 Dec 2026).
+    changed, saved = [], {"changed": [], "triage": [], "fixes": {}}
     spec_p = WORKSPACE / "cor-needs" / "criticism" / "changed-sentences.json"
     log_p = WORKSPACE / "_audit" / "fix_log.jsonl"
+    has_ws = spec_p.exists() and log_p.exists()
+    if not has_ws:
+        if not CRIT_INPUTS.exists():
+            raise SystemExit("  ! no workspace and no scripts/criticism-inputs.json: the criticism lists cannot be built")
+        saved = json.loads(CRIT_INPUTS.read_text(encoding="utf-8"))
+        print(f"  - criticism: no workspace, inputs read from {CRIT_INPUTS.name}")
     # The write log was rotated on 1 Dec 2026 (OB 6144): older writes are in _audit/fix_log-archive/<date>.jsonl,
     # newer ones in fix_log.jsonl. Read both.
-    log_files = sorted((WORKSPACE / "_audit" / "fix_log-archive").glob("*.jsonl")) + [log_p]
-    if spec_p.exists() and log_p.exists():
-        spec = json.loads(spec_p.read_text(encoding="utf-8"))["entries"]
+    log_files = (sorted((WORKSPACE / "_audit" / "fix_log-archive").glob("*.jsonl")) + [log_p]) if has_ws else []
+    if spec_p.exists() or saved["changed"]:
+        spec = json.loads(spec_p.read_text(encoding="utf-8"))["entries"] if has_ws else saved["changed"]
         log = [json.loads(l) for f in log_files for l in f.read_text(encoding="utf-8").splitlines() if l.strip()]
         for s in spec:
-            hit = None
+            hit = None if has_ws else (s["logged_old"], s["logged_new"])
+            r = {"table": s.get("table")}
             for r in log:
                 if r.get("op") != "patch" or r.get("ts") != s["ts"] or not r.get("before"): continue
                 b = r["before"][0]
@@ -718,6 +728,9 @@ def build_criticism(snapshot, cites):
             if not hit:
                 print(f"  ! changed sentence not found in fix log: {s['code']} {s['field']} {s['ts']}", file=sys.stderr)
                 continue
+            if has_ws:
+                saved["changed"].append({**{k: s[k] for k in ("code", "field", "ts", "studies", "now_text", "now_extra") if k in s},
+                                         "table": r["table"], "logged_old": hit[0], "logged_new": hit[1]})
             # "Now" is the field as it stands today (outside read 2, 22 Nov 2026): later corrections must reach
             # the page. Each logged new sentence is matched to its closest current sentence.
             now_txt = hit[1]
@@ -748,8 +761,6 @@ def build_criticism(snapshot, cites):
             changed.append({"code": s["code"], "date": f"{d.day} {d.strftime('%b')} {d.year}", "ts": s["ts"],
                             "old": old, "new": new, "studies": list({x["cite"]: x for x in (study(i) for i in s["studies"]) if x}.values())})
         changed.sort(key=lambda c: c["ts"])
-    else:
-        print("  ! changed-sentences.json or fix_log.jsonl missing - the changed list is empty", file=sys.stderr)
 
     # 2. Findings a stronger test knocked down, and findings a larger test found weaker.
     knocked, weaker = [], []
@@ -788,19 +799,25 @@ def build_criticism(snapshot, cites):
         by_title.setdefault(t, []).append(e)
     tri_p = WORKSPACE / "cor-needs" / "objections" / "triage" / "triage_all.json"
     tri = {}
-    for x in (json.loads(tri_p.read_text(encoding="utf-8")) if tri_p.exists() else []):
+    for x in (json.loads(tri_p.read_text(encoding="utf-8")) if has_ws else saved["triage"]):
         e = E.get(x["id"])
         if e: tri.setdefault(((wraw.get(e["work_id"]) or {}).get("title") or "").strip().lower(), []).append(x)
     groups = {g[0]: {"key": g[0], "label": g[1], "summary": g[2], "rows": []} for g in CRIT_GROUPS if g[1]}
     other = []
     NODES, qlog = _node_texts(snapshot), []
     fx_p = WORKSPACE / "cor-needs" / "criticism" / "set-aside-fixes.json"
-    FIXES = json.loads(fx_p.read_text(encoding="utf-8")) if fx_p.exists() else {}
+    FIXES = json.loads(fx_p.read_text(encoding="utf-8")) if has_ws else saved["fixes"]
+    if has_ws:
+        saved["fixes"] = {k: [{q: f[q] for q in ("citation", "group", "old", "new", "records", "from", "to") if q in f} for f in FIXES.get(k, [])]
+                          for k in ("edits", "titles", "moves")}
+        saved["fixes"]["citations"] = dict(FIXES.get("citations", {}))
+    tri_used = {}
     for r in aside:
         old_reason = r.get("reason") or ""
         tkey = re.sub(r"\s*\((?:\d+|two|three|four) records[^)]*\)$", "", (r.get("title") or "")).strip().lower()
         tkey = re.sub(r",\s*[^,]*finding$", "", tkey)
         recs, wexts = tri.get(tkey) or [], by_title.get(tkey) or []
+        tri_used.update({x["id"]: {k: x.get(k) for k in ("id", "against", "cor_sentence", "reason")} for x in recs})
         if wexts:
             r["citation"] = _short_cite(wraw[wexts[0]["work_id"]])
         key = None
@@ -892,6 +909,12 @@ def build_criticism(snapshot, cites):
     glist = sorted((g for g in groups.values() if g["rows"]), key=lambda g: -sum(r["records"] for r in g["rows"]))
     for g in glist: g["count"] = sum(r["records"] for r in g["rows"])
 
+    if has_ws:
+        saved["triage"] = [tri_used[i] for i in sorted(tri_used)]
+        for x in saved["triage"]:   # the site repo is public: process notes stay in the workspace
+            for a, b in CRIT_REWORD: x["reason"] = (x["reason"] or "").replace(a, b)
+            x["reason"] = re.sub(r"\s*Maarten saw [^.]*\.", "", x["reason"])
+        CRIT_INPUTS.write_text(json.dumps(saved, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     out = {"changed": changed, "knocked_down": knocked, "weaker": weaker, "set_aside_groups": glist,
            "counts": {"changed": len(changed), "knocked_down": len(knocked), "weaker": len(weaker),
                       "set_aside": n_records, "set_aside_entries": sum(len(g["rows"]) for g in glist), "challenges": len(snapshot["tables"].get("challenges") or [])}}
