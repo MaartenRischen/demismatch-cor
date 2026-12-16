@@ -225,33 +225,32 @@
 
   // ---- subordinate phylogenetic depth -------------------------------------
   function phyloBlock(m) {
-    // 15 Dec 2026 (Maarten, Open Brain 7933 item 5, 7940 item 12): the ages are not printed for now. A later job
-    // attaches the finding that states each age; until a part has its finding it is not printed.
-    return "";
+    // 15 Dec 2026 (Maarten, Open Brain 7933 item 5): an age is printed where a finding states it. Since the ages write of
+    // 16 and 17 Dec 2026 every row has one, but for the rows in AGES_HELD.
     // 15 Dec 2026 (step 5, A5): an entry with no age rows prints no card at all.
     var parts = phyloParts(m);
     if (!parts) return "";
     // 25 Nov 2026: no bar and no label is derived from one age per system (the summary field
     // phylogenetic_age). Most systems have two dated parts, and the order of systems flips with
-    // the part taken. The card shows the dated parts as the age table holds them, each with its
-    // own grade.
+    // the part taken. The card shows the dated parts as the age table holds them, without the
+    // grade (grade words are off Cor's pages since 15 Dec 2026).
     return "<div class='card'><div class='card-head'><span class='dia'></span> Phylogenetic Depth</div>" +
       parts + "</div>";
   }
 
   // Sourced age per part of the system (v2_mechanism_ages), each with what it
-  // dates and its public evidence label. Nothing rendered when no rows exist.
+  // dates. Nothing rendered when no rows exist.
+  // Held: row 21 gives no age; rows 5, 10, 15 and 25 print another age than one of their findings, and that question
+  // is open (workspace, write/ages/REPORT.md, open questions 2 and 5).
+  var AGES_HELD = { 5: 1, 10: 1, 15: 1, 21: 1, 25: 1 };
   function phyloParts(m) {
-    var rows = D.mechanismAges ? D.mechanismAges(m.code) : [];
+    var rows = (D.mechanismAges ? D.mechanismAges(m.code) : []).filter(function (r) { return !AGES_HELD[r.id]; });
     if (!rows.length) return "";
     var cap = function (t) { t = String(t || ""); return t.charAt(0).toUpperCase() + t.slice(1); };
     return "<ul class='phylo-parts'>" + rows.map(function (r) {
-      var lab = D.gradePublic(r.grade);
       return "<li><span class='phylo-part'>" + clean(cap(r.part)) + "</span>: " +
         "<span class='phylo-part-age'>" + clean(r.age_label) + "</span>. " + clean(cap(r.dates_what)) +
         (r.dates_what && !/[.!?]$/.test(String(r.dates_what).trim()) ? "." : "") +
-        (lab ? " <span class='chip'>" + esc(lab) + "</span>" : "") +
-        (r.contested && r.grade !== "contested" ? " <span class='chip'>sources disagree</span>" : "") +
         "</li>";
     }).join("") + "</ul>";
   }
