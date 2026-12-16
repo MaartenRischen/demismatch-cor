@@ -1,7 +1,7 @@
 /* ============================================================================
    Cor Portal v2 - mechanism detail renderer ("The Lit Cue")
-   Renders any of the 15 real mechanisms from the baked snapshot (CorData).
-   Only M14 has a derived proxy_gradient; the other 14 render the honest
+   Renders any mechanism from the baked snapshot (CorData).
+   Mechanisms without a derived proxy_gradient render the honest
    "not yet derived" null state. Never fabricates. Never white-screens.
 
    HONESTY NOTE on the M14 gradient: the database supplies five ORDINAL state
@@ -18,43 +18,6 @@
 
   var esc = D.esc, clean = D.clean, dash = D.normalizeDashes;
 
-  // ---- resolving-function model, keyed by the real DB state words ----------
-  // rank (0..1) is an ORDINAL bar height for the function staircase - never a
-  // measured number, never shown as a figure, never sent to ARIA. It is chosen
-  // so a SINGLE global map stays monotonic across every scale the DB uses:
-  //   Kind A  FULL > PARTIAL > MIXED > MINIMAL > ZERO
-  //   Kind B  FULL > ATTENUATED > PARTIAL > MINIMAL > DEFEATED
-  //   M9 Axis A (real supply)  FULL > REDUCED > THIN > EMPTY SHELF
-  //   M9 Axis B (fake-fix)     ZERO (and ZERO) - both at the floor
-  // The verdict is the qualitative read. The gloss is mechanism-AGNOSTIC (the
-  // old hard-coded M14 reproduction prose is gone) - per-mechanism meaning comes
-  // from each level's own label, shown verbatim in the readout.
-  var STATE_MODEL = {
-    "FULL":        { rank: 1.00, verdict: "resolves" },
-    "ATTENUATED":  { rank: 0.80, verdict: "resolves" },
-    "REDUCED":     { rank: 0.66, verdict: "resolves" },
-    "PARTIAL":     { rank: 0.58, verdict: "partial"  },
-    "MIXED":       { rank: 0.42, verdict: "partial"  },
-    "THIN":        { rank: 0.33, verdict: "partial"  },
-    "MINIMAL":     { rank: 0.20, verdict: "fails"    },
-    "ZERO":        { rank: 0.00, verdict: "fails"    },
-    "DEFEATED":    { rank: 0.00, verdict: "fails"    },
-    "EMPTY SHELF": { rank: 0.00, verdict: "fails"    },
-  };
-  function modelFor(state) {
-    return STATE_MODEL[String(state || "").toUpperCase()] || { rank: 0.0, verdict: "fails" };
-  }
-  var VERDICT_TEXT = {
-    resolves: "resolution met",
-    partial:  "partly resolved",
-    fails:    "fires, no resolution",
-  };
-  // Neutral, mechanism-agnostic readout sentence (replaces M14-specific gloss).
-  var VERDICT_GLOSS = {
-    resolves: "The need is real and (largely) supplied at this level.",
-    partial:  "The cue fires; the resolving function is only partly supplied - it resolves only conditionally.",
-    fails:    "The cue fires the same as ever, but essentially none of the resolving function is supplied.",
-  };
   // Tags that get a small evidence-status badge in the readout.
   // "EVIDENCED" is out (25 Nov 2026, Cor fix round 3, labels are not findings): a rung marked with it shows no mark.
   // The other tags are out too (26 Nov 2026, part D, labels are not findings: no rung mark is printed as Cor's
@@ -69,7 +32,11 @@
   }
 
   function nameOf(code) { var m = D.mechanismByCode(code); return m ? m.name : code; }
+  // 16 Dec 2026 (Maarten, 06:11, Open Brain 7977; captain 7978 item 3): no ladder is shown on Cor's pages for now.
+  // The stored field stays in the data, unshown. Set this to true only on a new ruling.
+  var SHOW_LADDER = false;
   function hasGradient(m) {
+    if (!SHOW_LADDER) return false;
     var pg = m && m.proxy_gradient_parsed;
     return !!(pg && ((pg.levels && pg.levels.length) || (pg.axes && pg.axes.length)));
   }
@@ -78,13 +45,9 @@
   // 26 Nov 2026: no single grade and no tier per system. The header shows how
   // many of the system's findings carry each public label (rubric order, zero
   // labels left out). Nothing is rendered when the evidence tables are absent.
-  function labelCountsLine(code) {
-    var rows = D.mechanismLabelCounts ? D.mechanismLabelCounts(code) : [];
-    if (!rows.length) return "";
-    return "<span class='ident-tier'>Findings: " + rows.map(function (r) {
-      return esc(r.n) + " " + esc(r.label);
-    }).join(" &middot; ") + "</span>";
-  }
+  // 15 Dec 2026 (Maarten, "the tags out, claim counts in"; Open Brain 7932, 7940 item 8): the counts per grade word
+  // are off the page. The stored grades stay in the data, unshown.
+  function labelCountsLine(code) { return ""; }
   function identHeader(m) {
     return "<header class='ident'>" +
       "<div class='ident-top'>" +
@@ -92,8 +55,8 @@
         labelCountsLine(m.code) +
       "</div>" +
       "<h1 class='ident-name'>" + clean(m.name) + "</h1>" +
-      (m.description ? "<p class='ident-desc'>" + clean(m.description) + "</p>" : "") +
-      (m.eli5 ? "<p class='eli5'><span class='tag'>In plain language</span>" + clean(m.eli5) + "</p>" : "") +
+      (m.description ? D.renderField(m.description, { paraClass: "ident-desc", claim: { node: m.code, field: "description" } }) : "") +
+      (m.eli5 ? D.renderField(m.eli5, { paraClass: "eli5", prefixHtml: "<span class='tag'>In plain language</span>" }) : "") +
     "</header>";
   }
 
@@ -125,8 +88,9 @@
   }
 
   function resolutionHero(m) {
-    var raw = dash(m.resolution_conditions || "");
-    var parsed = parseLayers(raw);
+    var ps = D.paragraphs(m.resolution_conditions || "");
+    var raw = ps.join("\n\n");
+    var parsed = ps.length ? parseLayers(ps[0]) : null;
     var inner;
     if (parsed) {
       var ladder = parsed.layers.map(function (l, i) {
@@ -137,13 +101,21 @@
       inner = (parsed.lead ? "<p class='res-text'>" + esc(parsed.lead) + ":</p>" : "") +
         "<div class='layers'>" + ladder + "</div>" +
         (parsed.trailing ? "<p class='res-trailing'>" + esc(parsed.trailing) + "</p>" : "");
-    } else {
-      inner = "<p class='res-text'>" + (raw ? esc(raw) : "<span class='chips-empty'>No resolution condition recorded.</span>") + "</p>";
-      // honest stub flag for genuinely thin one-line conditions on null-gradient mechanisms
-      if (raw && raw.length < 90 && !hasGradient(m)) {
-        inner += "<div class='stub-note'><span class='ic' aria-hidden='true'>&#9671;</span>" +
-          "<span>Resolution condition recorded as a brief statement. Nested structure and a proxy gradient have not yet been derived for this mechanism - shown as-is, not padded.</span></div>";
+      if (ps.length > 1) {
+        var restHtml = ps.slice(1).map(function (p) {
+          return "<p>" + esc(p).replace(/\n/g, "<br>") + "</p>";
+        }).join("");
+        inner += "<details class='cor-fold cor-fold--hero'>" +
+          "<summary class='cor-fold-sum'><span class='cor-fold-txt'>The studies and limits</span><span class='cor-fold-tw' aria-hidden='true'>&rsaquo;</span></summary>" +
+          "<div class='cor-fold-body'>" + restHtml + "</div>" +
+        "</details>";
       }
+    } else if (ps.length) {
+      inner = D.renderField(m.resolution_conditions, { paraClass: "res-text", foldClass: "cor-fold--hero", claim: { node: m.code, field: "resolution_conditions" } });
+      // 16 Dec 2026 (7978 item 3): the note for a short field ("... a proxy gradient have not yet been derived ...")
+      // pointed at a ladder; it is out.
+    } else {
+      return "";  // an empty field prints nothing (step 5, A5)
     }
     var connector = hasGradient(m)
       ? "<p class='res-connector'><span class='pip'></span><span>The gradient below reads this same condition as a spectrum: its top level <b>is</b> this condition, and each step down supplies less of it.</span></p>"
@@ -168,9 +140,10 @@
     var teal = [45, 107, 107], grey = [150, 140, 120];
     var fnCells = "", axisCells = "", hits = "";
     levels.forEach(function (l, i) {
-      var md = modelFor(l.state);
-      var h = Math.max(6, Math.round(md.rank * 100));
-      var col = lerpColor(teal, grey, 1 - md.rank);
+      // 15 Dec 2026 (captain ruling, Open Brain 7961 item 4): every rung is drawn the same height and colour. A height
+      // or shade read from the state word is the verdict in another form; the rung's label, state and note carry it.
+      var h = 60;
+      var col = lerpColor(teal, grey, 0);
       fnCells += "<span class='fn-cell' data-i='" + i + "'><span class='fn-bar' style='--h:" + h + "%;background:" + col + "'></span></span>";
       axisCells += "<span class='axis-cell' data-i='" + i + "'><span class='axis-stop'></span><span class='axis-state'>" + esc(l.state) + "</span></span>";
       hits += "<button class='hit' type='button' role='radio' data-i='" + i + "' aria-checked='" + (i === 0 ? "true" : "false") + "' tabindex='" + (i === 0 ? "0" : "-1") + "' aria-label='" + esc(l.state) + ", " + esc(dash(l.label)) + "'></button>";
@@ -187,9 +160,7 @@
           "<span class='gr-label' data-out='name'></span>" +
           "<span class='gr-state' data-out='state'></span>" +
           "<span class='gr-tag' data-out='tag'></span>" +
-          "<span class='verdict' data-out='verdict'><span class='vdot'></span> <span data-out='verdicttxt'></span></span>" +
         "</div>" +
-        "<p class='gr-gloss' data-out='gloss'></p>" +
       "</div>" +
     "</div>";
   }
@@ -199,12 +170,12 @@
   function gradNote(text, cls) {
     if (!text) return "";
     var t = dash(String(text))
-      .replace(/\s*\(?#\d+\)?/g, "")          // drop internal ruling refs (#1581)
+      .replace(/[ \t]*\(?#\d+\)?/g, "")          // drop internal ruling refs (#1581)
       .replace(/^\d+\s*levels?\b[\s:.-]*/i, "") // drop a bare "N levels" count prefix
-      .replace(/\s{2,}/g, " ")
+      .replace(/[ \t]{2,}/g, " ")
       .trim();
     if (!t) return "";
-    return "<p class='grad-note " + (cls || "") + "'>" + esc(t) + "</p>";
+    return D.renderField(t, { paraClass: "grad-note" + (cls ? " " + cls : "") });
   }
 
   function gradientHero(m) {
@@ -241,28 +212,31 @@
     "</section>";
   }
 
-  function nullGradient(m) {
+  // A proxy gradient stored as prose (no ranked levels to parse) shows as the stored
+  // text under its heading; an empty one prints nothing (step 5, A5, 15 Dec 2026).
+  function proseGradient(m) {
+    var t = m && m.proxy_gradient ? String(m.proxy_gradient).trim() : "";
+    if (!SHOW_LADDER || !t) return "";
     return "<section class='gradient-wrap' aria-labelledby='grad-head'>" +
-      "<h2 class='sec-head' id='grad-head'><span class='idx'>The Lit Cue</span> <span>Proxy gradient</span></h2>" +
-      "<div class='null-grad'><div class='null-grad-row'>" +
-        "<span class='null-lamp' aria-hidden='true'>" + ringMark() + "</span>" +
-        "<div class='null-body'>" +
-          "<div class='null-kicker'>Proxy gradient</div>" +
-          "<div class='null-title'>Not yet derived for " + esc(m.code) + ".</div>" +
-          "<p class='null-expl'>A proxy gradient exists only where the resolving function can be ranked across real-to-proxy substitutes. For " + clean(m.name) + " that spectrum has <b>not been worked out yet</b> - so nothing is shown here. The resolution condition above stands on its own. As this mechanism is filled in, the slider appears on the next build.</p>" +
-          "<div class='null-meta'><span class='chip'>gradient: not yet derived</span><span class='chip'>resolution condition: recorded</span></div>" +
-        "</div>" +
-      "</div></div></section>";
+      "<h2 class='sec-head' id='grad-head'><span>Proxy gradient</span></h2>" +
+      gradNote(t, "pre") +
+    "</section>";
   }
 
   // ---- subordinate phylogenetic depth -------------------------------------
   function phyloBlock(m) {
+    // 15 Dec 2026 (Maarten, Open Brain 7933 item 5, 7940 item 12): the ages are not printed for now. A later job
+    // attaches the finding that states each age; until a part has its finding it is not printed.
+    return "";
+    // 15 Dec 2026 (step 5, A5): an entry with no age rows prints no card at all.
+    var parts = phyloParts(m);
+    if (!parts) return "";
     // 25 Nov 2026: no bar and no label is derived from one age per system (the summary field
     // phylogenetic_age). Most systems have two dated parts, and the order of systems flips with
     // the part taken. The card shows the dated parts as the age table holds them, each with its
     // own grade.
     return "<div class='card'><div class='card-head'><span class='dia'></span> Phylogenetic Depth</div>" +
-      phyloParts(m) + "</div>";
+      parts + "</div>";
   }
 
   // Sourced age per part of the system (v2_mechanism_ages), each with what it
@@ -290,18 +264,22 @@
       esc(code) + " <span style='opacity:.7'>" + esc(nameOf(code)) + "</span> <span class='ar' aria-hidden='true'>&rsaquo;</span></button>";
   }
   function cascadeGroup(label, arr) {
-    if (!arr || !arr.length) return "<div class='cascade-grp'><div class='cascade-grp-label'>" + esc(label) + "</div><div class='chips-empty'>none recorded</div></div>";
+    if (!arr || !arr.length) return "";  // an empty list prints nothing (step 5, A5)
     return "<div class='cascade-grp'><div class='cascade-grp-label'>" + esc(label) + "</div><div class='chips'>" + arr.map(cascadeChip).join("") + "</div></div>";
   }
 
   function secondaryGrid(m) {
-    var mismatch = "<div class='card'><div class='card-head'><span class='dia'></span> Mismatch Prediction</div>" +
-      "<div class='card-body'>" + (m.mismatch_prediction ? clean(m.mismatch_prediction) : "<span class='chips-empty'>not yet specified</span>") + "</div></div>";
+    var mismatch = m.mismatch_prediction
+      ? "<div class='card span-2'><div class='card-head'><span class='dia'></span> Mismatch Prediction</div>" +
+        "<div class='card-body'>" + D.renderField(m.mismatch_prediction, { paraClass: "card-p", claim: { node: m.code, field: "mismatch_prediction" } }) + "</div></div>"
+      : "";
 
-    var cascade = "<div class='card span-2'><div class='card-head'><span class='dia'></span> Cascade</div><div class='card-body'>" +
-      cascadeGroup("Suppresses", m.cascade_suppresses) +
-      cascadeGroup("Suppressed by", m.cascade_suppressed_by) +
-      cascadeGroup("Interacts with", m.cascade_interacts) + "</div></div>";
+    // 15 Dec 2026 (Maarten, Open Brain 7933 item 4, 7940 item 12): the "holds down / held down by" lists are off the
+    // page; no finding stands behind any edge. The stored lists stay in the data.
+    var cascadeBody = "";
+    var cascade = cascadeBody
+      ? "<div class='card span-2'><div class='card-head'><span class='dia'></span> Cascade</div><div class='card-body'>" + cascadeBody + "</div></div>"
+      : "";
 
     var researchers = (m.source_researchers || []).map(function (n) { return "<span class='nm'>" + clean(n) + "</span>"; }).join(", ");
     // Live evidence list preview + direct link to filtered Corpus view (#m=<CODE>)
@@ -314,8 +292,7 @@
         return "<li class='ev-preview-item'>" +
           "<a class='ev-preview-link' href='/corpus.html#e=" + esc(it.eid) + "'>" + clean(it.title) + "</a>" +
           "<span class='ev-preview-meta'>" +
-            (it.cite ? clean(it.cite) + " " : "") +
-            (it.grade ? "<span class='ev-preview-grade'>" + esc(it.grade) + "</span>" : "") +
+            (it.cite ? clean(it.cite) : "") +
           "</span>" +
         "</li>";
       }).join("") + "</ul>";
@@ -339,19 +316,18 @@
     // findings report, each id linked to its finding in the corpus. No notes, no card.
     var sexdiff = "";
     if (m.sex_diff_notes) {
-      var sdHtml = esc(dash(m.sex_diff_notes)).replace(/\b(?:E|ext )(\d+)\b/g, "<a href='corpus.html#e=$1'>finding $1</a>");
       sexdiff = "<div class='card span-2'><div class='card-head'><span class='dia'></span> Sex differences in the findings</div><div class='card-body'>" +
-        "<p style='font-weight:300;font-size:.9rem;line-height:1.5'>" + sdHtml + "</p></div></div>";
+        D.renderField(m.sex_diff_notes, { paraClass: "sd-p", claim: { node: m.code, field: "sex_diff_notes" } }) + "</div></div>";
     }
 
     return "<section class='secondary' aria-label='Supporting detail'>" + mismatch + phyloBlock(m) + cascade + evidence + sexdiff + "</section>";
   }
 
   // Which convergence, if any, FORCES this mechanism. Derived from the snapshot
-  // (convergences[].forces_mechanism), never a hand-kept list: exactly 5 of the
-  // 15 mechanisms are forced today and the roster moves with the DB. The other
-  // ten are grounded in convergent evidence, not entailed by it - the label has
-  // to say which, because the derivation page and both FAQs already do.
+  // (convergences[].forces_mechanism), never a hand-kept list: the forced
+  // roster moves with the DB. Mechanisms no convergence forces are grounded in
+  // convergent evidence, not entailed by it - the label has to say which,
+  // because the derivation page and both FAQs already do.
   function forcingConvergenceFor(code) {
     var rows = D.convergences ? D.convergences() : [];
     for (var i = 0; i < rows.length; i++) {
@@ -364,21 +340,13 @@
     var c = D.convergenceByCode(cc);
     return "<span class='conv'><span class='cc'>" + esc(cc) + "</span>" + (c && c.name ? " <span class='cn'>" + clean(c.name) + "</span>" : "") + "</span>";
   }
+  // 15 Dec 2026 (Maarten, 18:02 and 18:28; Open Brain 7931): no "forced", "associated" or "grounded in" label. The
+  // convergence records stay as content: where separate fields of research agree.
   function forcedLine(m) {
     var codes = m.convergence_codes || [];
     if (!codes.length) return "";
-    var forcing = forcingConvergenceFor(m.code);
-    if (!forcing) {
-      return "<div class='forced'><span class='lbl'>Grounded in</span> " +
-        codes.map(convChip).join(" ") + "</div>";
-    }
-    var rest = codes.filter(function (cc) { return cc !== forcing; });
-    var out = "<div class='forced'><span class='lbl'>Forced by convergence</span> " + convChip(forcing) + "</div>";
-    if (rest.length) {
-      out += "<div class='forced forced--also'><span class='lbl'>Also grounded in</span> " +
-        rest.map(convChip).join(" ") + "</div>";
-    }
-    return out;
+    return "<div class='forced'><span class='lbl'>Where separate fields agree</span> " +
+      codes.map(convChip).join(" ") + "</div>";
   }
 
   // ---- cross-reference chips ----------------------------------------------
@@ -512,19 +480,11 @@
   function contextDrawer(m) {
     var rows = "";
 
-    // Forcing convergence, or - for the ten mechanisms no convergence forces -
+    // Forcing convergence, or - for mechanisms no convergence forces -
     // the convergences that ground it. Same derived rule as forcedLine().
+    // No forced or grounded label (Open Brain 7931); an empty list prints nothing (step 5, A5).
     var convCodes = m.convergence_codes || [];
-    var drawerForcing = forcingConvergenceFor(m.code);
-    if (!convCodes.length) {
-      rows += drawerRow("Grounded in", "<span class='ctx-empty'>none recorded</span>");
-    } else if (drawerForcing) {
-      rows += drawerRow("Forced by convergence", xchips([drawerForcing]));
-      var drawerRest = convCodes.filter(function (cc) { return cc !== drawerForcing; });
-      if (drawerRest.length) rows += drawerRow("Also grounded in", xchips(drawerRest));
-    } else {
-      rows += drawerRow("Grounded in", xchips(convCodes));
-    }
+    if (convCodes.length) rows += drawerRow("Where separate fields agree", xchips(convCodes));
 
     // Evidence count - live only, linked to Corpus filtered by this mechanism.
     var ev = D.evidenceCount(m.code);
@@ -536,22 +496,17 @@
 
     // Seen in (empirical demonstrations grounding this mechanism).
     var demos = demosForMechanism(m.code);
-    rows += drawerRow("Seen in (demonstrations)",
-      demos.length ? xchips(demos.map(function (d) { return d.code; })) : "<span class='ctx-empty'>none recorded</span>");
+    if (demos.length) rows += drawerRow("Seen in (demonstrations)", xchips(demos.map(function (d) { return d.code; })));
 
     // Cases (world-level narratives showing this mechanism).
     var cases = casesForMechanism(m.code);
-    var casesHtml = cases.length
-      ? cases.map(function (c) {
-          return "<a class='xref' href='case/" + esc(c.slug) + ".html'>" + esc(c.title) + "</a>";
-        }).join(" ")
-      : "<span class='ctx-empty'>none recorded</span>";
-    rows += drawerRow("Cases", casesHtml);
+    if (cases.length) rows += drawerRow("Cases", cases.map(function (c) {
+      return "<a class='xref' href='case/" + esc(c.slug) + ".html'>" + esc(c.title) + "</a>";
+    }).join(" "));
 
     // Used in (applications - A1-A6 only, A7/A8 cut and degrade to plain text).
     var apps = appsForMechanism(m.code);
-    rows += drawerRow("Used in (applications)",
-      apps.length ? xchips(apps.map(function (a) { return a.code; })) : "<span class='ctx-empty'>none recorded</span>");
+    if (apps.length) rows += drawerRow("Used in (applications)", xchips(apps.map(function (a) { return a.code; })));
 
     // Operationalization status.
     var isOps = m.code === "M3";
@@ -583,15 +538,14 @@
       "<p class='cc-body'>An AI companion delivers the surface cues of co-regulation - responsive attunement, " +
       "constant availability, apparent memory and care - without the structural function those cues evolved to mean. " +
       "M3 reads it as a co-regulator, the proxy captures the regulatory slot, and investment drifts away from real " +
-      "co-regulators who actually supply the function. The cue fires; the resolving function drains. That is this " +
-      "mechanism's proxy gradient walked out in one contemporary case.</p>" +
+      "co-regulators who actually supply the function. The cue fires; the resolving function drains.</p>" +
       "<a class='cc-link' href='case/ai-companion.html'>Read the full case &rsaquo;</a>" +
     "</aside>";
   }
 
   // ---- operationalization section -----------------------------------------
   // M3 carries the one worked example (ported from the legacy
-  // operationalization/m3-attachment.html, re-skinned to v2). The other 14
+  // operationalization/m3-attachment.html, re-skinned to v2). The remaining
   // mechanisms render an honest "not yet operationalized" empty-state. Never
   // shares the gradient stage; sits well below it.
   var M3_INDICATORS = [
@@ -654,7 +608,7 @@
     var convChip = xchip("C5");
     var kpis = "<div class='ops-kpis'>" +
       opsKpi(m.code, "Mechanism under test") +
-      "<div class='ops-kpi'><span class='ops-kpi-v'>" + convChip + "</span><span class='ops-kpi-l'>Forcing convergence</span></div>" +
+      "<div class='ops-kpi'><span class='ops-kpi-v'>" + convChip + "</span><span class='ops-kpi-l'>Convergence</span></div>" +
       opsKpi("draft", "Evaluation status (uncalibrated)") +
       opsKpi("kappa > 0.7", "Coder reliability target") +
     "</div>";
@@ -730,28 +684,33 @@
     var html = identHeader(m) +
       "<div class='diamond-rule tight'><span class='dia'></span></div>" +
       resolutionHero(m) +
-      (hasGradient(m) ? gradientHero(m) : nullGradient(m)) +
+      (hasGradient(m) ? gradientHero(m) : proseGradient(m)) +
       contextDrawer(m) +
       caseCallout(m) +
       operationalization(m) +
       secondaryGrid(m) +
       forcedLine(m);
     document.getElementById("view").innerHTML = html;
+    // 15 Dec 2026 (step 5, captain 7907): the "Proxy gradient" note above the entry shows only on an entry that
+    // has a gradient (rungs or stored prose); on the others it prints nothing (dispatch A5).
+    // 16 Dec 2026 (7978 item 3): the "Proxy gradient" note above the entry is out with the ladder.
     if (hasGradient(m)) wireAllScales(m);
     wireSecondary();
   }
 
   function renderWelcome() {
+    var mechN = (D.counts() || {}).mechanisms;
+    if (typeof mechN !== "number" || !isFinite(mechN)) mechN = (D.mechanismsOrdered() || []).length;
+    var word = D.countWord ? D.countWord(mechN) : "";
+    var heading = word ? ("The " + word + " systems") : "The systems";
     document.getElementById("view").innerHTML =
       "<div class='mech-welcome'>" +
         "<div class='mech-welcome-mark' aria-hidden='true'>" + ringMark() + "</div>" +
         "<div class='mech-welcome-eyebrow'>Mechanism explorer</div>" +
-        "<h1 class='mech-welcome-title'>The fifteen systems</h1>" +
+        "<h1 class='mech-welcome-title'>" + esc(heading) + "</h1>" +
         "<p class='mech-welcome-lead'>Each of the systems listed here produces wanting, distress, or relief in a human being. Select any one to see its resolution conditions and where modern proxies fire the cue without supplying what resolves it.</p>" +
         "<div class='mech-welcome-cues'>" +
           "<div class='mech-welcome-cue'><span class='pip'></span> Resolution conditions - what the system needs to settle</div>" +
-          "<div class='mech-welcome-cue'><span class='pip'></span> Proxy gradient - the spectrum from real to counterfeit</div>" +
-          "<div class='mech-welcome-cue'><span class='pip'></span> Phylogenetic depth - how old the circuit is</div>" +
         "</div>" +
       "</div>";
   }
@@ -775,7 +734,6 @@
     i = Math.max(0, Math.min(levels.length - 1, i));
     container._gi = i;
     var lvl = levels[i];
-    var md = modelFor(lvl.state);
     var q = function (sel) { return container.querySelector(sel); };
 
     setScaleCol(container, ".lane.fn .fn-cell", i);
@@ -806,11 +764,8 @@
       tagEl.style.display = "none";
     }
 
-    var v = q("[data-out=verdict]"), vt = q("[data-out=verdicttxt]");
-    v.classList.remove("resolves", "partial", "fails");
-    v.classList.add(md.verdict);
-    vt.textContent = VERDICT_TEXT[md.verdict];
-    q("[data-out=gloss]").textContent = VERDICT_GLOSS[md.verdict];
+    // 15 Dec 2026 (Maarten, Open Brain 7933 item 4, 7940 item 12): no verdict line per rung. The site picked it from
+    // the rung's state word; the rung's own text (label, state, note) stays.
   }
 
   function wireScale(container, levels) {
@@ -908,11 +863,29 @@
     });
     var withGrad = mechs.filter(hasGradient).length;
     document.getElementById("rail-ct").textContent = mechs.length + " indexed";
+    // Phones (15 Dec 2026, Maarten "button", OB 7911): fold the list behind one control, count from the snapshot.
+    var rail = wrap.closest ? wrap.closest(".rail") : null, tgl = document.getElementById("rail-toggle");
+    var all = document.getElementById("rail-toggle-all");
+    if (rail && tgl && all) {
+      all.innerHTML = "All " + mechs.length + " entries<span class='tw' aria-hidden='true'>&#9662;</span>";
+      rail.classList.add("is-foldable");
+      tgl.addEventListener("click", function () { setRailOpen(!rail.classList.contains("is-open")); });
+    }
+    // 16 Dec 2026 (7978 item 3): no count of ladders anywhere.
     var mc = document.getElementById("meta-count");
-    if (mc) mc.textContent = mechs.length + " mechanisms - " + withGrad + " with derived gradient";
+    if (mc) mc.textContent = mechs.length + " mechanisms";
+  }
+
+  function setRailOpen(open) {
+    var rail = document.querySelector(".rail.is-foldable"), tgl = document.getElementById("rail-toggle");
+    if (!rail || !tgl) return;
+    rail.classList.toggle("is-open", !!open);
+    tgl.setAttribute("aria-expanded", open ? "true" : "false");
   }
 
   function setActive(code) {
+    var cur = document.getElementById("rail-toggle-cur"), cm = D.mechanismByCode(code);
+    if (cur && cm) cur.innerHTML = "<span class='code'>" + esc(cm.code) + "</span>" + clean(cm.name);
     document.querySelectorAll("#switcher .mech-btn").forEach(function (b) {
       var on = b.getAttribute("data-code") === code;
       b.setAttribute("aria-selected", on ? "true" : "false");
@@ -927,6 +900,7 @@
     if (!code) return;
     opts = opts || {};
     setActive(code);
+    setRailOpen(false);
     renderMechanism(code);
     try {
       if (opts.push) history.pushState({ code: code }, "", "#" + code);
@@ -1002,6 +976,7 @@
     var isIndex = document.body.getAttribute("data-page") === "mechanisms";
     var code = h.code || (isIndex ? "M1" : "M14");
     setActive(code);
+    setRailOpen(false);
     renderMechanism(code);
     if (h.anchor && h.anchor.toUpperCase() !== code) {
       setTimeout(function () { scrollToAnchor(h.anchor); }, 0);

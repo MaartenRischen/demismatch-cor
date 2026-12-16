@@ -11,8 +11,10 @@ and this script fills it from Cor's snapshot (data/snapshot.json, the file the C
     changed, knocked_down, weaker, set_aside   criticism.counts.<key>: Cor's sentences changed, findings that did not
                   hold, findings a larger test found weaker, records set aside with their reason (OB 6408, 6424)
     objections    entries on the objections page (article.obj-item in objections.html)
+    forced        systems a convergence forces (distinct convergences.forces_mechanism)
+    associated    the other systems (mechanisms - forced)
 Formats (data-cor-fmt): "comma" (default, 6,797), "plain" (6797), "thousands" (rounded down: 6,000, for "over 6,000"),
-"words" (fifteen; up to 99, else digits).
+"words" (fifteen; up to 99, else digits), "Words" (the same, capitalised: Fifteen).
 An attribute cannot hold a span: a tag with data-cor-in="findings works" gets the numbers in its content="..." filled
 in that order (a meta description).
 
@@ -58,6 +60,11 @@ def counts(snapshot=None, objections_html=None):
         if n:
             out['objections'] = n
     tables = snap.get('tables') or {}
+    # Systems a convergence forces, and the rest (associated), counted from the rows (step 5, 15 Dec 2026).
+    if tables.get('convergences') is not None:
+        forced = {(r.get('forces_mechanism') or '').strip() for r in tables['convergences']} - {''}
+        out['forced'] = len(forced)
+        out['associated'] = out['mechanisms'] - len(forced)
     if 'extractions' in tables and 'mechanism_evidence' in tables:
         ext = {e['id'] for e in tables['extractions']}
         per = collections.defaultdict(set)
@@ -73,6 +80,9 @@ def fmt(n, f):
         return str(n)
     if f == 'thousands':
         return '{:,}'.format(n // 1000 * 1000)
+    if f == 'Words':  # the same, capitalised, for the start of a sentence
+        w = fmt(n, 'words')
+        return w[:1].upper() + w[1:]
     if f == 'words':
         if n < 20:
             return ONES[n]

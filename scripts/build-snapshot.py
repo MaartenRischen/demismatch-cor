@@ -465,7 +465,13 @@ REF_ONLY_KEYS = {
 #                weaker = "Weaker in a larger test".
 #   set_aside    the records taken off the counted challenge list, grouped by reason (rules below).
 # ----------------------------------------------------------------------------
-WORKSPACE = ROOT.parent
+# COR_WORKSPACE names the demismatch-workspace checkout to read the write log and triage files from, when the
+# site clone does not sit inside an up-to-date one (step 5 preview, 15 Dec 2026).
+import os as _os
+WORKSPACE = Path(_os.environ["COR_WORKSPACE"]) if _os.environ.get("COR_WORKSPACE") else next(
+    (p for p in (ROOT.parent, ROOT.parent.parent) if (p / "_audit" / "fix_log.jsonl").exists()),
+    ROOT.parent,
+)
 CRIT_GROUPS = [
     # key, label, summary, pattern. Order matters: the first match wins.
     ("measured", "The study measured something else",
@@ -1012,11 +1018,11 @@ def main():
     # public count) are filtered server-side, so Content-Range counts stay core-only. The two
     # link tables are tiered through their extraction (inner embed, stripped below).
     light = {
-        "works": "select=id,title,authors,year,work_type,importance,primary_researcher_id,doi,pmid,isbn,url,journal,volume,issue,pages,in_physical_collection,tier&tier=eq.core",
-        "extractions": "select=id,work_id,mechanism_codes,foundation_codes,evidence_quality,source_type,tier&tier=eq.core",
-        "researchers": "select=id,name,tier,spec_role,institution",
-        "mechanism_evidence": "select=id,mechanism_code,extraction_id,evidence_role,v2_extractions!inner(tier)&v2_extractions.tier=eq.core",
-        "parameter_evidence": "select=*,v2_extractions!inner(tier)&v2_extractions.tier=eq.core",
+        "works": "select=id,title,authors,year,work_type,importance,primary_researcher_id,doi,pmid,isbn,url,journal,volume,issue,pages,in_physical_collection,tier&tier=eq.core&order=id",
+        "extractions": "select=id,work_id,mechanism_codes,foundation_codes,evidence_quality,source_type,tier&tier=eq.core&order=id",
+        "researchers": "select=id,name,tier,spec_role,institution&order=id",
+        "mechanism_evidence": "select=id,mechanism_code,extraction_id,evidence_role,v2_extractions!inner(tier)&v2_extractions.tier=eq.core&order=id",
+        "parameter_evidence": "select=*,v2_extractions!inner(tier)&v2_extractions.tier=eq.core&order=id",
     }
 
     for t in tables:
@@ -1024,6 +1030,12 @@ def main():
         rows, count = fetch(t, params)
         for r in rows:
             r.pop("v2_extractions", None)
+        # 15 Dec 2026 (step 5): a paged read without a stable order can return a row twice and skip another
+        # (the 09:39 UTC build held 16,065 finding rows but only 12,800 distinct ids). Every paged read above
+        # carries order=id; this stops the build if a table still comes back with a repeated id.
+        _ids = [r.get("id") for r in rows if isinstance(r, dict) and r.get("id") is not None]
+        if len(_ids) != len(set(_ids)):
+            raise SystemExit(f"  ! v2_{t}: {len(_ids)} rows but {len(set(_ids))} distinct ids: paging returned repeats; not writing a snapshot")
         snapshot["counts"][t] = count if count is not None else len(rows)
         cleaned = [scrub_row(r, t) for r in rows]
         snapshot["tables"][t] = cleaned
@@ -2224,7 +2236,7 @@ def main():
     quote_by_ext = {}
     if ev_ext_ids:
         ids_csv = ",".join(str(i) for i in ev_ext_ids)
-        qrows, _ = fetch("extractions", "select=id,author_quote,evidence_quality,content&id=in.(" + ids_csv + ")")
+        qrows, _ = fetch("extractions", "select=id,author_quote,evidence_quality,content&order=id&id=in.(" + ids_csv + ")")
         for e in qrows:
             quote_by_ext[e.get("id")] = {
                 "author_quote": e.get("author_quote"),

@@ -438,8 +438,9 @@ export async function runContradictionGate({ dist, snap, repoRoot, fetchImpl } =
       count: softHits.length,
       hits: softHits,
       note:
-        `DB mechanisms=${C.mechanisms}. Partial senses are legitimate (the 10 associated ` +
-        "mechanisms; the 14 systems beside touch, M15). Soft: check each hit is a partial, not a stale total.",
+        `DB mechanisms=${C.mechanisms}. Partial senses are legitimate (for example the ` +
+        `${C.mechanisms - new Set((T.convergences || []).map((c) => String(c.forces_mechanism || "").trim()).filter(Boolean)).size} ` +
+        "associated mechanisms, counted from the snapshot). Soft: check each hit is a partial, not a stale total.",
     });
   }
 

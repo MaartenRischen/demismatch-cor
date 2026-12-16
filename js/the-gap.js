@@ -87,7 +87,7 @@
         "In the world humans evolved in, a baby was cared for by many people: the father, grandmothers, aunts, older brothers and sisters, and trusted people outside the family.",
         "The modern household leaves that work to one or two adults. That is a shortage of hands, and no failure of the parents."
       ],
-      why: "Separate field teams saw many people caring for babies in forager groups from the Hadza to the Aka. How much of the care came from others varied a lot. The idea that humans are cooperative breeders, and the calorie argument behind it, are Sarah Hrdy's reading. The label does not cover them."
+      why: "Separate field teams saw many people caring for babies in forager groups from the Hadza to the Aka. How much of the care came from others varied a lot. The idea that humans are cooperative breeders, and the calorie argument behind it, are Sarah Hrdy's reading."
     },
     "EEA-DIET-02": {
       says: [
@@ -97,13 +97,13 @@
       why: "The modern half rests on Michael Moss's reporting from inside the food industry. The ancestral half rests on reconstructions, and the ancestral fiber figure (100 to 150 grams a day, against about 20 today) is disputed."
     }
   };
-  var HOW_TO_READ = "How to read this card: EEA means the world humans evolved in. The label says how well the ancestral picture was tested. Below are the ancestral picture, today's, the gap between them, and the findings behind it.";
+  var HOW_TO_READ = "How to read this card: EEA means the world humans evolved in. Below are the ancestral picture, today's, the gap between them, and the findings behind it.";
 
   function plainBlock(p) {
     var pl = PLAIN[p.code];
     if (!pl) return "";
-    var l = label(p.evidence_grade);
-    var lab = l ? '<b class="pv-lab pv-lab--' + esc(GRADE_TIER[l] || "neutral") + '">' + esc(l.charAt(0).toUpperCase() + l.slice(1)) + ".</b> " : "";
+    // 15 Dec 2026 (Maarten, Open Brain 7932, 7940 items 8 and 12): no grade word on a baseline row.
+    var lab = "";
     var says = pl.says.map(function (t) { return esc(t); }).join(" ");
     return '<div class="pv-plain">' +
       '<p class="pv-says">' + says + "</p>" +
@@ -114,6 +114,7 @@
   }
 
   function gradeBadge(grade) {
+    return "";  // 15 Dec 2026: no grade badge (Open Brain 7940 items 8 and 12); the stored grade stays in the data
     var l = label(grade);
     if (!l) return "";  // an empty grade shows nothing (blank labels, 1 Dec 2026)
     var tier = GRADE_TIER[l] || "neutral";
@@ -139,11 +140,8 @@
   }
 
   function evidenceBlock(ev) {
-    if (!ev || !ev.length) {
-      return '<div class="gap-row"><div class="gap-k">Evidence</div>' +
-        '<div class="gap-v"><p class="gap-none">No evidence link yet - the primary source is not in Cor. ' +
-        "This parameter rests on its mechanism link and the prose; full-text-pending.</p></div></div>";
-    }
+    // No linked findings prints nothing: the row's own text names its studies (step 5, A5, 15 Dec 2026).
+    if (!ev || !ev.length) return "";
     var items = ev.map(function (e) {
       var w = workForExt(e.extraction_id);
       var citeText = "";
@@ -160,7 +158,7 @@
         ? ' &middot; <a class="gap-ev-doi" href="https://doi.org/' + encodeURI(doiVal) + '" target="_blank" rel="noopener">DOI &#8599;</a>'
         : "";
       var meta = extLink + doiLink +
-        (e.evidence_quality ? " &middot; " + clean(label(e.evidence_quality)) : "") +
+        // no grade word beside a study (Open Brain 7940 item 8)
         (e.evidence_role ? " &middot; " + clean(e.evidence_role) : "");
       var quote = e.author_quote
         ? '<q class="gap-quote">' + clean(e.author_quote) + "</q>"
@@ -173,12 +171,32 @@
 
   function row(k, v) {
     if (v == null || !String(v).trim()) return "";
+    var body = (D && D.renderField) ? D.renderField(v, { paraClass: "gap-p", foldClass: "cor-fold--ref" }) : cleanML(v);
     return '<div class="gap-row"><div class="gap-k">' + esc(k) + '</div>' +
-      '<div class="gap-v">' + cleanML(v) + "</div></div>";
+      '<div class="gap-v">' + body + "</div></div>";
+  }
+
+  // Maarten, 15 Dec 2026, 06:40: an empty "life now" line is never shown as "no information". The modern side of the
+  // row is in the entries it is tied to, so the card points there, by name, in one fixed line.
+  function nowPointer(p) {
+    var codes = p.mechanism_codes || [];
+    var links = codes.map(function (c) {
+      var mo = D.mechanismByCode ? D.mechanismByCode(c) : null;
+      var name = mo && mo.name ? mo.name : c;
+      return '<a href="mechanism.html#' + esc(c) + '">' + clean(name) + "</a>";
+    });
+    if (!links.length) return "";
+    var list = links.length === 1 ? links[0]
+      : links.slice(0, -1).join(", ") + " and " + links[links.length - 1];
+    return '<div class="gap-row gap-row--now"><div class="gap-k">How humans live now</div>' +
+      '<div class="gap-v"><p class="gap-p">How this goes now is in: ' + list + ".</p></div></div>";
   }
 
   // Confidence note: the rubric-v2 line stays in view; the v1 history folds.
   function confidence(p) {
+    // 15 Dec 2026 (Open Brain 7940 items 8 and 12): the grading note is the reason for the stored grade ("Grade,
+    // rubric v2: tested once ..."). With the grade off the page it is not printed either. It stays in the data.
+    return "";
     var note = p.confidence_note;
     if (!note || !String(note).trim()) return "";
     var parts = String(note).split(/\n\s*\n(?=Earlier grading notes)/);
@@ -192,15 +210,12 @@
   }
 
   function card(p) {
-    var l = label(p.evidence_grade);
-    var contested = (p.contested && l !== "contested")
-      ? '<span class="gap-contested" title="genuinely disputed in the literature">contested</span>'
-      : "";
+    // No "contested" chip and no grade attribute (Open Brain 7940 items 8 and 12).
+    var contested = "";
     var isPlain = !!PLAIN[p.code];
     var mAttr = (p.mechanism_codes || []).join(" ");
-    var gAttr = l || "ungraded";
     return '<article class="gap-card"' + (isPlain ? ' data-plain="1"' : "") +
-      ' data-grade="' + esc(gAttr) + '" data-mechs="' + esc(mAttr) + '" id="' + esc(p.code) + '">' +
+      ' data-mechs="' + esc(mAttr) + '" id="' + esc(p.code) + '">' +
       '<header class="gap-card-head">' +
         '<div class="gap-card-h">' +
           '<h3 class="gap-card-title">' + clean(p.name) + "</h3>" +
@@ -211,7 +226,7 @@
       plainBlock(p) +
       mechChips(p.mechanism_codes) +
       row("How humans lived", p.eea_baseline) +
-      row("How humans live now", p.modern_default) +
+      (p.modern_default && String(p.modern_default).trim() ? row("How humans live now", p.modern_default) : nowPointer(p)) +
       row("The gap", p.gap_statement) +
       row("What counts", p.resolution_unit) +
       confidence(p) +
@@ -221,17 +236,10 @@
   }
 
   function honestyBanner() {
-    var raw = D.eeaGradeCounts ? D.eeaGradeCounts() : {};
-    var counts = {};
-    Object.keys(raw).forEach(function (g) { var l = label(g); counts[l] = (counts[l] || 0) + raw[g]; });
-    var order = D.PUBLIC_GRADE_ORDER || Object.keys(counts);
-    var legend = order.filter(function (l) { return counts[l]; }).map(function (l) {
-      return '<span class="gap-leg ' + "gap-grade--" + (GRADE_TIER[l] || "neutral") + '">' + esc(l) + " &middot; " + counts[l] + "</span>";
-    }).join("");
+    // 15 Dec 2026 (Open Brain 7940 item 8): no grade legend and no list of grade words.
+    var legend = "";
     var banner =
-      "This layer holds EEA numbers <b>next to</b> the spec, not inside it. Each label says how well the " +
-      "ancestral figure was tested: <b>tested many times</b>, <b>tested once</b>, <b>seen in animals</b>, " +
-      "<b>argued, not yet tested</b> or <b>contested</b>. Most of the information environment is held out. " +
+      "This layer holds EEA numbers <b>next to</b> the spec, not inside it. Most of the information environment is held out. " +
       "Exact figures from single forager populations are <b>illustrative, not constants</b>.";
     return '<p class="gap-banner-txt">' + banner + "</p>" +
       (legend ? '<div class="gap-legend">' + legend + "</div>" : "");
@@ -301,7 +309,6 @@
           '<div class="gap-jump-list">' + jumpLinks + '</div>' +
         '</nav>' +
         '<div class="gap-filters" aria-label="Filter baseline records">' +
-          '<div class="gap-frow"><span class="gap-nav-lbl">Grade</span><div class="gap-chips" id="gap-fgrade">' + gradeChips + '</div></div>' +
           '<div class="gap-frow"><span class="gap-nav-lbl">System</span><div class="gap-chips" id="gap-fmech">' + mechChips + '</div></div>' +
           '<div class="gap-fstatus" id="gap-fstatus" aria-live="polite"></div>' +
         '</div>' +

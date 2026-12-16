@@ -65,27 +65,26 @@
     var gl = marks.length
       ? marks.map(function (k) { return gradeLabel(k.replace(/ /g, "_")); }).join(" \u00b7 ")
       : gradeLabel(f.epistemic_grade);
-    // Suppress the grade chip when it just restates the layer (e.g. frame -> "Frame").
-    if (gl && (marks.length || !has(f.layer) || gl.toLowerCase() !== f.layer.toLowerCase())) {
-      top.appendChild(el("span", "node-grade", C.esc(gl)));
-    }
+    // 15 Dec 2026 (Maarten, Open Brain 7933 item 4, 7940 item 12): no grade chip on a principle. The stored grade
+    // and the "(graded X)" marks stay in the data and in the statement text.
+    gl = "";
     node.appendChild(top);
 
     if (has(f.statement)) {
-      node.appendChild(el("p", "node-statement", C.clean(f.statement)));
+      node.insertAdjacentHTML("beforeend", C.renderField(f.statement, { paraClass: "node-statement", foldClass: "cor-fold--deriv", claim: { node: f.code, field: "statement" } }));
     }
 
     if (has(f.derivation)) {
       var fc = el("div", "node-forced");
-      fc.appendChild(el("span", "lbl", "Forced by"));
-      fc.appendChild(el("span", "txt", C.clean(f.derivation)));
+      fc.appendChild(el("span", "lbl", "Derivation"));
+      fc.appendChild(el("div", "txt", C.renderField(f.derivation, { paraClass: "node-txt-p", foldClass: "cor-fold--deriv" })));
       node.appendChild(fc);
     }
 
     if (has(f.scope_notes)) {
       var sc = el("div", "node-scope");
       sc.appendChild(el("span", "lbl", "Scope"));
-      sc.appendChild(el("span", "txt", C.clean(f.scope_notes)));
+      sc.appendChild(el("div", "txt", C.renderField(f.scope_notes, { paraClass: "node-txt-p", foldClass: "cor-fold--deriv" })));
       node.appendChild(sc);
     }
 
@@ -151,10 +150,10 @@
         head.appendChild(el("span", "gp-link gp-link-static", headHtml));
       }
 
-      // relation . confidence, surfaced verbatim from the edge (data-driven).
+      // The edge's relation, verbatim. Its confidence (high, medium) is a fixed field and is not printed as a verdict
+      // (15 Dec 2026, labels are not findings; Open Brain 7940 item 12).
       var meta = [];
       if (has(p.relation)) meta.push(p.relation.trim());
-      if (has(p.confidence)) meta.push(p.confidence.trim());
       if (meta.length) {
         head.appendChild(el("span", "gp-meta", C.clean(meta.join(" · "))));
       }
@@ -177,12 +176,11 @@
     var top = el("div", "node-top");
     top.appendChild(el("span", "node-code", C.clean(c.code)));
     if (has(c.name)) top.appendChild(el("span", "node-name", C.clean(c.name)));
-    var gl = gradeLabel(c.epistemic_grade);
-    if (gl) top.appendChild(el("span", "node-grade", C.esc(gl)));
+    // No grade chip on a convergence (Open Brain 7940 item 12); the stored grade stays in the data.
     node.appendChild(top);
 
     if (has(c.statement)) {
-      node.appendChild(el("p", "node-statement", C.clean(c.statement)));
+      node.insertAdjacentHTML("beforeend", C.renderField(c.statement, { paraClass: "node-statement", foldClass: "cor-fold--deriv", claim: { node: c.code, field: "statement" } }));
     }
 
     // grounded in -> the foundational parent(s) this convergence instantiates
@@ -206,8 +204,9 @@
       node.appendChild(wrap);
     }
 
-    // forces -> mechanism: the route from the derivation door into the spec
-    var fm = has(c.forces_mechanism) ? c.forces_mechanism.trim() : "";
+    // 15 Dec 2026 (Maarten, 18:02 and 18:28; Open Brain 7931): no "Forces" arrow from a convergence to a system. The
+    // stored forces_mechanism stays in the data, unshown.
+    var fm = "";
     if (fm) {
       var m = C.mechanismByCode(fm);
       var row = el("div", "forces-mech");
@@ -224,12 +223,9 @@
         "Forces mechanism " + C.clean(fm) + (m && has(m.name) ? " - " + C.clean(m.name) : ""));
       row.appendChild(a);
       node.appendChild(row);
-    } else {
-      var none = el("div", "fm-none");
-      none.appendChild(el("span", "dia", ""));
-      none.appendChild(el("span", null, "No single forced mechanism"));
-      node.appendChild(none);
     }
+    // An empty forces_mechanism prints nothing (step 5, A5, 15 Dec 2026). Which systems are forced and which are
+    // associated stays stated once, counted from the rows, in the mechanism layer's summary.
     return node;
   }
 
@@ -265,11 +261,17 @@
     return block;
   }
 
+  // 15 Dec 2026 (Open Brain 7931): the arrows between layers no longer say "forces"; a plain arrow keeps the reading
+  // order of the stack. Between the convergences and the systems there is none (gapConnector).
   function forcingConnector() {
     var f = el("div", "forcing");
     f.setAttribute("aria-hidden", "true");
     f.appendChild(el("span", "arr", ""));
-    f.appendChild(el("span", null, "forces"));
+    return f;
+  }
+  function gapConnector() {
+    var f = el("div", "layer-gap");
+    f.setAttribute("aria-hidden", "true");
     return f;
   }
 
@@ -306,13 +308,13 @@
     ofLayer("consequence"), foundationNode, "deriv-consequence"));
   frag.appendChild(forcingConnector());
 
-  // convergences C1..C14, numeric
+  // convergences, numeric
   var convs = byCodeNum((C.convergences() || []).filter(function (c) { return has(c.code); }));
   frag.appendChild(layerBlock(
     "layer-convergence", "05", "Convergences",
-    "Separate research traditions arriving at the same shape. Each one forces part of the structure underneath.",
+    "Separate research traditions arriving at the same shape.",
     convs, convergenceNode));
-  frag.appendChild(forcingConnector());
+  frag.appendChild(gapConnector());
 
   // mechanisms terminal row
   var mechBlock = el("section", "layer-block");
@@ -320,7 +322,7 @@
   mh.id = "layer-mechanism";
   mh.appendChild(el("span", "layer-num", "06"));
   mh.appendChild(el("span", "layer-name", "Mechanisms"));
-  mh.appendChild(el("span", "layer-desc", "The architecture the stack forces. Each opens its detail view."));
+  mh.appendChild(el("span", "layer-desc", "Each opens its detail view."));
   mechBlock.appendChild(mh);
 
   var mRail = el("div", "layer-rail");

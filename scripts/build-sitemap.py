@@ -28,11 +28,9 @@ ROOT_ORDER = [
     "the-gap.html",
     "reference.html",
     "faq.html",
-    "bridge-paper.html",
     "constitutional.html",
     "programme.html",
     "objections.html",
-    "rerun.html",
     "search-logs.html",
     "mindmap.html",
 ]

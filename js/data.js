@@ -66,6 +66,93 @@
     }).join("<br><br>");
   }
 
+  // Split a prose field into cleaned, non-empty paragraphs on blank lines.
+  function paragraphs(v) {
+    if (v == null) return [];
+    var t = normalizeDashes(scrub(String(v)));
+    if (!t) return [];
+    return t.split(/\n{2,}/).map(function (p) { return p.trim(); }).filter(Boolean);
+  }
+
+  // Render a prose field preserving paragraphs. Single-paragraph fields render
+  // as one <p> (visually identical to short legacy entries). Multi-paragraph
+  // fields show the first paragraph openly and place paragraphs 2..N inside a
+  // <details class="cor-fold"> labelled "The studies and limits" so the full
+  // text stays in the baked HTML for no-JS readers.
+  // Link Cor's citation numbers to their finding in the corpus. Stored text cites
+  // a finding as "ext N" (also "ext N, M" and "ext N and M") or "EN"; the words
+  // stay exactly as stored, each number becomes a link to corpus.html#e=N.
+  // Runs on escaped HTML (digits and "ext" are unchanged by escaping).
+  function findingLink(n, text) {
+    return "<a class='cite-ext' href='corpus.html#e=" + n + "'>" + text + "</a>";
+  }
+  function linkFindings(html) {
+    if (!html) return html;
+    return String(html)
+      .replace(/\bext\.? ?(\d+)((?:(?:, ?| and | to )\d+)*)/g, function (m, first, rest) {
+        var out = findingLink(first, m.slice(0, m.length - rest.length));
+        if (rest) out += rest.replace(/\d+/g, function (n) { return findingLink(n, n); });
+        return out;
+      })
+      .replace(/\bE(\d{3,5})\b/g, function (m, n) { return findingLink(n, m); });
+  }
+
+  function renderField(v, opts) {
+    opts = opts || {};
+    var ps = paragraphs(v);
+    if (!ps.length) return "";
+    // Every long field links its citations unless the caller passes transform: false.
+    var xf = opts.transform === false ? null
+      : (typeof opts.transform === "function" ? opts.transform : linkFindings);
+    function fmt(p) {
+      var h = esc(p).replace(/\n/g, "<br>");
+      return xf ? xf(h) : h;
+    }
+    var pCls = opts.paraClass ? " class='" + esc(opts.paraClass) + "'" : "";
+    var prefix = opts.prefixHtml || "";
+    // The place for the claim-count line (opts.claim = {node, field}); prints nothing until it has numbers.
+    var cl = opts.claim ? claimCountLine(opts.claim.node, opts.claim.field) : "";
+    var firstHtml = "<p" + pCls + ">" + prefix + fmt(ps[0]) + "</p>";
+    if (ps.length === 1) return firstHtml + cl;
+
+    var label = opts.foldLabel || "The studies and limits";
+    var fCls = "cor-fold" + (opts.foldClass ? " " + opts.foldClass : "");
+    var restHtml = ps.slice(1).map(function (p) {
+      return "<p>" + fmt(p) + "</p>";
+    }).join("");
+    return firstHtml +
+      "<details class='" + esc(fCls) + "'>" +
+        "<summary class='cor-fold-sum'>" +
+          "<span class='cor-fold-txt'>" + esc(label) + "</span>" +
+          "<span class='cor-fold-tw' aria-hidden='true'>&rsaquo;</span>" +
+        "</summary>" +
+        "<div class='cor-fold-body'>" + restHtml + "</div>" +
+      "</details>" + cl;
+  }
+
+  // One plain line per claim in place of the grade words (Maarten, 15 Dec 2026: "the tags out, claim counts in";
+  // Open Brain 7932, 7940 item 9): how many studies a claim rests on, sorted found it / found nothing / found the
+  // opposite. The numbers come from the job CLAIM-COUNTS. Until a table claim_counts is in the snapshot, with rows
+  // {node, field, line}, this prints nothing.
+  function claimCountLine(node, field) {
+    if (!node) return "";
+    var rows = (SNAP.tables && SNAP.tables.claim_counts) || [];
+    var out = rows.filter(function (r) { return r && r.node === node && (!field || r.field === field) && r.line; })
+      .map(function (r) { return "<p class='claim-count'>" + esc(r.line) + "</p>"; });
+    return out.join("");
+  }
+
+  // Spell out a small count in words (0-99, matching corcounts.py); digits above.
+  var ONES = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split(" ");
+  var TENS = "twenty thirty forty fifty sixty seventy eighty ninety".split(" ");
+  function countWord(n) {
+    if (typeof n !== "number" || !isFinite(n) || n < 0) return "";
+    n = Math.floor(n);
+    if (n < 20) return ONES[n];
+    if (n < 100) return TENS[Math.floor(n / 10) - 2] + (n % 10 ? "-" + ONES[n % 10] : "");
+    return String(n);
+  }
+
   // ---- accessors ------------------------------------------------------------
   function table(name) { return (SNAP.tables && SNAP.tables[name]) || []; }
   function counts() { return SNAP.counts || {}; }
@@ -115,7 +202,7 @@
     return "derived proxy gradients: " + gradientCount() + " of " + mech + " mechanisms";
   }
 
-  // Canonical mechanism ordering: M1..M15 (numeric within prefix).
+  // Canonical mechanism ordering: numeric within prefix (M before R).
   function mechanismsOrdered() {
     return mechanisms().slice().sort(function (a, b) {
       function key(c) {
@@ -454,7 +541,8 @@
   function eeaGradeCounts() {
     var out = {};
     eeaParameters().forEach(function (p) {
-      var g = p.evidence_grade || "ungraded";
+      var g = p.evidence_grade;
+      if (!g) return;  // an empty grade is counted nowhere (blank labels, 1 Dec 2026; Maarten, 15 Dec 2026)
       out[g] = (out[g] || 0) + 1;
     });
     return out;
@@ -470,6 +558,10 @@
     esc: esc,
     clean: clean,
     cleanMultiline: cleanMultiline,
+    paragraphs: paragraphs,
+    renderField: renderField,
+    linkFindings: linkFindings,
+    countWord: countWord,
     normalizeDashes: normalizeDashes,
     scrub: scrub,
     table: table,
@@ -513,6 +605,7 @@
     eeaForMechanism: eeaForMechanism,
     eeaGradeCounts: eeaGradeCounts,
     gradePublic: gradePublic,
+    claimCountLine: claimCountLine,
     mechanismLabelCounts: mechanismLabelCounts,
     gradeMarks: gradeMarks,
     PUBLIC_GRADE_ORDER: PUBLIC_GRADE_ORDER,
