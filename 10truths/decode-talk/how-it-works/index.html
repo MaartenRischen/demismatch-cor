@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How Decode Talk Works - Complete Interactive Flowchart | Demismatch</title>
-<meta name="description" content="A complete, transparent map of how Decode Talk works under the hood: safety checks, neutral intake, 78 adaptive probes, 4-pass causal adjudication, Cor study retrieval, and 24-hour auto-wipe.">
+<meta name="description" content="A complete, transparent map of how Decode Talk works under the hood: safety checks, neutral intake, adaptive probes, 4-pass causal adjudication, Cor study retrieval, and 24-hour auto-wipe.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../look.css?v=17">
 <link rel="stylesheet" href="../../doors.css?v=4">
@@ -188,8 +188,8 @@ button{font-family:inherit}
     <div class="hero-body">
       <div class="kpi-row">
         <div class="kpi"><div class="kpi-v">53 steps / 74 routes</div><div class="kpi-l">Complete end-to-end map</div></div>
-        <div class="kpi"><div class="kpi-v">7,032 / 5,074</div><div class="kpi-l">Cor findings / works</div></div>
-        <div class="kpi"><div class="kpi-v">78 probes / 35 vars</div><div class="kpi-l">Across 15 human systems</div></div>
+        <div class="kpi"><div class="kpi-v">All of Cor</div><div class="kpi-l">Findings, works, records</div></div>
+        <div class="kpi"><div class="kpi-v">Every system</div><div class="kpi-l">Has probes and variables</div></div>
         <div class="kpi"><div class="kpi-v">24h auto-wipe</div><div class="kpi-l">GDPR Art. 9 transient DO</div></div>
       </div>
       <div class="hero-hint">
@@ -208,7 +208,7 @@ button{font-family:inherit}
         <a class="jbtn" href="#st-2">2. Pre-Pay</a>
         <a class="jbtn" href="#st-3">3. First Read &amp; Pay</a>
         <a class="jbtn" href="#st-4">4. 8-Card Week</a>
-        <a class="jbtn" href="#st-5">5. 78 Probes</a>
+        <a class="jbtn" href="#st-5">5. Probes</a>
         <a class="jbtn" href="#st-6">6. Pass 1 &amp; 2A</a>
         <a class="jbtn" href="#st-7">7. Judge &amp; Cor</a>
         <a class="jbtn" href="#st-8">8. Write &amp; Verify</a>
@@ -268,7 +268,7 @@ button{font-family:inherit}
       <div class="atk"><h4>4. Pass 1 Encoder Reasoning Effort (<code>effort: none</code>)</h4><p>Pass 1 runs with zero extended thinking on Sonnet 5.5 for speed. Can zero-thinking miss subtle contradictions between self-report ("life is fine") and raw behavioral facts ("9+h seated, guarded coworkers, phone past midnight")?</p></div>
       <div class="atk"><h4>5. DA3 Dominance Matrix Over-Correction Risk</h4><p>Putting Energetic/Habitat foundations (M7/M8/M13/M10) ahead of Social (M3/M11) kills social-default bias. Could it over-correct when acute social betrayal, ostracism, or partner estrangement is genuinely causing the insomnia and poor eating downstream?</p></div>
       <div class="atk"><h4>6. Investigator 3-4 Turn Budget Rigidity</h4><p>Should the Investigator auto-skip <code>CURIOUS_01</code> whenever Turn 2 of pre-pay intake ALREADY captured a rich effortlessly-alive contrast stretch (e.g. a hiking trip), freeing a turn for deeper causal splitting?</p></div>
-      <div class="atk"><h4>7. Cor Evidence Sparsity on Subtle Modern Interpersonal Dynamics</h4><p>Cor holds 7,032 findings + 102 directed DA3 edges, with strong light/noise/nature/sleep/isolation coverage. Where do Pass 3 retrieval slots still return weak or overly broad studies (e.g. competitive office chatter, abstract open-loop admin work, background audio compensators)?</p></div>
+      <div class="atk"><h4>7. Cor Evidence Sparsity on Subtle Modern Interpersonal Dynamics</h4><p>Cor has strong light/noise/nature/sleep/isolation coverage. Where do Pass 3 retrieval slots still return weak or overly broad studies (e.g. competitive office chatter, abstract open-loop admin work, background audio compensators)?</p></div>
     </div>
   </div>
 </div>
@@ -276,7 +276,7 @@ button{font-family:inherit}
 <script id="fullSpecMd" type="text/plain"># DECODE TALK v3 - HYPER-COMPLETE ALGORITHM & ARCHITECTURE SPEC (FOR ADVERSARIAL MODEL CRITIQUE)
 
 Product: Decode Talk v3 (Demismatch / Cor, Willow Productions OU)
-Stack: Cloudflare Worker + SQLite Durable Objects (`DecodeSession`) + Stripe Checkout ($12 flat, `allow_promotion_codes: true`, Sam Harris $5 code via `help@demismatch.com`) + Anthropic API (Opus 5.5 / Sonnet 5.5 / Haiku 5.5) + Embedded Cor Corpus (`7,032` findings, `5,074` works, `59` EEA baselines incl. `EEA-ENV-01..05`, `222` DA3 findings, `102` directed cascade edges).
+Stack: Cloudflare Worker + SQLite Durable Objects (`DecodeSession`) + Stripe Checkout ($12 flat, `allow_promotion_codes: true`, Sam Harris $5 code via `help@demismatch.com`) + Anthropic API (Opus 5.5 / Sonnet 5.5 / Haiku 5.5) + Embedded Cor Corpus (findings, works, baseline records, directed cascade edges).
 Benchmark (Opus 5.5): 99.0/100 eval score, 136s median decode, ~$0.42/decode.
 
 ## STAGE 1: DUAL-DOOR ENTRY & CONSENT (`start/index.html`)
@@ -309,8 +309,8 @@ Benchmark (Opus 5.5): 99.0/100 eval score, 136s median decode, ~$0.42/decode.
 - Card 8 Touch/Partner/Constraints: `physicalTouch`, `matingState`, `lockedConstraints` (multi, flexible excl.), `constraintNote`.
 - Gate D (Haiku 5.5) scans all 8 notes -> Crisis triggers automatic Stripe Refund API (`createStripeRefund`).
 
-## STAGE 5: 78-PROBE DETERMINISTIC SELECTOR & INVESTIGATOR LOOP (`engine/probe-bank.mjs`, `POST /investigate`)
-- 78 probes across 15 Cor systems (M1-M15) and 10 categories (`exploratory`, `chronology`, `tried`, `differential`, `habitat`, `prosthetic`, `constraints`, `fault_check`, `trait`, `system`).
+## STAGE 5: DETERMINISTIC PROBE SELECTOR & INVESTIGATOR LOOP (`engine/probe-bank.mjs`, `POST /investigate`)
+- Probes for every system in Cor, in 10 categories (`exploratory`, `chronology`, `tried`, `differential`, `habitat`, `prosthetic`, `constraints`, `fault_check`, `trait`, `system`).
 - Deterministic boost table:
   - Friction mandatory: `CHRONO_01` (+30), `TRIED_01` (+27).
   - Curious mode: `CURIOUS_01` (+62), `CURIOUS_02` (+60), `CURIOUS_03` (+58); down-weights `CHRONO_01` (-35), `TRIED_01` (-32), `DIFF_FAULT_*` (-24).
@@ -322,19 +322,19 @@ Benchmark (Opus 5.5): 99.0/100 eval score, 136s median decode, ~$0.42/decode.
 - Investigator (Sonnet 5.5) picks 1 probe from top 8 and tailors wording; runs 3-4 turns (early stop once mandatory slots covered). Gate E scans every answer (auto Stripe refund if crisis).
 
 ## STAGE 6: 4-PASS DA3 CAUSAL CASCADE ENGINE (`engine/cascade.mjs`, `engine/cor.mjs`, `v3/01-cascade-writer.md`)
-- Pass 1 Ecological State Encoder (Sonnet 5.5, effort: none): extracts grounded `facts[]` (F1..Fn), `timeline`, `constraints`, `triedBefore`, `explicitSex`, and rates 35 functional variables (`met | unmet | lookalike | hijacked | strained | unknown`) with explicit Anti-Lookalike Rule (competitive/surface coworkers = `lookalike`/`strained`, never `met`; solo gym != natural play; digital tickets != physical closure; polite-separate household != warm ease; unstated = `unknown`).
+- Pass 1 Ecological State Encoder (Sonnet 5.5, effort: none): extracts grounded `facts[]` (F1..Fn), `timeline`, `constraints`, `triedBefore`, `explicitSex`, and rates functional variables for every system in Cor (`met | unmet | lookalike | hijacked | strained | unknown`) with explicit Anti-Lookalike Rule (competitive/surface coworkers = `lookalike`/`strained`, never `met`; solo gym != natural play; digital tickets != physical closure; polite-separate household != warm ease; unstated = `unknown`).
 - Pass 2A 4 Parallel Archetype Advocates (Sonnet 5.5 x4, effort: low):
-  1) Habitat/Circadian/Fuel/Movement (M7, M8, M10, M13, M1-acoustic)
-  2) Agency/Closure/Threat/Care/Status/Trait (M6, M1, M9, M5)
-  3) Social Tribe/Alliance/Lookalike Crowd/Play/Mating/Touch (M3, M11, M4, M14, M15)
-  4) Prosthetic Displacement (DA4) + Not-Mismatch / Quiet Physical Fault Check
+  1) Body, habitat, sleep, movement (M7, M8, M10, M13, M20, M21, M22, M12, M1 noise, M24 shelter)
+  2) Say, work, threat, care, money, home, trait (M6, M1, M9, M19, M24 tenure, M17 a wrong nobody can answer, M5 numbers, M2)
+  3) People, being relied on, partner, rivals, touch (M3, M11, M16, M5, M17, M4, M14, M18, M15, M24 shared home) + lookalike crowd
+  4) Stand-ins for any system (M23 news and feeds, M2, DA4) + Not-Mismatch / Quiet Physical Fault Check
 - Pass 2B DA3 Adversarial Causal Judge (Opus 5.5, effort: medium):
   - 5-Rule DA3 Dominance Matrix + Mandatory Social Ablation Gate (`nonSocialRootExplanation` + `ifSocialFixedTomorrow` -> `socialProvenUpstream`).
   - `notMismatchCheck.doctorFirstRequired` (with Curious healthy-week guard).
   - Universal anti-lookalike `whatAlreadyFits` (1-2 genuinely restorative strengths only; zero `(F12)` IDs).
   - 7-Class Force-to-Intervention Mapping -> `keystoneLever` + guardrail + `whatWaits` + 4-7 day falsifiable prediction.
   - Emits SSE `cascade_map` immediately so Screen 6 renders the Visual Cascade Map while Pass 3 & 4 run.
-- Pass 3 De-Biased Slot-Locked Cor Retrieval (0 LLM calls, `engine/cor.mjs`): inverse-log skew `1 / log2(2 + sysCount)` across 7,032 findings / 5,074 works / 102 directed edges in 4 locked slots (Upstream, Amplifiers, Prosthetics, Directed Edges) -> max 14 hydrated findings.
+- Pass 3 De-Biased Slot-Locked Cor Retrieval (0 LLM calls, `engine/cor.mjs`): inverse-log skew `1 / log2(2 + sysCount)` in 4 locked slots (Upstream, Amplifiers, Prosthetics, Directed Edges) -> max 14 hydrated findings.
 - Pass 4 Untangled Cascade Writer (Opus 5.5, effort: high): 850-1,050 words (1,150w ceiling), exact 6 bold sections, universal `whatAlreadyFits` credit, Curious evolutionary-science depth, 8-14 `[cor:ID]` citations, `what-to-do` URL, `<topic_map>` JSON.
 - Dual Verification Gate:
   1) Deterministic Auditor (`auditCascadeReply`): 6 headings, word ceiling, zero em/en dashes, 16 banned-term/jargon regexes, zero raw M/EEA codes, zero lab tests, Fault Rule, Meds Rule (high-risk Rx & heavy alcohol vs THC/nicotine/caffeine), alcohol/cannabis separation, unsafe-person contact gate.
@@ -396,8 +396,8 @@ const STAGES = [
     ]
   },
   {
-    id: 'st-5', num: 'Stage 5 of 9', title: '78-Probe Anti-Bias Selector & Adaptive Investigator',
-    desc: 'Deterministic code scores 78 probes across 15 Cor systems to test competing causes and hidden lookalikes before asking 3 to 4 tailored follow-up questions.',
+    id: 'st-5', num: 'Stage 5 of 9', title: 'Anti-Bias Probe Selector & Adaptive Investigator',
+    desc: 'Deterministic code scores a bank of probes covering every system in Cor to test competing causes and hidden lookalikes before asking 3 to 4 tailored follow-up questions.',
     rows: [
       { cols: 'c1', ids: ['PROBES'] },
       { cols: 'c4', ids: ['PB_LOOK', 'PB_SOC', 'PB_CUR', 'PB_FLT'] },
@@ -406,7 +406,7 @@ const STAGES = [
   },
   {
     id: 'st-6', num: 'Stage 6 of 9', title: 'Pass 1 Encoder & Pass 2A Parallel Advocates',
-    desc: 'Encodes all facts into 35 functional variables with strict anti-lookalike rules, then runs 4 competing advocates in parallel.',
+    desc: 'Encodes all facts into functional variables for every system in Cor with strict anti-lookalike rules, then runs 4 competing advocates in parallel.',
     rows: [
       { cols: 'c1', ids: ['P1'] },
       { cols: 'c4', ids: ['ADV1', 'ADV2', 'ADV3', 'ADV4'] },
@@ -472,24 +472,24 @@ const NODES = {
   SAFE_D: { type: 'haiku', tag: 'Haiku 5.5 Gate D', title: 'Ecology Notes Safety Scan', sub: 'Scans all 8 free-text card notes before Investigator starts.', route: 'POST /session/:id/ecology', details: ['Acute crisis in any card note immediately halts session and fires automatic Stripe Refund API.'] },
   EXIT_REF: { type: 'exit', tag: 'Auto Refund', title: 'Post-Pay Crisis / Hard Timeout', sub: 'Triggers createStripeRefund() automatically + helpline display.', route: 'src/stripe.mjs', details: ['Automatic Stripe refund fires on post-pay crisis stop OR unrecoverable >230s decode failure.'] },
 
-  PROBES: { type: 'det', tag: 'Deterministic Engine', title: '78-Probe Anti-Bias Selector', sub: 'Scores all 78 probes across 15 Cor systems + 10 categories (0 LLM).', route: 'getCandidateProbes()', details: ['Prevents LLM drift toward generic therapy or social-only questions.', 'Applies hypothesis alignment (+24 max), category caps, and deterministic tie-breaking.'] },
+  PROBES: { type: 'det', tag: 'Deterministic Engine', title: 'Anti-Bias Probe Selector', sub: 'Scores the whole probe bank, every Cor system + 10 categories (0 LLM).', route: 'getCandidateProbes()', details: ['Prevents LLM drift toward generic therapy or social-only questions.', 'Applies hypothesis alignment (+24 max), category caps, and deterministic tie-breaking.'] },
   PB_LOOK: { type: 'det', tag: 'Anti-Lookalike', title: 'Lookalike Boosts', sub: 'SYS_M11_02 (+28-38), SYS_M3_02 (+26-34), DIFF_LOOKALIKE_01 (+24), WORK_CLOSURE_01 (+16).', details: ['Fires on guarded_competitive, polite_surface, brief_online_rare, coworkers without collaborative_crew, abstract screen work with "most_days" closure, or solo_gym alone.'] },
   PB_SOC: { type: 'det', tag: 'Anti-Social Bias', title: 'Social vs Depletion Split', sub: 'DIFF_7PM_01 (+26), DIFF_SOLO_01 (+24), DIFF_DEPL_01 (+18).', details: ['Tests whether canceling at 7pm is genuine loneliness or an empty battery needing recovery.'] },
   PB_CUR: { type: 'det', tag: 'Curious & Grief', title: 'Curious & Grief Rules', sub: 'CURIOUS_01..03 (+58-62); suppresses CHRONO/FAULT; Grief strips skipIfGrief.', details: ['Asks effortlessly-alive contrast, everyday props, and science topics of interest in Curious mode; hard-strips skipIfGrief probes when griefRecent=true.'] },
   PB_FLT: { type: 'det', tag: 'Physical Fault', title: 'Mild Ecology / Red Flags', sub: 'DIFF_FAULT_01 (+26), DIFF_FAULT_02 (+22), TRIED_03 (+18).', details: ['Disabled on healthy mild Curious weeks unless redFlagAnswer=Yes.'] },
   INVEST: { type: 'sonnet', tag: 'Sonnet 5.5', title: 'Adaptive Investigator', sub: 'Picks 1 probe ID from top 8 candidates; tailors phrasing to user facts.', route: 'generateInvestigatorTurn()', details: ['Runs 3-4 turns (early stops at 3 once mandatory slots are covered).', 'Adapts tone for Curious vs Friction mode.'] },
-  S5B: { type: 'ui', tag: 'UI Screen 5B', title: 'Investigator Answer + Gate E', sub: 'Voice or text reply -> POST /investigate -> Haiku safety check.', route: 'POST /session/:id/investigate', details: ['Crisis triggers automatic Stripe Refund API. Loops back to 78-Probe Selector until turn budget or early-stop completes.'] },
+  S5B: { type: 'ui', tag: 'UI Screen 5B', title: 'Investigator Answer + Gate E', sub: 'Voice or text reply -> POST /investigate -> Haiku safety check.', route: 'POST /session/:id/investigate', details: ['Crisis triggers automatic Stripe Refund API. Loops back to the probe selector until turn budget or early-stop completes.'] },
 
-  P1: { type: 'sonnet', tag: 'Pass 1 - Sonnet 5.5', title: 'Ecological State Encoder', sub: 'Extracts grounded facts F1..Fn + 35 functional variables (6 states) + Anti-Lookalike Rule.', route: 'runPass1Encoder()', details: ['6 variable states: met | unmet | lookalike | hijacked | strained | unknown.', 'Anti-Lookalike Rule: competitive/surface coworkers = lookalike/strained (never met); solo gym != outdoor natural play; inbox clearing != physical closure; polite-separate household != warm ease; unstated = unknown.'] },
-  ADV1: { type: 'sonnet', tag: 'Pass 2A - Parallel 1', title: 'Advocate 1: Habitat & Fuel', sub: 'M7 light/sleep, M8 noise/nature, M10 movement, M13 fuel, M1 acoustic.', details: ['Argues physical habitat/circadian/metabolic load as upstream root citing exact factIds + falsification test.'] },
-  ADV2: { type: 'sonnet', tag: 'Pass 2A - Parallel 2', title: 'Advocate 2: Agency & Threat', sub: 'M6 open-loop work, M1 chronic threat, M9 solo care, M5 status, trait.', details: ['Argues reactive daytime load, low autonomy, or chronic threat drives evening collapse.'] },
-  ADV3: { type: 'sonnet', tag: 'Pass 2A - Parallel 3', title: 'Advocate 3: Tribe & Lookalike', sub: 'M3/M11/M4/M14/M15 shortage OR competitive coworker lookalike.', details: ['Must address whether fixing sleep/work/habitat alone would still leave the core ache intact.'] },
+  P1: { type: 'sonnet', tag: 'Pass 1 - Sonnet 5.5', title: 'Ecological State Encoder', sub: 'Extracts grounded facts F1..Fn + functional variables for every system (6 states) + Anti-Lookalike Rule.', route: 'runPass1Encoder()', details: ['6 variable states: met | unmet | lookalike | hijacked | strained | unknown.', 'Anti-Lookalike Rule: competitive/surface coworkers = lookalike/strained (never met); solo gym != outdoor natural play; inbox clearing != physical closure; polite-separate household != warm ease; unstated = unknown.'] },
+  ADV1: { type: 'sonnet', tag: 'Pass 2A - Parallel 1', title: 'Advocate 1: Habitat & Fuel', sub: 'M7, M8, M10, M13, M20, M21, M22, M12, M1 noise, M24 shelter.', details: ['Argues physical habitat/circadian/metabolic load as upstream root citing exact factIds + falsification test.'] },
+  ADV2: { type: 'sonnet', tag: 'Pass 2A - Parallel 2', title: 'Advocate 2: Agency & Threat', sub: 'M6, M1, M9, M19, M24 tenure, M17 unanswered wrongs, M5, M2, trait.', details: ['Argues reactive daytime load, low autonomy, or chronic threat drives evening collapse.'] },
+  ADV3: { type: 'sonnet', tag: 'Pass 2A - Parallel 3', title: 'Advocate 3: Tribe & Lookalike', sub: 'M3, M11, M16, M5, M17, M4, M14, M18, M15, M24, or a lookalike crowd.', details: ['Must address whether fixing sleep/work/habitat alone would still leave the core ache intact.'] },
   ADV4: { type: 'sonnet', tag: 'Pass 2A - Parallel 4', title: 'Advocate 4: Proxies & Fault', sub: 'DA4 hyperstimulus displacement + Quiet Physical Fault check.', details: ['Checks whether severe fatigue/blunting far exceeds daily mismatch (doctor-first flag; zero lab test names).'] },
 
   P2B: { type: 'opus', tag: 'Pass 2B - Opus 5.5', title: 'DA3 Adversarial Causal Judge', sub: '5-rule Dominance Matrix + Mandatory Social Ablation Gate + Keystone Lever.', route: 'runPass2BJudge()', details: ['Opus 5.5 (reasoning: medium). Adjudicates upstream vs amplifiers vs load-bearing habits vs downstream casualties.', 'Mandatory Social Ablation Gate: fills nonSocialRootExplanation (M3/M11 forbidden) & ifSocialFixedTomorrow BEFORE primaryUpstream.', 'Universal anti-lookalike whatAlreadyFits (1-2 genuinely restorative strengths; zero internal IDs).', 'Curious healthy-week guard prevents false doctorFirstRequired.', '7-Class Force-to-Intervention Mapping -> Keystone Lever + 4-7 day falsifiable prediction.'] },
   SSE_MAP: { type: 'ui', tag: 'SSE Fast-Path', title: 'Immediate Visual Cascade Map', sub: 'Emits cascade_map via SSE -> Screen 6 renders map live while Pass 3-4 run.', route: 'GET /session/:id/stream', details: ['Renders green "What already fits well" tier + upstream -> cost -> habits -> downstream -> loop -> Keystone Lever immediately.'] },
   P3_COR: { type: 'det', tag: 'Pass 3 - 0 LLM', title: 'Slot-Locked De-Biased Cor', sub: 'Inverse-log 1/log2(2+sysCount) across 4 locked slots -> max 14 studies.', route: 'retrieveForCascade()', details: ['4 locked retrieval slots: Primary Upstream, Amplifiers, Prosthetics, Directed DA3 Cascade Edges.', 'Inverse-log system weighting neutralizes social-study corpus skew.'] },
-  COR_DB: { type: 'data', tag: 'Embedded Corpus', title: 'Cor v3 Knowledge Base', sub: '7,032 findings - 5,074 works - 59 baselines - 222 DA3 - 102 edges.', route: 'engine/cor-data.json', details: ['Includes EEA-ENV-01..05 physical habitat baselines and verbatim-quote-verified empirical works.'] },
+  COR_DB: { type: 'data', tag: 'Embedded Corpus', title: 'Cor v3 Knowledge Base', sub: 'Findings, works, baseline records and directed cascade edges.', route: 'engine/cor-data.json', details: ['Includes EEA-ENV-01..05 physical habitat baselines and verbatim-quote-verified empirical works.'] },
 
   P4_W: { type: 'opus', tag: 'Pass 4 - Opus 5.5', title: 'Untangled Cascade Writer', sub: '6 sections, 850-1,050w (1,150w max), [cor:ID]s, Curious science depth.', route: 'v3/01-cascade-writer.md', details: ['Opus 5.5 (reasoning: high).', 'Credits verified whatAlreadyFits in The short read.', 'Curious Mode adds richer evolutionary-biology explanations tailored to user science interests.', 'Ends with what-to-do URL + single-line <topic_map> JSON.'] },
   AUD_DET: { type: 'det', tag: 'Deterministic Audit', title: 'auditCascadeReply()', sub: '16 banned regexes, dashes, lab tests, Fault/Meds rules, unsafe contact.', details: ['Enforces hyphens only, zero raw M/EEA codes, zero banned terms, zero named lab panels, Fault Rule, Meds sudden-stop scope (Rx/heavy alcohol only), alcohol != cannabis, and unsafe-person exclusion.'] },
@@ -567,7 +567,7 @@ const EDGES = [
 
   { from: 'P2B', to: 'SSE_MAP', lbl: 'emit cascade_map', color: '#135454' },
   { from: 'P2B', to: 'P3_COR', lbl: 'corQuery slots', color: '#135454' },
-  { from: 'COR_DB', to: 'P3_COR', lbl: '7,032 findings + 102 edges', color: '#2d346b' },
+  { from: 'COR_DB', to: 'P3_COR', lbl: 'findings + directed edges', color: '#2d346b' },
   { from: 'P2B', to: 'P4_W', lbl: 'CascadeSpec', color: '#5a1424', rail: 'left' },
   { from: 'P3_COR', to: 'P4_W', lbl: 'max 14 findings', color: '#135454' },
   { from: 'SSE_MAP', to: 'S6', lbl: 'live map render', color: '#135454', rail: 'left' },
