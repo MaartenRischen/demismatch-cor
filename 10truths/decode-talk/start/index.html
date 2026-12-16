@@ -99,6 +99,7 @@ textarea:focus,input[type=text]:focus{outline:2px solid var(--teal);outline-offs
 .starter-btn{width:100%;background:var(--parchment);border:1px solid rgba(58,18,24,.22);border-radius:8px;padding:11px 13px;text-align:left;cursor:pointer;color:var(--oxblood);font:500 .92rem/1.3 var(--serif);display:flex;justify-content:space-between;align-items:center;gap:10px;transition:all .12s;min-height:46px}
 .starter-btn:hover{border-color:var(--teal);background:#efe6d1}
 .starter-btn.on{background:var(--oxblood);color:#f3ead4;border-color:var(--oxblood);box-shadow:0 2px 6px rgba(58,18,24,.14)}
+.starter-area{margin:14px 0 6px;font-size:.86rem;font-weight:650;color:var(--navy,#2d346b)}
 .starter-btn.curious{background:#edf4f1;border-color:rgba(34,93,93,.34);color:#123838}
 .starter-btn.curious:hover{background:#e1eee9;border-color:var(--teal)}
 .starter-btn.curious.on{background:var(--teal);color:#f7f3e8;border-color:var(--teal);box-shadow:0 2px 6px rgba(21,71,71,.18)}
@@ -485,6 +486,33 @@ const STARTER_PILLS = [
   'Something specific shifted or hit hard recently',
 ];
 
+// One group per area of life, so a want that has no mood word for it can still be the thing someone taps (16 Dec 2026).
+const STARTER_AREAS = [
+  ['Your body', [
+    'Pain that keeps coming back',
+    'Too hot, too cold, or rarely out in real weather',
+  ]],
+  ['Partner and family', [
+    'Jealous, or worried about being left for someone else',
+    'Wanting a partner or children, and it is not happening',
+  ]],
+  ['Your people', [
+    'Nobody around me needs what I can do',
+    'Angry about something nobody puts right',
+    'Owing someone, or feeling guilty about something I did',
+    'No play or long laughs with friends anymore',
+  ]],
+  ['What you have', [
+    'Debt or money worry, or it never feels like enough',
+    'A home I could lose, or never feel at home in',
+  ]],
+  ['What you know', [
+    'Full of news I can do nothing about',
+    'Not getting good at anything',
+  ]],
+];
+const ALL_STARTERS = [...STARTER_PILLS, ...STARTER_AREAS.flatMap(([, list]) => list)];
+
 const CURIOUS_STARTERS = [
   'Just curious what evolutionary science sees in my normal life',
   'Someone sent me this / just checking it out',
@@ -617,8 +645,8 @@ const SYSTEM_LABELS = {
 const ECOLOGY_CARDS = [
   {
     id: 'habitat',
-    title: 'Surroundings & noise',
-    sub: 'Noise, nature, and how quiet it is where you live and sleep.',
+    title: 'Home & surroundings',
+    sub: 'Noise, nature, and the place you live and sleep in.',
     questions: [
       {
         field: 'nearestNoTraffic',
@@ -652,6 +680,20 @@ const ECOLOGY_CARDS = [
         ],
       },
       {
+        field: 'homeFacts',
+        label: 'Is any of this true of your home? (Pick all that fit)',
+        type: 'multi',
+        exclusive: 'none',
+        options: [
+          ['can_be_put_out', 'Someone else could make us leave'],
+          ['no_door_to_close', 'No room where I can close the door'],
+          ['too_hot_cold', 'Too hot or too cold, and I cannot change it'],
+          ['same_temperature', 'The same temperature all year'],
+          ['damp_mold_dirt', 'Damp, mold, dirt, bad smells or pests'],
+          ['none', 'None of these'],
+        ],
+      },
+      {
         field: 'habitatNote',
         label: 'Anything missed about where you live? (optional)',
         type: 'text',
@@ -663,7 +705,7 @@ const ECOLOGY_CARDS = [
   {
     id: 'people',
     title: 'People around you',
-    sub: 'Who you are around each week - and how those conversations actually feel.',
+    sub: 'Who you see each week, how it feels, and who counts on you.',
     questions: [
       {
         field: 'dailyContact',
@@ -734,6 +776,39 @@ const ECOLOGY_CARDS = [
         ],
       },
       {
+        field: 'reliedOn',
+        label: 'Who would be stuck this week without you?',
+        type: 'single',
+        options: [
+          ['someone_only_me', 'Someone I know, and nobody could easily step in'],
+          ['someone_replaceable', 'Someone I know, and others could step in'],
+          ['only_work', 'Only people at work'],
+          ['nobody', 'Nobody'],
+        ],
+      },
+      {
+        field: 'valuedBy',
+        label: 'Who shows you that what you do is worth something?',
+        type: 'single',
+        options: [
+          ['people_who_know_me', 'People who know me well'],
+          ['now_and_then', 'Someone, now and then'],
+          ['scores_strangers', 'Mostly scores, ratings or strangers'],
+          ['rarely', 'Hardly anyone'],
+        ],
+      },
+      {
+        field: 'adultPlay',
+        label: 'Last time you played or laughed for a long while with other adults',
+        type: 'single',
+        options: [
+          ['this_week', 'This week'],
+          ['this_month', 'This month'],
+          ['months_ago', 'Months ago'],
+          ['cannot_remember', 'I cannot remember'],
+        ],
+      },
+      {
         field: 'peopleNote',
         label: 'Anything missed about the people in your week? (optional)',
         type: 'text',
@@ -745,7 +820,7 @@ const ECOLOGY_CARDS = [
   {
     id: 'workAgency',
     title: 'Daily work & control',
-    sub: 'Whether your days end in something finished, and who sets your pace.',
+    sub: 'Whether your days end in something finished, who sets your pace, and what you are learning.',
     questions: [
       {
         field: 'tangibleClosure',
@@ -779,6 +854,17 @@ const ECOLOGY_CARDS = [
         ],
       },
       {
+        field: 'gettingGoodAt',
+        label: 'Are you getting better at something?',
+        type: 'single',
+        options: [
+          ['yes_used', 'Yes, and people around me use it'],
+          ['yes_unused', 'Yes, only for myself'],
+          ['used_to', 'I used to'],
+          ['no', 'No'],
+        ],
+      },
+      {
         field: 'workNote',
         label: 'Anything missed about your work or days? (optional)',
         type: 'text',
@@ -789,8 +875,8 @@ const ECOLOGY_CARDS = [
   },
   {
     id: 'fuel',
-    title: 'Food & energy',
-    sub: 'What you eat on weekdays and how steady your energy holds.',
+    title: 'Food, drink & energy',
+    sub: 'What you eat and drink on weekdays and how steady your energy holds.',
     questions: [
       {
         field: 'weekdayDiet',
@@ -826,6 +912,17 @@ const ECOLOGY_CARDS = [
         ],
       },
       {
+        field: 'drinks',
+        label: 'What do you drink most in a day?',
+        type: 'single',
+        options: [
+          ['water', 'Water'],
+          ['coffee_tea', 'Coffee or tea'],
+          ['sweet_energy', 'Soda, juice or energy drinks'],
+          ['hardly_drink', 'I hardly drink anything'],
+        ],
+      },
+      {
         field: 'fuelNote',
         label: 'Anything missed about food or energy? (optional)',
         type: 'text',
@@ -836,8 +933,8 @@ const ECOLOGY_CARDS = [
   },
   {
     id: 'movement',
-    title: 'Sitting & movement',
-    sub: 'How much of your waking day is still versus moving.',
+    title: 'Sitting, movement & pain',
+    sub: 'How much you sit, how much you move, and whether anything hurts.',
     questions: [
       {
         field: 'sittingHours',
@@ -870,6 +967,16 @@ const ECOLOGY_CARDS = [
         placeholder: 'e.g. 3,500 or 8,000',
       },
       {
+        field: 'pain',
+        label: 'Pain in a normal week',
+        type: 'single',
+        options: [
+          ['none', 'None'],
+          ['now_and_then', 'Now and then'],
+          ['most_days', 'Most days'],
+        ],
+      },
+      {
         field: 'movementNote',
         label: 'Anything else about movement or limits? (optional)',
         type: 'text',
@@ -881,7 +988,7 @@ const ECOLOGY_CARDS = [
   {
     id: 'evening',
     title: 'Evenings & wind-down',
-    sub: 'What fills the hours once obligations stop.',
+    sub: 'What fills the hours once obligations stop, and what you take in.',
     questions: [
       {
         field: 'fillers',
@@ -912,6 +1019,16 @@ const ECOLOGY_CARDS = [
         placeholder: 'e.g. YouTube, IG, Reddit',
       },
       {
+        field: 'newsNoUse',
+        label: 'How much of the news, feeds and gossip you take in can you do nothing about?',
+        type: 'single',
+        options: [
+          ['little', 'Little of it'],
+          ['about_half', 'About half'],
+          ['most', 'Most of it'],
+        ],
+      },
+      {
         field: 'eveningNote',
         label: 'Anything else about your evenings? (optional)',
         type: 'text',
@@ -922,8 +1039,8 @@ const ECOLOGY_CARDS = [
   },
   {
     id: 'threatCare',
-    title: 'Background pressure',
-    sub: 'Whether anything heavy is sitting in the background, or if things feel fairly steady.',
+    title: 'Money & background pressure',
+    sub: 'How much you have to fall back on, and whether anything heavy is going on.',
     questions: [
       {
         field: 'backgroundLoads',
@@ -937,6 +1054,19 @@ const ECOLOGY_CARDS = [
           ['status_performance', 'Job insecurity or heavy work pressure'],
           ['health_worry', 'Ongoing health worry or pain'],
           ['solo_caregiving', 'Caring for kids or relatives mostly alone'],
+          ['anger_unanswered', 'Anger about something nobody puts right'],
+          ['owing_guilt', 'Something I owe someone, or did to someone'],
+        ],
+      },
+      {
+        field: 'enoughAhead',
+        label: 'If your income stopped today, how long could you go on?',
+        type: 'single',
+        options: [
+          ['long_enough', 'Half a year or longer'],
+          ['never_feels_enough', 'Long enough, but it never feels like enough'],
+          ['weeks_months', 'A few weeks or months'],
+          ['already_short', 'I am already short, or paying off debt'],
         ],
       },
       {
@@ -950,8 +1080,8 @@ const ECOLOGY_CARDS = [
   },
   {
     id: 'touchConstraints',
-    title: 'Touch, partner & fixed limits',
-    sub: 'Physical closeness, relationships, and fixed limits we should work around.',
+    title: 'Partner, family & fixed limits',
+    sub: 'Touch, love, children, relatives, and the limits we should work around.',
     questions: [
       {
         field: 'physicalTouch',
@@ -973,6 +1103,40 @@ const ECOLOGY_CARDS = [
           ['single_content', 'Single and content'],
           ['single_unwanted_or_apps', 'Dating or wanting a partner'],
           ['widowed_separated', 'Widowed or recently separated'],
+        ],
+      },
+      {
+        field: 'rivals',
+        label: 'Do you worry about a rival, or about being easy to replace?',
+        type: 'single',
+        options: [
+          ['no', 'No'],
+          ['sometimes', 'Sometimes'],
+          ['often', 'Often'],
+          ['not_relevant', 'Not relevant now'],
+        ],
+      },
+      {
+        field: 'childrenWish',
+        label: 'Children',
+        type: 'single',
+        options: [
+          ['have_enough', 'I have them, and want no more'],
+          ['want_not_now', 'I want them, or more, and keep putting it off'],
+          ['want_not_happening', 'I want them, or more, and it is not happening'],
+          ['do_not_want', 'I do not want them'],
+          ['grown_or_past', 'That time is behind me'],
+        ],
+      },
+      {
+        field: 'familyNear',
+        label: 'Relatives',
+        type: 'single',
+        options: [
+          ['near_like', 'Ones I like live nearby'],
+          ['far_like', 'Ones I like live far away'],
+          ['not_close', 'I am not close to them'],
+          ['none', 'I have none left'],
         ],
       },
       {
@@ -1025,6 +1189,7 @@ function blankEcology() {
       nearestNoTraffic: '',
       lastQuietNature: '',
       nightNoise: '',
+      homeFacts: [],
       habitatNote: '',
     },
     people: {
@@ -1034,39 +1199,50 @@ function blankEcology() {
       keepIfJobEnded: '',
       sharedGoalRecent: '',
       householdTexture: '',
+      reliedOn: '',
+      valuedBy: '',
+      adultPlay: '',
       peopleNote: '',
     },
     workAgency: {
       tangibleClosure: '',
       hourControl: '',
       workShape: [],
+      gettingGoodAt: '',
       workNote: '',
     },
     fuel: {
       weekdayDiet: '',
       energyCurve: [],
       mealsWithOthers: '',
+      drinks: '',
       fuelNote: '',
     },
     movement: {
       sittingHours: '',
       exertion: [],
       dailySteps: '',
+      pain: '',
       movementNote: '',
     },
     evening: {
       fillers: [],
       phoneDailyHours: '',
       topApps: '',
+      newsNoUse: '',
       eveningNote: '',
     },
     threatCare: {
       backgroundLoads: [],
+      enoughAhead: '',
       pressureNote: '',
     },
     touchConstraints: {
       physicalTouch: '',
       matingState: '',
+      rivals: '',
+      childrenWish: '',
+      familyNear: '',
       lockedConstraints: [],
       constraintNote: '',
     },
@@ -1872,7 +2048,7 @@ function renderCrisisStop() {
 
 function isCuriousEntry() {
   if (S.selectedStarters.some((st) => CURIOUS_STARTERS.includes(st))) return true;
-  if (S.selectedStarters.some((st) => STARTER_PILLS.includes(st))) return false;
+  if (S.selectedStarters.some((st) => ALL_STARTERS.includes(st))) return false;
   if (S.entryMode === 'curious') return true;
   const txt = String(S.draft || '').trim();
   if (txt && CURIOUS_TEXT_RE.test(txt)) return true;
@@ -1901,6 +2077,16 @@ function renderStart() {
       ? "Optional - anything specific you are curious about (e.g. sleep, desk work, evenings)..."
       : 'Optional - add specifics about your situation (you will also have room on the next step)...');
 
+  const starterBtn = (st) => {
+    const isOn = S.selectedStarters.includes(st);
+    return `
+      <button type="button" class="starter-btn ${isOn ? 'on' : ''}" onclick="selectStarter('${st.replace(/'/g,"\\'")}')">
+        <span>${esc(st)}</span>
+        <span class="arr">${isOn ? '&#10003;' : '+'}</span>
+      </button>
+    `;
+  };
+
   return `
     ${saved ? `
       <div class="card ok" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
@@ -1927,16 +2113,12 @@ function renderStart() {
 
       <div class="or-div" style="margin-top:4px">Pick any that fit</div>
       <div class="starter-grid">
-        ${STARTER_PILLS.map((st) => {
-          const isOn = S.selectedStarters.includes(st);
-          return `
-            <button type="button" class="starter-btn ${isOn ? 'on' : ''}" onclick="selectStarter('${st.replace(/'/g,"\\'")}')">
-              <span>${esc(st)}</span>
-              <span class="arr">${isOn ? '&#10003;' : '+'}</span>
-            </button>
-          `;
-        }).join('')}
+        ${STARTER_PILLS.map(starterBtn).join('')}
       </div>
+      ${STARTER_AREAS.map(([area, list]) => `
+        <div class="starter-area">${esc(area)}</div>
+        <div class="starter-grid">${list.map(starterBtn).join('')}</div>
+      `).join('')}
 
       <div class="or-div teal">Not struggling - just curious?</div>
       <div class="starter-grid">
@@ -2371,12 +2553,12 @@ function renderFirstRead() {
   const angles = Array.isArray(fr.competingAngles) ? fr.competingAngles.filter((a) => a && (a.label || a.hypothesis)) : [];
   const defaultPreview = curious
     ? [
-        'A 2-minute check of your ordinary week plus 3 quick contrast and science-interest questions.',
+        'A 3-minute check of your ordinary week plus 3 quick contrast and science-interest questions.',
         'Your full personal mismatch map plus the evolutionary biology and peer-reviewed studies behind each mechanism.',
         'The highest-leverage experiments to test your real ceiling, 3 follow-up questions, and a printable PDF.',
       ]
     : [
-        'A 2-minute check of your ordinary week plus 3 to 4 short timing questions to find what came first.',
+        'A 3-minute check of your ordinary week plus 3 to 4 short timing questions to find what came first.',
         'A clear map of how your week connects, with every claim linked to peer-reviewed studies.',
         'The one thing to change first that fits your actual limits, what to leave alone, 3 follow-up questions, and a printable PDF.',
       ];
@@ -2502,7 +2684,7 @@ function renderEcologyStrip() {
   return `
     <div class="prog-head">
       <span>Your ordinary week &middot; ${idx + 1} of ${ECOLOGY_CARDS.length}</span>
-      <span>About 2 minutes</span>
+      <span>About 3 minutes</span>
     </div>
     <div class="prog-track"><div class="prog-fill" style="width:${pct}%"></div></div>
 

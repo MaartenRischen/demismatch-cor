@@ -281,7 +281,7 @@ Benchmark (Opus 5.5): 99.0/100 eval score, 136s median decode, ~$0.42/decode.
 
 ## STAGE 1: DUAL-DOOR ENTRY & CONSENT (`start/index.html`)
 - Free text + optional Web Speech API voice dictation.
-- 6 Friction starters + 2 Curious starters under teal "Not struggling - just curious?" divider; `CURIOUS_TEXT_RE` auto-detects curious free text.
+- 6 Friction starters, 12 starters in five areas of life (your body, partner and family, your people, what you have, what you know) + 2 Curious starters under teal "Not struggling - just curious?" divider; `CURIOUS_TEXT_RE` auto-detects curious free text.
 - Friction mode reveals optional multi-select Timing Anchor (`waking`, `midday`, `early_evening`, `late_night`, `all_day` exclusive). Curious mode hides Timing Anchor completely.
 - Mandatory 18+ and GDPR Art. 9 checkbox gates `POST /api/decode-talk/listen`.
 
@@ -299,14 +299,14 @@ Benchmark (Opus 5.5): 99.0/100 eval score, 136s median decode, ~$0.42/decode.
 - Stripe Webhook HMAC-SHA256 / Confirm unlocks resumable `DecodeSession` Durable Object (SQLite + 24h auto-wipe alarm).
 
 ## STAGE 4: POST-PAY 8-CARD ORDINARY WEEK CHECK (`POST /session/:id/ecology`)
-- Card 1 Habitat: `outsideDoor` (synced from Screen 3), `nearestNoTraffic`, `lastQuietNature`, `nightNoise`, `habitatNote`.
-- Card 2 People: `dailyContact` (multi), `conversationTexture` (multi: `relaxed_honest`, `collaborative_crew`, `polite_surface`, `guarded_competitive`, `brief_online_rare`), `nearbyCrewCount`, `keepIfJobEnded`, `sharedGoalRecent`, `householdTexture`, `peopleNote`.
-- Card 3 Work/Agency: `tangibleClosure`, `hourControl`, `workShape` (multi), `workNote`.
-- Card 4 Food/Energy: `weekdayDiet`, `energyCurve` (multi, steady excl.), `mealsWithOthers`, `fuelNote`.
-- Card 5 Movement: `sittingHours`, `exertion` (multi, almost_none excl.), `dailySteps`, `movementNote`.
-- Card 6 Balanced Evenings: `fillers` (multi: reading/hobbies, unhurried company, walk/workout/outdoors, chores/care/crash, shows/gaming, short feeds/news, alcohol/drugs, porn/dating apps), `phoneDailyHours`, `topApps`, `eveningNote`.
-- Card 7 Neutral Pressure: `backgroundLoads` (multi, `none_objectively_safe` at top), `pressureNote`.
-- Card 8 Touch/Partner/Constraints: `physicalTouch`, `matingState`, `lockedConstraints` (multi, flexible excl.), `constraintNote`.
+- Card 1 Habitat: `outsideDoor` (synced from Screen 3), `nearestNoTraffic`, `lastQuietNature`, `nightNoise`, `homeFacts` (multi: can be put out, no door to close, too hot or cold, same temperature, damp or dirt), `habitatNote`.
+- Card 2 People: `dailyContact` (multi), `conversationTexture` (multi: `relaxed_honest`, `collaborative_crew`, `polite_surface`, `guarded_competitive`, `brief_online_rare`), `nearbyCrewCount`, `keepIfJobEnded`, `sharedGoalRecent`, `householdTexture`, `reliedOn`, `valuedBy`, `adultPlay`, `peopleNote`.
+- Card 3 Work/Agency: `tangibleClosure`, `hourControl`, `workShape` (multi), `gettingGoodAt`, `workNote`.
+- Card 4 Food/Energy: `weekdayDiet`, `energyCurve` (multi, steady excl.), `mealsWithOthers`, `drinks`, `fuelNote`.
+- Card 5 Movement: `sittingHours`, `exertion` (multi, almost_none excl.), `dailySteps`, `pain`, `movementNote`.
+- Card 6 Balanced Evenings: `fillers` (multi: reading/hobbies, unhurried company, walk/workout/outdoors, chores/care/crash, shows/gaming, short feeds/news, alcohol/drugs, porn/dating apps), `phoneDailyHours`, `topApps`, `newsNoUse`, `eveningNote`.
+- Card 7 Money & Neutral Pressure: `backgroundLoads` (multi, `none_objectively_safe` at top, with unanswered anger and owing or guilt), `enoughAhead`, `pressureNote`.
+- Card 8 Touch/Partner/Constraints: `physicalTouch`, `matingState`, `rivals`, `childrenWish`, `familyNear`, `lockedConstraints` (multi, flexible excl.), `constraintNote`.
 - Gate D (Haiku 5.5) scans all 8 notes -> Crisis triggers automatic Stripe Refund API (`createStripeRefund`).
 
 ## STAGE 5: DETERMINISTIC PROBE SELECTOR & INVESTIGATOR LOOP (`engine/probe-bank.mjs`, `POST /investigate`)
@@ -318,6 +318,7 @@ Benchmark (Opus 5.5): 99.0/100 eval score, 136s median decode, ~$0.42/decode.
   - Anti-Lookalike triggers: `hasSocialLookalike` (`guarded_competitive`, `polite_surface`, `brief_online_rare`, `coworkers_strangers` without `collaborative_crew`, `online_phone` without `close_peers`) boosts `SYS_M11_02` (+28..38), `SYS_M3_02` (+26..34), `DIFF_LOOKALIKE_01` (+24), `SYS_M5_01` (+22). Desk work + `most_days` closure boosts `WORK_CLOSURE_01` (+16). `solo_gym` alone boosts `SYS_M10_01`/`SYS_M4_01` (+12).
   - Mild ecology / red flags (disabled on healthy Curious weeks unless `redFlagAnswer=Yes`): `DIFF_FAULT_01` (+26), `DIFF_FAULT_02` (+22), `TRIED_03` (+18).
   - Grief hard filter removes all `skipIfGrief: true` probes.
+  - Every system has at least one question of its own, and what a person taps in an area of life brings its question up. No example takes relatives for a person's closest people.
   - Category diversity caps + hypothesis alignment (+24 max).
 - Investigator (Sonnet 5.5) picks 1 probe from top 8 and tailors wording; runs 3-4 turns (early stop once mandatory slots covered). Gate E scans every answer (auto Stripe refund if crisis).
 
@@ -442,7 +443,7 @@ const STAGES = [
 
 const NODES = {
   S1: { type: 'ui', tag: 'UI Screen 1', title: 'Dual-Door Entry + Voice', sub: 'Write, speak, or tap a starting point. Auto-detects curiosity or strain.', route: 'start/index.html', details: ['Subtitle & placeholder welcome both strain and curiosity.', 'CURIOUS_TEXT_RE detects curious free text ("just curious", "life is fine", "someone sent me").', 'Draft auto-saved locally in sessionStorage so refreshes never wipe input.'] },
-  DOOR_F: { type: 'ui', tag: 'Friction Door', title: '6 Friction Starters', sub: 'Exhausted, wired/snapping, numbing loops, endless work, isolated, shifted.', details: ['Sets entryMode = "friction".', 'Reveals optional multi-select Timing Anchor below.'] },
+  DOOR_F: { type: 'ui', tag: 'Friction Door', title: 'Friction Starters', sub: '6 by how it feels, 12 by area of life.', details: ['By feeling: exhausted, wired or snapping, numbing loops, endless work, isolated, shifted.', 'By area: your body, partner and family, your people, what you have, what you know.', 'Sets entryMode = "friction".', 'Reveals optional multi-select Timing Anchor below.'] },
   DOOR_C: { type: 'ui', tag: 'Curious Door', title: '2 Curious Starters', sub: 'Teal band: "Not struggling - just curious?" (Layout B).', details: ['1) Just curious what evolutionary science sees in my normal life.', '2) Someone sent me this / just checking it out.', 'Sets entryMode = "curious", clears sharpestWhen[], and hides Timing Anchor completely.'] },
   ANCHOR: { type: 'ui', tag: 'Timing Anchor', title: 'When Feel Most (Multi)', sub: 'Waking, Midday, Early evening, Late night, Constant all day (excl.).', details: ['Multi-select enabled ("Constant all day" clears others).', 'Hidden completely in Curious mode.'] },
   CONSENT: { type: 'det', tag: 'Hard Gate', title: '18+ & GDPR Art. 9 Consent', sub: 'Blocks all API calls until checked. Auto-wiped in 24h; no IP logged.', route: 'POST /listen', details: ['Server independently enforces body.consentAge === true && body.consentArt9 === true (HTTP 400 otherwise).'] },
@@ -462,14 +463,14 @@ const NODES = {
   CHECKOUT: { type: 'det', tag: 'Stripe + Gate C', title: 'Checkout & Stripe Payment', sub: 'Flat $12 + allow_promotion_codes: true + Haiku Gate C.', route: 'POST /checkout', details: ['Runs Gate C safety scan before opening Stripe Checkout ($0 if crisis).', 'Stripe allow_promotion_codes: true applies $5 scholarship codes cleanly.', 'Verified via Webhook HMAC-SHA256 OR /session/:id/confirm fallback.'] },
   DO_INIT: { type: 'data', tag: 'Cloudflare DO', title: 'DecodeSession DO (SQLite)', sub: 'Resumable session state + 24h auto-wipe alarm armed.', route: 'src/session-do.mjs', details: ['Survives mobile Safari tab sleep, Wi-Fi drops, and Worker eviction.', 'Persists kv + events tables for live SSE /stream and /state?after=seq polling.'] },
 
-  C1: { type: 'ui', tag: 'Card 1 / 8', title: 'Habitat & Noise', sub: 'nearestNoTraffic, lastQuietNature, nightNoise, habitatNote.', details: ['outsideDoor automatically synced from Screen 3 surroundings.'] },
-  C2: { type: 'ui', tag: 'Card 2 / 8', title: 'People + Conv. Texture', sub: 'dailyContact + conversationTexture (anti-lookalike), crew, home.', details: ['conversationTexture multi-select: relaxed_honest, collaborative_crew, polite_surface, guarded_competitive, brief_online_rare.', 'Separates competitive/transactional coworkers from genuine non-competitive tribe.'] },
-  C3: { type: 'ui', tag: 'Card 3 / 8', title: 'Work & Control', sub: 'tangibleClosure, hourControl, multi workShape, workNote.', details: ['Multi-select workShape combines study, gig work, caregiving, physical work, or desk work.'] },
-  C4: { type: 'ui', tag: 'Card 4 / 8', title: 'Food & Energy', sub: 'weekdayDiet, multi energyCurve (steady excl.), shared meals, note.', details: ['Includes atypical options (skipped_barely, low_all_day).'] },
-  C5: { type: 'ui', tag: 'Card 5 / 8', title: 'Sitting & Movement', sub: 'sittingHours, multi exertion (almost_none excl.), steps, note.', details: ['Separates solo_gym, physical_labor, light_walking, and physical_play_with_others.'] },
-  C6: { type: 'ui', tag: 'Card 6 / 8', title: 'Balanced Evenings', sub: 'Rebalanced positive + proxy fillers (alcohol separate from cannabis).', details: ['Positive evening options split cleanly: reading/hobbies, unhurried company, walk/workout/outdoors.', 'Alcohol or other drugs strictly kept separate from cannabis/weed.'] },
-  C7: { type: 'ui', tag: 'Card 7 / 8', title: 'Neutral Pressure', sub: 'backgroundLoads ("Things feel fairly steady" at top), pressureNote.', details: ['Exclusive steady option at top keeps the questionnaire balanced and neutral.'] },
-  C8: { type: 'ui', tag: 'Card 8 / 8', title: 'Touch, Partner & Limits', sub: 'physicalTouch, matingState, multi lockedConstraints, note.', details: ['Locked constraints feed directly into Pass 2B Keystone Lever feasibility.'] },
+  C1: { type: 'ui', tag: 'Card 1 / 8', title: 'Home & Surroundings', sub: 'nearestNoTraffic, lastQuietNature, nightNoise, homeFacts, note.', details: ['outsideDoor automatically synced from Screen 3 surroundings.'] },
+  C2: { type: 'ui', tag: 'Card 2 / 8', title: 'People + Conv. Texture', sub: 'dailyContact + conversationTexture (anti-lookalike), crew, home, reliedOn, valuedBy, adultPlay.', details: ['conversationTexture multi-select: relaxed_honest, collaborative_crew, polite_surface, guarded_competitive, brief_online_rare.', 'Separates competitive/transactional coworkers from genuine non-competitive tribe.'] },
+  C3: { type: 'ui', tag: 'Card 3 / 8', title: 'Work & Control', sub: 'tangibleClosure, hourControl, multi workShape, gettingGoodAt, workNote.', details: ['Multi-select workShape combines study, gig work, caregiving, physical work, or desk work.'] },
+  C4: { type: 'ui', tag: 'Card 4 / 8', title: 'Food, Drink & Energy', sub: 'weekdayDiet, multi energyCurve (steady excl.), shared meals, drinks, note.', details: ['Includes atypical options (skipped_barely, low_all_day).'] },
+  C5: { type: 'ui', tag: 'Card 5 / 8', title: 'Sitting, Movement & Pain', sub: 'sittingHours, multi exertion (almost_none excl.), steps, pain, note.', details: ['Separates solo_gym, physical_labor, light_walking, and physical_play_with_others.'] },
+  C6: { type: 'ui', tag: 'Card 6 / 8', title: 'Balanced Evenings', sub: 'Rebalanced positive + proxy fillers (alcohol separate from cannabis), newsNoUse.', details: ['Positive evening options split cleanly: reading/hobbies, unhurried company, walk/workout/outdoors.', 'Alcohol or other drugs strictly kept separate from cannabis/weed.'] },
+  C7: { type: 'ui', tag: 'Card 7 / 8', title: 'Money & Neutral Pressure', sub: 'backgroundLoads ("Things feel fairly steady" at top), enoughAhead, pressureNote.', details: ['Exclusive steady option at top keeps the questionnaire balanced and neutral.'] },
+  C8: { type: 'ui', tag: 'Card 8 / 8', title: 'Partner, Family & Limits', sub: 'physicalTouch, matingState, rivals, childrenWish, familyNear, multi lockedConstraints, note.', details: ['Locked constraints feed directly into Pass 2B Keystone Lever feasibility.'] },
   SAFE_D: { type: 'haiku', tag: 'Haiku 5.5 Gate D', title: 'Ecology Notes Safety Scan', sub: 'Scans all 8 free-text card notes before Investigator starts.', route: 'POST /session/:id/ecology', details: ['Acute crisis in any card note immediately halts session and fires automatic Stripe Refund API.'] },
   EXIT_REF: { type: 'exit', tag: 'Auto Refund', title: 'Post-Pay Crisis / Hard Timeout', sub: 'Triggers createStripeRefund() automatically + helpline display.', route: 'src/stripe.mjs', details: ['Automatic Stripe refund fires on post-pay crisis stop OR unrecoverable >230s decode failure.'] },
 
