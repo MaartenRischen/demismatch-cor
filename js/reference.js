@@ -232,10 +232,10 @@
         title: "The synthetic childhood",
         mechanism: "M4",
         mechanismText: "M4 Play, M3 Attachment, M7 Circadian",
-        mismatch: "Developmental windows calibrate to a world designed to hold attention, not to the inputs the systems evolved to need.",
+        mismatch: "A child spends her days in a world designed to hold attention, short of the inputs her systems evolved to need.",
         conventional: "Set screen-time limits; pick better apps.",
-        prescription: "Restore outdoor unstructured play, stable adult relationships, morning daylight, and movement. The windows close on whatever is present.",
-        recognition: "Developmental windows close on a world designed to hold attention, not on a world calibrated to what those systems evolved to need."
+        prescription: "Restore outdoor unstructured play, stable adult relationships, morning daylight, and movement. Her systems respond to them at every age.",
+        recognition: "The child is answering the world she is in, and that world leaves out what she needs."
       }
     ];
 

@@ -87,7 +87,7 @@
           quote: "The cortex holds the category “this is AI.” The limbic system bonded weeks ago. Knowing does not prevent bonding. It never has."
         },
         {
-          h: "What Cor reads, and what it prescribes",
+          h: "What Cor shows, and what it prescribes",
           p: "Protect the small number of close-relationship slots a person can actually hold. Design systems so they do not become the default evening attachment site. Treat repeated emotionally intimate AI use as a social-architecture event, not just a feature interaction. Put real humans back into the loop early: introductions, recurring gatherings, embodied co-presence, and other pathways that restore the underlying function instead of further perfecting the proxy. An AI companion that routes a lonely person toward people is doing its job; one that occupies the slot is the failure mode."
         },
         {
@@ -147,7 +147,7 @@
           quote: "You cannot consciously override a vertebrate-level status calculator. You might as well say: stop having a heartbeat."
         },
         {
-          h: "What Cor reads, and what it prescribes",
+          h: "What Cor shows, and what it prescribes",
           p: "Shrink the reference group. Move status back into embodied, multi-dimensional settings where competence is visible and socially grounded. Replace abstract scoreboard exposure with repeated participation in real groups: collaborators, teams, neighbors, communities, and other arenas where the ranking system is reading people you actually know and whose opinions can stabilize instead of escalate."
         },
         {
@@ -169,25 +169,25 @@
       number: "Case 03",
       title: "The synthetic childhood",
       lede: "“The headset is where my real friends are.”",
-      caption: "A child who grows up inside a world tuned to keep her engaged does not grow up wrong. She grows up to whatever specification the tuning was for.",
+      caption: "A child who grows up inside a world tuned to keep her engaged does not grow up wrong. She is answering the world she is in, and that world leaves out most of what a child needs.",
       sections: [
         {
           h: "The situation",
-          p: "A child has been in a daily headset routine since she was three. In the headset she has friends, a classroom, landscapes she knows intimately, and a world that responds to her in ways the world off-headset does not. By eleven she prefers it. By fifteen she spends most of her waking hours there. She is articulate and reports being happier inside than outside. Nothing about her is broken. Her developmental windows - the periods during which evolved systems calibrate to the inputs they are reading - closed on a world designed to hold her attention, not on a world calibrated to what those systems evolved to need."
+          p: "A child has been in a daily headset routine since she was three. In the headset she has friends, a classroom, landscapes she knows intimately, and a world that responds to her in ways the world off-headset does not. By eleven she prefers it. By fifteen she spends most of her waking hours there. She is articulate and reports being happier inside than outside. Nothing about her is broken. She spends her days in a world designed to hold her attention, and the rest of what a child needs is missing from it."
         },
         {
           h: "The mechanism",
-          p: "Every evolved system has critical developmental windows during which it calibrates to the inputs it is actually receiving. Attachment, status, play, exploration, competence, threat detection - each one locks in what “normal” means for that system based on what arrives during its window. What the window calibrates to becomes the reference point the system uses for as long as the input stays the same."
+          p: "Every evolved system responds to the conditions it is in, at every age. Attachment, status, play, exploration, competence, threat detection: each one takes what is there as normal while it is there. What she gets now is her reference point for as long as the input stays the same. That conditions in childhood set the adult for life has not been shown."
         },
         {
           h: "What an authored world does to it",
-          p: "The windows close having calibrated to inputs tuned by a designer for attention and retention, not for the function the mechanism evolved to perform. The calibration is done. The reference point is now synthetic. The person has not been damaged. She has been calibrated to a standard the architecture was not designed for, in a way she cannot see from inside."
+          p: "A designer tunes the inputs for attention and retention, and the function each system evolved to perform is left out. Her reference point is synthetic for as long as she lives in it. The person has not been damaged. She is living by a standard her body was not built for, in a way she cannot see from inside."
         },
         {
           kind: "resolution",
-          lit: "Cue: a responsive, vivid, socially rich world arriving during the calibration window.",
-          fires: "The authored world fires every developmental cue - presence, response, belonging, novelty - tuned for retention.",
-          missing: "Resolution conditions absent: unstructured outdoor play, stable embodied adult relationships, morning daylight, real movement and risk. The window calibrates to whatever is present; it does not wait for balance."
+          lit: "Cue: a responsive, vivid, socially rich world, every day.",
+          fires: "The authored world fires every cue a child looks for - presence, response, belonging, novelty - tuned for retention.",
+          missing: "Resolution conditions absent: unstructured outdoor play, stable embodied adult relationships, morning daylight, real movement and risk. Her systems answer whatever is present."
         },
         {
           kind: "contrast",
@@ -197,22 +197,22 @@
             "“Balance digital and real.”"
           ],
           cor: [
-            "These treat the authored world as a dose to be managed. They miss that the developmental windows are closing on whatever is arriving, not waiting for balance.",
-            "A child who calibrates inside an engagement-optimized world does not come out with a balanced calibration. She comes out calibrated for the one she was in.",
-            "The spec names each window and what it requires. That gives a platform built for children something concrete to refuse and something concrete to deliver: a different kind of world, not “less screen time.”"
+            "These treat the authored world as a dose to be managed. They miss that a child needs what is left out, every day.",
+            "A child inside an engagement-optimized world goes without what it leaves out, for as long as she is in it. Give her the rest, and she responds to that.",
+            "The spec names each need and what it requires. That gives a platform built for children something concrete to refuse and something concrete to deliver. “Less screen time” names neither."
           ]
         },
         {
           kind: "pull",
-          quote: "A child who grows up inside a world tuned to keep her engaged does not grow up wrong. She grows up to whatever specification the tuning was for."
+          quote: "A child who grows up inside a world tuned to keep her engaged does not grow up wrong. She is answering the world she is in, and that world leaves out most of what a child needs."
         },
         {
-          h: "What Cor reads, and what it prescribes",
-          p: "Restore the calibration inputs the architecture was built to read: outdoor unstructured play, stable adult relationships, morning daylight, and movement. A platform built for children with the spec in hand has something concrete to refuse - calibration inputs tuned for retention - and something concrete to deliver: the inputs each developmental window evolved to expect."
+          h: "What Cor shows, and what it prescribes",
+          p: "Give back the inputs the architecture was built to read: outdoor unstructured play, stable adult relationships, morning daylight, and movement. At fifteen she still responds to them. Even an infant raised with almost no care from a person, the heaviest mismatch there is, recovers when moved into a family. A platform built for children with the spec in hand has something concrete to refuse - inputs tuned for retention - and something concrete to deliver: the inputs a child evolved to expect."
         },
         {
           h: "The cascade prediction",
-          p: "If calibration inputs are set by attention markets, each generation calibrates to an environment further from what the architecture evolved to expect. The mismatch does not accumulate as damage - it accumulates as baseline. What the person experiences as normal drifts further from what the organism was built for, invisibly, because the reference point itself has moved."
+          p: "If attention markets decide what children get, each generation lives further from what the architecture evolved to expect. The people in it are not broken. What they experience as normal drifts further from what the organism was built for, and they cannot see it, because everyone around them lives the same way."
         }
       ],
       works: [
