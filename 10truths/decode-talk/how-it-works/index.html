@@ -266,7 +266,7 @@ button{font-family:inherit}
       <div class="atk"><h4>2. Free First Read Model Leverage (Sonnet 5.5 vs. Opus 5.5)</h4><p>Free First Read runs on Sonnet 5.5 (~$0.01/read) while the paid decode runs on Opus 5.5 (~$0.42). Since Screen 4 is the primary $12 conversion hook, is saving ~$0.035/free visitor a false economy if Opus 5.5 lifts conversion by even 2-3 percentage points?</p></div>
       <div class="atk"><h4>3. Pre-Pay vs. Post-Pay Information Asymmetry on Curious Users</h4><p>Curious users arrive with no stated complaint and skip the 8-card Week Check until after paying $12. Does Yesterday + 3 Basics give Screen 4 enough sharp ecological contrast for a real "holy shit" moment, or should 1-2 texture questions move pre-pay?</p></div>
       <div class="atk"><h4>4. Pass 1 Encoder Reasoning Effort (<code>effort: none</code>)</h4><p>Pass 1 runs with zero extended thinking on Sonnet 5.5 for speed. Can zero-thinking miss subtle contradictions between self-report ("life is fine") and raw behavioral facts ("9+h seated, guarded coworkers, phone past midnight")?</p></div>
-      <div class="atk"><h4>5. DA3 Dominance Matrix Over-Correction Risk</h4><p>Putting Energetic/Habitat foundations (M7/M8/M13/M10) ahead of Social (M3/M11) kills social-default bias. Could it over-correct when acute social betrayal, ostracism, or partner estrangement is genuinely causing the insomnia and poor eating downstream?</p></div>
+      <div class="atk"><h4>5. Weighing Wants on Four Grounds</h4><p>No want outranks another. The judge weighs each want in play by what is at stake, how far it is from met, how many facts it explains and what it holds down, and names two leads when the facts do not separate them. Where can the judge still lean on a habit instead of these grounds?</p></div>
       <div class="atk"><h4>6. Investigator 3-4 Turn Budget Rigidity</h4><p>Should the Investigator auto-skip <code>CURIOUS_01</code> whenever Turn 2 of pre-pay intake ALREADY captured a rich effortlessly-alive contrast stretch (e.g. a hiking trip), freeing a turn for deeper causal splitting?</p></div>
       <div class="atk"><h4>7. Cor Evidence Sparsity on Subtle Modern Interpersonal Dynamics</h4><p>Cor has strong light/noise/nature/sleep/isolation coverage. Where do Pass 3 retrieval slots still return weak or overly broad studies (e.g. competitive office chatter, abstract open-loop admin work, background audio compensators)?</p></div>
     </div>
@@ -321,15 +321,16 @@ Benchmark (Opus 5.5): 99.0/100 eval score, 136s median decode, ~$0.42/decode.
   - Category diversity caps + hypothesis alignment (+24 max).
 - Investigator (Sonnet 5.5) picks 1 probe from top 8 and tailors wording; runs 3-4 turns (early stop once mandatory slots covered). Gate E scans every answer (auto Stripe refund if crisis).
 
-## STAGE 6: 4-PASS DA3 CAUSAL CASCADE ENGINE (`engine/cascade.mjs`, `engine/cor.mjs`, `v3/01-cascade-writer.md`)
+## STAGE 6: 4-PASS CAUSAL CASCADE ENGINE (`engine/cascade.mjs`, `engine/cor.mjs`, `v3/01-cascade-writer.md`)
 - Pass 1 Ecological State Encoder (Sonnet 5.5, effort: none): extracts grounded `facts[]` (F1..Fn), `timeline`, `constraints`, `triedBefore`, `explicitSex`, and rates functional variables for every system in Cor (`met | unmet | lookalike | hijacked | strained | unknown`) with explicit Anti-Lookalike Rule (competitive/surface coworkers = `lookalike`/`strained`, never `met`; solo gym != natural play; digital tickets != physical closure; polite-separate household != warm ease; unstated = `unknown`).
 - Pass 2A 4 Parallel Archetype Advocates (Sonnet 5.5 x4, effort: low):
   1) Body, habitat, sleep, movement (M7, M8, M10, M13, M20, M21, M22, M12, M1 noise, M24 shelter)
   2) Say, work, threat, care, money, home, trait (M6, M1, M9, M19, M24 tenure, M17 a wrong nobody can answer, M5 numbers, M2)
   3) People, being relied on, partner, rivals, touch (M3, M11, M16, M5, M17, M4, M14, M18, M15, M24 shared home) + lookalike crowd
   4) Stand-ins for any system (M23 news and feeds, M2, DA4) + Not-Mismatch / Quiet Physical Fault Check
-- Pass 2B DA3 Adversarial Causal Judge (Opus 5.5, effort: medium):
-  - 5-Rule DA3 Dominance Matrix + Mandatory Social Ablation Gate (`nonSocialRootExplanation` + `ifSocialFixedTomorrow` -> `socialProvenUpstream`).
+- Pass 2B Adversarial Causal Judge (Opus 5.5, effort: medium):
+  - Wants and principles never compete: principles (cost-benefit, favouring kin, signalling) run on whichever wants are in play. No fixed ranking among wants.
+  - `wantWeights` per want in play: stake, distance from met, facts explained, what it holds down. `leadTest`: if the lead were fixed tomorrow, strongest rival, `coLeading` when the facts do not separate two wants.
   - `notMismatchCheck.doctorFirstRequired` (with Curious healthy-week guard).
   - Universal anti-lookalike `whatAlreadyFits` (1-2 genuinely restorative strengths only; zero `(F12)` IDs).
   - 7-Class Force-to-Intervention Mapping -> `keystoneLever` + guardrail + `whatWaits` + 4-7 day falsifiable prediction.
@@ -351,7 +352,7 @@ Benchmark (Opus 5.5): 99.0/100 eval score, 136s median decode, ~$0.42/decode.
 2. Free First Read model choice: Sonnet 5.5 (~$0.01) vs Opus 5.5 (~$0.04-$0.05) conversion ROI on $12 checkout.
 3. Pre-pay vs post-pay information asymmetry on Curious users (Yesterday + 3 Basics vs moving 1-2 texture Qs pre-pay).
 4. Pass 1 Encoder `reasoning: none` on Sonnet 5.5 missing subtle self-report vs behavioral contradictions.
-5. DA3 Dominance Matrix over-correction risk when acute social betrayal/ostracism drives downstream sleep/food collapse.
+5. Weighing wants on four grounds: where the judge can still lean on a habit.
 6. Investigator 3-4 turn budget rigidity (auto-skipping `CURIOUS_01` when Turn 2 already captured a strong contrast stretch).
 7. Cor evidence sparsity on subtle interpersonal dynamics (competitive office chatter, abstract open-loop admin work, background audio compensators).
 </script>
@@ -413,7 +414,7 @@ const STAGES = [
     ]
   },
   {
-    id: 'st-7', num: 'Stage 7 of 9', title: 'Pass 2B DA3 Causal Judge & Pass 3 De-Biased Cor Retrieval',
+    id: 'st-7', num: 'Stage 7 of 9', title: 'Pass 2B Causal Judge & Pass 3 De-Biased Cor Retrieval',
     desc: 'Opus 5.5 adjudicates upstream causes vs. downstream effects, emits the live Visual Map immediately, and pulls slot-locked peer-reviewed studies.',
     rows: [
       { cols: 'c1', ids: ['P2B'] },
@@ -474,7 +475,7 @@ const NODES = {
 
   PROBES: { type: 'det', tag: 'Deterministic Engine', title: 'Anti-Bias Probe Selector', sub: 'Scores the whole probe bank, every Cor system + 10 categories (0 LLM).', route: 'getCandidateProbes()', details: ['Prevents LLM drift toward generic therapy or social-only questions.', 'Applies hypothesis alignment (+24 max), category caps, and deterministic tie-breaking.'] },
   PB_LOOK: { type: 'det', tag: 'Anti-Lookalike', title: 'Lookalike Boosts', sub: 'SYS_M11_02 (+28-38), SYS_M3_02 (+26-34), DIFF_LOOKALIKE_01 (+24), WORK_CLOSURE_01 (+16).', details: ['Fires on guarded_competitive, polite_surface, brief_online_rare, coworkers without collaborative_crew, abstract screen work with "most_days" closure, or solo_gym alone.'] },
-  PB_SOC: { type: 'det', tag: 'Anti-Social Bias', title: 'Social vs Depletion Split', sub: 'DIFF_7PM_01 (+26), DIFF_SOLO_01 (+24), DIFF_DEPL_01 (+18).', details: ['Tests whether canceling at 7pm is genuine loneliness or an empty battery needing recovery.'] },
+  PB_SOC: { type: 'det', tag: 'Tells Two Apart', title: 'Missing People vs Empty Day', sub: 'DIFF_7PM_01 (+26), DIFF_SOLO_01 (+24), DIFF_DEPL_01 (+18).', details: ['Asks what tells missing people from an emptied day. Neither is the default.'] },
   PB_CUR: { type: 'det', tag: 'Curious & Grief', title: 'Curious & Grief Rules', sub: 'CURIOUS_01..03 (+58-62); suppresses CHRONO/FAULT; Grief strips skipIfGrief.', details: ['Asks effortlessly-alive contrast, everyday props, and science topics of interest in Curious mode; hard-strips skipIfGrief probes when griefRecent=true.'] },
   PB_FLT: { type: 'det', tag: 'Physical Fault', title: 'Mild Ecology / Red Flags', sub: 'DIFF_FAULT_01 (+26), DIFF_FAULT_02 (+22), TRIED_03 (+18).', details: ['Disabled on healthy mild Curious weeks unless redFlagAnswer=Yes.'] },
   INVEST: { type: 'sonnet', tag: 'Sonnet 5.5', title: 'Adaptive Investigator', sub: 'Picks 1 probe ID from top 8 candidates; tailors phrasing to user facts.', route: 'generateInvestigatorTurn()', details: ['Runs 3-4 turns (early stops at 3 once mandatory slots are covered).', 'Adapts tone for Curious vs Friction mode.'] },
@@ -483,10 +484,10 @@ const NODES = {
   P1: { type: 'sonnet', tag: 'Pass 1 - Sonnet 5.5', title: 'Ecological State Encoder', sub: 'Extracts grounded facts F1..Fn + functional variables for every system (6 states) + Anti-Lookalike Rule.', route: 'runPass1Encoder()', details: ['6 variable states: met | unmet | lookalike | hijacked | strained | unknown.', 'Anti-Lookalike Rule: competitive/surface coworkers = lookalike/strained (never met); solo gym != outdoor natural play; inbox clearing != physical closure; polite-separate household != warm ease; unstated = unknown.'] },
   ADV1: { type: 'sonnet', tag: 'Pass 2A - Parallel 1', title: 'Advocate 1: Habitat & Fuel', sub: 'M7, M8, M10, M13, M20, M21, M22, M12, M1 noise, M24 shelter.', details: ['Argues physical habitat/circadian/metabolic load as upstream root citing exact factIds + falsification test.'] },
   ADV2: { type: 'sonnet', tag: 'Pass 2A - Parallel 2', title: 'Advocate 2: Agency & Threat', sub: 'M6, M1, M9, M19, M24 tenure, M17 unanswered wrongs, M5, M2, trait.', details: ['Argues reactive daytime load, low autonomy, or chronic threat drives evening collapse.'] },
-  ADV3: { type: 'sonnet', tag: 'Pass 2A - Parallel 3', title: 'Advocate 3: Tribe & Lookalike', sub: 'M3, M11, M16, M5, M17, M4, M14, M18, M15, M24, or a lookalike crowd.', details: ['Must address whether fixing sleep/work/habitat alone would still leave the core ache intact.'] },
+  ADV3: { type: 'sonnet', tag: 'Pass 2A - Parallel 3', title: 'Advocate 3: Tribe & Lookalike', sub: 'M3, M11, M16, M5, M17, M4, M14, M18, M15, M24, or a lookalike crowd.', details: ['Argues from the same four grounds as the other three.'] },
   ADV4: { type: 'sonnet', tag: 'Pass 2A - Parallel 4', title: 'Advocate 4: Proxies & Fault', sub: 'DA4 hyperstimulus displacement + Quiet Physical Fault check.', details: ['Checks whether severe fatigue/blunting far exceeds daily mismatch (doctor-first flag; zero lab test names).'] },
 
-  P2B: { type: 'opus', tag: 'Pass 2B - Opus 5.5', title: 'DA3 Adversarial Causal Judge', sub: '5-rule Dominance Matrix + Mandatory Social Ablation Gate + Keystone Lever.', route: 'runPass2BJudge()', details: ['Opus 5.5 (reasoning: medium). Adjudicates upstream vs amplifiers vs load-bearing habits vs downstream casualties.', 'Mandatory Social Ablation Gate: fills nonSocialRootExplanation (M3/M11 forbidden) & ifSocialFixedTomorrow BEFORE primaryUpstream.', 'Universal anti-lookalike whatAlreadyFits (1-2 genuinely restorative strengths; zero internal IDs).', 'Curious healthy-week guard prevents false doctorFirstRequired.', '7-Class Force-to-Intervention Mapping -> Keystone Lever + 4-7 day falsifiable prediction.'] },
+  P2B: { type: 'opus', tag: 'Pass 2B - Opus 5.5', title: 'Adversarial Causal Judge', sub: 'Weighs each want on four grounds, names two leads when level, picks the Keystone Lever.', route: 'runPass2BJudge()', details: ['Opus 5.5 (reasoning: medium). Adjudicates upstream vs amplifiers vs load-bearing habits vs downstream casualties.', 'Fills wantWeights (stake, distance from met, facts explained, what it holds down) and leadTest BEFORE primaryUpstream. No want is barred from leading.', 'Universal anti-lookalike whatAlreadyFits (1-2 genuinely restorative strengths; zero internal IDs).', 'Curious healthy-week guard prevents false doctorFirstRequired.', '7-Class Force-to-Intervention Mapping -> Keystone Lever + 4-7 day falsifiable prediction.'] },
   SSE_MAP: { type: 'ui', tag: 'SSE Fast-Path', title: 'Immediate Visual Cascade Map', sub: 'Emits cascade_map via SSE -> Screen 6 renders map live while Pass 3-4 run.', route: 'GET /session/:id/stream', details: ['Renders green "What already fits well" tier + upstream -> cost -> habits -> downstream -> loop -> Keystone Lever immediately.'] },
   P3_COR: { type: 'det', tag: 'Pass 3 - 0 LLM', title: 'Slot-Locked De-Biased Cor', sub: 'Inverse-log 1/log2(2+sysCount) across 4 locked slots -> max 14 studies.', route: 'retrieveForCascade()', details: ['4 locked retrieval slots: Primary Upstream, Amplifiers, Prosthetics, Directed DA3 Cascade Edges.', 'Inverse-log system weighting neutralizes social-study corpus skew.'] },
   COR_DB: { type: 'data', tag: 'Embedded Corpus', title: 'Cor v3 Knowledge Base', sub: 'Findings, works, baseline records and directed cascade edges.', route: 'engine/cor-data.json', details: ['Includes EEA-ENV-01..05 physical habitat baselines and verbatim-quote-verified empirical works.'] },

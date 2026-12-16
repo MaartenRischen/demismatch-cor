@@ -1389,10 +1389,10 @@ async function apiFetch(path, opts = {}) {
 
 function topicChipClass(topic) {
   const t = String(topic || '').toLowerCase();
-  if (/^(m1|m7|m8|m10|m12|m13)\b/.test(t) || /safety|threat|food|energy|fuel|health|sleep|body clock|circadian|immune|habitat|movement|contamination/.test(t)) return 'body';
-  if (/^(m9|m14|m15)\b/.test(t) || /sex|partner|mating|family|care|kin|touch/.test(t)) return 'kin';
-  if (/^(m3|m4|m5|m11)\b/.test(t) || /belonging|standing|status|reciprocity|cooperation|people|play|crew|social/.test(t)) return 'ppl';
-  if (/^(m6)\b/.test(t) || /resources|home|agency|closure|work|control/.test(t)) return 'have';
+  if (/^(m1|m7|m8|m10|m12|m13|m20|m21|m22)\b/.test(t) || /safety|threat|food|energy|fuel|health|sleep|body clock|circadian|immune|habitat|movement|contamination|thirst|temperature|pain/.test(t)) return 'body';
+  if (/^(m9|m14|m15|m18)\b/.test(t) || /sex|partner|mating|rival|guarding|family|care|kin|touch/.test(t)) return 'kin';
+  if (/^(m3|m4|m5|m11|m16|m17)\b/.test(t) || /belonging|standing|status|reciprocity|cooperation|people|play|crew|social|being needed|anger/.test(t)) return 'ppl';
+  if (/^(m6|m19|m24)\b/.test(t) || /resources|home|agency|closure|work|control/.test(t)) return 'have';
   return 'know';
 }
 
