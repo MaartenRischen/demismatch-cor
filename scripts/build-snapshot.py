@@ -735,6 +735,13 @@ def build_criticism(snapshot, cites):
                         if len(wc) >= 6 and len(wc & words(b)) / len(wc) >= 0.7: picked.add(c)
                 if picked: now_txt = " ".join(c for c in C if c in picked)
                 else: print(f"  ! changed sentence: no current match for {s['code']} {s['field']}", file=sys.stderr)
+            # 16 Dec 2026 (after step 5C): where Cor was rewritten since, the spec names today's sentences. They have to
+            # stand in the field word for word, so the page never prints a sentence Cor no longer holds.
+            if s.get("now_text"):
+                cur_txt = (cur_rows[0].get(s["field"]) or "") if cur_rows else ""
+                gone = [x for x in s["now_text"] if x not in cur_txt]
+                if gone: raise SystemExit(f"  ! changed sentence {s['code']} {s['field']}: now_text is not in Cor: {gone[0][:90]}")
+                now_txt = " ".join(s["now_text"])
             if s.get("now_extra"): now_txt += " " + " ".join(s["now_extra"])
             old, _ = link_ext(hit[0]); new, _ = link_ext(now_txt)
             d = datetime.fromisoformat(s["ts"].replace("Z", "+00:00"))
