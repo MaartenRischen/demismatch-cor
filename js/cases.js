@@ -118,7 +118,7 @@
         '<ul class="case-contrast-list">' + list(s.conventional) + "</ul>" +
       "</div>" +
       '<div class="case-contrast-col case-contrast-cor">' +
-        '<h2 class="case-block-h">What Cor reads</h2>' +
+        '<h2 class="case-block-h">What Cor shows</h2>' +
         '<ul class="case-contrast-list">' + list(s.cor) + "</ul>" +
       "</div>" +
       "</section>";

@@ -87,7 +87,7 @@
           quote: "The cortex holds the category “this is AI.” The limbic system bonded weeks ago. Knowing does not prevent bonding. It never has."
         },
         {
-          h: "What Cor reads, and what it prescribes",
+          h: "What Cor shows, and what it prescribes",
           p: "Protect the small number of close-relationship slots a person can actually hold. Design systems so they do not become the default evening attachment site. Treat repeated emotionally intimate AI use as a social-architecture event, not just a feature interaction. Put real humans back into the loop early: introductions, recurring gatherings, embodied co-presence, and other pathways that restore the underlying function instead of further perfecting the proxy. An AI companion that routes a lonely person toward people is doing its job; one that occupies the slot is the failure mode."
         },
         {
@@ -147,7 +147,7 @@
           quote: "You cannot consciously override a vertebrate-level status calculator. You might as well say: stop having a heartbeat."
         },
         {
-          h: "What Cor reads, and what it prescribes",
+          h: "What Cor shows, and what it prescribes",
           p: "Shrink the reference group. Move status back into embodied, multi-dimensional settings where competence is visible and socially grounded. Replace abstract scoreboard exposure with repeated participation in real groups: collaborators, teams, neighbors, communities, and other arenas where the ranking system is reading people you actually know and whose opinions can stabilize instead of escalate."
         },
         {
@@ -207,7 +207,7 @@
           quote: "A child who grows up inside a world tuned to keep her engaged does not grow up wrong. She is answering the world she is in, and that world leaves out most of what a child needs."
         },
         {
-          h: "What Cor reads, and what it prescribes",
+          h: "What Cor shows, and what it prescribes",
           p: "Give back the inputs the architecture was built to read: outdoor unstructured play, stable adult relationships, morning daylight, and movement. At fifteen she still responds to them. Even an infant raised with almost no care from a person, the heaviest mismatch there is, recovers when moved into a family. A platform built for children with the spec in hand has something concrete to refuse - inputs tuned for retention - and something concrete to deliver: the inputs a child evolved to expect."
         },
         {
