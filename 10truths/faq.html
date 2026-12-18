@@ -86,7 +86,7 @@
     }
     .bd-corner-link {
       font-family: var(--mono);
-      font-size: 0.66rem;
+      font-size: var(--t-label);
       letter-spacing: 0.2em;
       text-transform: uppercase;
       font-weight: 500;
@@ -98,14 +98,14 @@
     .bd-corner-link:hover, .bd-corner-link:focus-visible { color: var(--oxblood); border-bottom-color: var(--oxblood); }
     @media (max-width: 560px) {
       .bd-corner-nav { top: 0.7rem; right: 0.9rem; gap: 1rem; }
-      .bd-corner-link { font-size: 0.58rem; letter-spacing: 0.14em; }
+      .bd-corner-link { font-size: var(--t-label); letter-spacing: 0.14em; }
     }
 
     /* ── Top kicker - the cross-site line, folded into an eyebrow ── */
     .bd-kicker {
       margin: 0 0 clamp(1rem, 2.1vw, 1.45rem);
       font-family: var(--mono);
-      font-size: 0.74rem;
+      font-size: var(--t-label);
       letter-spacing: 0.24em;
       text-transform: uppercase;
       font-weight: 500;
@@ -145,7 +145,7 @@
       font-family: var(--serif);
       font-style: italic;
       font-weight: 400;
-      font-size: clamp(1.3rem, 2.8vw, 1.95rem);
+      font-size: var(--t-card);
       letter-spacing: -0.01em;
       color: var(--teal);
     }
@@ -153,7 +153,7 @@
     .bd-lede {
       font-family: var(--serif);
       font-weight: 400;
-      font-size: clamp(0.9rem, 1.4vw, 1.1rem);
+      font-size: var(--t-body);
       line-height: 1.55;
       color: var(--oxblood-ink);
       margin: 0;
@@ -177,7 +177,7 @@
     .bd-inv-head {
       display: block;
       font-family: var(--mono);
-      font-size: clamp(0.58rem, 0.8vw, 0.66rem);
+      font-size: var(--t-label);
       letter-spacing: 0.18em;
       text-transform: uppercase;
       font-weight: 600;
@@ -188,7 +188,7 @@
     .bd-inv-list li {
       font-family: var(--serif);
       font-weight: 400;
-      font-size: clamp(0.85rem, 1.1vw, 0.98rem);
+      font-size: var(--t-small);
       line-height: 1.45;
       color: var(--oxblood-ink);
     }
@@ -210,7 +210,7 @@
       display: inline-block;
       margin-top: clamp(1.1rem, 2vw, 1.5rem);
       font-family: var(--mono);
-      font-size: 0.74rem;
+      font-size: var(--t-label);
       letter-spacing: 0.18em;
       text-transform: uppercase;
       font-weight: 500;
@@ -234,7 +234,7 @@
       list-style: none;
       cursor: pointer;
       font-family: var(--mono);
-      font-size: 0.74rem;
+      font-size: var(--t-label);
       letter-spacing: 0.18em;
       text-transform: uppercase;
       font-weight: 500;
@@ -273,7 +273,7 @@
       display: block;
       font-family: var(--serif);
       font-weight: 600;
-      font-size: clamp(1.42rem, 2.5vw, 1.95rem);
+      font-size: var(--t-card);
       line-height: 1.04;
       letter-spacing: -0.02em;
       color: var(--oxblood);
@@ -291,7 +291,7 @@
       display: block;
       font-family: var(--serif);
       font-weight: 600;
-      font-size: clamp(1rem, 1.3vw, 1.12rem);
+      font-size: var(--t-body);
       line-height: 1.2;
       letter-spacing: -0.008em;
       color: var(--oxblood);
@@ -301,7 +301,7 @@
       margin-top: 0.16rem;
       font-family: var(--serif);
       font-weight: 400;
-      font-size: clamp(0.85rem, 1vw, 0.93rem);
+      font-size: var(--t-small);
       line-height: 1.4;
       color: var(--oxblood-ink);
       opacity: 0.78;
@@ -322,7 +322,7 @@
       display: inline-flex; align-items: center; gap: 0.7rem;
       margin-top: clamp(1.2rem, 2.2vw, 1.7rem);
       padding: 0.55rem 1.15rem 0.55rem 0.65rem;
-      font-family: var(--mono); font-size: 0.74rem; letter-spacing: 0.14em;
+      font-family: var(--mono); font-size: var(--t-label); letter-spacing: 0.14em;
       text-transform: uppercase; font-weight: 500; color: var(--oxblood);
       text-decoration: none; background: var(--parchment-soft);
       border: 1px solid rgba(58, 18, 24, 0.4); border-radius: 999px;
@@ -371,7 +371,7 @@
     .faq-col-cor { box-shadow: 4px 4px 0 var(--teal); }
     .faq-col-head {
       margin: 0 0 clamp(0.9rem, 1.8vw, 1.3rem);
-      font-size: clamp(0.74rem, 1.4vw, 0.92rem);
+      font-size: var(--t-small);
       letter-spacing: 0.22em;
     }
     .faq-col-head-cor {
@@ -412,7 +412,7 @@
     }
     .bd-card-num {
       font-family: var(--mono);
-      font-size: 0.82rem;
+      font-size: var(--t-meta);
       font-weight: 500;
       letter-spacing: 0.12em;
       color: var(--gold);
@@ -422,7 +422,7 @@
       font-family: var(--serif);
       font-style: normal;
       font-weight: 600;
-      font-size: clamp(1.18rem, 1.8vw, 1.38rem);
+      font-size: var(--t-h3);
       line-height: 1.1;
       letter-spacing: -0.01em;
       color: var(--oxblood);
@@ -431,7 +431,7 @@
     .bd-card-desc {
       font-family: var(--serif);
       font-weight: 400;
-      font-size: clamp(0.96rem, 1.2vw, 1.04rem);
+      font-size: var(--t-body);
       line-height: 1.5;
       color: var(--oxblood-ink);
       margin: 0;
@@ -467,11 +467,11 @@
       transform: translate(-1px, -1px);
     }
     .bd-card-lead .bd-card-title {
-      font-size: clamp(1.5rem, 2.6vw, 2rem);
+      font-size: var(--t-card);
       margin-bottom: 0.7rem;
     }
     .bd-card-lead .bd-card-desc {
-      font-size: clamp(1.04rem, 1.4vw, 1.18rem);
+      font-size: var(--t-body);
       line-height: 1.52;
       max-width: 56ch;
     }
@@ -499,7 +499,7 @@
     .bd-quote {
       font-family: var(--serif);
       font-weight: 400;
-      font-size: clamp(1.3rem, 2.6vw, 1.78rem);
+      font-size: var(--t-card);
       line-height: 1.3;
       letter-spacing: -0.015em;
       color: var(--oxblood);
@@ -509,7 +509,7 @@
     .bd-read {
       font-family: var(--serif);
       font-weight: 400;
-      font-size: clamp(1.06rem, 1.5vw, 1.24rem);
+      font-size: var(--t-body);
       line-height: 1.56;
       color: var(--oxblood-ink);
       margin: 0 0 clamp(1.8rem, 3.4vw, 2.6rem);
@@ -517,7 +517,7 @@
     }
     .bd-read-label {
       font-family: var(--mono);
-      font-size: 0.74rem;
+      font-size: var(--t-label);
       font-weight: 500;
       letter-spacing: 0.22em;
       text-transform: uppercase;
@@ -542,7 +542,7 @@
     .dt-label {
       display: block;
       font-family: var(--mono);
-      font-size: 0.7rem;
+      font-size: var(--t-label);
       letter-spacing: 0.28em;
       text-transform: uppercase;
       color: var(--teal);
@@ -557,7 +557,7 @@
       border-radius: 10px;
       margin: 0 0 clamp(0.7rem, 1.4vw, 1rem) clamp(1.4rem, 14%, 7rem);
       font-family: var(--serif);
-      font-size: clamp(1.04rem, 1.8vw, 1.22rem);
+      font-size: var(--t-body);
       line-height: 1.4;
       box-shadow: 4px 4px 0 var(--gold);
     }
@@ -572,7 +572,7 @@
     .dt-a p {
       font-family: var(--serif);
       font-weight: 400;
-      font-size: clamp(0.97rem, 1.3vw, 1.08rem);
+      font-size: var(--t-body);
       line-height: 1.6;
       color: var(--oxblood-ink);
       margin: 0;
@@ -587,7 +587,7 @@
     }
     .dt-spec dt {
       font-family: var(--mono);
-      font-size: 0.62rem;
+      font-size: var(--t-label);
       letter-spacing: 0.22em;
       text-transform: uppercase;
       color: var(--teal);
@@ -595,7 +595,7 @@
     }
     .dt-spec dd {
       font-family: var(--serif);
-      font-size: 0.98rem;
+      font-size: var(--t-small);
       color: var(--oxblood);
       line-height: 1.5;
       margin: 0;
@@ -611,7 +611,7 @@
     .bd-network {
       margin: clamp(1.8rem, 3.4vw, 2.6rem) 0 0;
       font-family: var(--mono);
-      font-size: 0.74rem;
+      font-size: var(--t-label);
       letter-spacing: 0.1em;
       color: var(--muted-warm);
       display: flex;
@@ -675,23 +675,23 @@
 
     .cx-text { padding: clamp(1.4rem, 2.8vw, 2.4rem); display: flex; flex-direction: column;
                justify-content: center; gap: clamp(.6rem,1.3vw,.95rem); min-width: 0; }
-    .cx-kicker { font-family: var(--mono); font-size: .66rem; letter-spacing: .26em;
+    .cx-kicker { font-family: var(--mono); font-size: var(--t-label); letter-spacing: .26em;
                  text-transform: uppercase; font-weight: 500; color: var(--accent);
                  display: flex; align-items: baseline; gap: .7rem; }
     .cx-kicker .num { color: var(--gold); }
     .cx-h { font-family: var(--serif); font-weight: 600; line-height: 1.04;
             letter-spacing: -.022em; color: var(--oxblood); margin: 0;
-            font-size: clamp(1.55rem, 3.2vw, 2.3rem); text-wrap: balance; }
+            font-size: var(--t-h2); text-wrap: balance; }
     .cx-body { font-family: var(--serif); font-weight: 400; line-height: 1.5;
                color: var(--oxblood-ink); margin: 0; max-width: 42ch;
-               font-size: clamp(.98rem, 1.4vw, 1.12rem); }
+               font-size: var(--t-body); }
 
     .cx-rigor { margin-top: .4rem; display: flex; flex-direction: column; gap: .7rem; }
     .cx-figs { display: flex; flex-wrap: wrap; gap: .35rem 1.1rem; font-family: var(--serif);
-               color: var(--teal-deep); font-size: clamp(.92rem,1.3vw,1.04rem); }
+               color: var(--teal-deep); font-size: var(--t-body); }
     .cx-figs b { font-weight: 600; color: var(--oxblood); font-variant-numeric: tabular-nums; }
     .cx-grades { display: flex; flex-wrap: wrap; gap: .5rem; }
-    .cx-grade { font-family: var(--mono); font-size: .58rem; letter-spacing: .14em;
+    .cx-grade { font-family: var(--mono); font-size: var(--t-label); letter-spacing: .14em;
                 text-transform: uppercase; padding: .26rem .6rem; border-radius: 999px;
                 border: 1px solid currentColor; display: inline-flex; align-items: center; gap: .4rem; }
     .cx-grade::before { content:""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
@@ -701,14 +701,14 @@
 
     .cx-examples { margin-top: clamp(.4rem,1vw,.7rem); display: flex; flex-direction: column; }
     .cx-ex { display: flex; align-items: baseline; gap: .5rem; line-height: 1.25; padding: .22rem 0;
-             border-bottom: 1px solid rgba(58,18,24,.10); font-size: clamp(.8rem, 1vw, .94rem); }
+             border-bottom: 1px solid rgba(58,18,24,.10); font-size: var(--t-small); }
     .cx-ex:last-child { border-bottom: 0; }
     .cx-ex .fake { font-family: var(--serif); font-weight: 600; color: var(--oxblood); }
     .cx-ex .arr { color: var(--accent); flex: 0 0 auto; font-family: var(--mono); font-size: .82em; }
     .cx-ex .need { font-family: var(--serif); font-style: italic; color: var(--oxblood-warm); }
     .cx-beat--list .cx-text { gap: .35rem; padding-top: clamp(1rem,2vw,1.4rem); padding-bottom: clamp(1rem,2vw,1.4rem); }
-    .cx-beat--list .cx-h { font-size: clamp(1.35rem, 2.6vw, 1.85rem); }
-    .cx-beat--list .cx-body { font-size: clamp(.9rem,1.2vw,1rem); }
+    .cx-beat--list .cx-h { font-size: var(--t-card); }
+    .cx-beat--list .cx-body { font-size: var(--t-small); }
     .cx-beat--list .cx-ex { padding: .14rem 0; }
 
     .cx-figure { position: relative; margin: 0; min-width: 0; min-height: clamp(160px, 22vh, 210px);
@@ -736,7 +736,7 @@
     .cx-nav:hover, .cx-nav:focus-visible { transform: translate(-1px,-1px); box-shadow: 5px 5px 0 var(--teal); outline: none; }
     .cx-nav svg { width: 15px; height: 15px; fill: currentColor; display: block; }
     .cx-nav:disabled { opacity: .3; cursor: default; box-shadow: 2px 2px 0 rgba(45,107,107,.35); transform: none; }
-    .cx-counter { font-family: var(--mono); font-size: .68rem; letter-spacing: .16em;
+    .cx-counter { font-family: var(--mono); font-size: var(--t-label); letter-spacing: .16em;
                   text-transform: uppercase; color: var(--muted-warm); flex: 0 0 auto;
                   font-variant-numeric: tabular-nums; }
     .cx-counter b { color: var(--oxblood); }
@@ -748,7 +748,7 @@
     .cx-seg-bar { height: 4px; border-radius: 3px; background: rgba(58,18,24,.16); overflow: hidden; }
     .cx-seg-bar i { display: block; height: 100%; width: 0; background: var(--accent); border-radius: 3px; }
     .cx-seg.done .cx-seg-bar i { width: 100% !important; }
-    .cx-seg-lbl { font-family: var(--mono); font-size: .5rem; letter-spacing: .12em;
+    .cx-seg-lbl { font-family: var(--mono); font-size: var(--t-label); letter-spacing: .12em;
                   text-transform: uppercase; color: var(--muted-warm); white-space: nowrap;
                   overflow: hidden; text-overflow: ellipsis; transition: color .2s ease; }
     .cx-seg.active .cx-seg-lbl { color: var(--oxblood); }
@@ -756,9 +756,9 @@
 
     .cx-foot { margin-top: clamp(.8rem,1.6vw,1.1rem); display:flex; justify-content: space-between;
                align-items:center; gap:1rem; flex-wrap: wrap; }
-    .cx-hint { font-family: var(--mono); font-size: .6rem; letter-spacing: .1em;
+    .cx-hint { font-family: var(--mono); font-size: var(--t-label); letter-spacing: .1em;
                text-transform: uppercase; color: var(--muted-warm); }
-    .cx-more { font-family: var(--mono); font-size: .68rem; letter-spacing: .14em;
+    .cx-more { font-family: var(--mono); font-size: var(--t-label); letter-spacing: .14em;
                text-transform: uppercase; color: var(--teal); text-decoration: none;
                border-bottom: 1px solid rgba(45,107,107,.4); transition: color .16s, border-color .16s; }
     .cx-more:hover, .cx-more:focus-visible { color: var(--oxblood); border-bottom-color: var(--oxblood); }
@@ -767,9 +767,9 @@
               align-items: center; justify-content: center; flex-direction: column; gap: 1rem;
               background: rgba(42,12,17,.78); color: var(--parchment); text-align: center; padding: 2rem; }
     .cx.is-ended .cx-end { display: flex; }
-    .cx-end p { font-family: var(--serif); font-style: italic; font-size: clamp(1.1rem,2.4vw,1.5rem);
+    .cx-end p { font-family: var(--serif); font-style: italic; font-size: var(--t-h3);
                 margin: 0; max-width: 24ch; line-height: 1.3; }
-    .cx-replay { font-family: var(--mono); font-size: .72rem; letter-spacing: .18em; text-transform: uppercase;
+    .cx-replay { font-family: var(--mono); font-size: var(--t-label); letter-spacing: .18em; text-transform: uppercase;
                  color: var(--parchment); background: none; border: 1px solid var(--parchment-tan);
                  padding: .7rem 1.3rem; border-radius: 4px; cursor: pointer; display:inline-flex; gap:.6rem; align-items:center; }
     .cx-replay:hover, .cx-replay:focus-visible { border-color: var(--gold); color: var(--gold); outline: none; }
@@ -777,11 +777,11 @@
 
     @media (max-width: 620px) {
       .cx-seg-lbl { display: none; } .cx-seg-bar { height: 5px; }
-      .cx-eyebrow { font-size: .58rem; letter-spacing: .14em; }
+      .cx-eyebrow { font-size: var(--t-label); letter-spacing: .14em; }
       .cx-head { flex-wrap: wrap; gap: .6rem; }
       .cx-rule { display: none; }
       .cx-foot { flex-direction: column; align-items: flex-start; gap: .55rem; }
-      .cx-hint { font-size: .55rem; }
+      .cx-hint { font-size: var(--t-label); }
     }
     @media (max-width: 759px) {
       .cx-figure { order: -1; min-height: 38vh; }
@@ -837,7 +837,7 @@
       list-style: none;
       font-family: var(--serif);
       font-weight: 500;
-      font-size: clamp(1.04rem, 1.4vw, 1.18rem);
+      font-size: var(--t-body);
       line-height: 1.35;
       color: var(--oxblood);
       user-select: none;
@@ -861,7 +861,7 @@
       padding: 0 0 clamp(1rem, 1.8vw, 1.4rem);
       font-family: var(--serif);
       font-weight: 400;
-      font-size: clamp(1rem, 1.3vw, 1.1rem);
+      font-size: var(--t-body);
       line-height: 1.62;
       color: var(--oxblood-ink);
       max-width: 68ch;
@@ -870,7 +870,7 @@
     .faq-group-label {
       display: block;
       font-family: var(--mono);
-      font-size: 0.68rem;
+      font-size: var(--t-label);
       letter-spacing: 0.26em;
       text-transform: uppercase;
       font-weight: 500;
@@ -914,7 +914,7 @@
     .panel-demo > div:first-child { max-width: var(--read); margin-inline: auto; text-align: center; } /* "Try Decode:Talk" row - centred */
     .panel-demo > div:first-child .button { /* enlarged CTA, scoped to this one button */
       padding: clamp(1.2rem, 2.4vw, 1.7rem) clamp(2rem, 4vw, 3rem);
-      font-size: clamp(0.95rem, 1.4vw, 1.2rem); gap: 0.7rem;
+      font-size: var(--t-body); gap: 0.7rem;
       box-shadow: 5px 5px 0 var(--teal);
     }
     .panel-demo > div:first-child .button:hover,
@@ -952,7 +952,7 @@
     }
     .bd-needs-toggle:hover, .bd-needs-toggle:focus-visible,
     .bd-needs-cor:hover, .bd-needs-cor:focus-visible { color: var(--oxblood); border-bottom-color: var(--oxblood); }
-    .bd-needs-toggle-icon { font-size: 1.08rem; line-height: 1; }
+    .bd-needs-toggle-icon { font-size: var(--t-body); line-height: 1; }
     .bd-needs-toggle-icon::before { content: "+"; }
     .bd-needs-toggle[aria-expanded="true"] .bd-needs-toggle-icon::before { content: "–"; }
 
@@ -985,7 +985,7 @@
     .bd-essay-link:hover, .bd-essay-link:focus-visible { color: var(--oxblood); border-bottom-color: var(--oxblood); }
     .bd-essay-sub {
       display: block; margin-top: 0.45rem;
-      font-family: var(--mono); font-size: 0.72rem;
+      font-family: var(--mono); font-size: var(--t-label);
       letter-spacing: 0.04em; font-weight: 400;
       color: var(--muted-warm);
     }
@@ -1007,7 +1007,7 @@
     .bd-needs-fold .bd-need-link {
       justify-self: center;
       margin-top: clamp(0.1rem, 0.5vw, 0.4rem);
-      font-size: clamp(0.9rem, 1.2vw, 1.02rem);
+      font-size: var(--t-body);
       letter-spacing: 0.14em;
     }
     @media (prefers-reduced-motion: reduce) {
@@ -1086,7 +1086,7 @@
       padding: clamp(1.6rem, 4vw, 2.4rem) clamp(0.6rem, 1.5vw, 1rem) clamp(0.55rem, 1.3vw, 0.85rem);
       pointer-events: none; text-align: center;
       font-family: var(--mono);
-      font-size: clamp(0.62rem, 0.82vw, 0.72rem);
+      font-size: var(--t-label);
       letter-spacing: 0.2em; text-transform: uppercase; font-weight: 500;
       color: var(--muted-warm);
       text-shadow: 0 1px 8px rgba(0, 0, 0, 0.7);
@@ -1179,17 +1179,17 @@
     }
     .bd-arm-right .bd-conclusion-fig { margin-left: auto; }
     .bd-arm-kicker {
-      display: block; font-family: var(--mono); font-size: 0.85rem;
+      display: block; font-family: var(--mono); font-size: var(--t-meta);
       letter-spacing: 0.36em; text-transform: uppercase; font-variant: normal; font-weight: 600;
       color: var(--teal); margin-bottom: 0.5rem;
     }
     .bd-arm-title {
       font-family: var(--serif); font-style: italic; font-weight: 600;
-      font-size: clamp(1.69rem, 2.7vw, 2.35rem); line-height: 1; letter-spacing: -0.015em;
+      font-size: var(--t-h2); line-height: 1; letter-spacing: -0.015em;
       color: var(--oxblood); margin: 0 0 0.55rem;
     }
     .bd-arm-tag {
-      font-family: var(--serif); font-size: clamp(0.92rem, 1.15vw, 1.02rem);
+      font-family: var(--serif); font-size: var(--t-small);
       line-height: 1.45; color: var(--oxblood-ink); margin: 0; max-width: 34ch;
     }
     .bd-arm-tag em { font-style: italic; color: var(--teal); }
@@ -1199,7 +1199,7 @@
     /* paper link — the alignment artefact, always visible under the machines tagline */
     .bd-arm-paper {
       display: inline-block; margin-top: clamp(0.7rem, 1.4vw, 1rem);
-      font-family: var(--mono); font-size: 0.81rem; letter-spacing: 0.12em; text-transform: uppercase;
+      font-family: var(--mono); font-size: var(--t-meta); letter-spacing: 0.12em; text-transform: uppercase;
       font-weight: 600; color: var(--teal); text-decoration: none;
       border-bottom: 1px solid color-mix(in srgb, currentColor 42%, transparent); padding-bottom: 2px;
       transition: color 0.16s ease, border-color 0.16s ease;
@@ -1212,7 +1212,7 @@
     .bd-arm-fold > summary {
       list-style: none; cursor: pointer; width: max-content;
       display: inline-flex; align-items: center; gap: 0.55rem;
-      font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase;
+      font-family: var(--mono); font-size: var(--t-label); letter-spacing: 0.14em; text-transform: uppercase;
       font-weight: 500; color: var(--teal);
       background: var(--parchment-soft); border: 1px solid rgba(45,107,107,0.45); border-radius: 999px;
       padding: 0.42rem 0.9rem;
@@ -1253,19 +1253,19 @@
     }
     .bd-node[open] > summary::after { content: "–"; }
     .bd-node-name {
-      font-family: var(--serif); font-weight: 600; font-size: 1.02rem; line-height: 1.15;
+      font-family: var(--serif); font-weight: 600; font-size: var(--t-body); line-height: 1.15;
       color: var(--oxblood); display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;
     }
     .bd-node-line {
-      font-family: var(--serif); font-size: 0.9rem; line-height: 1.42; color: var(--oxblood-ink);
+      font-family: var(--serif); font-size: var(--t-small); line-height: 1.42; color: var(--oxblood-ink);
     }
     .bd-node-body { padding: 0 0.9rem 0.85rem; }
     .bd-node-body dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 0.28rem 0.85rem; }
     .bd-node-body dt {
-      font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.14em; text-transform: uppercase;
+      font-family: var(--mono); font-size: var(--t-label); letter-spacing: 0.14em; text-transform: uppercase;
       color: var(--teal); padding-top: 0.22rem;
     }
-    .bd-node-body dd { margin: 0; font-family: var(--serif); font-size: 0.88rem; line-height: 1.42; color: var(--oxblood-ink); }
+    .bd-node-body dd { margin: 0; font-family: var(--serif); font-size: var(--t-small); line-height: 1.42; color: var(--oxblood-ink); }
     .bd-node-body a { color: var(--teal); text-decoration: none; border-bottom: 1px solid rgba(45,107,107,0.35); white-space: nowrap; }
 
     /* visual inside an expanded card — glyph (machines) or screenshot (people) */
@@ -1283,14 +1283,14 @@
 
     /* live / build badges */
     .bd-badge {
-      font-family: var(--mono); font-size: 0.58rem; letter-spacing: 0.1em; text-transform: uppercase;
+      font-family: var(--mono); font-size: var(--t-label); letter-spacing: 0.1em; text-transform: uppercase;
       font-weight: 500; padding: 0.16em 0.55em; border-radius: 999px; transform: translateY(-1px);
     }
     .bd-badge-live { background: var(--teal); color: var(--parchment-soft); }
     .bd-badge-build { background: transparent; color: var(--muted-warm); border: 1px solid rgba(138,125,94,0.55); }
 
     .bd-arm-more {
-      font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.16em; text-transform: uppercase;
+      font-family: var(--mono); font-size: var(--t-label); letter-spacing: 0.16em; text-transform: uppercase;
       color: var(--muted-warm); padding: 0.35rem 0.2rem 0; text-align: center;
     }
     .bd-arm-right .bd-arm-more { /* keep centred */ }
@@ -1350,30 +1350,30 @@
     .bd-links .node { fill: var(--teal-bright); stroke: var(--parchment-soft); stroke-width: 1.5; }
     .bd-links .head { fill: var(--teal); }
 
-    .bd-source-kicker { font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.28em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.85rem; }
+    .bd-source-kicker { font-family: var(--mono); font-size: var(--t-label); letter-spacing: 0.28em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.85rem; }
     .bd-source-mark { width: clamp(116px, 15vw, 176px); height: auto; margin: 0 auto 0.55rem; display: block; }
     .bd-source-mark .rings circle { stroke: var(--parchment); stroke-width: 5; fill: none; }
     .bd-source-mark .dot { fill: var(--teal-bright); }
     .bd-source-mark .wm { fill: var(--parchment); font-family: var(--serif); font-weight: 500; }
     .bd-source-mark .wm text { font-size: 116px; text-anchor: middle; }
-    .bd-source-title { font-family: var(--serif); font-weight: 500; font-style: italic; font-size: clamp(1.5rem, 2.3vw, 2.05rem); line-height: 1.05; letter-spacing: -0.015em; color: var(--parchment); margin: 0 0 0.3rem; }
-    .bd-source-spec { font-family: var(--serif); font-size: 1rem; color: #c4b894; margin: 0 0 0.55rem; }
+    .bd-source-title { font-family: var(--serif); font-weight: 500; font-style: italic; font-size: var(--t-card); line-height: 1.05; letter-spacing: -0.015em; color: var(--parchment); margin: 0 0 0.3rem; }
+    .bd-source-spec { font-family: var(--serif); font-size: var(--t-small); color: #c4b894; margin: 0 0 0.55rem; }
 
     .bd-source-answers { width: 100%; margin: 0 0 1.2rem; padding: 1.1rem 0 0; border-top: 1px solid rgba(236,224,196,0.22); }
-    .bd-source-answers-label { font-family: var(--mono); font-size: 0.6rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); display: block; margin-bottom: 0.7rem; }
+    .bd-source-answers-label { font-family: var(--mono); font-size: var(--t-label); letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); display: block; margin-bottom: 0.7rem; }
     .bd-source-answers ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.42rem; }
-    .bd-source-answers li { font-family: var(--serif); font-size: clamp(0.92rem, 1.1vw, 1rem); line-height: 1.35; color: var(--parchment); }
-    .bd-source-answers li .t { font-family: var(--mono); font-size: 0.58rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); margin-left: 0.4rem; white-space: nowrap; }
+    .bd-source-answers li { font-family: var(--serif); font-size: var(--t-small); line-height: 1.35; color: var(--parchment); }
+    .bd-source-answers li .t { font-family: var(--mono); font-size: var(--t-label); letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); margin-left: 0.4rem; white-space: nowrap; }
 
     .bd-source-stats { width: 100%; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.6rem 0.3rem; padding-top: 1.1rem; border-top: 1px solid rgba(236,224,196,0.22); }
     .bd-source-stats .stat { position: relative; text-align: center; }
     .bd-source-stats .stat:not(:last-child)::after { content: ""; position: absolute; top: 16%; bottom: 16%; right: -0.15rem; width: 1px; background: rgba(236,224,196,0.16); }
     .bd-source-stats .n { font-family: var(--serif); font-weight: 500; font-size: clamp(1.5rem, 2.2vw, 1.95rem); line-height: 1; color: var(--gold); display: block; margin-bottom: 0.32rem; letter-spacing: -0.01em; }
     .bd-source-stats .l { font-family: var(--mono); font-size: 0.55rem; letter-spacing: 0.12em; text-transform: uppercase; color: #c4b894; display: block; line-height: 1.3; }
-    .bd-source-note { font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.04em; color: #a08f6a; margin: 0.85rem 0 0; }
-    .bd-source-cta { display: inline-block; margin-top: clamp(1.1rem, 2vw, 1.5rem); font-family: var(--mono); font-size: clamp(0.78rem, 1vw, 0.9rem); letter-spacing: 0.16em; text-transform: uppercase; font-weight: 600; color: #a08f6a; text-decoration: none; transition: color 0.16s ease; }
+    .bd-source-note { font-family: var(--mono); font-size: var(--t-label); letter-spacing: 0.04em; color: #a08f6a; margin: 0.85rem 0 0; }
+    .bd-source-cta { display: inline-block; margin-top: clamp(1.1rem, 2vw, 1.5rem); font-family: var(--mono); font-size: var(--t-meta); letter-spacing: 0.16em; text-transform: uppercase; font-weight: 600; color: #a08f6a; text-decoration: none; transition: color 0.16s ease; }
     .bd-source-cta:hover, .bd-source-cta:focus-visible { color: var(--parchment); }
-    .bd-source-vid { display: inline-block; margin-top: clamp(0.6rem, 1.2vw, 0.85rem); font-family: var(--mono); font-size: clamp(0.66rem, 0.86vw, 0.76rem); letter-spacing: 0.16em; text-transform: uppercase; font-weight: 500; color: #a08f6a; text-decoration: none; transition: color 0.16s ease; }
+    .bd-source-vid { display: inline-block; margin-top: clamp(0.6rem, 1.2vw, 0.85rem); font-family: var(--mono); font-size: var(--t-label); letter-spacing: 0.16em; text-transform: uppercase; font-weight: 500; color: #a08f6a; text-decoration: none; transition: color 0.16s ease; }
     .bd-source-vid:hover, .bd-source-vid:focus-visible { color: var(--parchment); }
 
     /* ── Horizon strip ── */
@@ -1391,17 +1391,17 @@
       display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.45rem 1rem;
     }
     .bd-horizon > summary::-webkit-details-marker { display: none; }
-    .bd-horizon-kicker { font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.24em; text-transform: uppercase; color: var(--teal); }
-    .bd-horizon-title { font-family: var(--serif); font-style: italic; font-weight: 500; font-size: clamp(1.3rem, 2vw, 1.65rem); line-height: 1.05; color: var(--oxblood); }
-    .bd-horizon-tag { font-family: var(--serif); font-size: 0.98rem; line-height: 1.4; color: var(--oxblood-ink); flex: 1 1 16rem; }
-    .bd-horizon-open { margin-left: auto; font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--teal); }
+    .bd-horizon-kicker { font-family: var(--mono); font-size: var(--t-label); letter-spacing: 0.24em; text-transform: uppercase; color: var(--teal); }
+    .bd-horizon-title { font-family: var(--serif); font-style: italic; font-weight: 500; font-size: var(--t-card); line-height: 1.05; color: var(--oxblood); }
+    .bd-horizon-tag { font-family: var(--serif); font-size: var(--t-small); line-height: 1.4; color: var(--oxblood-ink); flex: 1 1 16rem; }
+    .bd-horizon-open { margin-left: auto; font-family: var(--mono); font-size: var(--t-label); letter-spacing: 0.16em; text-transform: uppercase; color: var(--teal); }
     .bd-horizon[open] .bd-horizon-open { color: var(--muted-warm); }
     .bd-horizon[open] .bd-horizon-open::after { content: " ✕"; }
     .bd-horizon-body {
       padding: 0 clamp(1rem, 2vw, 1.5rem) clamp(1rem, 2vw, 1.4rem);
       columns: 2; column-gap: clamp(1.6rem, 3vw, 3rem);
     }
-    .bd-horizon-body p { break-inside: avoid; margin: 0 0 0.78rem; font-family: var(--serif); font-size: 0.95rem; line-height: 1.48; color: var(--oxblood-ink); }
+    .bd-horizon-body p { break-inside: avoid; margin: 0 0 0.78rem; font-family: var(--serif); font-size: var(--t-small); line-height: 1.48; color: var(--oxblood-ink); }
     .bd-horizon-body strong { color: var(--oxblood); font-weight: 600; }
     .bd-horizon-body em { font-style: italic; color: var(--teal); }
 
@@ -1442,7 +1442,7 @@
     }
     .bd-heromark .dot { fill: var(--teal); }
     .bd-heromotto {
-      font-family: var(--mono); font-size: clamp(0.72rem, 1vw, 0.82rem);
+      font-family: var(--mono); font-size: var(--t-meta);
       letter-spacing: 0.16em; text-transform: uppercase; color: var(--teal);
       text-align: center; margin: 0;
     }
@@ -1464,22 +1464,22 @@
 
     /* Built on the work of - compact credit inside the Cor placard */
     .bd-source-credit { width: 100%; margin: clamp(1.3rem, 2.6vw, 1.9rem) 0 1.2rem; padding-top: clamp(1rem, 2vw, 1.3rem); border-top: 1px solid rgba(236,224,196,0.22); }
-    .bd-source-credit-label { display: block; font-family: var(--mono); font-size: 0.56rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.5rem; }
+    .bd-source-credit-label { display: block; font-family: var(--mono); font-size: var(--t-label); letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.5rem; }
     .bd-source-credit-names { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: clamp(0.32rem, 0.8vw, 0.45rem); }
     .cr-pill { /* credit pill tuned for the dark card - warm gold outline, cream text */
       display: inline-flex; align-items: center; padding: 0.26rem 0.58rem;
       border: 1px solid rgba(196, 150, 44, 0.5);
       background: rgba(196, 150, 44, 0.08);
       color: var(--parchment); font-family: var(--mono);
-      font-size: clamp(0.6rem, 0.82vw, 0.7rem); letter-spacing: 0.04em;
+      font-size: var(--t-label); letter-spacing: 0.04em;
       border-radius: 0; box-shadow: 2px 2px 0 rgba(196, 150, 44, 0.28); white-space: nowrap;
     }
-    .bd-source-credit-names .more { color: #c4b894; font-style: italic; white-space: nowrap; font-size: 0.72rem; margin-left: 0.2rem; }
+    .bd-source-credit-names .more { color: #c4b894; font-style: italic; white-space: nowrap; font-size: var(--t-label); margin-left: 0.2rem; }
   
     /* ===== Mobile-only optimisations ===== */
     @media (max-width: 480px) {
       /* cross-site nav fits cleanly */
-      .bd-kicker { font-size: 0.62rem; letter-spacing: 0.12em; gap: 0.4rem; }
+      .bd-kicker { font-size: var(--t-label); letter-spacing: 0.12em; gap: 0.4rem; }
       /* Cor placard stats: 2x2 instead of cramped 4-up */
       .bd-source-stats { grid-template-columns: repeat(2, 1fr); gap: 1.1rem 0.5rem; }
       .bd-source-stats .stat::after { display: none; }
@@ -1541,15 +1541,15 @@
     .vid-facade:hover .vid-play { transform: translate(-50%,-50%) scale(1.08); background: var(--teal); }
     .vid-dur {
       position: absolute; right: 10px; bottom: 10px; z-index: 2;
-      font-family: var(--mono); font-size: .72rem; letter-spacing: .04em; color: var(--parchment);
+      font-family: var(--mono); font-size: var(--t-label); letter-spacing: .04em; color: var(--parchment);
       background: rgba(26,6,8,.78); padding: .2rem .5rem; border-radius: 5px;
     }
     .vid-embed { border: 0; }
 
     .vid-meta { margin-top: clamp(.9rem, 1.8vw, 1.3rem); display: flex; flex-direction: column; gap: .35rem; }
-    .vid-title { font-family: var(--serif); font-weight: 600; font-size: clamp(1.1rem, 1.7vw, 1.34rem);
+    .vid-title { font-family: var(--serif); font-weight: 600; font-size: var(--t-h3);
                  line-height: 1.15; letter-spacing: -.01em; color: var(--oxblood); }
-    .vid-yt { align-self: flex-start; font-family: var(--mono); font-size: .72rem; letter-spacing: .14em;
+    .vid-yt { align-self: flex-start; font-family: var(--mono); font-size: var(--t-label); letter-spacing: .14em;
               text-transform: uppercase; font-weight: 500; color: var(--teal); text-decoration: none;
               border-bottom: 1px solid rgba(45,107,107,.4); transition: color .16s, border-color .16s; }
     .vid-yt:hover, .vid-yt:focus-visible { color: var(--oxblood); border-bottom-color: var(--oxblood); }
@@ -1567,7 +1567,7 @@
     }
     .bd-conclusions-intro {
       display: block; text-align: center;
-      font-family: var(--mono); font-size: 0.85rem;
+      font-family: var(--mono); font-size: var(--t-meta);
       letter-spacing: 0.36em; text-transform: uppercase; font-variant: normal; font-weight: 600;
       color: var(--teal); margin-bottom: clamp(1.3rem, 2.6vw, 2rem);
     }
@@ -1615,17 +1615,17 @@
     .bd-sequence-inner { max-width: var(--read); margin: 0 auto; text-align: left; }
     .bd-sequence-title {
       font-family: var(--serif); font-style: italic; font-weight: 500;
-      font-size: clamp(1.55rem, 3vw, 2.25rem); line-height: 1.06; letter-spacing: -0.015em;
+      font-size: var(--t-h2); line-height: 1.06; letter-spacing: -0.015em;
       color: var(--oxblood); margin: 0 0 clamp(1.1rem, 2.2vw, 1.5rem);
     }
     .bd-sequence-inner p {
       font-family: var(--serif); font-weight: 400;
-      font-size: clamp(0.98rem, 1.25vw, 1.1rem); line-height: 1.6;
+      font-size: var(--t-body); line-height: 1.6;
       color: var(--oxblood-ink); margin: 0 0 clamp(0.9rem, 1.8vw, 1.25rem);
     }
     .bd-sequence-link {
       display: inline-block; margin-top: clamp(0.4rem, 1vw, 0.7rem);
-      font-family: var(--mono); font-size: clamp(0.82rem, 1vw, 0.92rem);
+      font-family: var(--mono); font-size: var(--t-meta);
       letter-spacing: 0.14em; text-transform: uppercase; font-weight: 500;
       color: var(--teal); text-decoration: none;
       border-bottom: 1px solid rgba(45,107,107,0.4); padding-bottom: 2px;
@@ -1657,7 +1657,7 @@
     ]
   }
   </script>
-<link rel="stylesheet" href="doors.css?v=5"><!-- doors-css -->
+<link rel="stylesheet" href="doors.css?v=6"><!-- doors-css -->
 <style>
   .fq-hero {
     display: grid;
@@ -1676,7 +1676,7 @@
   }
   .fq-hero p {
     font-family: var(--serif);
-    font-size: clamp(1rem, 1.25vw, 1.12rem);
+    font-size: var(--t-body);
     line-height: 1.52;
     color: var(--oxblood-ink);
     margin: 0 0 1rem;
@@ -1686,7 +1686,7 @@
     flex-wrap: wrap;
     gap: 0.5rem 1.1rem;
     font-family: var(--mono);
-    font-size: 0.72rem;
+    font-size: var(--t-label);
     letter-spacing: 0.14em;
     text-transform: uppercase;
   }
@@ -1705,7 +1705,7 @@
     box-shadow: 4px 4px 0 var(--teal);
   }
   .fq-cor-card .faq-col-head { margin-bottom: 0.65rem; justify-content: flex-start; }
-  .fq-cor-card .faq-a { margin: 0; font-size: 0.96rem; line-height: 1.5; }
+  .fq-cor-card .faq-a { margin: 0; font-size: var(--t-body); line-height: 1.5; }
   .faq-cols { grid-template-columns: 1fr !important; margin-top: 0 !important; }
   .faq-col-cor { display: none; }
   .faq-list {
@@ -1724,8 +1724,8 @@
 </style>
 </head>
 <body data-page="home">
-<nav class="doors" aria-label="Demismatch"><div class="d-bar"><a class="dm" href="https://demismatch.com/"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><circle cx="13.2" cy="13.2" r="7.2"/><circle cx="14.3" cy="14.3" r="4.1"/><circle class="dot" cx="15.3" cy="15.3" r="2.1"/></svg><span>Demismatch</span></a><div class="d-links"><a href="https://demismatch.com/mismatch/">Mismatch</a><a href="https://demismatch.com/decodes/">Decodes</a><a href="https://demismatch.com/so-now-what/">What to do</a><a href="https://demismatch.com/future/">Future</a><a href="https://demismatch.com/for-ai/">For AI</a></div><div class="d-act"><a class="dt" href="https://demismatch.com/decode-talk/"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.3 7.6L3 21l1.4-5.2A8.5 8.5 0 1 1 21 12Z"/></svg>Decode Talk</a><details class="dmore"><summary><span class="dm-mc">More <span class="dm-ico" aria-hidden="true">&#9776;</span></span><span class="dm-mo">Close <span class="dm-ico" aria-hidden="true">&times;</span></span></summary><div class="dmore-p"><div class="dmore-g"><div class="dmore-h">Explore</div><a href="https://demismatch.com/">Home</a><a href="https://demismatch.com/forces/">8 mismatch forces</a><a href="https://demismatch.com/manifesto/">Key findings</a><a href="https://demismatch.com/premises/">Premises</a></div><div class="dmore-g"><div class="dmore-h">Project</div><a href="https://demismatch.com/evolutionary-psychology/">Evolutionary psychology</a><a href="https://demismatch.com/faq.html" aria-current="page">FAQ</a><a href="https://demismatch.com/about.html">About</a></div></div></details></div></div></nav>
-<div class="dstrip"><div class="ds-bar"><a class="ds-cor" href="https://cor.demismatch.com/"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><circle cx="13.2" cy="13.2" r="7.2"/><circle cx="14.3" cy="14.3" r="4.1"/><circle class="dot" cx="15.3" cy="15.3" r="2.1"/></svg><span class="ds-txt"><span class="ds-title">Made from Cor <span class="ds-ar" aria-hidden="true">&rarr;</span></span><span class="ds-sep" aria-hidden="true">&middot;</span><span class="ds-sub"><span data-cor="findings">17,868</span> graded study findings</span></span></a><details class="ds-det"><summary><span class="ds-c">Details +</span><span class="ds-o">Hide</span></summary><div class="ds-in"><p style="margin:0 0 10px">Published studies go in. AI models inside Cor&#x27;s build pipeline selected the studies, wrote each finding, set each grade and cross-checked every claim against the source texts, with outside models reviewing drafts. No human chose a study, wrote a finding or set a grade.</p><p style="margin:0 0 10px">The two checks, for every finding in Cor:</p><ol style="margin:0 0 10px"><li>Every finding is checked against the study's full text or abstract. Summaries, search snippets and Wikipedia don't count.</li><li>The finding says no more than the study does.</li></ol><p style="margin:0 0 10px">Every page and every Decode Talk conversation is made from Cor. None of it comes from a model's training data.</p><ul class="ds-go"><li><a href="https://demismatch.com/decodes/how-a-decode-is-made/">How a decode is made</a></li><li><a href="https://cor.demismatch.com/about.html">About Cor</a></li><li><a href="https://demismatch.com/manifesto/">Key findings</a></li></ul></div></details></div></div><!-- /dstrip -->
+<nav class="doors" aria-label="Demismatch"><div class="d-bar"><a class="dm" href="https://demismatch.com/"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><circle cx="13.2" cy="13.2" r="7.2"/><circle cx="14.3" cy="14.3" r="4.1"/><circle class="dot" cx="15.3" cy="15.3" r="2.1"/></svg><span>Demismatch</span></a><div class="d-links"><a href="https://demismatch.com/mismatch/"><span class="dl-t">Mismatch</span><span class="dl-s">why modern life feels bad</span></a><a href="https://demismatch.com/decodes/"><span class="dl-t">Decodes</span><span class="dl-s">what things really are</span></a><a href="https://demismatch.com/so-now-what/"><span class="dl-t">What to do</span><span class="dl-s">steps from here</span></a><a href="https://demismatch.com/manifesto/"><span class="dl-t">Findings</span><span class="dl-s">the fourteen points</span></a><a href="https://cor.demismatch.com/"><span class="dl-t">Cor</span><span class="dl-s">the evidence atlas</span></a><a href="https://demismatch.com/for-ai/"><span class="dl-t">For AI</span></a></div><div class="d-act"><a class="dt" href="https://demismatch.com/decode-talk/"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.3 7.6L3 21l1.4-5.2A8.5 8.5 0 1 1 21 12Z"/></svg>Decode Talk</a><details class="dmore"><summary><span class="dm-mc">More <span class="dm-ico" aria-hidden="true">&#9776;</span></span><span class="dm-mo">Close <span class="dm-ico" aria-hidden="true">&times;</span></span></summary><div class="dmore-p"><a href="https://demismatch.com/forces/">8 mismatch forces</a><a href="https://demismatch.com/premises/">The premises</a><a href="https://demismatch.com/evolutionary-psychology/">Objections answered</a><a href="https://demismatch.com/future/">The future</a><a href="https://demismatch.com/faq.html" aria-current="page">FAQ</a><a href="https://demismatch.com/about.html">About</a></div></details></div></div></nav>
+<div class="dstrip"><div class="ds-bar"><a class="ds-cor" href="https://cor.demismatch.com/"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><circle cx="13.2" cy="13.2" r="7.2"/><circle cx="14.3" cy="14.3" r="4.1"/><circle class="dot" cx="15.3" cy="15.3" r="2.1"/></svg><span class="ds-txt"><span class="ds-title"><span class="ds-mf">Made from Cor</span> <span class="ds-ar" aria-hidden="true">&rarr;</span></span><span class="ds-sep" aria-hidden="true">&middot;</span><span class="ds-sub"><span data-cor="findings">17,868</span> graded study findings</span></span></a><details class="ds-det"><summary><span class="ds-c">Details +</span><span class="ds-o">Hide</span></summary><div class="ds-in"><div class="ds-h">Everything on this site is written from Cor.</div><div class="ds-lead">Cor is an open atlas of <span data-cor="findings">17,868</span> findings from <span data-cor="works">15,464</span> published studies and books, drawn from evolutionary biology, anthropology, neuroscience, sleep research, immunology, medicine, psychology and psychiatry.</div><div class="ds-lbl">The bar for every finding</div><ol class="ds-ol"><li>It is checked against the study's full text or abstract.</li><li>It says no more than the study does.</li><li>Its grade never goes up to help a page.</li><li>If it fails to replicate, it is marked down, however widely it is cited.</li></ol><ul class="ds-boxes"><li><a href="https://cor.demismatch.com/mechanisms.html"><span class="ds-bt">The <span data-cor="mechanisms">24</span> systems <span aria-hidden="true">&rarr;</span></span><span class="ds-bd">What humans feel, and what each feeling needs.</span></a></li><li><a href="https://cor.demismatch.com/corpus.html"><span class="ds-bt">The studies <span aria-hidden="true">&rarr;</span></span><span class="ds-bd">Search all <span data-cor="works">15,464</span> works by title, author or DOI.</span></a></li><li><a href="https://cor.demismatch.com/about.html#how-built"><span class="ds-bt">How Cor is checked <span aria-hidden="true">&rarr;</span></span><span class="ds-bd">Where each finding comes from and how it is graded.</span></a></li><li><a href="https://cor.demismatch.com/objections.html"><span class="ds-bt">The attacks on Cor <span aria-hidden="true">&rarr;</span></span><span class="ds-bd">The strongest ones, and where Cor stands on each.</span></a></li></ul><a class="ds-open" href="https://cor.demismatch.com/">Open Cor <span aria-hidden="true">&rarr;</span></a></div></details></div></div><!-- /dstrip -->
 
   <main class="cover">
 
@@ -2120,14 +2120,14 @@
         <li><a href="about.html" style="color:var(--oxblood);text-decoration:none;border-bottom:1px solid rgba(58,18,24,0.28)">About Demismatch</a></li>
         <li><a href="manifesto/" style="color:var(--oxblood);text-decoration:none;border-bottom:1px solid rgba(58,18,24,0.28)">Key findings</a></li>
         <li><a href="premises/" style="color:var(--oxblood);text-decoration:none;border-bottom:1px solid rgba(58,18,24,0.28)">The premises</a></li>
-        <li><a href="evolutionary-psychology/" style="color:var(--oxblood);text-decoration:none;border-bottom:1px solid rgba(58,18,24,0.28)">Evolutionary psychology</a></li>
+        <li><a href="evolutionary-psychology/" style="color:var(--oxblood);text-decoration:none;border-bottom:1px solid rgba(58,18,24,0.28)">Objections answered</a></li>
       </ul>
     </div>
     <div>
       <p style="margin:0 0 0.55rem;font-family:var(--mono);font-size:0.68rem;letter-spacing:0.2em;text-transform:uppercase;font-weight:600;color:var(--teal)">Explore &amp; Apply</p>
       <ul style="list-style:none;margin:0;padding:0;display:grid;gap:0.32rem;font-size:0.95rem">
         <li><a href="https://demismatch.com/mismatch/" style="color:var(--oxblood);text-decoration:none;border-bottom:1px solid rgba(58,18,24,0.28)">Mismatch</a></li>
-        <li><a href="https://demismatch.com/so-now-what/" style="color:var(--oxblood);text-decoration:none;border-bottom:1px solid rgba(58,18,24,0.28)">So now what?</a></li>
+        <li><a href="https://demismatch.com/so-now-what/" style="color:var(--oxblood);text-decoration:none;border-bottom:1px solid rgba(58,18,24,0.28)">What to do</a></li>
         <li><a href="https://demismatch.com/decodes/" style="color:var(--oxblood);text-decoration:none;border-bottom:1px solid rgba(58,18,24,0.28)">Decodes</a></li>
         <li><a href="https://demismatch.com/decode-talk/" style="color:var(--oxblood);text-decoration:none;border-bottom:1px solid rgba(58,18,24,0.28)">Decode Talk</a></li>
       </ul>

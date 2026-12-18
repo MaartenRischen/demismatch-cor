@@ -119,10 +119,16 @@ async function main() {
   // --- index.html ---
   {
     const h = await read("index.html");
-    check("index.html", "#stat-grid data-prerendered", mountPrerendered(h, "stat-grid"));
-    check("index.html", "#door-a-mech data-prerendered", mountPrerendered(h, "door-a-mech"));
-    const stats = count(h, /class="stat stat-/g);
-    check("index.html", "6 stat tiles baked", stats === 6, `found ${stats}, expected 6`);
+    check("index.html", "#sys-list data-prerendered", mountPrerendered(h, "sys-list"));
+    const sys = count(h, /class="sys-item"/g);
+    check("index.html", "system links baked == counts.mechanisms", sys === C.mechanisms, `found ${sys}, expected ${C.mechanisms}`);
+    const nums = ["works", "extractions", "mechanisms", "researchers"].filter((k) => {
+      const key = k === "extractions" ? "findings" : k;
+      const m = h.match(new RegExp(`<dd data-cor="${key}">([^<]*)</dd>`));
+      return m && m[1] === C[k].toLocaleString("en-US");
+    });
+    check("index.html", "4 counts filled from the snapshot", nums.length === 4, `ok: ${nums.join(", ")}`);
+    check("index.html", "search box placeholder count", h.includes(`placeholder="Search ${C.works.toLocaleString("en-US")} studies`));
   }
 
   // --- mindmap.html ---
@@ -150,9 +156,8 @@ async function main() {
   // --- size floors: baked must have grown past the empty shell ---
   // Ratio floors work where the bake injects a large fraction of the page
   // (derivation, the-gap, reference, mechanisms). index.html and mindmap.html
-  // carry big static shells - index now holds the full corpus title list - so
-  // there the bake is a small FIXED injection (index: stat tiles + door text;
-  // mindmap: the fallback tree). A ratio floor mismodels that; use an absolute
+  // carry big static shells, so there the bake is a small FIXED injection
+  // (index: the list of systems; mindmap: the fallback tree). A ratio floor mismodels that; use an absolute
   // baked-minus-orig byte delta instead. The direct mount checks above already
   // prove those bakes landed; this is just the belt-and-braces size guard.
   const FLOOR = { // min baked/orig ratio
@@ -190,7 +195,7 @@ async function main() {
       { file: "derivation.html", sel: "#stack article.node", baked: (h) => count(h, /class="node( cnode)?"/g) },
       { file: "the-gap.html", sel: "#gap-body .gap-card", baked: (h) => count(h, /class="gap-card"/g) },
       { file: "reference.html", sel: ".ref-content .ref-card", baked: (h) => count(h, /class="ref-card[ "]/g) },
-      { file: "index.html", sel: "#stat-grid .stat", baked: (h) => count(h, /class="stat stat-/g) },
+      { file: "index.html", sel: "#sys-list .sys-item", baked: (h) => count(h, /class="sys-item"/g) },
     ];
     for (const e of eq) {
       const h = await read(e.file);
