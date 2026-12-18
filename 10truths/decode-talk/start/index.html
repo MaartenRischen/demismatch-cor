@@ -1288,6 +1288,8 @@ let S = {
   facts: blankFacts(),
   firstRead: null,
   crisisCopy: '',
+  full: false, // the day's spend cap is reached: no new conversations and no checkout
+  fullUntil: '',
   sampleModalOpen: false,
   sampleTab: 'friction', // 'friction' | 'curious'
   sampleLoading: false,
@@ -1572,6 +1574,47 @@ async function apiFetch(path, opts = {}) {
   const data = await r.json().catch(() => ({ ok: false, error: `HTTP ${r.status}` }));
   return { status: r.status, data };
 }
+
+// -- Daily spend cap: "full for today" --
+
+function setFull(data) {
+  S.full = Boolean(data && data.full);
+  S.fullUntil = S.full ? String(data.resetsAt || '') : '';
+}
+
+function fullOpensText() {
+  const d = new Date(S.fullUntil);
+  if (!S.fullUntil || isNaN(d)) return 'It opens again tomorrow.';
+  const time = d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+  const day = d.toDateString() === new Date().toDateString() ? 'today' : 'tomorrow';
+  return `It opens again ${day} at ${time} your time.`;
+}
+
+function renderFullNotice() {
+  const started = Boolean(S.history.length || S.firstRead || S.draft.trim());
+  return `
+    <div class="card warn" id="fullNotice" role="status">
+      <h2 class="q-title">Decode Talk is full for today.</h2>
+      <p style="margin:6px 0 0">There is a limit on how much it can spend on AI each day, and today's is used up. ${esc(fullOpensText())}</p>
+      ${started ? '<p style="margin:8px 0 0">Nothing was charged. What you wrote stays in this browser tab, so keep the tab open and you can carry on from here.</p>' : ''}
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+        <button type="button" class="btn sm" ${S.busy ? 'disabled' : ''} onclick="checkOpenAgain()">Check again</button>
+        <a class="btn sm ghost" href="../#examples">Read an example</a>
+      </div>
+    </div>
+  `;
+}
+
+window.checkOpenAgain = async () => {
+  S.busy = true;
+  render();
+  try {
+    const { data } = await apiFetch('/config', { method: 'GET' });
+    if (data && data.displayPrice) setFull(data);
+  } catch (_) {}
+  S.busy = false;
+  render();
+};
 
 // -- Markdown, Visual Cascade Map & Decode Report Renderers --
 
@@ -2110,6 +2153,8 @@ function renderStart() {
       </div>
     ` : ''}
 
+    ${S.full ? renderFullNotice() : ''}
+    <div class="${S.full ? 'hidden' : ''}">
     <div class="prog-head"><span>Step 1 of 3 &middot; Start</span><span>Free first read</span></div>
     <div class="prog-track"><div class="prog-fill" style="width:25%"></div></div>
     ${S.error ? `<div class="card warn" style="font-size:.9rem">${esc(S.error)}</div>` : ''}
@@ -2178,6 +2223,7 @@ function renderStart() {
       </div>
     </div>
 
+    </div>
     <div class="card warn" style="font-size:.86rem">
       <strong style="display:block;margin-bottom:3px">In immediate danger right now?</strong>
       Do not use this tool. Reach a real person now at <a href="https://findahelpline.com" target="_blank" rel="noopener" style="color:var(--bad);font-weight:600">findahelpline.com</a> (US/CA: 988 &middot; UK: 116 123 &middot; NL: 113 &middot; EU: 112).
@@ -2615,7 +2661,7 @@ function renderFirstRead() {
             ${(fr.paidPreview && fr.paidPreview.length ? fr.paidPreview : defaultPreview).map((b) => `<li>${esc(b)}</li>`).join('')}
           </ul>
           <button type="button" class="btn full sample-btn" onclick="openSampleModal('${curious ? 'curious' : 'friction'}')">See a full example (map + studies) &rarr;</button>
-          <button type="button" class="btn full" ${S.busy ? 'disabled' : ''} onclick="startStripeCheckout()">${S.busy ? 'Opening checkout...' : `Get the full read (${esc(S.pricing.displayPrice)}) →`}</button>
+          <button type="button" class="btn full" ${S.busy || S.full ? 'disabled' : ''} onclick="startStripeCheckout()">${S.full ? 'Full for today' : (S.busy ? 'Opening checkout...' : `Get the full read (${esc(S.pricing.displayPrice)}) →`)}</button>
           <p class="mono" style="font-size:10.5px;color:var(--dim);margin:9px 0 0;text-align:center;line-height:1.55">One-time ${esc(S.pricing.displayPrice)} via Stripe - No subscription<br>7-day refund - Auto-wipes in 24h (save your PDF)</p>
           <p class="goodwill-note">If ${esc(S.pricing.displayPrice)} is genuinely out of reach right now, email <a href="mailto:help@demismatch.com?subject=Decode%20Talk%20%245%20code">help@demismatch.com</a> for a $5 code - no questions asked.</p>
         </div>
@@ -3033,6 +3079,10 @@ function render() {
   else if (S.view === 'facts') app.innerHTML = renderFacts();
   else if (S.view === 'first_read') app.innerHTML = renderFirstRead();
   else app.innerHTML = renderSession();
+  // On the first page the notice stands in place of the form (renderStart); on the later free pages it stands above it.
+  if (S.full && !S.crisisCopy && ['listen', 'facts', 'first_read'].includes(S.view)) {
+    app.insertAdjacentHTML('afterbegin', renderFullNotice());
+  }
 }
 
 // -- Screen 1 & 2 Interactive Handlers --
@@ -3200,7 +3250,9 @@ window.sendListenTurn = async (overrideText) => {
   });
   S.busy = false;
   if (!data.ok) {
-    S.error = data.error || 'Could not connect. Please try again.';
+    setFull(data);
+    S.error = S.full ? '' : (data.error || 'Could not connect. Please try again.');
+    if (S.full) window.scrollTo({ top: 0, behavior: 'smooth' });
     S.history.pop();
     if (!S.history.length || fromView === 'start') S.view = 'start';
     saveDraft();
@@ -3283,8 +3335,10 @@ window.runFreeFirstRead = async () => {
   });
   S.busy = false;
   if (!data.ok) {
-    S.error = data.error || 'Could not write your first read. Please try again.';
+    setFull(data);
+    S.error = S.full ? '' : (data.error || 'Could not write your first read. Please try again.');
     render();
+    if (S.full) window.scrollTo({ top: 0, behavior: 'smooth' });
     return;
   }
   if (data.status === 'crisis') {
@@ -3572,8 +3626,10 @@ window.startStripeCheckout = async () => {
   const data = res.data;
   S.busy = false;
   if (!data.ok) {
-    S.error = data.error || 'Could not start Stripe checkout.';
+    setFull(data);
+    S.error = S.full ? '' : (data.error || 'Could not start Stripe checkout.');
     render();
+    if (S.full) window.scrollTo({ top: 0, behavior: 'smooth' });
     return;
   }
   if (data.status === 'crisis') {
@@ -3960,6 +4016,7 @@ window.addEventListener('beforeprint', () => { const d = document.getElementById
   apiFetch('/config', { method: 'GET' }).then(({ data }) => {
     if (data && data.displayPrice) {
       S.pricing = data;
+      setFull(data);
       render();
     }
   }).catch(() => {});
