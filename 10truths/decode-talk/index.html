@@ -16,79 +16,69 @@
 <meta name="twitter:image" content="https://demismatch.com/og-demismatch.jpg?v=1">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="look.css?v=17">
-<link rel="stylesheet" href="icons.css?v=1">
 <style>
-/* Decode Talk entry page (claude-web with Gemini 4 Neon, 2 Dec 2026). Colours, type and sizes come from look.css. */
-.dt{max-width:var(--max);margin:0 auto;padding:0 var(--gut) 64px}
-.dt section{margin-top:clamp(56px,8vw,88px)}
-.dt .ey{display:block;margin:0 0 10px;font:500 var(--t-label)/1.35 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--teal)}
-.dt h2{margin:0 0 14px;font-size:var(--t-h2)}
-.dt .sl{max-width:var(--read);margin:0 0 24px;font-size:var(--t-lead);line-height:1.5}
-.dt p{max-width:var(--read)}
+/* Decode Talk entry page. Layout D1 with the headline of D3 (Maarten, 18 Dec 2026, OB 8489; workspace
+   cor-needs/launch/polish-1/BRIEF-3-decode-talk-page.md). Colours, type and sizes come from look.css. */
+.dt{max-width:var(--max);margin:0 auto;padding:0 var(--gut) 56px}
+.dt section{margin-top:clamp(40px,4.5vw,52px)}
+.dt .ey{display:block;margin:0 0 14px;font:500 var(--t-label)/1.35 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--teal)}
 .dt a{color:var(--link);text-decoration-thickness:1px;text-underline-offset:3px}
 
 /* hero */
-.hero{padding-top:clamp(34px,6vw,72px);display:grid;gap:28px}
-.hero .ey{color:var(--teal)}
-.hero h1{margin:0}
-.hero .big{margin:14px 0 0;max-width:17em;font:var(--w-head) clamp(1.5rem,3.4vw,2.35rem)/1.18 var(--serif);letter-spacing:-.012em}
-.hero .lead{margin:18px 0 0;font-size:var(--t-lead);line-height:1.5}
-.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 16px 11px;border:1px solid var(--ink);border-radius:4px;font:500 var(--t-label)/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;text-decoration:none!important;color:var(--ink)!important}
-.btn.solid{background:var(--oxblood);color:var(--parchment-soft)!important;border-color:var(--oxblood)}
-.btn:hover{background:var(--teal);border-color:var(--teal);color:var(--parchment-soft)!important}
-.btn .rings{width:15px;height:15px}
-.state{margin:16px 0 0;font:400 var(--t-meta)/1.5 var(--mono);color:var(--dim)}
+.hero{padding-top:clamp(30px,4.5vw,56px);max-width:880px}
+.hero h1{margin:0;font-size:clamp(2.1rem,4.2vw,3rem);line-height:1.12}
+.hero h1 span{display:block}
+.hero .lead{margin:16px 0 0;font-size:var(--t-lead);line-height:1.5}
+.cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:22px}
+.cta p{flex:1 1 320px;margin:0;font-size:.95rem;line-height:1.5;color:var(--dim)}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:16px 24px 15px;border-radius:5px;background:var(--oxblood);font:500 .84rem/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;text-decoration:none!important;color:var(--parchment-soft)!important}
+.btn:hover{background:var(--teal)}
 
-/* the Cor block in the hero */
-.corbox{background:var(--oxblood);color:var(--parchment-soft);border-radius:var(--radius);padding:22px 22px 20px;align-self:start}
-.corbox .ey{color:var(--gold);display:flex;align-items:center;gap:8px}
-.corbox .ey .rings{width:18px;height:18px}
-.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:10px 0 14px;padding:0;list-style:none}
-.nums b{display:block;font:800 clamp(1.5rem,3.6vw,2.2rem)/1 var(--serif);letter-spacing:-.01em}
-.nums span{display:block;margin-top:6px;font:400 var(--t-meta)/1.3 var(--mono);opacity:.85}
-.corbox p{margin:0;font-size:var(--t-body);line-height:1.5}
-.corbox p+p{margin-top:10px}
-.corbox a{color:inherit;font-weight:500}
+/* the example at the top, as a chat */
+.chat{display:flex;flex-direction:column;gap:14px;background:var(--band);border-radius:10px;padding:clamp(18px,2.4vw,28px) clamp(16px,2.6vw,32px)}
+.chat .ey{margin:0;color:var(--dim)}
+.chat h2{margin:0;font-size:var(--t-h3);line-height:1.25}
+.say{padding:12px 15px;line-height:1.5}
+.say p{margin:0}
+.say.person{align-self:flex-end;max-width:78%;border:1px solid var(--card-line);border-radius:14px 14px 4px 14px;background:var(--parchment)}
+.say.bot{align-self:flex-start;max-width:86%;border:1px solid var(--card-line);border-radius:14px 14px 14px 4px;background:var(--card)}
+.say .ey{margin:0 0 8px;color:var(--teal)}
+.say .n{display:block;margin-top:8px;font:400 var(--t-meta)/1.4 var(--mono);color:var(--teal)}
+.chat .more{font-size:1.06rem}
 
-/* what you get */
-.get{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:12px;counter-reset:g}
-.get li{background:var(--card);border:1px solid var(--card-line);border-left:4px solid var(--teal);border-radius:var(--radius);padding:18px 18px 16px}
-.get .si{float:right;width:48px;height:48px;margin:-2px -4px 6px 12px}
-.get h3{margin:0;font-size:var(--t-card);line-height:1.15}
-.get p{margin:8px 0 0}
-.then{margin:16px 0 0;font-style:italic;color:var(--dim)}
-
-/* example answers */
-.ex{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
-.exc{background:var(--card);border:1px solid var(--card-line);border-radius:var(--radius);padding:18px 18px 16px;display:flex;flex-direction:column}
-.exc .you{align-self:flex-end;max-width:92%;margin:0 0 14px;padding:11px 14px;border-radius:10px 10px 2px 10px;background:var(--oxblood);color:var(--parchment-soft);font-size:var(--t-body);line-height:1.45}
-.exc .you::before{content:"Example situation";display:block;margin-bottom:4px;font:500 .62rem/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;opacity:.75}
-.exc .ans{margin:0;line-height:1.55}
-.exc .ans+.ans{margin-top:10px}
-.exc .ans:last-of-type{margin-bottom:14px}
-.src{margin:auto 0 0;padding-top:12px;margin-top:auto;padding-top:12px;border-top:1px solid var(--rule);font:400 var(--t-meta)/1.5 var(--mono);color:var(--dim)}
-.src li{list-style:none}
-.src li+li{margin-top:6px}
-.gr{display:inline-block;margin-right:4px;padding:2px 6px 1px;border:1px solid currentColor;border-radius:3px;font-size:.92em;letter-spacing:.06em;text-transform:uppercase}
-.gr.ma{color:var(--teal)}
-.gr.th{color:var(--bad)}
-.gr.re{color:var(--teal)}
+/* more examples */
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:0;padding:0;list-style:none}
+.cards li{display:flex}
+.card{display:flex;flex-direction:column;gap:10px;width:100%;padding:18px;border:1px solid var(--card-line);border-radius:8px;background:var(--card);text-decoration:none!important}
+.card:hover{border-color:var(--teal)}
+.card .q{font-size:1.06rem;font-style:italic;line-height:1.4;color:var(--ink)}
+.card .a{font-size:.95rem;line-height:1.5;color:var(--dim)}
+.card .go{margin-top:auto;font:500 var(--t-label)/1.35 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--teal)}
+.swipe{display:none}
 .note{margin:14px 0 0;font:400 var(--t-meta)/1.5 var(--mono);color:var(--dim);max-width:var(--read)}
 
-/* excerpts from the test run */
-.picks{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
-.pick{margin:0;padding:16px 18px;border-left:3px solid var(--gold);background:var(--band);border-radius:0 var(--radius) var(--radius) 0}
-.pick b{display:block;margin-bottom:4px;font:500 var(--t-label)/1.35 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink)}
-.pick p{margin:0;line-height:1.55}
+/* the examples in full: one open at a time. Without script they all stand here as closed folds. */
+#full-examples{scroll-margin-top:12px}
+#full-examples.js>details:not([open]){display:none}
+#full-examples .fold{scroll-margin-top:12px}
+.exnav{display:flex;flex-wrap:wrap;gap:8px 24px;margin:16px 0 0}
+#full-examples.js:not(.on) .exnav{display:none}
+
+/* how it works */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:0;padding:0;list-style:none}
+.steps li{border-top:3px solid var(--oxblood);padding-top:12px}
+.steps i{display:block;font:500 var(--t-label)/1.35 var(--mono);color:var(--teal)}
+.steps b{display:block;margin-top:6px;font:600 1.18rem/1.25 var(--serif)}
+.steps span{display:block;margin-top:6px;line-height:1.45;color:var(--dim)}
+.end .small{margin:12px 0 0;font-size:.9rem;line-height:1.5;color:var(--dim)}
 
 /* folds */
-.fold{margin:18px 0 0;max-width:calc(var(--read) + 60px)}
-.fold>summary{list-style:none;cursor:pointer;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;padding:13px 16px;border:1px solid var(--ink);border-radius:var(--radius)}
+.fold{margin:14px 0 0;max-width:calc(var(--read) + 60px)}
+.fold>summary{list-style:none;cursor:pointer;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;padding:13px 16px;border:1px solid var(--card-line);border-radius:var(--radius)}
 .fold>summary::-webkit-details-marker{display:none}
 .fold>summary:hover{background:var(--ink);color:var(--parchment-soft)}
 .fold>summary:focus-visible{outline:2.5px solid var(--teal);outline-offset:3px}
-.fold .fb{font:500 var(--t-label)/1.2 var(--mono);letter-spacing:.14em;text-transform:uppercase}
+.fold .fb{font:500 var(--t-label)/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase}
 .fold .fb::after{content:" +"}
 .fold[open] .fb::after{content:" \2212"}
 .fold .fm{font:400 var(--t-meta)/1.3 var(--mono);opacity:.75}
@@ -96,23 +86,17 @@
 .fold .fin p{margin:0 0 12px;line-height:1.6}
 .fold .fin h3{margin:22px 0 8px;font:500 var(--t-label)/1.35 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--teal)}
 .fold .fin h3:first-child{margin-top:4px}
+.src{margin:12px 0 0;padding:12px 0 0;border-top:1px solid var(--rule);font:400 var(--t-meta)/1.5 var(--mono);color:var(--dim)}
+.src li{list-style:none;overflow-wrap:anywhere}
+.src li+li{margin-top:6px}
+.gr{display:inline-block;margin-right:4px;padding:2px 6px 1px;border:1px solid currentColor;border-radius:3px;font-size:.92em;letter-spacing:.06em;text-transform:uppercase;color:var(--teal)}
 
-/* how it goes */
-.steps{list-style:none;margin:0;padding:0;max-width:calc(var(--read) + 60px)}
-.steps>li{display:grid;grid-template-columns:48px minmax(0,1fr);gap:14px;align-items:start;padding:14px 0;border-top:1px solid var(--rule)}
-.steps>li:last-child{border-bottom:1px solid var(--rule)}
-.steps .si{width:44px;height:44px}
-.steps b{display:block;font:var(--w-head) var(--t-h3)/1.2 var(--serif)}
-.steps span{display:block;margin-top:4px;line-height:1.55}
-.qs{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 8px;padding:0;list-style:none}
-.qs li{padding:8px 12px;border-radius:10px 10px 10px 2px;background:var(--card);border:1px solid var(--card-line);font-size:.95rem;line-height:1.35}
-
-/* the convo inside the fold */
+/* a conversation inside a fold */
 .convo{display:flex;flex-direction:column;gap:12px}
 .turn{border-radius:10px;padding:12px 16px 14px}
 .turn .who{display:block;margin-bottom:5px;font:500 .62rem/1 var(--mono);letter-spacing:.14em;text-transform:uppercase}
-.turn p{margin:0;line-height:1.55;max-width:none}
-.turn p+p{margin-top:10px}
+.fold .turn p{margin:0;line-height:1.55;max-width:none}
+.fold .turn p+p{margin-top:10px}
 .turn.person{align-self:flex-end;max-width:90%;background:var(--oxblood);color:var(--parchment-soft)}
 .turn.person .who{opacity:.75}
 .turn.bot{align-self:flex-start;max-width:90%;background:var(--card);border:1px solid var(--card-line)}
@@ -126,32 +110,21 @@
 .turn.decode ol.refs li{font-size:.92rem;overflow-wrap:anywhere}
 .turn a.ref{text-decoration:none;font:400 .82em var(--mono)}
 
-/* not therapy */
-.nt{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
-.ntc{border:1px solid var(--card-line);border-radius:var(--radius);padding:18px 18px 16px;background:var(--card)}
-.ntc .si{width:40px;height:40px;margin-bottom:8px}
-.ntc h3{margin:0 0 8px;font-size:var(--t-h3)}
-.ntc p{margin:0;line-height:1.55}
-.ntc p+p{margin-top:10px}
-.ntc.danger{border-left:4px solid var(--bad)}
-
-/* close */
-.close{background:var(--oxblood);color:var(--parchment-soft);border-radius:var(--radius);padding:26px clamp(20px,4vw,36px)}
-.close h2{color:inherit}
-.close p{margin:0;line-height:1.55}
-.close a{color:inherit;font-weight:500}
-.close .acts .btn{border-color:var(--parchment-soft);color:var(--parchment-soft)!important}
-.close .acts .btn:hover{background:var(--parchment-soft);color:var(--oxblood)!important}
 .ft{max-width:var(--max);margin:0 auto;padding:22px var(--gut) 40px;border-top:1px solid var(--rule);font:400 var(--t-meta)/1.6 var(--mono);color:var(--dim)}
 .ft p{margin:0;max-width:var(--read)}
 .ft a{color:inherit}
 
-@media (min-width:760px){
-  .hero{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);align-items:end;gap:44px}
-  .get{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .ex{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .picks{grid-template-columns:minmax(0,2fr) minmax(0,1fr);align-items:start}
-  .nt{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:1040px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:700px){
+  .cta{flex-direction:column;align-items:stretch}
+  .cta p{flex:none}
+  .btn{width:100%;padding-left:12px;padding-right:12px}
+  .say.person{max-width:92%}
+  .say.bot{max-width:100%}
+  .cards{display:flex;gap:12px;margin:0 calc(var(--gut) * -1);padding:0 var(--gut) 6px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:var(--gut);-webkit-overflow-scrolling:touch}
+  .cards li{flex:0 0 270px;scroll-snap-align:start}
+  .swipe{display:block;margin:8px 0 0;font:400 var(--t-meta)/1.5 var(--mono);color:var(--dim)}
+  .steps{grid-template-columns:minmax(0,1fr);gap:20px}
 }
 </style>
 <link rel="stylesheet" href="../doors.css?v=4"><!-- doors-css -->
@@ -163,67 +136,32 @@
 <main class="dt">
 
 <header class="hero">
-  <div>
-    <span class="ey">Decode Talk &middot; private read</span>
-    <h1>Decode Talk</h1>
-    <p class="dt-not" style="margin:6px 0 14px;font:400 12px/1.5 var(--mono,'JetBrains Mono',ui-monospace,monospace);color:#6b5a50">This is not self-help, not medical diagnosis, and not therapy. If you are in crisis, contact a doctor or a crisis line.</p>
-    <p class="big">Your situation, read against <span data-cor="works">15,464</span> studies on what humans are built for.</p>
-    <p class="lead">Decode Talk is a private read connected directly to <a href="https://cor.demismatch.com/">Cor</a>, the atlas every page on these sites was made from. Start with a free first read of what could be driving how you feel. Pay once only if you want the full breakdown of how your week connects, the studies behind every claim, and the single most useful thing to change first.</p>
-    <div class="acts">
-      <a class="btn solid" href="./start/">Get your free first read &rarr;</a>
-      <a class="btn" href="#examples">See full examples</a>
-    </div>
-    <p class="state">Free first read &middot; $12 one-time via Stripe (if that is out of reach, email <a href="mailto:help@demismatch.com?subject=Decode%20Talk%20%245%20code">help@demismatch.com</a> for a $5 code) for the full read, linked studies, what to change first, and 3 follow-ups &middot; no subscription &middot; adults 18+ only &middot; <a href="privacy.html">Privacy &amp; 7-day refund</a></p>
-  </div>
-  <aside class="corbox" aria-label="Cor">
-    <span class="ey"><svg class="rings" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><circle cx="13.2" cy="13.2" r="7.6"/><circle cx="14.4" cy="14.4" r="4.4"/><circle class="dot" cx="15.4" cy="15.4" r="2.1"/></svg>The machine behind it</span>
-    <ul class="nums">
-      <li><b data-cor="findings">17,868</b><span>findings</span></li>
-      <li><b data-cor="works">15,464</b><span>studies</span></li>
-      <li><b>6</b><span>fields</span></li>
-    </ul>
-    <p>Evolutionary biology, anthropology, primatology, neuroscience, psychology and psychiatry. Every finding in Cor is checked against its study and graded for how strong the evidence is. It took more than a year to build.</p>
-    <p>Ask an AI about your life without Cor and it answers from its training data, where pop psychology outnumbers research. <a href="https://cor.demismatch.com/">Open Cor</a></p>
-  </aside>
+  <span class="ey">Decode Talk</span>
+  <h1><span>Why do you feel the way you do?</span> <span>Ask the research.</span></h1>
+  <p class="lead">Decode Talk asks about your days, then reads them against <a href="https://cor.demismatch.com/">Cor</a>, the atlas this whole site is built from. You get what is driving how you feel, the studies behind every claim, and one place to start.</p>
+  <div class="cta"><a class="btn" href="./start/">Get your free first read &rarr;</a><p>First read free. Full read $12, once, with 3 follow-up questions. No subscription. Adults 18+.</p></div>
 </header>
 
-<section aria-labelledby="get-h">
-  <span class="ey">One conversation, one complete decode</span>
-  <h2 id="get-h">What you get</h2>
-  <ol class="get">
-    <li><svg class="si" viewBox="0 0 64 64" aria-hidden="true"><circle class="f" cx="32" cy="34" r="6"/><circle cx="32" cy="34" r="14"/><circle class="g" cx="32" cy="34" r="24"/><path class="k" d="M32 4V10M32 58V64"/></svg><h3>What starts it vs. what follows</h3><p>A clear map separating what starts the strain from what breaks afterwards, plus what your evening habits are doing for you so you do not push on the wrong thing.</p></li>
-    <li><svg class="si" viewBox="0 0 64 64" aria-hidden="true"><circle class="f" cx="32" cy="32" r="6"/><rect x="6" y="8" width="9" height="9" rx="1.5"/><rect x="49" y="8" width="9" height="9" rx="1.5"/><rect x="6" y="47" width="9" height="9" rx="1.5"/><circle class="k" cx="53.5" cy="51.5" r="8"/><rect class="kf" x="49" y="47" width="9" height="9" rx="1.5"/><path class="g" d="M17 15L26 26M47 15L38 26M17 49L26 38"/></svg><h3>Your whole week, read together</h3><p>Light, sleep, noise and surroundings, people around you, work, food, movement, evenings, ongoing pressure, and fixed limits read together instead of guessing from one symptom.</p></li>
-    <li><svg class="si" viewBox="0 0 64 64" aria-hidden="true"><rect x="12" y="8" width="32" height="42" rx="3"/><rect x="20" y="14" width="32" height="42" rx="3" fill="var(--card)"/><path d="M27 26H45M27 34H45M27 42H38"/><circle class="kf" cx="50" cy="52" r="6"/></svg><h3>Every study linked</h3><p>Every claim is numbered and linked straight to its graded record in Cor. When the evidence is thin or a doctor needs to check for a physical fault first, it says so.</p></li>
-  </ol>
-  <p class="then">Every read ends with one concrete place to start that fits your fixed limits, what to leave alone for now, and what to watch over the next week.</p>
+<section class="chat" aria-labelledby="ex1-h">
+  <span class="ey">A full example</span>
+  <h2 id="ex1-h">Shouting at the kids, then flat on the couch</h2>
+  <div class="say person"><p>On paper nothing is wrong: wife, two kids, steady office job. I snap at the kids over nothing and then I sit there flat. My manager blamed me in front of the whole group for a number somebody else got wrong, and I said nothing. He does that most weeks. My youngest knocked over the milk and I shouted. Phone on the couch until 23:00, going over the meeting.</p></div>
+  <div class="say bot"><span class="ey">Decode Talk</span><p>You have a wife, two kids and a brother who keeps asking, and none of them is the problem. The anger you bring home is made at work. Your manager blames you in front of the group most weeks, you say nothing, and it comes out over spilled milk. Anger is a demand for better treatment: it makes the person who wronged you stop, because they stand to lose you. Yours never reaches him.</p><span class="n">10 studies linked in the full read</span></div>
+  <a class="more" href="#full-examples" data-ex="1">Read the whole conversation &rarr;</a>
 </section>
 
 <section id="examples" aria-labelledby="ex-h">
-  <span class="ey">Example answers</span>
-  <h2 id="ex-h">Where the evidence starts</h2>
-  <p class="sl">Three openings, written for this page from Cor's records. A real decode goes further: it asks about your days first, then reads them.</p>
-  <div class="ex">
-    <article class="exc">
-      <p class="you">I have a baby and a good partner, and I am still exhausted all the time.</p>
-      <p class="ans">Two adults were never the setup. In small-scale societies where researchers timed who holds and feeds infants, mothers give about half of the care and other people give the rest, often older siblings. Among the Efe, others give 60% of the care a baby gets at 18 weeks.</p>
-      <p class="ans">Your exhaustion is an accurate reading of a job built for a camp and done by two.</p>
-      <ol class="src"><li>Kramer KL (2024). Allocare. Human Behavioral Ecology, ch. 12. <a href="https://cor.demismatch.com/corpus.html#e=2324">Cor record 2324</a></li></ol>
-    </article>
-    <article class="exc">
-      <p class="you">I live in a city of millions and I feel completely alone.</p>
-      <p class="ans">Your brain counts the people who know you, and the numbers back it. Across 148 studies following 308,849 people for seven and a half years, people with stronger social ties were 50% more likely to survive, a gap the authors put in the range of quitting smoking.</p>
-      <p class="ans">Measures that took in many kinds of ties at once predicted survival best. Whether someone lived alone predicted least. Strangers on the street add nothing to the count.</p>
-      <ol class="src"><li><span class="gr ma">Tested many times</span> Holt-Lunstad J, Smith TB, Layton JB (2010). Social Relationships and Mortality Risk. PLoS Medicine. <a href="https://cor.demismatch.com/corpus.html#e=463">Cor record 463</a></li></ol>
-    </article>
-    <article class="exc">
-      <p class="you">I scroll for an hour every night and feel worse after.</p>
-      <p class="ans">When 143 students cut Facebook, Instagram and Snapchat to 10 minutes a day each for three weeks, their loneliness and depression scores fell compared with students who carried on. When 1,661 adults were paid to switch Facebook off for four weeks, they spent more time with friends and family and reported a small rise in well-being.</p>
-      <p class="ans">A review of ten experiments with 4,674 people found short breaks alone change nothing overall. A break takes the feed away and puts nothing in its place. That fits what Cor reads: the feed stands in for something, and what is missing does the harm. So a decode asks what that hour of the evening stands in for.</p>
-      <ol class="src"><li><span class="gr re">Tested</span> Hunt MG et al. (2018). No More FOMO. <a href="https://cor.demismatch.com/corpus.html#e=2024">Cor record 2024</a></li><li><span class="gr re">Tested</span> Allcott H et al. (2020). The Welfare Effects of Social Media. <a href="https://cor.demismatch.com/corpus.html#e=2006">Cor record 2006</a></li><li><span class="gr ma">Tested many times</span> Lemahieu L et al. (2025). Social media abstinence, a meta-analysis. Scientific Reports. <a href="https://cor.demismatch.com/corpus.html#e=2009">Cor record 2009</a></li></ol>
-    </article>
-  </div>
-</section>
+  <h2 class="ey" id="ex-h">More examples</h2>
+  <ul class="cards">
+    <li><a class="card" href="#full-examples" data-ex="4"><span class="q">&ldquo;I have a baby and a good partner, and I am still exhausted all the time.&rdquo;</span><span class="a">Two adults were never the setup. Among the Efe, others give 60% of the care a baby gets at 18 weeks. Your exhaustion is an accurate reading of a job built for a camp and done by two.</span><span class="go">Read the conversation &rarr;</span></a></li>
+    <li><a class="card" href="#full-examples" data-ex="5"><span class="q">&ldquo;I live in a city of millions and I feel completely alone.&rdquo;</span><span class="a">Your brain counts the people who know you. Across 148 studies of 308,849 people, those with stronger ties were 50% more likely to survive. Strangers on the street add nothing to the count.</span><span class="go">Read the conversation &rarr;</span></a></li>
+    <li><a class="card" href="#full-examples" data-ex="6"><span class="q">&ldquo;I scroll for an hour every night and feel worse after.&rdquo;</span><span class="a">A break from the feed alone changes little: it takes the feed away and puts nothing in its place. So a decode asks what that hour of the evening stands in for.</span><span class="go">Read the conversation &rarr;</span></a></li>
+    <li><a class="card" href="#full-examples" data-ex="2"><span class="q">&ldquo;My husband died three weeks ago and people keep asking if I should get on antidepressants.&rdquo;</span><span class="a">Read the full example: what grief is for, who is around you day to day, and what the pill would and would not do.</span><span class="go">Read the conversation &rarr;</span></a></li>
+  </ul>
+  <p class="swipe">Swipe for more</p>
+  <p class="note">The examples are written for this page from Cor's records, and the people in them are made up.</p>
 
+<div id="full-examples">
 <!-- demos:start, written by decode-talk-worker/tools/build-demos.mjs from decode-talk/v3/demos -->
   <details class="fold">
     <summary><span class="fb">Read a full example (1): shouting at the kids, then flat on the couch</span><span class="fm">Office worker, partner and two kids, a brother who keeps asking &middot; 10 linked studies</span></summary>
@@ -355,27 +293,56 @@
     </div>
   </details>
 <!-- demos:end -->
-  <p class="note">The three full examples are written for this page from Cor's records, and the people in them are made up.</p>
+
+  <details class="fold">
+    <summary><span class="fb">A baby, a good partner, and still exhausted</span><span class="fm">The opening of a read &middot; 1 linked study</span></summary>
+    <div class="fin convo">
+      <div class="turn person"><span class="who">What the person told it</span><p>I have a baby and a good partner, and I am still exhausted all the time.</p></div>
+      <div class="turn bot"><span class="who">Decode Talk</span><p>Two adults were never the setup. In small-scale societies where researchers timed who holds and feeds infants, mothers give about half of the care and other people give the rest, often older siblings. Among the Efe, others give 60% of the care a baby gets at 18 weeks.</p><p>Your exhaustion is an accurate reading of a job built for a camp and done by two.</p>
+        <ol class="src"><li>Kramer KL (2024). Allocare. Human Behavioral Ecology, ch. 12. <a href="https://cor.demismatch.com/corpus.html#e=2324">Cor record 2324</a></li></ol>
+      </div>
+    </div>
+  </details>
+
+  <details class="fold">
+    <summary><span class="fb">Alone in a city of millions</span><span class="fm">The opening of a read &middot; 1 linked study</span></summary>
+    <div class="fin convo">
+      <div class="turn person"><span class="who">What the person told it</span><p>I live in a city of millions and I feel completely alone.</p></div>
+      <div class="turn bot"><span class="who">Decode Talk</span><p>Your brain counts the people who know you, and the numbers back it. Across 148 studies following 308,849 people for seven and a half years, people with stronger social ties were 50% more likely to survive, a gap the authors put in the range of quitting smoking.</p><p>Measures that took in many kinds of ties at once predicted survival best. Whether someone lived alone predicted least. Strangers on the street add nothing to the count.</p>
+        <ol class="src"><li><span class="gr ma">Tested many times</span> Holt-Lunstad J, Smith TB, Layton JB (2010). Social Relationships and Mortality Risk. PLoS Medicine. <a href="https://cor.demismatch.com/corpus.html#e=463">Cor record 463</a></li></ol>
+      </div>
+    </div>
+  </details>
+
+  <details class="fold">
+    <summary><span class="fb">An hour of scrolling every night</span><span class="fm">The opening of a read &middot; 3 linked studies</span></summary>
+    <div class="fin convo">
+      <div class="turn person"><span class="who">What the person told it</span><p>I scroll for an hour every night and feel worse after.</p></div>
+      <div class="turn bot"><span class="who">Decode Talk</span><p>When 143 students cut Facebook, Instagram and Snapchat to 10 minutes a day each for three weeks, their loneliness and depression scores fell compared with students who carried on. When 1,661 adults were paid to switch Facebook off for four weeks, they spent more time with friends and family and reported a small rise in well-being.</p><p>A review of ten experiments with 4,674 people found short breaks alone change nothing overall. A break takes the feed away and puts nothing in its place. That fits what Cor reads: the feed stands in for something, and what is missing does the harm. So a decode asks what that hour of the evening stands in for.</p>
+        <ol class="src"><li><span class="gr re">Tested</span> Hunt MG et al. (2018). No More FOMO. <a href="https://cor.demismatch.com/corpus.html#e=2024">Cor record 2024</a></li><li><span class="gr re">Tested</span> Allcott H et al. (2020). The Welfare Effects of Social Media. <a href="https://cor.demismatch.com/corpus.html#e=2006">Cor record 2006</a></li><li><span class="gr ma">Tested many times</span> Lemahieu L et al. (2025). Social media abstinence, a meta-analysis. Scientific Reports. <a href="https://cor.demismatch.com/corpus.html#e=2009">Cor record 2009</a></li></ol>
+      </div>
+    </div>
+  </details>
+
+  <p class="exnav"><a href="#full-examples" data-ex="3">Another full example: a debt nobody knows about &rarr;</a><a href="#examples" data-ex="0">Close and go back to the examples</a></p>
+</div>
+</section>
 
 <section aria-labelledby="how-h">
-  <span class="ey">One payment, one conversation</span>
-  <h2 id="how-h">How a conversation goes</h2>
+  <h2 class="ey" id="how-h">How it works</h2>
   <ol class="steps">
-    <li><svg class="si" viewBox="0 0 64 64" aria-hidden="true"><circle class="f" cx="12" cy="40" r="5.5"/><rect x="24" y="12" width="34" height="24" rx="4"/><path d="M31 21H51M31 28H44"/><path d="M28 36L24 44L34 36"/></svg><div><b>Start with a free first read (no payment yet)</b><span>Say what brought you here, tap through what yesterday looked like, and answer three basic physical and safety checks. You get a free first read laying out the main possibilities that could be behind what you feel.</span></div></li>
-    <li><svg class="si" viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="10" width="30" height="22" rx="4"/><path class="k w" d="M17 17q4-4 8 0q1 4-4 6V25M21 29V29.5"/><circle class="f" cx="52" cy="44" r="5.5"/><path d="M14 32L12 40L22 32"/></svg><div><b>Check the rest of your week ($12)</b><span>Pay $12 once via Stripe (no subscription) only if you want to find out what came first. You tap through an 8-part check of your ordinary week (about 3 minutes) and answer 3 to 4 direct questions about timing and what you have already tried.</span></div></li>
-    <li><svg class="si" viewBox="0 0 64 64" aria-hidden="true"><rect x="12" y="6" width="40" height="52" rx="3"/><path d="M20 16H44M20 24H44M20 32H38"/><path class="k" d="M20 42H28M20 49H28"/><circle class="kf" cx="40" cy="46" r="5"/></svg><div><b>How your week connects, linked studies, and where to start</b><span>You get a clear visual map of what drives what, the full read with every study linked in Cor, the single thing to change first, what to leave alone for now, and what to watch over the next week. Print or save as a PDF with all studies included.</span></div></li>
-    <li><svg class="si" viewBox="0 0 64 64" aria-hidden="true"><circle class="f" cx="12" cy="32" r="5.5"/><path class="k" d="M21 32H44M44 32L38.7 29.1M44 32L38.7 34.9"/><path class="w" d="M52 16V48"/></svg><div><b>Up to 3 follow-ups, then it ends and wipes in 24h</b><span>Push back on a point, add a detail we missed, or ask about a study and the reading updates accordingly. The last reply sums up the short version and your steps for this week. No accounts, no memory, no persona, and never an invitation to come back.</span></div></li>
+    <li><i>1</i><b>Tell it what is going on</b><span>Tap what fits or write it in your own words. It asks about yesterday and a few basics.</span></li>
+    <li><i>2</i><b>Get a free first read</b><span>What could be driving how you feel, before you pay anything.</span></li>
+    <li><i>3</i><b>Get the full read</b><span>How your week connects, every study linked, and one place to start. Then 3 follow-up questions.</span></li>
   </ol>
 </section>
 
-<section aria-labelledby="nt-h">
-  <span class="ey">Our statement</span>
-  <h2 id="nt-h">Not a therapist, and not a therapy chatbot</h2>
-  <div class="nt">
-    <div class="ntc"><svg class="si" viewBox="0 0 64 64" aria-hidden="true"><circle class="f" cx="16" cy="30" r="6"/><circle class="f" cx="48" cy="30" r="6"/><path d="M8 52Q16 42 24 52M40 52Q48 42 56 52"/><path class="x" d="M26 14L38 26M38 14L26 26"/></svg><h3>No stand-in for your people</h3><p>A therapist is a stranger paid to listen, and a therapy chatbot is software that imitates one. Both stand in for someone who has known you for years, and neither can be that person. Decode Talk reads your situation against the research and tells you what it shows: what is going on, why, and what you can change. Then it ends.</p></div>
-    <div class="ntc"><svg class="si" viewBox="0 0 64 64" aria-hidden="true"><path d="M4 54H60"/><path d="M8 54V34L22 22L36 34V54Z"/><path d="M18 54V44H26V54"/><path class="k" d="M40 38H50M50 38L45 35M50 38L45 41"/><circle class="f" cx="56" cy="46" r="4.5"/></svg><h3>The life first, then the person</h3><p>It looks first for what in your life does not fit a human being, and for ways to change that. It points at the person only where there is a fault in the body, and that is for a doctor's test to settle.</p></div>
-    <div class="ntc danger"><svg class="si" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="22"/><path class="x w" d="M32 20V36M32 43V44"/></svg><h3>If someone is in danger</h3><p>If a message reads as someone being at risk of harming themselves or someone else, Decode Talk stops, gives the helpline for their country, and does not charge for the conversation. Someone in danger needs a real person right away.</p></div>
-  </div>
+<section class="end" aria-label="Start">
+  <a class="btn" href="./start/">Get your free first read &rarr;</a>
+  <p class="small">Not therapy and not medical advice. In a crisis, contact a doctor or a crisis line. <a href="privacy.html">Privacy</a>, <a href="terms.html">terms</a> and <a href="refunds.html">refunds</a></p>
+</section>
+
+<section aria-label="Our statement">
   <details class="fold">
     <summary><span class="fb">Read the full statement</span><span class="fm">Therapy, therapy chatbots, intuition and objectivity</span></summary>
     <div class="fin">
@@ -407,13 +374,30 @@
   </details>
 </section>
 
-<section class="close" aria-labelledby="cl-h">
-  <h2 id="cl-h">Ready to read your situation against Cor?</h2>
-  <p>Start with your free first read. Pay $12 via Stripe only if you want the full breakdown of how your week connects, every study linked in Cor, and where to start. Everything Decode Talk draws on is also free to read in the <a href="https://demismatch.com/decodes/">Decodes</a> and in <a href="https://cor.demismatch.com/">Cor</a>.</p>
-  <div class="acts"><a class="btn" href="./start/">Get your free first read &rarr;</a><a class="btn" href="privacy.html">Privacy &amp; 7-day refund</a><a class="btn" href="https://cor.demismatch.com/">Open Cor</a></div>
-</section>
-
 </main>
 <footer class="ft"><p>AI made this page from Cor. General information, not medical advice. Part of <a href="https://demismatch.com">Demismatch</a>.</p><p class="ft-dt"><a href="https://demismatch.com/decode-talk/">Decode Talk</a></p></footer>
+<script>
+// The examples in full: a card or link opens one under the cards, the others stay out of sight. #ex-1 to #ex-6 open one directly.
+(function(){
+  var box=document.getElementById('full-examples'),folds=box.querySelectorAll('details.fold');
+  box.classList.add('js');
+  function show(n){
+    var open=folds[n-1];
+    folds.forEach(function(f){f.open=f===open});
+    box.classList.toggle('on',!!open);
+    box.querySelector('.exnav [data-ex="3"]').hidden=n===3;
+    history.replaceState(null,'',open?'#ex-'+n:'#examples');
+    (open||document.getElementById('examples')).scrollIntoView();
+    if(open)open.querySelector('summary').focus({preventScroll:true});
+  }
+  folds.forEach(function(f){f.querySelector('summary').addEventListener('click',function(e){e.preventDefault();show(0)})});
+  document.addEventListener('click',function(e){
+    var a=e.target.closest('[data-ex]');
+    if(a){e.preventDefault();show(Number(a.dataset.ex))}
+  });
+  function fromHash(){var m=location.hash.match(/^#ex-([1-6])$/);if(m)show(Number(m[1]))}
+  addEventListener('hashchange',fromHash);fromHash();
+})();
+</script>
 </body>
 </html>
