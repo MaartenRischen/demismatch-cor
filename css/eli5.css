@@ -44,7 +44,7 @@
 }
 .eli-jump a {
   font-family: var(--mono);
-  font-size: .64rem;
+  font-size: var(--t-label);
   letter-spacing: .08em;
   text-transform: uppercase;
   color: var(--oxblood-warm);
@@ -61,14 +61,14 @@
 .eli-sec { max-width: 74ch; scroll-margin-top: 24px; }
 .eli-kicker {
   font-family: var(--mono);
-  font-size: .62rem;
+  font-size: var(--t-label);
   letter-spacing: .18em;
   text-transform: uppercase;
   color: var(--teal);
   margin-bottom: 8px;
 }
 .eli-sec-h {
-  font-size: clamp(1.4rem, 3.2vw, 2.05rem);
+  font-size: var(--t-card);
   font-weight: 600;
   line-height: 1.1;
   letter-spacing: -.01em;
@@ -77,7 +77,7 @@
   text-wrap: balance;
 }
 .eli-body {
-  font-size: clamp(.98rem, 1.6vw, 1.1rem);
+  font-size: var(--t-body);
   font-weight: 300;
   line-height: 1.62;
   color: var(--oxblood-ink);
@@ -97,7 +97,7 @@
 /* the spine sentence: gold-ruled pull, like .cue-thesis / .hero-claim */
 .eli-pull {
   margin: clamp(20px, 3vw, 28px) 0;
-  font-size: clamp(1.08rem, 2vw, 1.28rem);
+  font-size: var(--t-body);
   font-weight: 400;
   font-style: italic;
   line-height: 1.45;
@@ -146,7 +146,7 @@
 .eli-cue-lamp svg { width: 100%; height: 100%; display: block; }
 .eli-cue-cap {
   font-family: var(--mono);
-  font-size: .58rem;
+  font-size: var(--t-label);
   letter-spacing: .1em;
   text-transform: uppercase;
   color: var(--teal-deep);
@@ -158,7 +158,7 @@
 .eli-stair { flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; }
 .eli-stair-cap {
   font-family: var(--mono);
-  font-size: .58rem;
+  font-size: var(--t-label);
   letter-spacing: .1em;
   text-transform: uppercase;
   color: var(--muted-warm);
@@ -193,7 +193,7 @@
 }
 .eli-step-lbl {
   font-family: var(--mono);
-  font-size: .5rem;
+  font-size: var(--t-label);
   letter-spacing: .04em;
   text-transform: uppercase;
   color: var(--muted-warm);
@@ -207,7 +207,7 @@
   align-items: center;
   justify-content: space-between;
   font-family: var(--mono);
-  font-size: .56rem;
+  font-size: var(--t-label);
   letter-spacing: .1em;
   text-transform: uppercase;
   color: var(--oxblood-warm);
@@ -217,7 +217,7 @@
 .eli-axis-arrow { color: var(--muted-warm); }
 
 .eli-fig-cap {
-  font-size: .92rem;
+  font-size: var(--t-small);
   font-weight: 300;
   line-height: 1.6;
   color: var(--oxblood-ink);
@@ -244,20 +244,20 @@
   justify-content: center;
   font-family: var(--serif);
   font-weight: 500;
-  font-size: 1.1rem;
+  font-size: var(--t-body);
   color: var(--parchment-soft);
   background: var(--oxblood-warm);
   border-radius: 50%;
 }
 .eli-steps h3 {
-  font-size: clamp(1.02rem, 1.9vw, 1.18rem);
+  font-size: var(--t-body);
   font-weight: 500;
   color: var(--oxblood);
   margin: 4px 0 4px;
   line-height: 1.2;
 }
 .eli-steps p {
-  font-size: clamp(.94rem, 1.5vw, 1.04rem);
+  font-size: var(--t-body);
   font-weight: 300;
   line-height: 1.55;
   color: var(--oxblood-ink);
@@ -283,9 +283,9 @@
 .eli-tier-consensus { border-top-color: var(--teal); }
 .eli-tier-synthesis { border-top-color: var(--gold); }
 .eli-tier-open { border-top-color: #8a2f2a; }
-.eli-tier-tag {
+.eli-tier-tag.eli-tier-tag {
   font-family: var(--mono);
-  font-size: .6rem;
+  font-size: var(--t-label);
   letter-spacing: .12em;
   text-transform: uppercase;
   margin: 0 0 10px;
@@ -294,14 +294,14 @@
 .eli-tier-synthesis .eli-tier-tag { color: var(--gold-dim); }
 .eli-tier-open .eli-tier-tag { color: #8a2f2a; }
 .eli-tier h3 {
-  font-size: clamp(1.02rem, 1.9vw, 1.16rem);
+  font-size: var(--t-body);
   font-weight: 500;
   color: var(--oxblood);
   margin: 0 0 9px;
   line-height: 1.18;
 }
 .eli-tier p {
-  font-size: .92rem;
+  font-size: var(--t-small);
   font-weight: 300;
   line-height: 1.55;
   color: var(--oxblood-ink);
@@ -321,7 +321,7 @@
 .eli-nots li {
   position: relative;
   padding-left: 22px;
-  font-size: clamp(.96rem, 1.55vw, 1.06rem);
+  font-size: var(--t-body);
   font-weight: 300;
   line-height: 1.55;
   color: var(--oxblood-ink);
@@ -361,13 +361,13 @@
 .eli-door:hover,
 .eli-door:focus-visible { transform: translateY(-2px); box-shadow: var(--shadow-lift); border-color: var(--border); }
 .eli-door-name {
-  font-size: clamp(1.05rem, 2vw, 1.22rem);
+  font-size: var(--t-body);
   font-weight: 600;
   color: var(--oxblood);
   line-height: 1.14;
 }
 .eli-door-desc {
-  font-size: .9rem;
+  font-size: var(--t-small);
   font-weight: 300;
   line-height: 1.5;
   color: var(--oxblood-ink);
@@ -376,7 +376,7 @@
 .eli-door-go {
   margin-top: 4px;
   font-family: var(--mono);
-  font-size: .64rem;
+  font-size: var(--t-label);
   letter-spacing: .08em;
   text-transform: uppercase;
   color: var(--oxblood-warm);
@@ -394,7 +394,7 @@
 /* -------------------------------------------------- one-sentence takeaway - */
 .eli-takeaway {
   margin-top: clamp(20px, 3vw, 28px);
-  font-size: clamp(1.02rem, 1.9vw, 1.2rem);
+  font-size: var(--t-body);
   font-weight: 300;
   line-height: 1.55;
   color: var(--oxblood-deep);
@@ -405,7 +405,7 @@
 .eli-takeaway-tag {
   display: block;
   font-family: var(--mono);
-  font-size: .62rem;
+  font-size: var(--t-label);
   letter-spacing: .16em;
   text-transform: uppercase;
   color: var(--muted-warm);
