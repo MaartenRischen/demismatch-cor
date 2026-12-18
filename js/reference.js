@@ -398,6 +398,102 @@
     fill("ref-domains-body", '<div class="ref-grid">' + html + "</div>", "No domains in this snapshot.");
   });
 
+  /* Cor's researcher records hold a surname, a pair or a label ("Li (Norman)",
+     "Fehr & Gächter"). The list prints every person by first name and surname
+     (Maarten, 18 Dec 2026), so each record is spelled out here: [first name,
+     surname, institution when the record's own text names more than one person].
+     First names were checked against the records and the author lists of the
+     works (Crossref, by DOI). A record that is not here prints as it is stored. */
+  var PEOPLE = {
+    "Hoffman": [["Donald", "Hoffman"]],
+    "Darwin": [["Charles", "Darwin"]],
+    "Hamilton": [["William", "Hamilton"]],
+    "Tooby": [["John", "Tooby"]],
+    "Cosmides": [["Leda", "Cosmides"]],
+    "Eaton": [["S. Boyd", "Eaton"]],
+    "Konner": [["Melvin", "Konner"]],
+    "Li (Norman)": [["Norman", "Li"]],
+    "van Vugt": [["Mark", "van Vugt"]],
+    "Boyd": [["Robert", "Boyd"]],
+    "Richerson": [["Peter", "Richerson"]],
+    "Henrich": [["Joseph", "Henrich"]],
+    "Nesse": [["Randolph", "Nesse"]],
+    "Coan (James)": [["James", "Coan"]],
+    "Felitti": [["Vincent", "Felitti"]],
+    "Berridge (Kent)": [["Kent", "Berridge"]],
+    "Tinbergen": [["Niko", "Tinbergen"]],
+    "Haselton": [["Martie", "Haselton"]],
+    "Buss": [["David", "Buss"]],
+    "Bowlby": [["John", "Bowlby"]],
+    "Panksepp": [["Jaak", "Panksepp"]],
+    "McEwen": [["Bruce", "McEwen"]],
+    "Barrett (Lisa Feldman)": [["Lisa Feldman", "Barrett"]],
+    "Dunbar": [["Robin", "Dunbar"]],
+    "Boehm": [["Christopher", "Boehm"]],
+    "Trivers": [["Robert", "Trivers"]],
+    "Gilbert (Paul)": [["Paul", "Gilbert"]],
+    "Rozin": [["Paul", "Rozin"]],
+    "Hrdy": [["Sarah Blaffer", "Hrdy"]],
+    "Sapolsky": [["Robert", "Sapolsky"]],
+    "Tomasello": [["Michael", "Tomasello"]],
+    "Fehr & Gächter": [["Ernst", "Fehr"], ["Simon", "Gächter"]],
+    "Harlow": [["Harry", "Harlow"]],
+    "Baumeister & Leary": [["Roy", "Baumeister"], ["Mark", "Leary"]],
+    "de Waal": [["Frans", "de Waal"]],
+    "Holt-Lunstad": [["Julianne", "Holt-Lunstad"]],
+    "Meaney": [["Michael", "Meaney"]],
+    "Birkett & Newton-Fisher": [["Lucy", "Birkett"], ["Nicholas", "Newton-Fisher"]],
+    "Marmot": [["Michael", "Marmot"]],
+    "Jacka": [["Felice", "Jacka"]],
+    "Borsboom": [["Denny", "Borsboom"]],
+    "Kenrick et al.": [["Douglas", "Kenrick"], ["Vladas", "Griskevicius"], ["Steven", "Neuberg"], ["Mark", "Schaller"]],
+    "Moss (Michael)": [["Michael", "Moss"]],
+    "Schüll (Natasha Dow)": [["Natasha Dow", "Schüll"]],
+    "Haugen (Frances)": [["Frances", "Haugen"]],
+    "Muldoon & Parke": [["James", "Muldoon"], ["Jul Jeonghyun", "Parke"]],
+    "Cacioppo (John T.)": [["John", "Cacioppo"]],
+    "Fisher (Helen)": [["Helen", "Fisher"]],
+    "Lieberman (Daniel)": [["Daniel", "Lieberman"]],
+    "Pellis (Sergio & Vivien)": [["Sergio", "Pellis"], ["Vivien", "Pellis"]],
+    "Bullmore (Edward)": [["Edward", "Bullmore"]],
+    "Pontzer (Herman)": [["Herman", "Pontzer"]],
+    "Field (Tiffany)": [["Tiffany", "Field"]],
+    "Liebig": [["Justus von", "Liebig"]],
+    "LeDoux": [["Joseph", "LeDoux"]],
+    "Öhman": [["Arne", "Öhman"]],
+    "Ainsworth": [["Mary", "Ainsworth"]],
+    "Hazan": [["Cindy", "Hazan"]],
+    "Curtis (Val)": [["Valerie", "Curtis"]],
+    "Lindenfors, Wartel & Lind": [["Patrik", "Lindenfors"], ["Andreas", "Wartel"], ["Johan", "Lind"]],
+    "Mark R. Leary": [["Mark", "Leary"]],
+    "Henrich & Gil-White": [["Joseph", "Henrich", "Harvard"], ["Francisco", "Gil-White", ""]],
+    "Joey T. Cheng": [["Joey", "Cheng"]],
+    "Christopher von Rueden": [["Christopher", "von Rueden"]],
+    "Garfield & Hagen": [["Zachary", "Garfield", "Washington State University"], ["Edward", "Hagen", "Washington State University"]],
+    "Scheer (Frank A. J. L.)": [["Frank", "Scheer"]],
+    "Morris (Christopher J.)": [["Christopher", "Morris"]],
+    "Zeitzer (Jamie M.)": [["Jamie", "Zeitzer"]],
+    "Khalsa (Sat Bir S.)": [["Sat Bir", "Khalsa"]],
+    "Vyas (Manav V.)": [["Manav", "Vyas"]],
+    "Fischer (Dorothee)": [["Dorothee", "Fischer"]],
+    "Gettler": [["Lee", "Gettler"]],
+    "Feldman (Ruth)": [["Ruth", "Feldman"]],
+    "McLanahan": [["Sara", "McLanahan"]],
+    "Plomin": [["Robert", "Plomin"]],
+    "Turkheimer": [["Eric", "Turkheimer"]],
+    "Gurven (Michael)": [["Michael", "Gurven"]],
+    "Kaplan (Hillard)": [["Hillard", "Kaplan"]],
+    "Stieglitz (Jonathan)": [["Jonathan", "Stieglitz"]]
+  };
+  // Records that are a framework, not a person.
+  var FRAMEWORKS = {
+    "RDoC": "Research Domain Criteria (RDoC)",
+    "ACT-R / SOAR / CLARION": "ACT-R, SOAR and CLARION",
+    "SDT / Deci & Ryan": "Self-Determination Theory (Edward Deci and Richard Ryan)",
+    "Active Inference / Friston": "Active Inference (Karl Friston)",
+    "Chollet / ARC-AGI": "ARC-AGI (François Chollet)"
+  };
+
   /* ======================================================================
      9. EVIDENCE / Thinkers + works. Tier groups, then the bibliography.
      All from the snapshot - NO live fetch, NO hardcoded counts/dates.
@@ -410,18 +506,35 @@
       adjacent: "Adjacent",
       other: "Other"
     };
-    var tierHTML = ["foundational", "empirical", "adjacent", "other"].map(function (k) {
-      var arr = groups[k] || [];
-      if (!arr.length) return "";
-      var names = arr.map(function (r) {
-        var inst = (r.institution) ? ' <span class="ref-inst">' + clean(r.institution) + "</span>" : "";
-        return '<li>' + clean(r.name || "") + inst + "</li>";
-      }).join("");
+    function tierBlock(label, items) {
+      if (!items.length) return "";
       return '<div class="ref-tier">' +
-        '<h4 class="ref-tier-head">' + esc(TIER_LABEL[k]) + ' <span class="ref-tier-n">' + esc(String(arr.length)) + "</span></h4>" +
-        '<ul class="ref-tier-list">' + names + "</ul>" +
+        '<h4 class="ref-tier-head">' + esc(label) + ' <span class="ref-tier-n">' + esc(String(items.length)) + "</span></h4>" +
+        '<ul class="ref-tier-list">' + items.map(function (p) {
+          var inst = p.inst ? ' <span class="ref-inst">' + clean(p.inst) + "</span>" : "";
+          return "<li>" + clean(p.name) + inst + "</li>";
+        }).join("") + "</ul>" +
         "</div>";
-    }).join("");
+    }
+    var frameworks = [];
+    // Who was listed already: a person in two records (Mark Leary, Joseph Henrich) prints once.
+    var seen = {};
+    var tierHTML = ["foundational", "empirical", "adjacent", "other"].map(function (k) {
+      var people = [];
+      (groups[k] || []).forEach(function (r) {
+        var raw = r.name || "";
+        if (FRAMEWORKS[raw]) { frameworks.push({ name: FRAMEWORKS[raw] }); return; }
+        (PEOPLE[raw] || [["", raw]]).forEach(function (p) {
+          var name = (p[0] + " " + p[1]).trim();
+          var inst = p.length > 2 ? p[2] : r.institution;
+          if (seen[name]) { seen[name].inst = seen[name].inst || inst; return; }
+          seen[name] = { name: name, sort: p[1].replace(/^(van|von|de) /, "") + " " + p[0], inst: inst };
+          people.push(seen[name]);
+        });
+      });
+      people.sort(function (a, b) { return a.sort.localeCompare(b.sort, "en"); });
+      return tierBlock(TIER_LABEL[k], people);
+    }).join("") + tierBlock("Frameworks", frameworks);
 
     // Bibliography summary: live importance counts + direct handoff to /corpus.html
     // (avoids baking 4,985 <li> rows into reference.html; saves ~900 KB).

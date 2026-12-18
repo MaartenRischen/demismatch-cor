@@ -15,8 +15,8 @@ and this script fills it from Cor's snapshot (data/snapshot.json, the file the C
     associated    the other systems (mechanisms - forced)
 Formats (data-cor-fmt): "comma" (default, 6,797), "plain" (6797), "thousands" (rounded down: 6,000, for "over 6,000"),
 "words" (fifteen; up to 99, else digits), "Words" (the same, capitalised: Fifteen).
-An attribute cannot hold a span: a tag with data-cor-in="findings works" gets the numbers in its content="..." filled
-in that order (a meta description).
+An attribute cannot hold a span: a tag with data-cor-in="findings works" gets the numbers in its content="..." or
+placeholder="..." filled in that order (a meta description, the search box on Cor's home page).
 
 Runs: scripts/build-public.sh on dist/ (cor.demismatch.com), .github/workflows/mirror-10truths.yml on 10truths/
 (demismatch.com). whatreally.is fills the same markers in whatreally/builders/corstats.py at its deploy. A count inside
@@ -104,7 +104,7 @@ def fill(s, c):
 
     def attr(m):
         tag, keys = m.group(0), m.group(1).split()
-        a = re.search(r'\bcontent="([^"]*)"', tag)
+        a = re.search(r'\b(?:content|placeholder)="([^"]*)"', tag)
         if not a:
             return tag
         vals = iter(keys)
