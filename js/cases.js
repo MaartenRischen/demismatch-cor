@@ -144,7 +144,7 @@
   function mechChips(codes) {
     var list = (codes || []).map(function (c) { return chip(c); }).join("");
     if (!list) return "";
-    return '<div class="case-mechs" aria-label="Mechanisms this case is a signal from">' +
+    return '<div class="case-mechs" aria-label="Systems this case is a signal from">' +
       '<span class="case-mechs-label">Signal from</span>' + list + "</div>";
   }
 

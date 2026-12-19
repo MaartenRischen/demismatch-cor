@@ -27,7 +27,7 @@
   // destinations (the spec itself); SECONDARY are utilities + reference. The
   // logo is the home link, so "Home" is no longer a nav item.
   var NAV_PRIMARY = Object.freeze([
-    Object.freeze({ key: "mechanisms",  label: "Mechanisms", href: "mechanisms.html" }),
+    Object.freeze({ key: "mechanisms",  label: "Systems", href: "mechanisms.html" }),
     Object.freeze({ key: "the-gap",     label: "The Gap",    href: "the-gap.html" }),
     Object.freeze({ key: "derivation",  label: "Derivation", href: "derivation.html" })
   ]);
@@ -142,7 +142,7 @@
         bits.push(v.toLocaleString("en-US") + " " + (v === 1 ? singular : plural));
       }
     }
-    push("mechanisms", "mechanism", "mechanisms");
+    push("mechanisms", "system", "systems");
     push("foundations", "foundation", "foundations");
     push("convergences", "convergence", "convergences");
     push("works", "work", "works");
@@ -157,7 +157,7 @@
       links: [
         { label: "Home",        href: "index.html" },
         { label: "About Cor",   href: "about.html" },
-        { label: "Mechanisms",  href: "mechanisms.html" },
+        { label: "Systems",     href: "mechanisms.html" },
         { label: "The Corpus",  href: "corpus.html" },
         { label: "Derivation",  href: "derivation.html" },
         { label: "Map",         href: "mindmap.html" }

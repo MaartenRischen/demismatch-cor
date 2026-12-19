@@ -199,7 +199,7 @@
   function buildHonesty() {
     var mech = (counts() || {}).mechanisms;
     if (typeof mech !== "number" || !isFinite(mech)) return "";
-    return "derived proxy gradients: " + gradientCount() + " of " + mech + " mechanisms";
+    return "derived proxy gradients: " + gradientCount() + " of " + mech + " systems";
   }
 
   // Canonical mechanism ordering: numeric within prefix (M before R).

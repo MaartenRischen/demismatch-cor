@@ -96,7 +96,7 @@
     pairs.forEach(function (p) { MECH_NAMES[p[0]] = p[1] || p[0]; });
     if (!mechEl) return;
     var curVal = mechEl.value || state.mech || "all";
-    var opts = '<option value="all">All mechanisms</option>' + pairs.map(function (p) {
+    var opts = '<option value="all">All systems</option>' + pairs.map(function (p) {
       return '<option value="' + esc(p[0]) + '">' + esc(p[0] + " - " + (p[1] || p[0])) + '</option>';
     }).join("");
     mechEl.innerHTML = opts;
