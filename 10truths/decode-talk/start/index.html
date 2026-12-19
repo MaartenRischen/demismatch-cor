@@ -128,6 +128,10 @@ textarea:focus,input[type=text]:focus{outline:2px solid var(--teal);outline-offs
 .mic-btn.rec{background:var(--bad);color:#fff;border-color:var(--bad);animation:micpulse 1.2s infinite}
 @keyframes micpulse{0%,100%{opacity:1}50%{opacity:.68}}
 .hint-sub{font:400 .84rem/1.42 var(--serif);font-style:italic;color:var(--dim);margin:7px 0 0}
+.door-notice{font-size:.88rem;line-height:1.5;color:var(--ink);background:var(--parchment);border-left:3px solid var(--teal);padding:8px 10px;margin:0 0 12px;border-radius:4px}
+.door-know{font-size:.84rem;line-height:1.5;color:var(--dim);margin:0 0 8px}
+.fr-head .door-know{color:rgba(255,255,255,.82);margin:0 0 10px}
+.door-danger{font-size:.92rem;line-height:1.55;font-weight:600;margin:14px 0 0}
 .sub-note{font:500 10.5px/1.35 var(--mono);color:var(--teal);margin:-8px 0 12px}
 
 .or-div{display:flex;align-items:center;gap:10px;margin:14px 0 10px;font:600 10px/1 var(--mono);text-transform:uppercase;letter-spacing:.12em;color:var(--dim)}
@@ -486,13 +490,20 @@ const DRAFT_KEY = 'dt_v3_cascade_draft_2'; // _2 from 19 Dec 2026: older drafts 
 const ECO_KEY = 'dt_v3_ecology_draft';
 const SESS_KEY = 'dt_v2_active_session';
 
-// Step 1 is three doors by subject (Open Brain 8513, Maarten 19 Dec 2026). Doors 2 and 3 have no engine path yet:
-// they stay hidden until their switch is turned on.
-const DOOR_SWITCH = { world: false, science: false };
+// Step 1 is three doors by subject (Open Brain 8513, Maarten 19 Dec 2026). Doors 2 and 3 (8532 to 8534) show only
+// where the worker's /config says they are on (DT_DOORS: on in staging-opus, off in production).
+const PUBLIC_DOOR_IDS = ['world', 'science'];
+function isPublicDoorId(d) { return PUBLIC_DOOR_IDS.includes(d); }
+function doorShown(id) { return id === 'situation' || Boolean(S.pricing && S.pricing.doors && S.pricing.doors[id]); }
+// Open Brain 8534, word for word. The server prints them; the page knows them to set them apart on the full read.
+const DOOR_KNOWLEDGE = {
+  world: 'This read works from what you described. Decode Talk did not look anything up, and what it knows stops some months back.',
+  science: 'This answer comes from the research in Cor. Decode Talk did not look anything up, and what it knows stops some months back.',
+};
 const DOORS = [
   ['situation', 'Decode my situation', 'For when you feel bad, stuck or worn out and want to know why. It asks about your days, then shows what is driving it and what to change first, with the study behind each claim.'],
   ['world', 'Decode something in the world', 'A news story, a public figure, a trend. Read through the same research.'],
-  ['science', 'Explore the science', 'No case of your own needed. Ask why humans gossip, fall in love or follow leaders, and go as deep into the studies as you like.'],
+  ['science', 'Explore the science', 'No case of your own needed. Ask why humans gossip, fall in love or follow leaders, and get the answer with its studies.'],
 ];
 
 const SHARPEST_OPTIONS = [
@@ -1268,6 +1279,10 @@ let S = {
   // Screen 1 & 2: Signal + Temporal Localization + Contrastive Listener
   draft: '',
   door: '', // '' (all doors closed) | 'situation' | 'world' | 'science'
+  worldDraft: '', // door 2's box
+  scienceDraft: '', // door 3's box
+  doorAnswer: '', // the answer to a question on door 2 or 3
+  doorRefusal: '', // the server's refusal line on door 2 (a person from the visitor's own life)
   startedFromDays: false, // true when they opened yesterday without writing anything on step 1
   entryMode: 'friction', // set by the page only: 'friction' | 'curious'
   sharpestWhen: [],
@@ -1340,6 +1355,10 @@ function saveDraft() {
       consentArt9: S.consentArt9,
       draft: S.draft,
       door: S.door,
+      worldDraft: S.worldDraft,
+      scienceDraft: S.scienceDraft,
+      doorAnswer: S.doorAnswer,
+      doorRefusal: S.doorRefusal,
       startedFromDays: S.startedFromDays,
       entryMode: S.entryMode,
       sharpestWhen: S.sharpestWhen,
@@ -1368,6 +1387,7 @@ function loadDraft() {
     if (d.consentArt9) S.consentArt9 = true;
     if (typeof d.draft === 'string') S.draft = d.draft;
     if (['situation', 'world', 'science'].includes(d.door)) S.door = d.door;
+    for (const k of ['worldDraft', 'scienceDraft', 'doorAnswer', 'doorRefusal']) if (typeof d[k] === 'string') S[k] = d[k];
     if (d.startedFromDays) S.startedFromDays = true;
     if (d.entryMode === 'curious' || d.entryMode === 'friction') S.entryMode = d.entryMode;
     if (Array.isArray(d.sharpestWhen)) S.sharpestWhen = d.sharpestWhen;
@@ -1977,7 +1997,7 @@ function extractInlineTopicMap(rawMd) {
   }
 }
 
-function renderDecodeCard(decodeMd, standIns, serverStudyCount, topicMap = [], hasCascadeAbove = false) {
+function renderDecodeCard(decodeMd, standIns, serverStudyCount, topicMap = [], hasCascadeAbove = false, door = '') {
   const inlineTopicMap = (!Array.isArray(topicMap) || !topicMap.length) ? extractInlineTopicMap(decodeMd) : [];
   const effectiveTopicMap = (Array.isArray(topicMap) && topicMap.length) ? topicMap : inlineTopicMap;
 
@@ -1987,6 +2007,16 @@ function renderDecodeCard(decodeMd, standIns, serverStudyCount, topicMap = [], h
   const studyCount = refLines.length || serverStudyCount || 0;
 
   let body = bodyRaw.trim();
+  // Doors 2 and 3: the knowledge line stands above the title, and every bold heading on its own line is a part.
+  let knowledgeNote = '';
+  if (door) {
+    for (const l of Object.values(DOOR_KNOWLEDGE)) {
+      if (body.includes(l)) {
+        knowledgeNote = l;
+        body = body.replace(l, '').trim();
+      }
+    }
+  }
   let patternTitle = '';
   const patternMatch = body.match(/^\*\*Pattern:?\*\*\s*(.+)$/im);
   if (patternMatch) {
@@ -2001,12 +2031,17 @@ function renderDecodeCard(decodeMd, standIns, serverStudyCount, topicMap = [], h
     body = body.replace(topicMatch[0], '').trim();
   }
 
-  const parts = body.split(/\n(?=\*\*(?:The short read|What is driving this[^*]*|What your habits are carrying|Why it locks in place|Where to pull the thread first|What this really is|What the brain is after|The [a-z0-9]+ systems?|How it got here|How the brain weighs it now|Your part|What you take|In an ideal world|Realistically, this week)\*\*)/i);
+  const parts = door ? body.split(/\n(?=\*\*[A-Z][^*\n]{1,70}\*\*:?[ \t]*(?:\n|$))/) : body.split(/\n(?=\*\*(?:The short read|What is driving this[^*]*|What your habits are carrying|Why it locks in place|Where to pull the thread first|What this really is|What the brain is after|The [a-z0-9]+ systems?|How it got here|How the brain weighs it now|Your part|What you take|In an ideal world|Realistically, this week)\*\*)/i);
   const sections = parts.map((p) => {
     const m = p.trim().match(/^\*\*([^*]+)\*\*\s*\n*([\s\S]*)$/);
     return m ? { heading: m[1].trim(), content: m[2].trim() } : { heading: '', content: p.trim() };
   }).filter((x) => x.heading || x.content);
 
+  // Doors 2 and 3: a line before the first heading (the label line) goes under that heading.
+  if (door && sections.length > 1 && !sections[0].heading) {
+    sections[1].content = `${sections[0].content}\n\n${sections[1].content}`;
+    sections.shift();
+  }
   const firstSec = sections[0] || { heading: 'The short read', content: body };
   const restSecs = sections.slice(1);
 
@@ -2050,6 +2085,7 @@ function renderDecodeCard(decodeMd, standIns, serverStudyCount, topicMap = [], h
       <div class="pdf-meta">Private full read &middot; ${studyCount} peer-reviewed studies<br>${esc(today)} &middot; cor.demismatch.com</div>
     </header>
     <div class="verdict-card">
+      ${knowledgeNote ? `<p class="door-know">${esc(knowledgeNote)}</p>` : ''}
       ${studyCount ? `<div class="verdict-seal">${RINGS_SVG}<span>Backed by ${studyCount} peer-reviewed ${studyCount === 1 ? 'study' : 'studies'}</span></div>` : ''}
       <h1 class="title" style="font-size:1.58rem;margin-bottom:6px">${esc(firstSec.heading || 'The short read')}</h1>
       ${patternTitle && !hasCascadeAbove ? `<div class="pattern-pill">${esc(patternTitle)}</div>` : ''}
@@ -2109,16 +2145,47 @@ function ownWordCount() {
   }, 0);
 }
 
+// What step 1 has to go on: the open door's own box.
+function startHasInput() {
+  if (S.door === 'situation') return Boolean(S.draft.trim());
+  if (isPublicDoorId(S.door)) return Boolean(String(S[`${S.door}Draft`] || '').trim());
+  return false;
+}
+
+// Doors 2 and 3 opened in place, copy word for word from Open Brain 8534.
+function publicDoorInner(id) {
+  const key = `${id}Draft`;
+  const box = `${id}Box`;
+  const isRec = Boolean(recObj && recTarget === key);
+  const world = id === 'world';
+  return `
+    <div class="door-in">
+      ${world ? `<p class="door-notice">Decode Talk can't look anything up, and what it knows stops some months back. It knows nothing about this week's news. For anything recent, describe what happened or paste the article.</p>` : ''}
+      <label class="field-label" for="${box}">${world ? 'Which public thing do you want decoded?' : 'What do you want to know about humans?'}</label>
+      <textarea id="${box}" rows="3" placeholder="${world ? 'A public figure, a news story, a trend, an institution or a product.' : 'For example: Why do people gossip?'}" oninput="onDoorDraftInput('${id}', this.value)">${esc(S[key])}</textarea>
+      ${SpeechRec ? `
+        <div class="mic-row">
+          <button type="button" class="mic-btn ${isRec ? 'rec' : ''}" onclick="toggleMic('${key}','${box}')">
+            ${isRec ? '&#9632; Stop speaking' : `${MIC_SVG} Speak instead of typing`}
+          </button>
+        </div>
+      ` : ''}
+      ${world ? '<p class="hint-sub">Someone from your own life goes through Decode my situation.</p>' : ''}
+    </div>
+  `;
+}
+
 function renderStart() {
   const saved = loadSessionAuth();
   const consented = S.consentAge && S.consentArt9;
-  const hasInput = S.door === 'situation' && Boolean(S.draft.trim());
+  const hasInput = startHasInput();
   const showAnchor = shouldShowAnchor();
   const isRec = Boolean(recObj && recTarget === 'draft');
   const helperMsg = hasInput && !consented ? 'Tick the 18+ consent box above to continue.' : '';
-  const doors = DOORS.filter(([id]) => id === 'situation' || DOOR_SWITCH[id]);
+  const doors = DOORS.filter(([id]) => doorShown(id));
 
   const doorInner = (id) => {
+    if (isPublicDoorId(id)) return publicDoorInner(id);
     if (id !== 'situation') return '';
     return `
       <div class="door-in">
@@ -2250,8 +2317,39 @@ function assembleYesterdayReply() {
   return { role: 'user', kind: 'yesterday', content: msg, own: ownParts.join('. ') };
 }
 
+// Doors 2 and 3: a question before the free read, or the refusal line.
+function renderDoorListen() {
+  if (S.doorRefusal) {
+    return `
+      <div class="card warn"><p style="margin:0;line-height:1.6">${esc(S.doorRefusal)}</p></div>
+      <button class="btn sm ghost" onclick="backToDoors()">&larr; Start over</button>
+    `;
+  }
+  const q = (S.activePrompt && S.activePrompt.question) || '';
+  const isRec = Boolean(recObj && recTarget === 'doorAnswer');
+  return `
+    ${S.error ? `<div class="card warn" style="font-size:.9rem">${esc(S.error)}</div>` : ''}
+    <div class="card">
+      <h1 class="q-title">${esc(q)}</h1>
+      <textarea id="doorAnswerBox" rows="4" placeholder="Write plainly in your own words..." oninput="S.doorAnswer=this.value;saveDraft();updateSendBtn()">${esc(S.doorAnswer)}</textarea>
+      ${SpeechRec ? `
+        <div class="mic-row">
+          <button type="button" class="mic-btn ${isRec ? 'rec' : ''}" onclick="toggleMic('doorAnswer','doorAnswerBox')">
+            ${isRec ? '&#9632; Stop speaking' : `${MIC_SVG} Speak instead of typing`}
+          </button>
+        </div>
+      ` : ''}
+      <button type="button" id="sendDoorBtn" class="btn full" style="margin-top:12px" ${S.doorAnswer.trim() && !S.busy ? '' : 'disabled'} onclick="sendDoorAnswer()">${S.busy ? 'Sending...' : 'Continue &rarr;'}</button>
+    </div>
+    <div class="nav-row">
+      <button type="button" class="btn sm ghost" onclick="backToDoors()">&larr; Start over</button>
+    </div>
+  `;
+}
+
 function renderListen() {
   if (S.crisisCopy) return renderCrisisStop();
+  if (isPublicDoorId(S.door)) return renderDoorListen();
   const pct = Math.min(72, 42 + Math.max(0, S.turnCount - 1) * 10);
   const chips = Array.isArray(S.activePrompt?.chips) ? S.activePrompt.chips : [];
   const hasChips = chips.length > 0;
@@ -2596,8 +2694,70 @@ function renderFeedbackStrip(stage, fb) {
   `;
 }
 
+// The free first read of doors 2 and 3 (Open Brain 8524): knowledge line on top, the danger line last where the
+// subject is suicide or self-harm, no checkout where Cor holds nothing.
+function renderDoorFirstRead(fr) {
+  const paras = String(fr.whatsHappening || '').split(/\n\s*\n/).filter(Boolean);
+  const angles = Array.isArray(fr.competingAngles) ? fr.competingAngles.filter((a) => a && (a.label || a.hypothesis)) : [];
+  const preview = Array.isArray(fr.paidPreview) ? fr.paidPreview.filter(Boolean) : [];
+  const canBuy = !fr.corHoldsNothing && preview.length;
+  return `
+    <div class="prog-head"><span>Your free first read</span><span>$0 charged</span></div>
+    <div class="prog-track"><div class="prog-fill" style="width:100%"></div></div>
+    ${S.error ? `<div class="card warn" style="font-size:.92rem">${esc(S.error)}</div>` : ''}
+
+    <div class="fr-card">
+      <div class="fr-head">
+        ${fr.knowledgeLine ? `<p class="door-know">${esc(fr.knowledgeLine)}</p>` : ''}
+        <h1 class="fr-h">${esc(fr.headline || 'Your first read')}</h1>
+      </div>
+      <div class="fr-body">
+        <div class="fr-prose">${paras.map((p) => `<p>${esc(p)}</p>`).join('')}</div>
+
+        ${angles.length ? `
+          <div class="angles-box">
+            <span class="angles-k">What could be driving this</span>
+            <div class="angles-list">
+              ${angles.map((a, i) => `
+                <div class="angle-card">
+                  <div class="angle-num">${i + 1}</div>
+                  <div>
+                    <div class="angle-lbl">${esc(a.label || '')}</div>
+                    <p class="angle-hyp">${esc(a.hypothesis || '')}</p>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        ` : ''}
+
+        ${fr.dangerLine ? `<p class="door-danger">${esc(fr.dangerLine)}</p>` : ''}
+
+        ${canBuy ? `
+          <div class="pay-box">
+            <h2 class="pay-h">What the full read adds</h2>
+            <ul class="pay-list">
+              ${preview.map((b) => `<li>${esc(b)}</li>`).join('')}
+            </ul>
+            <button type="button" class="btn full" ${S.busy || S.full ? 'disabled' : ''} onclick="startStripeCheckout()">${S.full ? 'Full for today' : (S.busy ? 'Opening checkout...' : `Get the full read (${esc(S.pricing.displayPrice)}) →`)}</button>
+            <p class="mono" style="font-size:10.5px;color:var(--dim);margin:9px 0 0;text-align:center;line-height:1.55">One-time ${esc(S.pricing.displayPrice)} via Stripe - No subscription<br>7-day refund - Auto-wipes in 24h (save your PDF)</p>
+            <p class="goodwill-note">If ${esc(S.pricing.displayPrice)} is genuinely out of reach right now, email <a href="mailto:help@demismatch.com?subject=Decode%20Talk%20%245%20code">help@demismatch.com</a> for a $5 code - no questions asked.</p>
+          </div>
+        ` : ''}
+
+        ${renderFeedbackStrip('first_read', S.frFeedback)}
+      </div>
+    </div>
+
+    <div class="nav-row">
+      <button type="button" class="btn sm ghost" onclick="startFreshSession()">Start over</button>
+    </div>
+  `;
+}
+
 function renderFirstRead() {
   if (S.crisisCopy) return renderCrisisStop();
+  if (S.firstRead && isPublicDoorId(S.firstRead.door)) return renderDoorFirstRead(S.firstRead);
   const fr = S.firstRead || {};
   const curious = Boolean(fr.entryMode === 'curious' || isCuriousEntry());
   const paras = String(fr.whatsHappening || '').split(/\n\s*\n/).filter(Boolean);
@@ -2902,7 +3062,10 @@ function renderSession() {
   }
 
   const msgs = st.messages || [];
-  const decodeIdx = msgs.findIndex((m) => m.role === 'assistant' && /(?:\*\*|^#{1,3}\s*)(?:The short read|What this really is)/im.test(m.content));
+  const doorMode = isPublicDoorId(st.mode) ? st.mode : '';
+  const decodeIdx = doorMode
+    ? msgs.findIndex((m) => m.role === 'assistant')
+    : msgs.findIndex((m) => m.role === 'assistant' && /(?:\*\*|^#{1,3}\s*)(?:The short read|What this really is)/im.test(m.content));
   const gapMsgs = decodeIdx >= 0 ? msgs.slice(0, decodeIdx) : msgs;
   const decodeMsg = decodeIdx >= 0 ? msgs[decodeIdx] : null;
   const followupMsgs = decodeIdx >= 0 ? msgs.slice(decodeIdx + 1) : [];
@@ -2981,7 +3144,7 @@ function renderSession() {
 
   // Full read report card once delivered
   if (decodeMsg) {
-    html += renderDecodeCard(decodeMsg.content, st.standIns || [], st.studyCount, st.topicMap || [], Boolean(activeCascade));
+    html += renderDecodeCard(decodeMsg.content, st.standIns || [], st.studyCount, st.topicMap || [], Boolean(activeCascade), doorMode);
   }
 
   // Follow-up bubbles after full read
@@ -3150,8 +3313,110 @@ async function openYesterday() {
 }
 
 window.startIntake = () => {
+  if (isPublicDoorId(S.door)) return startDoorIntake();
   S.entryMode = 'friction';
   openYesterday();
+};
+
+window.onDoorDraftInput = (id, val) => {
+  S[`${id}Draft`] = val;
+  saveDraft();
+  window.updateSendBtn();
+};
+
+// Doors 2 and 3 (Open Brain 8533): no yesterday, no basics, no probes. The words go to /listen, which asks at most
+// two questions (world) or one (science), refuses a person from the visitor's own life, or says the read can start.
+async function startDoorIntake() {
+  stopMic();
+  if (!(S.consentAge && S.consentArt9)) {
+    S.error = 'Tick the 18+ consent box to continue.';
+    render();
+    return;
+  }
+  const typed = String(S[`${S.door}Draft`] || '').trim();
+  if (!typed) return;
+  S.error = '';
+  S.doorRefusal = '';
+  S.firstRead = null;
+  S.history = [{ role: 'user', content: typed }];
+  S.activePrompt = null;
+  await doorListen();
+}
+
+async function doorListen() {
+  S.busy = true;
+  S.error = '';
+  render();
+  const { data } = await apiFetch('/listen', {
+    method: 'POST',
+    body: JSON.stringify({
+      consentAge: S.consentAge,
+      consentArt9: S.consentArt9,
+      door: S.door,
+      history: S.history.map(historyItemForServer),
+    }),
+  });
+  S.busy = false;
+  if (!data.ok) {
+    setFull(data);
+    S.error = S.full ? '' : (data.error || 'Could not connect. Please try again.');
+    const last = S.history[S.history.length - 1];
+    if (S.history.length > 1 && last && last.role === 'user') S.doorAnswer = S.history.pop().content;
+    else if (S.history.length === 1) { S.history = []; S.view = 'start'; }
+    saveDraft();
+    render();
+    if (S.full) window.scrollTo({ top: 0, behavior: 'smooth' });
+    return;
+  }
+  if (data.status === 'crisis') {
+    S.crisisCopy = data.crisisCopy || '';
+    S.view = 'listen';
+    saveDraft();
+    render();
+    return;
+  }
+  if (data.status === 'refused') {
+    S.doorRefusal = data.message || '';
+    S.view = 'listen';
+    saveDraft();
+    render();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    return;
+  }
+  if (data.readyForFirstRead || !data.question) {
+    await window.runFreeFirstRead();
+    return;
+  }
+  S.history.push({ role: 'assistant', content: data.question, question: data.question });
+  S.activePrompt = { kind: 'door', question: data.question };
+  S.doorAnswer = '';
+  S.view = 'listen';
+  saveDraft();
+  render();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+window.sendDoorAnswer = async () => {
+  stopMic();
+  const t = S.doorAnswer.trim();
+  if (!t || S.busy) return;
+  S.history.push({ role: 'user', content: t });
+  S.doorAnswer = '';
+  await doorListen();
+};
+
+window.backToDoors = () => {
+  stopMic();
+  S.view = 'start';
+  S.door = '';
+  S.history = [];
+  S.activePrompt = null;
+  S.doorRefusal = '';
+  S.firstRead = null;
+  S.error = '';
+  saveDraft();
+  render();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
 };
 
 window.startFromYesterday = (curious) => {
@@ -3237,7 +3502,7 @@ window.setYdayNormal = (isNormal) => {
 
 window.updateSendBtn = () => {
   const consented = S.consentAge && S.consentArt9;
-  const hasInput = S.door === 'situation' && Boolean(S.draft.trim());
+  const hasInput = startHasInput();
   const b1 = document.getElementById('sendStartBtn');
   if (b1) b1.disabled = !(consented && hasInput && !S.busy);
   const h1 = document.getElementById('startHelperMsg');
@@ -3249,6 +3514,8 @@ window.updateSendBtn = () => {
   const b2 = document.getElementById('sendListenBtn');
   const yReady = Boolean(S.activePrompt) && isYesterdayPrompt() && ydayHasContent();
   if (b2) b2.disabled = !((S.draft.trim() || S.selectedChips.length || yReady) && !S.busy);
+  const bd = document.getElementById('sendDoorBtn');
+  if (bd) bd.disabled = !(S.doorAnswer.trim() && !S.busy);
   const b3 = document.getElementById('sendInvestBtn');
   if (b3) b3.disabled = !(S.investDraft.trim() && !S.busy);
   const b4 = document.getElementById('sendFollowupBtn');
@@ -3402,7 +3669,17 @@ window.runFreeFirstRead = async () => {
   }
   if (data.status === 'crisis') {
     S.crisisCopy = data.crisisCopy || '';
+    if (isPublicDoorId(S.door)) S.view = 'listen';
+    saveDraft();
     render();
+    return;
+  }
+  if (data.status === 'refused') {
+    S.doorRefusal = data.message || '';
+    S.view = 'listen';
+    saveDraft();
+    render();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
     return;
   }
   S.firstRead = data.firstRead;
@@ -3660,7 +3937,13 @@ window.startStripeCheckout = async () => {
   S.busy = true;
   S.error = '';
   render();
-  const rawIntake = {
+  const rawIntake = isPublicDoorId(S.door) ? {
+    mode: S.door,
+    door: S.door,
+    entryMode: S.door,
+    history: S.history.map(historyItemForServer),
+    firstRead: S.firstRead,
+  } : {
     mode: 'v3_cascade',
     entryMode: S.entryMode,
     door: S.door || 'situation',
@@ -4018,6 +4301,10 @@ window.startFreshSession = (skipConfirm = false) => {
   S.consentArt9 = false;
   S.draft = '';
   S.door = '';
+  S.worldDraft = '';
+  S.scienceDraft = '';
+  S.doorAnswer = '';
+  S.doorRefusal = '';
   S.startedFromDays = false;
   S.entryMode = 'friction';
   S.sharpestWhen = [];
