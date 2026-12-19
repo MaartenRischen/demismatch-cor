@@ -359,7 +359,7 @@
   transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease), border-color var(--dur) var(--ease);
 }
 .eli-door:hover,
-.eli-door:focus-visible { transform: translateY(-2px); box-shadow: var(--shadow-lift); border-color: var(--border); }
+.eli-door:focus-visible { transform: none; box-shadow: none; border-color: var(--link); }
 .eli-door-name {
   font-size: var(--t-body);
   font-weight: 600;
@@ -383,12 +383,12 @@
 }
 /* the paper door leads: full double-shadow + warm face, mirrors door-a */
 .eli-door-paper {
-  background: linear-gradient(180deg, var(--parchment-soft), var(--parchment-dark));
+  background: var(--card);
   border-color: var(--border);
   box-shadow: var(--shadow-double-sm);
 }
 .eli-door-paper:hover,
-.eli-door-paper:focus-visible { transform: translate(-2px, -2px); box-shadow: var(--shadow-double-hover); }
+.eli-door-paper:focus-visible { transform: none; box-shadow: none; border-color: var(--link); }
 .eli-door-paper .eli-door-go { color: var(--teal-deep); }
 
 /* -------------------------------------------------- one-sentence takeaway - */

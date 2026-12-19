@@ -700,3 +700,18 @@ a.xref:hover { background: transparent; color: var(--ink); border-color: var(--l
 :is(.card-head, .cc-kicker, .ops-block-head, .hero-kicker, .res-connector, .mx-badge) :is(.dia, .pip) { display: none; }
 .ctx-sum-dia { color: var(--dim); }
 .pv-site { border-left: 1px solid var(--line); }
+
+/* rule 6: a whole-box link shows hover by its border turning teal (no lift, no shadow) */
+:is(#main, #mech-main) :is(.cx-card:hover .cx-sheet, .cx-card:focus-visible .cx-sheet, .ref-path:hover, .ref-paper:hover, .ref-worked-link:hover,
+  .case-nav-link:hover, .mx-dl-teaser-link:hover, .mx-card:hover, .eli-door:hover, .eli-door-paper:hover, .ch-boxes a:hover, .pv-site:hover) {
+  border-color: var(--link); transform: none; box-shadow: none;
+}
+#main .cx-card:focus-visible .cx-sheet { box-shadow: 0 0 0 3px rgba(45,107,107,.3); }
+/* search logs: the "later" box keeps its small heading; tables may use the frame */
+#main.sl-main .sl-later h2 { font-size: var(--t-body); font-weight: 500; margin: 0 0 8px; }
+#main.sl-main .sl-log { max-width: none; }
+#main.sl-main .sl-log > :not(table) { max-width: var(--col); }
+/* home: running lines in the column (rule 2) */
+#main :is(.ch-body, .ch-sub, .ch-names) { max-width: var(--col); }
+#mech-main .layout, .shell > .layout { margin-top: 0; }
+#main .lr-hero > :not(.lr-title):not(.lr-eyebrow) { max-width: var(--col); }
