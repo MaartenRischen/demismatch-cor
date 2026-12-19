@@ -134,7 +134,7 @@
             if (t0 === null) t0 = ts;
             var p = clamp01((ts - t0) / dur);
             var eased = 1 - Math.pow(1 - p, 3); // ease-out cubic
-            n.textContent = Math.round(target * eased);
+            n.textContent = Math.round(target * eased).toLocaleString('en-US');
             if (p < 1) requestAnimationFrame(step);
           }
           requestAnimationFrame(step);

@@ -36,8 +36,8 @@ const MANIFEST = [
   },
   {
     file: "the-gap.html",
-    waitFor: ["#gap-body .gap-domain", "#gap-body .gap-card", "#gap-honesty .gap-banner-txt"],
-    mounts: ["#gap-honesty", "#gap-asof", "#gap-body"],
+    waitFor: ["#gap-body .gap-domain", "#gap-body .gap-card"],
+    mounts: ["#gap-body"],
   },
   {
     file: "reference.html",

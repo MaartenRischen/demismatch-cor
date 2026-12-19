@@ -398,101 +398,10 @@
     fill("ref-domains-body", '<div class="ref-grid">' + html + "</div>", "No domains in this snapshot.");
   });
 
-  /* Cor's researcher records hold a surname, a pair or a label ("Li (Norman)",
-     "Fehr & Gächter"). The list prints every person by first name and surname
-     (Maarten, 18 Dec 2026), so each record is spelled out here: [first name,
-     surname, institution when the record's own text names more than one person].
-     First names were checked against the records and the author lists of the
-     works (Crossref, by DOI). A record that is not here prints as it is stored. */
-  var PEOPLE = {
-    "Hoffman": [["Donald", "Hoffman"]],
-    "Darwin": [["Charles", "Darwin"]],
-    "Hamilton": [["William", "Hamilton"]],
-    "Tooby": [["John", "Tooby"]],
-    "Cosmides": [["Leda", "Cosmides"]],
-    "Eaton": [["S. Boyd", "Eaton"]],
-    "Konner": [["Melvin", "Konner"]],
-    "Li (Norman)": [["Norman", "Li"]],
-    "van Vugt": [["Mark", "van Vugt"]],
-    "Boyd": [["Robert", "Boyd"]],
-    "Richerson": [["Peter", "Richerson"]],
-    "Henrich": [["Joseph", "Henrich"]],
-    "Nesse": [["Randolph", "Nesse"]],
-    "Coan (James)": [["James", "Coan"]],
-    "Felitti": [["Vincent", "Felitti"]],
-    "Berridge (Kent)": [["Kent", "Berridge"]],
-    "Tinbergen": [["Niko", "Tinbergen"]],
-    "Haselton": [["Martie", "Haselton"]],
-    "Buss": [["David", "Buss"]],
-    "Bowlby": [["John", "Bowlby"]],
-    "Panksepp": [["Jaak", "Panksepp"]],
-    "McEwen": [["Bruce", "McEwen"]],
-    "Barrett (Lisa Feldman)": [["Lisa Feldman", "Barrett"]],
-    "Dunbar": [["Robin", "Dunbar"]],
-    "Boehm": [["Christopher", "Boehm"]],
-    "Trivers": [["Robert", "Trivers"]],
-    "Gilbert (Paul)": [["Paul", "Gilbert"]],
-    "Rozin": [["Paul", "Rozin"]],
-    "Hrdy": [["Sarah Blaffer", "Hrdy"]],
-    "Sapolsky": [["Robert", "Sapolsky"]],
-    "Tomasello": [["Michael", "Tomasello"]],
-    "Fehr & Gächter": [["Ernst", "Fehr"], ["Simon", "Gächter"]],
-    "Harlow": [["Harry", "Harlow"]],
-    "Baumeister & Leary": [["Roy", "Baumeister"], ["Mark", "Leary"]],
-    "de Waal": [["Frans", "de Waal"]],
-    "Holt-Lunstad": [["Julianne", "Holt-Lunstad"]],
-    "Meaney": [["Michael", "Meaney"]],
-    "Birkett & Newton-Fisher": [["Lucy", "Birkett"], ["Nicholas", "Newton-Fisher"]],
-    "Marmot": [["Michael", "Marmot"]],
-    "Jacka": [["Felice", "Jacka"]],
-    "Borsboom": [["Denny", "Borsboom"]],
-    "Kenrick et al.": [["Douglas", "Kenrick"], ["Vladas", "Griskevicius"], ["Steven", "Neuberg"], ["Mark", "Schaller"]],
-    "Moss (Michael)": [["Michael", "Moss"]],
-    "Schüll (Natasha Dow)": [["Natasha Dow", "Schüll"]],
-    "Haugen (Frances)": [["Frances", "Haugen"]],
-    "Muldoon & Parke": [["James", "Muldoon"], ["Jul Jeonghyun", "Parke"]],
-    "Cacioppo (John T.)": [["John", "Cacioppo"]],
-    "Fisher (Helen)": [["Helen", "Fisher"]],
-    "Lieberman (Daniel)": [["Daniel", "Lieberman"]],
-    "Pellis (Sergio & Vivien)": [["Sergio", "Pellis"], ["Vivien", "Pellis"]],
-    "Bullmore (Edward)": [["Edward", "Bullmore"]],
-    "Pontzer (Herman)": [["Herman", "Pontzer"]],
-    "Field (Tiffany)": [["Tiffany", "Field"]],
-    "Liebig": [["Justus von", "Liebig"]],
-    "LeDoux": [["Joseph", "LeDoux"]],
-    "Öhman": [["Arne", "Öhman"]],
-    "Ainsworth": [["Mary", "Ainsworth"]],
-    "Hazan": [["Cindy", "Hazan"]],
-    "Curtis (Val)": [["Valerie", "Curtis"]],
-    "Lindenfors, Wartel & Lind": [["Patrik", "Lindenfors"], ["Andreas", "Wartel"], ["Johan", "Lind"]],
-    "Mark R. Leary": [["Mark", "Leary"]],
-    "Henrich & Gil-White": [["Joseph", "Henrich", "Harvard"], ["Francisco", "Gil-White", ""]],
-    "Joey T. Cheng": [["Joey", "Cheng"]],
-    "Christopher von Rueden": [["Christopher", "von Rueden"]],
-    "Garfield & Hagen": [["Zachary", "Garfield", "Washington State University"], ["Edward", "Hagen", "Washington State University"]],
-    "Scheer (Frank A. J. L.)": [["Frank", "Scheer"]],
-    "Morris (Christopher J.)": [["Christopher", "Morris"]],
-    "Zeitzer (Jamie M.)": [["Jamie", "Zeitzer"]],
-    "Khalsa (Sat Bir S.)": [["Sat Bir", "Khalsa"]],
-    "Vyas (Manav V.)": [["Manav", "Vyas"]],
-    "Fischer (Dorothee)": [["Dorothee", "Fischer"]],
-    "Gettler": [["Lee", "Gettler"]],
-    "Feldman (Ruth)": [["Ruth", "Feldman"]],
-    "McLanahan": [["Sara", "McLanahan"]],
-    "Plomin": [["Robert", "Plomin"]],
-    "Turkheimer": [["Eric", "Turkheimer"]],
-    "Gurven (Michael)": [["Michael", "Gurven"]],
-    "Kaplan (Hillard)": [["Hillard", "Kaplan"]],
-    "Stieglitz (Jonathan)": [["Jonathan", "Stieglitz"]]
-  };
+  // The names behind Cor's researcher records: js/people-data.js, shared with scripts/corcounts.py.
+  var PEOPLE = (window.COR_PEOPLE || {}).people || {};
   // Records that are a framework, not a person.
-  var FRAMEWORKS = {
-    "RDoC": "Research Domain Criteria (RDoC)",
-    "ACT-R / SOAR / CLARION": "ACT-R, SOAR and CLARION",
-    "SDT / Deci & Ryan": "Self-Determination Theory (Edward Deci and Richard Ryan)",
-    "Active Inference / Friston": "Active Inference (Karl Friston)",
-    "Chollet / ARC-AGI": "ARC-AGI (François Chollet)"
-  };
+  var FRAMEWORKS = (window.COR_PEOPLE || {}).frameworks || {};
 
   /* ======================================================================
      9. EVIDENCE / Thinkers + works. Tier groups, then the bibliography.
@@ -547,15 +456,15 @@
       '<div class="ref-worked" style="margin-top:1.4rem">' +
         '<span class="dia" aria-hidden="true"></span>' +
         '<div class="ref-worked-body">' +
-          '<h3 class="ref-worked-title">Full bibliography (' + esc(String(totalWorks)) + ' works)</h3>' +
+          '<h3 class="ref-worked-title">Full bibliography (' + esc(totalWorks.toLocaleString("en-US")) + ' works)</h3>' +
           '<p class="ref-worked-sub">' +
-            esc(String(nPillar)) + ' pillar works &middot; ' +
-            esc(String(nKey)) + ' key works &middot; ' +
-            esc(String(nSupp)) + ' supporting works. ' +
+            esc(nPillar.toLocaleString("en-US")) + ' pillar works &middot; ' +
+            esc(nKey.toLocaleString("en-US")) + ' key works &middot; ' +
+            esc(nSupp.toLocaleString("en-US")) + ' supporting works. ' +
             'Search by title, author, DOI, mechanism, grade, or year and export BibTeX, APA, or RIS in the Corpus.' +
           '</p>' +
         '</div>' +
-        '<a class="ref-worked-link" href="/corpus.html">Browse all ' + esc(String(totalWorks)) + ' works in Corpus' +
+        '<a class="ref-worked-link" href="/corpus.html">Browse all ' + esc(totalWorks.toLocaleString("en-US")) + ' works in Corpus' +
           '<span aria-hidden="true"> -&gt;</span></a>' +
       '</div>';
 

@@ -91,7 +91,7 @@ async function main() {
   // --- the-gap.html ---
   {
     const h = await read("the-gap.html");
-    for (const id of ["gap-honesty", "gap-asof", "gap-body"]) {
+    for (const id of ["gap-body"]) {
       check("the-gap.html", `#${id} data-prerendered`, mountPrerendered(h, id));
     }
     const doms = count(h, /class="gap-domain"/g);
@@ -122,12 +122,18 @@ async function main() {
     check("index.html", "#sys-list data-prerendered", mountPrerendered(h, "sys-list"));
     const sys = count(h, /class="sys-item"/g);
     check("index.html", "system links baked == counts.mechanisms", sys === C.mechanisms, `found ${sys}, expected ${C.mechanisms}`);
-    const nums = ["works", "extractions", "mechanisms", "researchers"].filter((k) => {
+    const nums = ["works", "extractions", "mechanisms"].filter((k) => {
       const key = k === "extractions" ? "findings" : k;
       const m = h.match(new RegExp(`<dd data-cor="${key}">([^<]*)</dd>`));
       return m && m[1] === C[k].toLocaleString("en-US");
     });
-    check("index.html", "4 counts filled from the snapshot", nums.length === 4, `ok: ${nums.join(", ")}`);
+    check("index.html", "3 counts filled from the snapshot", nums.length === 3, `ok: ${nums.join(", ")}`);
+    // The people count is the number of people the full list on reference.html prints (19 Dec 2026), never the number of
+    // rows in the researchers table, which leaves out people only a supporting row names.
+    const listed = [...(await read("reference.html")).matchAll(/<h4 class="ref-tier-head">([^<]*?) ?<span class="ref-tier-n">(\d+)</g)]
+      .filter((m) => m[1].trim() !== "Frameworks").reduce((n, m) => n + Number(m[2]), 0);
+    const said = [...h.matchAll(/data-cor="people">([^<]*)</g)].map((m) => m[1]);
+    check("index.html", "people count == people in the full list", said.length >= 1 && said.every((x) => x === String(listed)), `said ${said.join(", ")}, listed ${listed}`);
     check("index.html", "search box placeholder count", h.includes(`placeholder="Search ${C.works.toLocaleString("en-US")} studies`));
   }
 

@@ -6,6 +6,8 @@ and this script fills it from Cor's snapshot (data/snapshot.json, the file the C
     findings      core extractions (counts.extractions, as get_dashboard "extractions" and the strip under the bar)
     works         studies and books (counts.works)
     foundations, mechanisms, convergences, researchers, gaps   (counts.<key>)
+    people        the people the full list on reference.html#ref-thinkers prints: the researcher records spelled out by
+                  js/people-data.js, frameworks left out, a person in two records counted once (19 Dec 2026)
     baseline      records of how humans lived (counts.eea_parameters)
     challenges    records Cor counts against itself (counts.challenges)
     changed, knocked_down, weaker, set_aside   criticism.counts.<key>: Cor's sentences changed, findings that did not
@@ -60,6 +62,8 @@ def counts(snapshot=None, objections_html=None):
         if n:
             out['objections'] = n
     tables = snap.get('tables') or {}
+    if tables.get('researchers') is not None:
+        out['people'] = len(people(tables['researchers']))
     # Systems a convergence forces, and the rest (associated), counted from the rows (step 5, 15 Dec 2026).
     if tables.get('convergences') is not None:
         forced = {(r.get('forces_mechanism') or '').strip() for r in tables['convergences']} - {''}
@@ -73,6 +77,20 @@ def counts(snapshot=None, objections_html=None):
                 per[r['mechanism_code']].add(r['extraction_id'])
         out['_systems'] = {k: len(v) for k, v in per.items()}
     return out
+
+
+def people(records):
+    """The names js/reference.js prints in the list of thinkers, from the same table (js/people-data.js)."""
+    s = open(os.path.join(ROOT, 'js', 'people-data.js'), encoding='utf-8').read()
+    table = json.loads(s[s.index('window.COR_PEOPLE = ') + len('window.COR_PEOPLE = '):].rstrip().rstrip(';'))
+    names = set()
+    for r in records:
+        raw = r.get('name') or ''
+        if raw in table['frameworks']:
+            continue
+        for p in table['people'].get(raw, [['', raw]]):
+            names.add((p[0] + ' ' + p[1]).strip())
+    return names
 
 
 def fmt(n, f):
@@ -121,9 +139,9 @@ def fill(s, c):
     # Decode-page counts (moved from whatthisreallyis deploy / corstats.py on 5 Dec 2026)
     F, W = c['findings'], c['works']
     for pat, new in (
-        (r'<dt>\d+</dt><dd>graded findings in Cor</dd>', f'<dt>{F}</dt><dd>graded findings in Cor</dd>'),
-        (r'<dt>\d+</dt><dd>studies and books</dd>', f'<dt>{W}</dt><dd>studies and books</dd>'),
-        (r'All \d+ works</a>', f'All {W} works</a>'),
+        (r'<dt>[\d,]+</dt><dd>graded findings in Cor</dd>', f'<dt>{F:,}</dt><dd>graded findings in Cor</dd>'),
+        (r'<dt>[\d,]+</dt><dd>studies and books</dd>', f'<dt>{W:,}</dt><dd>studies and books</dd>'),
+        (r'All [\d,]+ works</a>', f'All {W:,} works</a>'),
         (r'[\d,]+ findings, [\d,]+ studies and books', f'{F:,} findings, {W:,} studies and books'),
         (r'<b>[\d,]+</b><span>findings, each tied to its source', f'<b>{F:,}</b><span>findings, each tied to its source'),
         (r'<b>[\d,]+</b><span>studies and books', f'<b>{W:,}</b><span>studies and books'),
@@ -134,8 +152,8 @@ def fill(s, c):
     if systems and 'graded findings)' in s or (systems and 'graded findings' in s):
         def sysn(m):
             k = m.group(2)
-            return f'{m.group(1)}{systems[k]}{m.group(3)}' if k in systems else m.group(0)
-        s = re.sub(r'(Cor (M\d+), [^<:]{1,80}: )\d+( graded findings)', sysn, s)
+            return f'{m.group(1)}{systems[k]:,}{m.group(3)}' if k in systems else m.group(0)
+        s = re.sub(r'(Cor (M\d+), [^<:]{1,80}: )[\d,]+( graded findings)', sysn, s)
     return s
 
 

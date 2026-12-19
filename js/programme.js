@@ -60,7 +60,7 @@
       order.forEach(function (pair) {
         var v = c[pair[0]];
         if (typeof v === "number" && isFinite(v)) {
-          bits.push("<b>" + esc(v) + "</b> " + esc(pair[1]));
+          bits.push("<b>" + esc(v.toLocaleString("en-US")) + "</b> " + esc(pair[1]));
         }
       });
       liveEl.innerHTML = bits.length
