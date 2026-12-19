@@ -48,13 +48,17 @@
   var byImp = function (i) { return CORE.filter(function (w) { return w.importance === i; }).length; };
   var yrs = CORE.map(function (w) { return w.year; }).filter(Boolean);
   var withDoi = CORE.filter(function (w) { return w.doi; }).length;
+  // One number format: 15,464. The span of years ends at the current year: a journal issue can carry next year's date
+  // on a paper that is already online, and Cor's records hold only the issue year (19 Dec 2026).
+  var num = function (n) { return Number(n).toLocaleString("en-US"); };
+  var lastYear = Math.min(Math.max.apply(null, yrs), new Date().getFullYear());
   var stats = [
-    { n: CORE.length, k: "works", cls: "" },
-    { n: byImp("pillar"), k: "pillars", cls: "pillar" },
-    { n: byImp("key"), k: "key", cls: "key" },
-    { n: byImp("supporting"), k: "supporting", cls: "supp" },
-    { n: (Math.min.apply(null, yrs) + "-" + Math.max.apply(null, yrs)), k: "years", cls: "" },
-    { n: withDoi, k: "with DOI", cls: "" }
+    { n: num(CORE.length), k: "works", cls: "" },
+    { n: num(byImp("pillar")), k: "pillars", cls: "pillar" },
+    { n: num(byImp("key")), k: "key", cls: "key" },
+    { n: num(byImp("supporting")), k: "supporting", cls: "supp" },
+    { n: (Math.min.apply(null, yrs) + "-" + lastYear), k: "years", cls: "" },
+    { n: num(withDoi), k: "with DOI", cls: "" }
   ];
   var statsEl = document.getElementById("cx-stats");
   if (statsEl) {
@@ -245,7 +249,7 @@
       moreWrap.hidden = false;
       var rem = view.length - rendered;
       if (moreBtn) moreBtn.textContent = "Load " + Math.min(BATCH, rem) + " more works";
-      if (moreNote) moreNote.textContent = "Showing " + rendered + " of " + view.length + " matching works";
+      if (moreNote) moreNote.textContent = "Showing " + num(rendered) + " of " + num(view.length) + " matching works";
     } else {
       moreWrap.hidden = true;
     }
@@ -278,7 +282,7 @@
     var noun = state.tier === "core" ? " atlas works" : state.tier === "background" ? " background works (not counted in the atlas)" : " works, both tiers";
     var extra = state.mech !== "all" ? " &middot; " + esc(state.mech) : "";
     if (countEl) {
-      countEl.innerHTML = "Showing <b>" + view.length + "</b> of " + pool + noun + extra + (state.shuffled ? " &middot; shuffled" : "");
+      countEl.innerHTML = "Showing <b>" + num(view.length) + "</b> of " + num(pool) + noun + extra + (state.shuffled ? " &middot; shuffled" : "");
     }
     var clr = document.getElementById("cx-clr");
     if (clr) clr.onclick = function (e) { e.preventDefault(); resetAll(); };

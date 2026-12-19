@@ -48,6 +48,12 @@
   // 15 Dec 2026 (Maarten, "the tags out, claim counts in"; Open Brain 7932, 7940 item 8): the counts per grade word
   // are off the page. The stored grades stay in the data, unshown.
   function labelCountsLine(code) { return ""; }
+  // The "In plain language" box shows only where it says something the opening text does not (Maarten's go, 19 Dec
+  // 2026). Compared letter by letter, so a comma or a full stop alone makes no difference.
+  function repeatsOpening(m) {
+    var plain = function (t) { return String(t || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim(); };
+    return !!m.description && plain(m.description).indexOf(plain(m.eli5)) === 0;
+  }
   function identHeader(m) {
     return "<header class='ident'>" +
       "<div class='ident-top'>" +
@@ -56,7 +62,7 @@
       "</div>" +
       "<h1 class='ident-name'>" + clean(m.name) + "</h1>" +
       (m.description ? D.renderField(m.description, { paraClass: "ident-desc", claim: { node: m.code, field: "description" } }) : "") +
-      (m.eli5 ? D.renderField(m.eli5, { paraClass: "eli5", prefixHtml: "<span class='tag'>In plain language</span>" }) : "") +
+      (m.eli5 && !repeatsOpening(m) ? D.renderField(m.eli5, { paraClass: "eli5", prefixHtml: "<span class='tag'>In plain language</span>" }) : "") +
     "</header>";
   }
 
@@ -234,7 +240,7 @@
     // phylogenetic_age). Most systems have two dated parts, and the order of systems flips with
     // the part taken. The card shows the dated parts as the age table holds them, without the
     // grade (grade words are off Cor's pages since 15 Dec 2026).
-    return "<div class='card'><div class='card-head'><span class='dia'></span> Phylogenetic Depth</div>" +
+    return "<div class='card'><div class='card-head'><span class='dia'></span> How old this system is</div>" +
       parts + "</div>";
   }
 
@@ -298,10 +304,10 @@
     var browseHref = "/corpus.html#m=" + esc(m.code);
     var evBrowse = (typeof evCount === "number" && evCount > 0)
       ? "<div class='ev-browse-row'>" +
-          "<span class='ev-browse-ct'>" + esc(evCount) + " finding link" + (evCount === 1 ? "" : "s") +
-            (studyTotal ? " across " + esc(studyTotal) + " stud" + (studyTotal === 1 ? "y" : "ies") : "") +
+          "<span class='ev-browse-ct'>" + esc(evCount.toLocaleString("en-US")) + " finding link" + (evCount === 1 ? "" : "s") +
+            (studyTotal ? " across " + esc(studyTotal.toLocaleString("en-US")) + " stud" + (studyTotal === 1 ? "y" : "ies") : "") +
           "</span>" +
-          "<a class='ev-browse-link' href='" + browseHref + "'>Browse all " + esc(studyTotal || evCount) + " studies in Corpus -&gt;</a>" +
+          "<a class='ev-browse-link' href='" + browseHref + "'>Browse all " + esc((studyTotal || evCount).toLocaleString("en-US")) + " studies in Corpus -&gt;</a>" +
         "</div>"
       : "<div class='ev-count'><span class='lbl'>evidence count unavailable</span></div>";
     var evidence = "<div class='card span-2'><div class='card-head'><span class='dia'></span> Evidence</div><div class='card-body'>" +
@@ -487,7 +493,7 @@
     // Evidence count - live only, linked to Corpus filtered by this mechanism.
     var ev = D.evidenceCount(m.code);
     var evHtml = (typeof ev === "number" && ev >= 0)
-      ? "<span class='ctx-n'>" + esc(ev) + "</span> <span class='ctx-n-lbl'>evidence link" + (ev === 1 ? "" : "s") + " indexed</span> " +
+      ? "<span class='ctx-n'>" + esc(ev.toLocaleString("en-US")) + "</span> <span class='ctx-n-lbl'>evidence link" + (ev === 1 ? "" : "s") + " indexed</span> " +
         "<a class='ctx-jump' href='/corpus.html#m=" + esc(m.code) + "'>browse in Corpus &rsaquo;</a>"
       : "<span class='ctx-empty'>evidence count unavailable</span>";
     rows += drawerRow("Evidence", evHtml);
@@ -508,10 +514,8 @@
 
     // Operationalization status.
     var isOps = m.code === "M3";
-    var opsHtml = isOps
-      ? "<span class='ctx-ops on'>worked example below</span> <a class='ctx-jump' href='#" + esc(m.code) + "-operationalization'>jump to it &rsaquo;</a>"
-      : "<span class='ctx-ops off'>not yet operationalized</span>";
-    rows += drawerRow("Operationalization", opsHtml);
+    if (isOps) rows += drawerRow("Operationalization",
+      "<span class='ctx-ops on'>worked example below</span> <a class='ctx-jump' href='#" + esc(m.code) + "-operationalization'>jump to it &rsaquo;</a>");
 
     return "<details class='ctx-drawer'>" +
       "<summary class='ctx-summary'>" +
@@ -543,8 +547,8 @@
 
   // ---- operationalization section -----------------------------------------
   // M3 carries the one worked example (ported from the legacy
-  // operationalization/m3-attachment.html, re-skinned to v2). The remaining
-  // mechanisms render an honest "not yet operationalized" empty-state. Never
+  // operationalization/m3-attachment.html, re-skinned to v2). The other
+  // mechanisms print nothing here (19 Dec 2026). Never
   // shares the gradient stage; sits well below it.
   var M3_INDICATORS = [
     {
@@ -661,18 +665,8 @@
       "shape for every mechanism, with thresholds calibrated against real data and reliability tested across independent coding teams.</p>" +
     "</section>";
   }
-  function nullOperationalization(m) {
-    return "<section class='ops ops-null' id='" + esc(m.code) + "-operationalization' aria-labelledby='ops-head'>" +
-      "<h2 class='sec-head' id='ops-head'><span class='idx'>Operationalization</span> <span>From reference to test</span></h2>" +
-      "<div class='ops-null-body'>" +
-        "<div class='ops-null-title'>Not yet operationalized for " + esc(m.code) + ".</div>" +
-        "<p class='ops-null-expl'>For " + clean(m.name) + " this work has <b>not been done yet</b>, so nothing is shown here rather than padded out.</p>" +
-        "<div class='ops-null-meta'><span class='chip'>operationalization: not yet derived</span><span class='chip'>worked example: " + xchip("M3") + "</span></div>" +
-      "</div>" +
-    "</section>";
-  }
   function operationalization(m) {
-    return m.code === "M3" ? m3Operationalization(m) : nullOperationalization(m);
+    return m.code === "M3" ? m3Operationalization(m) : "";
   }
 
   // ---- full mechanism render ----------------------------------------------
@@ -689,6 +683,9 @@
       secondaryGrid(m) +
       forcedLine(m);
     document.getElementById("view").innerHTML = html;
+    // The note on what operationalization means belongs to the one system that has the worked example.
+    var note = document.getElementById("ops-note");
+    if (note) note.hidden = m.code !== "M3";
     // 15 Dec 2026 (step 5, captain 7907): the "Proxy gradient" note above the entry shows only on an entry that
     // has a gradient (rungs or stored prose); on the others it prints nothing (dispatch A5).
     // 16 Dec 2026 (7978 item 3): the "Proxy gradient" note above the entry is out with the ladder.

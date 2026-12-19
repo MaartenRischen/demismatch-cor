@@ -594,10 +594,10 @@ export async function runContradictionGate({ dist, snap, repoRoot, fetchImpl } =
       assetRead = true;
       for (const [label, key] of LABELS) {
         // matches "- 23 Research domains" inside the JS string literal
-        const re = new RegExp("(\\d+)\\s+" + label.replace(/[-/]/g, "\\$&"));
+        const re = new RegExp("(\\d[\\d,]*)\\s+" + label.replace(/[-/]/g, "\\$&"));
         const m = mm.match(re);
         if (!m) continue;
-        const asset = Number(m[1]);
+        const asset = Number(m[1].replace(/,/g, ""));
         const live = C[key];
         if (live != null && asset !== live) {
           hits.push(`mindmap: ${label} shows ${asset}, DB has ${live}`);

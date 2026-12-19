@@ -235,25 +235,8 @@
       "</article>";
   }
 
-  function honestyBanner() {
-    // 15 Dec 2026 (Open Brain 7940 item 8): no grade legend and no list of grade words.
-    var legend = "";
-    var banner =
-      "This layer holds EEA numbers <b>next to</b> the spec, not inside it. Most of the information environment is held out. " +
-      "Exact figures from single forager populations are <b>illustrative, not constants</b>.";
-    return '<p class="gap-banner-txt">' + banner + "</p>" +
-      (legend ? '<div class="gap-legend">' + legend + "</div>" : "");
-  }
-
   function render() {
     if (!D) return;
-    var asof = document.getElementById("gap-asof");
-    var built = (D.meta() || {}).built_at;
-    if (asof && built) asof.textContent = "As of the " + String(built).slice(0, 10) + " build.";
-
-    var hon = document.getElementById("gap-honesty");
-    if (hon) hon.innerHTML = honestyBanner();
-
     var body = document.getElementById("gap-body");
     if (!body) return;
     var params = D.eeaParameters ? D.eeaParameters() : [];
@@ -287,12 +270,9 @@
           esc(gl) + ' (' + gradeCounts[gl] + ')</button>';
       }).join("");
 
-    var mechSeen = {};
-    params.forEach(function (p) { (p.mechanism_codes || []).forEach(function (mc) { mechSeen[mc] = (mechSeen[mc] || 0) + 1; }); });
-    var mechCodes = Object.keys(mechSeen).sort(function (a, b) {
-      var na = parseInt(a.replace(/\D+/g, ""), 10) || 0;
-      var nb = parseInt(b.replace(/\D+/g, ""), 10) || 0;
-      return na - nb;
+    // The row lists every system in Cor, from Cor's own list, so a new system gets its button without an edit here.
+    var mechCodes = (D.mechanismsOrdered() || []).map(function (m) { return m.code; }).sort(function (a, b) {
+      return (parseInt(a.replace(/\D+/g, ""), 10) || 0) - (parseInt(b.replace(/\D+/g, ""), 10) || 0);
     });
     var mechChips = '<button type="button" class="gap-chip is-on" data-fm="all" aria-pressed="true">All systems</button>' +
       mechCodes.map(function (mc) {
@@ -354,6 +334,11 @@
       }
       if (statusEl) {
         if (selGrade === "all" && selMech === "all") statusEl.textContent = "";
+        else if (!shown && selMech !== "all") {
+          var sm = D.mechanismByCode ? D.mechanismByCode(selMech) : null;
+          statusEl.innerHTML = "No record on this page is linked to this system. Read about it on its own page: " +
+            '<a href="mechanism.html#' + esc(selMech) + '">' + clean(sm && sm.name ? sm.name : selMech) + "</a>.";
+        }
         else statusEl.textContent = "Showing " + shown + " of " + params.length + " baseline records.";
       }
     }

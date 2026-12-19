@@ -139,7 +139,7 @@
     function push(key, singular, plural) {
       var v = c[key];
       if (typeof v === "number" && isFinite(v)) {
-        bits.push(v + " " + (v === 1 ? singular : plural));
+        bits.push(v.toLocaleString("en-US") + " " + (v === 1 ? singular : plural));
       }
     }
     push("mechanisms", "mechanism", "mechanisms");
@@ -179,7 +179,7 @@
       head: "Papers",
       links: [
         { label: "The premises, and the evidence for each", href: "https://demismatch.com/premises/" },
-        { label: "Constitutional",  href: "constitutional.html" },
+        { label: "What You Are Talking To",  href: "constitutional.html" },
         { label: "Research Programme", href: "programme.html" },
         { label: "Objections", href: "objections.html" }
       ]
@@ -224,9 +224,7 @@
         sitemapHTML(rootPrefix) +
         xsiteHTML() +
       '</div>' +
-      '<p class="foot-canonical">Demismatch is the project. Cor is its central ' +
-        'reference work: the diagnostic tools, the alignment outputs, and the ' +
-        'environment design are all built on it. ' +
+      '<p class="foot-canonical">Demismatch is the project. Cor is the atlas it is built on. ' +
         '<a href="https://demismatch.com/premises/">The premises, and the evidence for each</a>: ' +
         'what Demismatch rests on.</p>' +
       // the one plain Decode Talk link in every footer (OB 6464, 3 Dec 2026); Decode Talk is out of the bar

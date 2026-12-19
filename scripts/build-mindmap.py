@@ -199,7 +199,7 @@ def build():
              ("eea_parameters", "EEA baseline parameters (The Gap)")]
     for key, label in order:
         if key in COUNTS:
-            L.append("  - " + str(COUNTS[key]) + " " + label)
+            L.append("  - " + f"{COUNTS[key]:,}" + " " + label)
     L.append("")
 
     # --- Foundations (by layer) ---
@@ -216,7 +216,7 @@ def build():
             if f.get("statement"):
                 L.append("  - " + brief(f["statement"]))
             if code in EV_BY_FOUND:
-                L.append("  - evidence: " + str(EV_BY_FOUND[code]))
+                L.append("  - evidence: " + f"{EV_BY_FOUND[code]:,}")
     L.append("")
 
     # --- Convergences: where separate fields of research agree ---
@@ -252,7 +252,7 @@ def build():
         L.append("- " + link(code + " - " + m.get("name", ""), "mechanism.html#" + code))
         meta = []
         if code in EV_BY_MECH:
-            meta.append("evidence: " + str(EV_BY_MECH[code]))
+            meta.append("evidence: " + f"{EV_BY_MECH[code]:,}")
         # No counts per grade word (Open Brain 7940 item 8).
         if meta:
             L.append("  - " + " - ".join(meta))
