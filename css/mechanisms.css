@@ -16,14 +16,14 @@
   color: var(--oxblood); letter-spacing: -.01em; margin-bottom: 14px;
 }
 .mx-lead {
-  font-size: var(--t-body); font-weight: 300; line-height: 1.6;
+  font-size: var(--t-body); font-weight: 400; line-height: 1.6;
   color: var(--oxblood-ink); max-width: 60ch;
 }
 .mx-note {
   margin-top: 16px; font-family: var(--mono); font-size: var(--t-label); line-height: 1.65;
   letter-spacing: .015em; color: var(--muted-warm);
   display: flex; gap: 9px; align-items: flex-start;
-  padding-left: 13px; border-left: 2px solid var(--gold); max-width: 62ch;
+  padding-left: 13px; border-left: 3px solid var(--link); max-width: 62ch;
 }
 
 /* ---------- salvaged Spec epigraph (Nesse framing) ---------- */
@@ -59,20 +59,20 @@
   display: flex; flex-direction: column; width: 100%; min-width: 0;
   text-decoration: none; color: inherit;
   background: var(--parchment-soft);
-  border: 1px solid rgba(58, 18, 24, .18); border-radius: var(--radius);
+  border: 1px solid var(--line); border-radius: var(--radius);
   padding: clamp(15px, 2vw, 20px);
   transition: transform var(--dur-fast) var(--ease),
               box-shadow var(--dur-fast) var(--ease),
               border-color var(--dur-fast) var(--ease);
 }
 .mx-card:hover {
-  border-color: rgba(58, 18, 24, .34);
-  transform: translate(-2px, -2px);
+  border-color: var(--line);
+  transform: none;
   box-shadow: var(--shadow-double-sm);
 }
 .mx-card:focus-visible {
   outline: 2.5px solid var(--teal); outline-offset: 3px;
-  border-color: rgba(58, 18, 24, .34);
+  border-color: var(--line);
 }
 
 /* top row: code + meta chips */
@@ -80,11 +80,11 @@
 .mx-code {
   font-family: var(--mono); font-size: var(--t-meta); font-weight: 500; letter-spacing: .08em;
   color: var(--parchment-soft); background: var(--oxblood);
-  padding: 3px 9px; border-radius: 3px;
+  padding: 3px 9px; border-radius: var(--radius);
 }
 .mx-grade, .mx-tier {
   font-family: var(--mono); font-size: var(--t-label); letter-spacing: .12em;
-  text-transform: uppercase; padding: 3px 7px; border-radius: 3px; white-space: nowrap;
+  text-transform: uppercase; padding: 3px 7px; border-radius: var(--radius); white-space: nowrap;
 }
 .mx-grade { color: var(--teal); border: 1px solid rgba(45, 107, 107, .5); }
 .mx-tier { color: var(--muted-warm); border: 1px solid var(--border-soft); }
@@ -96,11 +96,11 @@
   font-family: var(--mono); font-size: var(--t-label); letter-spacing: .12em; text-transform: uppercase;
   color: var(--gold-dim); background: rgba(196, 150, 44, .12);
   border: 1px solid rgba(165, 128, 31, .5);
-  padding: 3px 8px; border-radius: 3px; white-space: nowrap;
+  padding: 3px 8px; border-radius: var(--radius); white-space: nowrap;
 }
 .mx-badge .pip { width: 5px; height: 5px; transform: rotate(45deg); background: var(--gold); flex: 0 0 auto; }
 /* honest "not yet derived" marker - quiet, secondary to the derived badge */
-.mx-badge-pending { color: var(--muted-warm); background: transparent; border: 1px dashed rgba(58, 18, 24, .3); }
+.mx-badge-pending { color: var(--muted-warm); background: transparent; border: 1px dashed var(--line); }
 
 /* name */
 .mx-name {
@@ -110,13 +110,13 @@
 
 /* eli5 gloss - one plain line */
 .mx-gloss {
-  font-size: var(--t-small); font-weight: 300; line-height: 1.5; color: var(--oxblood-ink);
+  font-size: var(--t-small); font-weight: 400; line-height: 1.5; color: var(--oxblood-ink);
   margin-bottom: 14px;
 }
 
 /* footer rail of card: evidence + phylo, pinned to bottom */
 .mx-foot {
-  margin-top: auto; padding-top: 12px; border-top: 1px dashed rgba(58, 18, 24, .18);
+  margin-top: auto; padding-top: 12px; border-top: 1px dashed var(--line);
   display: flex; flex-direction: column; gap: 9px;
 }
 .mx-stat { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
@@ -138,7 +138,7 @@
 }
 .mx-phylo-bars { display: flex; align-items: flex-end; gap: 2px; height: 13px; flex: 0 0 auto; }
 .mx-phylo-bars i { width: 4px; border-radius: 1px; display: block; background: rgba(58, 18, 24, .16); }
-.mx-phylo-bars i.lit { background: var(--oxblood-warm); }
+.mx-phylo-bars i.lit { background: #73544f; }
 .mx-phylo-age {
   font-family: var(--mono); font-size: var(--t-label); letter-spacing: .02em; color: var(--oxblood-warm);
   min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
@@ -157,7 +157,7 @@
 .mx-dl-teaser .dia {
   flex: 0 0 auto; width: 12px; height: 12px; align-self: flex-start; margin-top: 5px;
   background: var(--gold); transform: rotate(45deg);
-  box-shadow: 0 0 0 4px rgba(196, 150, 44, .16);
+  box-shadow: none;
 }
 .mx-dl-teaser-body { flex: 1 1 280px; min-width: 0; }
 .mx-dl-teaser-title {
@@ -165,7 +165,7 @@
   color: var(--oxblood); margin: 0 0 4px; line-height: 1.15;
 }
 .mx-dl-teaser-sub {
-  font-size: var(--t-meta); font-weight: 300; line-height: 1.55;
+  font-size: var(--t-meta); font-weight: 400; line-height: 1.55;
   color: var(--fg-dim); margin: 0; max-width: 56ch;
 }
 .mx-dl-teaser-link {
@@ -178,8 +178,8 @@
   transition: transform var(--dur-fast) var(--ease),
               box-shadow var(--dur-fast) var(--ease);
 }
-.mx-dl-teaser-link:hover { transform: translate(-1px, -1px); box-shadow: var(--shadow-card-hover); }
-.mx-dl-teaser-link:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--teal); }
+.mx-dl-teaser-link:hover { transform: none; box-shadow: var(--shadow-card-hover); }
+.mx-dl-teaser-link:active { transform: none; box-shadow: none; }
 .mx-dl-teaser-link:focus-visible { outline: 2.5px solid var(--teal); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) {
   .mx-dl-teaser-link:hover { transform: none; }

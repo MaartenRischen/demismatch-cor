@@ -29,7 +29,7 @@
 .eli-lede {
   margin-top: clamp(16px, 2.4vw, 22px);
   font-size: var(--t-lead);
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1.55;
   color: var(--oxblood-ink);
   max-width: 62ch;
@@ -50,7 +50,7 @@
   color: var(--oxblood-warm);
   text-decoration: none;
   border: 1px solid var(--border-soft);
-  border-radius: 4px;
+  border-radius: var(--radius);
   padding: 5px 10px;
   transition: border-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease);
 }
@@ -78,7 +78,7 @@
 }
 .eli-body {
   font-size: var(--t-body);
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1.62;
   color: var(--oxblood-ink);
   margin: 0 0 16px;
@@ -104,7 +104,7 @@
   color: var(--oxblood-deep);
   max-width: 60ch;
   padding-left: 17px;
-  border-left: 3px solid var(--gold);
+  border-left: 3px solid var(--link);
 }
 
 /* ------------------------------------------- the static teaching figure --- */
@@ -218,7 +218,7 @@
 
 .eli-fig-cap {
   font-size: var(--t-small);
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1.6;
   color: var(--oxblood-ink);
   padding: clamp(15px, 2.2vw, 20px) clamp(18px, 3vw, 30px);
@@ -246,7 +246,7 @@
   font-weight: 500;
   font-size: var(--t-body);
   color: var(--parchment-soft);
-  background: var(--oxblood-warm);
+  background: #73544f;
   border-radius: 50%;
 }
 .eli-steps h3 {
@@ -258,7 +258,7 @@
 }
 .eli-steps p {
   font-size: var(--t-body);
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1.55;
   color: var(--oxblood-ink);
   margin: 0;
@@ -302,7 +302,7 @@
 }
 .eli-tier p {
   font-size: var(--t-small);
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1.55;
   color: var(--oxblood-ink);
   margin: 0;
@@ -322,7 +322,7 @@
   position: relative;
   padding-left: 22px;
   font-size: var(--t-body);
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1.55;
   color: var(--oxblood-ink);
   max-width: 68ch;
@@ -359,7 +359,7 @@
   transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease), border-color var(--dur) var(--ease);
 }
 .eli-door:hover,
-.eli-door:focus-visible { transform: translateY(-2px); box-shadow: var(--shadow-lift); border-color: var(--border); }
+.eli-door:focus-visible { transform: none; box-shadow: none; border-color: var(--link); }
 .eli-door-name {
   font-size: var(--t-body);
   font-weight: 600;
@@ -368,7 +368,7 @@
 }
 .eli-door-desc {
   font-size: var(--t-small);
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1.5;
   color: var(--oxblood-ink);
   flex: 1;
@@ -383,19 +383,19 @@
 }
 /* the paper door leads: full double-shadow + warm face, mirrors door-a */
 .eli-door-paper {
-  background: linear-gradient(180deg, var(--parchment-soft), var(--parchment-dark));
+  background: var(--card);
   border-color: var(--border);
   box-shadow: var(--shadow-double-sm);
 }
 .eli-door-paper:hover,
-.eli-door-paper:focus-visible { transform: translate(-2px, -2px); box-shadow: var(--shadow-double-hover); }
+.eli-door-paper:focus-visible { transform: none; box-shadow: none; border-color: var(--link); }
 .eli-door-paper .eli-door-go { color: var(--teal-deep); }
 
 /* -------------------------------------------------- one-sentence takeaway - */
 .eli-takeaway {
   margin-top: clamp(20px, 3vw, 28px);
   font-size: var(--t-body);
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1.55;
   color: var(--oxblood-deep);
   max-width: 64ch;

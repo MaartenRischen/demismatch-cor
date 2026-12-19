@@ -56,6 +56,7 @@
   }
   function identHeader(m) {
     return "<header class='ident'>" +
+      "<p class='pg-k'>Cor &middot; Systems</p>" +
       "<div class='ident-top'>" +
         "<span class='ident-code'>" + esc(m.code) + "</span>" +
         labelCountsLine(m.code) +
