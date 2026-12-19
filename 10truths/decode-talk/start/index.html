@@ -1584,7 +1584,15 @@ async function apiFetch(path, opts = {}) {
   }
   const r = await fetch(`${API_BASE}${path}`, { ...opts, headers });
   const data = await r.json().catch(() => ({ ok: false, error: `HTTP ${r.status}` }));
+  if (r.status === 503 && data.error && !data.full) setTimeout(() => showErrorCard(data.error), 60);
   return { status: r.status, data };
+}
+
+// The danger check is down (Open Brain 8542 a): its line carries the helpline, so it is brought into view wherever the
+// visitor had scrolled to.
+function showErrorCard(text) {
+  const card = [...document.querySelectorAll('.card.warn')].find((c) => c.textContent.trim() === String(text).trim());
+  if (card) card.scrollIntoView({ block: 'center' });
 }
 
 // -- Daily spend cap: "full for today" --
@@ -2716,7 +2724,7 @@ function renderDoorFirstRead(fr) {
 
         ${angles.length ? `
           <div class="angles-box">
-            <span class="angles-k">What could be driving this</span>
+            <span class="angles-k">${fr.door === 'science' ? 'The competing explanations' : 'What could be driving this'}</span>
             <div class="angles-list">
               ${angles.map((a, i) => `
                 <div class="angle-card">
@@ -3663,6 +3671,10 @@ window.runFreeFirstRead = async () => {
   if (!data.ok) {
     setFull(data);
     S.error = S.full ? '' : (data.error || 'Could not write your first read. Please try again.');
+    // Doors 2 and 3: the last answer goes back into its box, so it can be sent again.
+    const lastMsg = S.history[S.history.length - 1];
+    if (isPublicDoorId(S.door) && S.view === 'listen' && S.history.length > 1 && lastMsg.role === 'user') S.doorAnswer = S.history.pop().content;
+    saveDraft();
     render();
     if (S.full) window.scrollTo({ top: 0, behavior: 'smooth' });
     return;
