@@ -421,10 +421,33 @@ main.ph-wrap .tab-next:hover,main.ph-wrap .cta a.btn:hover{background:var(--link
 main.ph-wrap .ph-share-t1{padding:12px 16px;border:1px solid var(--line,rgba(58,18,24,.18));border-radius:var(--radius,6px);background:var(--card)}
 main.ph-wrap .ph-share-t1 .ph-st1-btn,main.ph-wrap .mk-sendsec button[data-copy]{border:1px solid var(--ink);border-radius:var(--radius,6px);background:transparent;color:var(--ink)}
 main.ph-wrap .ph-share-t1 .ph-st1-btn:hover,main.ph-wrap .ph-share-t1 .ph-st1-btn:focus-visible,main.ph-wrap .mk-sendsec button[data-copy]:hover{background:var(--ink);color:var(--bg)}
-/* 11. the one footer (look/calm.py footer()): the page's own lines, then the shared row of links, Decode Talk last */
-main.ph-wrap~footer.ft{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;box-sizing:border-box;width:calc(100% - 2*var(--gut,16px));max-width:calc(var(--frame,1240px) - 2*var(--gut,16px));margin:0 auto;padding:32px 0 48px;border:0;border-top:1px solid var(--line,rgba(58,18,24,.18));background:none;justify-content:flex-start;font:400 var(--t-small,1rem)/1.6 var(--serif);letter-spacing:0;color:var(--dim);text-align:left}
-main.ph-wrap~footer.ft>*{flex:0 0 100%;margin:0;max-width:none;font:inherit;color:inherit;letter-spacing:0;text-transform:none}
+/* 11. the one footer, quiet (LAUNCH POLISH 5, 19 Dec 2026; the same rules as look/calm.css 11): the page's own lines in
+   Spectral 14 px dim, links teal with no underline; then one row of page names in small Mono capitals, ink, the
+   Decode Talk line (p.ft-dt) its last item. The first name carries the space above the row; the row's other names
+   line up with it (baseline), so wrapped lines keep the 4 px gap. */
+main.ph-wrap~footer.ft{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;box-sizing:border-box;width:calc(100% - 2*var(--gut,16px));max-width:calc(var(--frame,1240px) - 2*var(--gut,16px));margin:0 auto;padding:22px 0 48px;border:0;border-top:1px solid var(--line,rgba(58,18,24,.18));background:none;justify-content:flex-start;font:400 14px/1.6 var(--serif);letter-spacing:0;color:var(--dim);text-align:left}
+main.ph-wrap~footer.ft>*{flex:0 0 100%;margin:0 0 4px;max-width:none;font:inherit;color:inherit;letter-spacing:0;text-transform:none}
+main.ph-wrap~footer.ft a{color:var(--link,#2d6b6b);text-decoration:none;border:0;font:inherit;letter-spacing:0;text-transform:none}
+main.ph-wrap~footer.ft a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
 main.ph-wrap~footer.ft>.ft-nav{display:contents}
-main.ph-wrap~footer.ft>.ft-nav>a,main.ph-wrap~footer.ft>.ft-dt{flex:0 0 auto;margin-top:12px}
-main.ph-wrap~footer.ft a{color:var(--link,#2d6b6b);text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:rgba(45,107,107,.45);text-underline-offset:3px;border:0;font:inherit;letter-spacing:0;text-transform:none}
-main.ph-wrap~footer.ft a:hover{color:var(--ink);text-decoration-color:var(--ink)}
+main.ph-wrap~footer.ft>.ft-nav>a,main.ph-wrap~footer.ft>.ft-dt{flex:0 0 auto;margin:0;font:400 .7rem/1.8 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink)}
+main.ph-wrap~footer.ft>.ft-nav>a:first-child{margin-top:16px}
+main.ph-wrap~footer.ft>.ft-dt a{color:var(--ink);font:inherit;letter-spacing:inherit;text-transform:inherit}
+/* the end of a decode (LAUNCH POLISH 5, builders/pageend.py): "Read next" as a list of full-width rows with a hairline
+   under each and an arrow at the right, the last row "All N decodes"; then two quiet cards, side by side from 700 px */
+main.ph-wrap .ph-end{max-width:46em;margin:44px 0 48px;padding:0;border:0}
+main.ph-wrap .ph-end h2.ph-end-h{margin:0 0 6px;padding:0;border:0;font:500 1.5rem/1.2 var(--serif);letter-spacing:0;text-transform:none;color:var(--ink)}
+main.ph-wrap .ph-end ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--line,rgba(58,18,24,.18))}
+main.ph-wrap .ph-end li{margin:0;padding:0;border-bottom:1px solid var(--line,rgba(58,18,24,.18))}
+main.ph-wrap .ph-end li::before{content:none}
+main.ph-wrap .ph-end li a{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 2px;color:var(--ink);text-decoration:none;font:400 1.08rem/1.3 var(--serif)}
+main.ph-wrap .ph-end li a span{color:var(--link,#2d6b6b)}
+main.ph-wrap .ph-end li a small{flex:none;margin-right:8px;font:400 .72rem/1 var(--mono);letter-spacing:.12em;color:var(--dim)}
+main.ph-wrap .ph-end li a:hover span{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+main.ph-wrap .ph-end li a:hover small{color:var(--link,#2d6b6b)}
+main.ph-wrap .ph-more{display:grid;grid-template-columns:1fr;gap:10px;margin:26px 0 0}
+main.ph-wrap .ph-more a{display:block;padding:14px 16px;border:1px solid var(--line,rgba(58,18,24,.18));border-radius:var(--radius,6px);background:var(--card);color:var(--ink);text-decoration:none}
+main.ph-wrap .ph-more a:hover{border-color:var(--link,#2d6b6b)}
+main.ph-wrap .ph-more b{display:block;margin:0 0 4px;font:500 .7rem/1.3 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--link,#2d6b6b)}
+main.ph-wrap .ph-more span{font:400 1.05rem/1.35 var(--serif)}
+@media (min-width:700px){main.ph-wrap .ph-more{grid-template-columns:1fr 1fr}}

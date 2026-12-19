@@ -715,3 +715,23 @@ a.xref:hover { background: transparent; color: var(--ink); border-color: var(--l
 #main :is(.ch-body, .ch-sub, .ch-names) { max-width: var(--col); }
 #mech-main .layout, .shell > .layout { margin-top: 0; }
 #main .lr-hero > :not(.lr-title):not(.lr-eyebrow) { max-width: var(--col); }
+
+/* LAUNCH POLISH 5 (19 Dec 2026): Cor's footer, quiet, by the same rules as the demismatch.com footer (look/calm.css 11):
+   its lines in Spectral 14 px, dim, links teal with no underline (underline on hover); every page name in small Mono
+   capitals, ink, no underline, a row that wraps with a 4 px by 16 px gap; the Decode Talk line in the same style.
+   The sitemap keeps its three groups and every link; only the type and spacing change. */
+.site-footer { padding: 22px 0 48px; font-size: 14px; }
+.site-footer a { text-decoration: none; }
+.site-footer a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.site-footer .foot-top { margin-bottom: 20px; }
+.site-footer .foot-sitemap { gap: 14px 24px; }
+.site-footer .foot-col-head { margin: 0 0 6px; }
+.site-footer .foot-col-list { flex-direction: row; flex-wrap: wrap; gap: 4px 16px; }
+.site-footer .foot-col-list a,
+.site-footer .ft-dt a { font: 400 .7rem/1.8 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink); text-decoration: none; }
+.site-footer .foot-col-list a:hover,
+.site-footer .ft-dt a:hover { color: var(--ink); text-decoration: underline; text-decoration-color: var(--ink); }
+.site-footer .foot-xsite-desc { font-size: 14px; }
+.site-footer .foot-canonical { font-size: 14px; margin: 0 0 8px; }
+.site-footer .foot-canonical a { color: var(--link); }
+.site-footer .ft-dt { margin: 0 0 16px; }
