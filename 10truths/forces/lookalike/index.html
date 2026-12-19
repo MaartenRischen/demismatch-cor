@@ -17,147 +17,88 @@
 <meta name="twitter:description" content="A lookalike resembles a real human arrangement closely enough to pass on paper. It lacks the part that settles the need: giving and getting back, people who stay, or a result you can see.">
 <meta name="twitter:image" content="https://demismatch.com/og-demismatch.jpg">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<link rel="stylesheet" href="../look.css?v=19">
+<link rel="stylesheet" href="../look.css?v=20">
 <style>
-.wrap {
-  width: 100%;
-  max-width: 52rem;
-  margin: 0 auto;
-  padding: clamp(1.4rem, 4vw, 2.6rem) clamp(1rem, 3.6vw, 1.6rem) clamp(3rem, 6vw, 4.5rem);
-}
-.sheet {
-  background: var(--parchment-soft);
-  border: 1px solid var(--card-line);
-  border-radius: 14px;
-  padding: clamp(1.5rem, 4.8vw, 3.2rem) clamp(1.15rem, 4.6vw, 3rem) clamp(2rem, 5vw, 3.4rem);
-  box-shadow: 0 1px 2px rgba(26, 6, 8, 0.05), 0 14px 36px rgba(26, 6, 8, 0.06);
-}
+/* The 8 mismatch forces. The frame, the opening, headings, links, cards, chips, notes, the share box and the footer
+   come from the one calm look (look/calm.css in look.css; STYLE.md of LAUNCH POLISH 4). Layout of this page only. */
 .crumb {
-  margin: 0 0 1rem;
-  font: 500 var(--t-label)/1.4 var(--mono);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--teal);
+  margin: 0 0 14px;
+  font: 400 var(--t-meta)/1.4 var(--mono);
+  color: var(--dim);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 0.45rem;
 }
-.crumb a {
-  color: var(--teal);
-  text-decoration: none;
-  border-bottom: 1px solid rgba(45, 107, 107, 0.35);
-}
-.crumb a:hover { color: var(--oxblood); border-bottom-color: var(--oxblood); }
 .crumb .sep { color: var(--dim); }
 
-.head {
-  margin: 0 0 clamp(1.6rem, 3.5vw, 2.3rem);
-  padding-bottom: clamp(1.2rem, 2.8vw, 1.8rem);
-  border-bottom: 1px solid var(--rule);
-}
-.kicker.kicker {
-  margin: 0 0 0.6rem;
-  font: 500 var(--t-label)/1.35 var(--mono);
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--teal);
-}
-.sheet h1 {
-  margin: 0;
-  font-weight: 600;
-  font-size: clamp(2rem, 5vw, 3.1rem);
-  line-height: 1.06;
-  letter-spacing: -0.025em;
-  color: var(--oxblood);
-}
+.head { margin: 0; }
+.head .pg-k { margin-top: 0; }
 .lead {
-  margin: 0.95rem 0 0;
-  font-size: var(--t-lead);
-  line-height: 1.55;
-  color: var(--ink);
-  max-width: 42rem;
+  margin: 24px 0 0;
+  line-height: 1.6;
+  max-width: var(--col);
 }
-.lead + .lead { margin-top: 0.75rem; }
+.lead + .lead { margin-top: 1em; }
 
 .anchor-row {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
-  margin: 1.15rem 0 0;
+  margin: 20px 0 0;
   padding: 0;
   list-style: none;
 }
-.anchor-pill {
-  display: inline-block;
-  font: 500 var(--t-label)/1.25 var(--mono);
-  letter-spacing: 0.04em;
-  padding: 4px 9px;
-  border-radius: 4px;
-  border: 1px solid var(--card-line);
-  background: var(--parchment);
-  color: var(--oxblood);
-  text-decoration: none;
-}
-.anchor-pill:hover {
-  border-color: var(--teal);
-  color: var(--teal-deep);
-}
 
-/* Hub 8-force grid */
+/* Hub: the 8 forces across the frame */
+.force-sec { margin: clamp(2.4rem, 5vw, 3.4rem) 0 0; }
 .force-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
   gap: 14px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
+.force-grid > li { display: flex; }
 .force-card {
   display: flex;
+  flex: 1;
   flex-direction: column;
   justify-content: space-between;
-  padding: 18px 18px 16px;
-  background: var(--parchment);
-  border: 1px solid var(--card-line);
-  border-left: 4px solid var(--teal);
+  padding: clamp(16px, 2vw, 24px);
+  background: var(--card);
+  border: 1px solid var(--line);
   border-radius: var(--radius);
+  color: var(--ink);
   text-decoration: none;
-  transition: border-color 0.15s ease, transform 0.12s ease;
+  transition: border-color 0.15s ease;
 }
-.force-card:hover {
-  border-color: var(--oxblood);
-  transform: translateY(-1px);
-}
+.force-card:hover { border-color: var(--link); color: var(--ink); }
 .fc-num {
   font: 500 var(--t-label)/1.2 var(--mono);
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--teal);
+  color: var(--link);
 }
-.fc-name {
+.fc-name.fc-name {
   margin: 6px 0 0;
-  font: 600 var(--t-h3)/1.18 var(--serif);
-  color: var(--oxblood);
+  font: 500 var(--t-h3)/1.18 var(--serif);
+  color: var(--ink);
 }
 .fc-short {
   margin: 8px 0 0;
-  font: 400 var(--t-body)/1.5 var(--serif);
+  font: 400 var(--t-small)/1.5 var(--serif);
   color: var(--ink);
 }
 .fc-meta {
-  margin: 12px 0 0;
-  padding-top: 10px;
-  border-top: 1px solid var(--rule);
+  margin: 14px 0 0;
   display: flex;
   justify-content: flex-end;
-  align-items: center;
-  gap: 8px;
   font: 500 var(--t-label)/1.3 var(--mono);
-  color: var(--dim);
 }
 .fc-go {
-  color: var(--teal-deep);
+  color: var(--link);
   text-transform: uppercase;
   letter-spacing: 0.1em;
   white-space: nowrap;
@@ -165,55 +106,30 @@
 
 /* Body sections */
 .sec-block {
-  margin: clamp(1.8rem, 4vw, 2.6rem) 0 0;
+  margin: clamp(2.6rem, 5vw, 3.6rem) 0 0;
   scroll-margin-top: 1rem;
 }
-.sec-block h2 {
-  margin: 0 0 0.85rem;
-  font-weight: 600;
-  font-size: var(--t-card);
-  line-height: 1.15;
-  color: var(--oxblood);
-}
-.sec-block h3 {
-  margin: 1.35rem 0 0.5rem;
-  font-weight: 600;
-  font-size: var(--t-h3);
-  line-height: 1.25;
-  color: var(--oxblood);
-}
+.sec-block h2 { margin: 0 0 0.6em; }
+.sec-block h3 { margin: 1.4em 0 0.4em; }
 .sec-block p {
-  margin: 0 0 0.95rem;
-  font-size: var(--t-body);
-  line-height: 1.68;
-  max-width: 42rem;
+  margin: 0 0 1em;
+  line-height: 1.7;
   text-wrap: pretty;
 }
 .sec-block p:last-child { margin-bottom: 0; }
-.sec-block p a {
-  color: var(--teal-deep);
-  text-decoration: underline;
-  text-underline-offset: 2px;
-}
 
-/* Before vs Now table/cards */
+/* Before vs now */
 .bvn-list {
   display: grid;
   gap: 12px;
   margin-top: 0.6rem;
 }
-.bvn-row {
-  background: var(--parchment);
-  border: 1px solid var(--card-line);
-  border-radius: var(--radius);
-  padding: 14px 16px;
-}
 .bvn-dim {
   margin: 0 0 10px;
-  font: 600 var(--t-meta)/1.3 var(--mono);
-  letter-spacing: 0.12em;
+  font: 500 var(--t-label)/1.3 var(--mono);
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--oxblood);
+  color: var(--dim);
 }
 .bvn-cols {
   display: grid;
@@ -224,9 +140,7 @@
   padding-left: 12px;
   border-left: 3px solid var(--good);
 }
-.bvn-col.now {
-  border-left-color: var(--bad);
-}
+.bvn-col.now { border-left-color: var(--bad); }
 .bvn-tag {
   display: block;
   margin: 0 0 4px;
@@ -242,46 +156,19 @@
   line-height: 1.52;
 }
 
-/* Callout box (DA8/DA9/DC1 on hub & hyperstimulus; Safety box on signal-blunting) */
-.callout {
-  margin: clamp(2rem, 4.2vw, 2.8rem) 0 0;
-  padding: clamp(1.2rem, 3.2vw, 1.8rem);
-  background: var(--parchment);
-  border: 1px solid var(--card-line);
-  border-left: 4px solid var(--gold);
-  border-radius: var(--radius);
-}
-.callout.deep {
-  border-left-color: var(--teal);
-}
-.callout.safety {
-  border-left-color: var(--bad);
-  background: #f5e6dc;
-}
-.callout .kicker { margin-bottom: 0.45rem; }
-.callout h2 {
-  margin: 0 0 0.9rem;
-  font-weight: 600;
-  font-size: var(--t-card);
-  line-height: 1.15;
-  color: var(--oxblood);
-}
-.callout h3 {
-  margin: 1.2rem 0 0.4rem;
-  font-weight: 600;
-  font-size: var(--t-body);
-  color: var(--oxblood);
-}
+/* Notes (the deep box on the hub and on hyperstimulus; the safety box on signal blunting) */
+.callout { margin: clamp(2.6rem, 5vw, 3.6rem) 0 0; }
+.callout .pg-lab { margin-bottom: 0.45rem; }
+.callout h2 { margin: 0 0 0.6em; }
+.callout h3 { margin: 1.4em 0 0.4em; }
 .callout p {
-  margin: 0 0 0.85rem;
-  font-size: var(--t-body);
-  line-height: 1.65;
-  max-width: 42rem;
+  margin: 0 0 1em;
+  line-height: 1.7;
 }
 .callout p:last-child { margin-bottom: 0; }
 
-/* Everyday examples */
-.ex-grid {
+/* Everyday examples and related decodes */
+.ex-grid, .dec-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
@@ -289,45 +176,21 @@
   padding: 0;
   list-style: none;
 }
-.ex-card {
-  padding: 15px 16px;
-  background: var(--parchment);
-  border: 1px solid var(--card-line);
-  border-radius: var(--radius);
-}
 .ex-card h3 {
   margin: 0 0 6px;
   font: 600 var(--t-body)/1.25 var(--serif);
-  color: var(--oxblood);
 }
 .ex-card p {
   margin: 0;
   font-size: var(--t-small);
   line-height: 1.52;
 }
-
-/* Related decodes */
-.dec-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
-  margin: 0.6rem 0 0;
-  padding: 0;
-  list-style: none;
-}
-.dec-card {
-  display: block;
-  padding: 13px 15px;
-  background: var(--parchment);
-  border: 1px solid var(--card-line);
-  border-radius: var(--radius);
-  text-decoration: none;
-}
-.dec-card:hover { border-color: var(--teal); }
+.dec-grid > li { display: flex; }
+.dec-grid .card { flex: 1; }
 .dec-name {
   display: block;
   font: 600 var(--t-body)/1.25 var(--serif);
-  color: var(--oxblood);
+  color: var(--ink);
 }
 .dec-big {
   display: block;
@@ -336,123 +199,59 @@
   color: var(--dim);
 }
 
-/* Expandable Cor sources */
+/* Sources in Cor, folded */
 details.cor-src {
-  margin: clamp(2rem, 4vw, 2.8rem) 0 0;
-  padding: 14px 16px;
-  background: var(--parchment);
-  border: 1px solid var(--card-line);
-  border-radius: var(--radius);
+  margin: clamp(2.6rem, 5vw, 3.6rem) 0 0;
+  padding: 14px 0 0;
+  border-top: 1px solid var(--line);
 }
-details.cor-src > summary {
-  cursor: pointer;
-  list-style: none;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
-  font: 500 var(--t-meta)/1.35 var(--mono);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--teal-deep);
-}
-details.cor-src > summary::-webkit-details-marker { display: none; }
-details.cor-src > summary::after { content: "Show +"; font-weight: 600; white-space: nowrap; }
-details.cor-src[open] > summary::after { content: "Hide"; }
 .src-list {
-  margin: 14px 0 0;
-  padding: 12px 0 0;
-  border-top: 1px solid var(--rule);
+  margin: 10px 0 0;
+  padding: 0;
   list-style: none;
 }
 .src-list li {
   margin: 0 0 10px;
+  font-family: var(--serif);
   font-size: var(--t-small);
   line-height: 1.48;
-  color: var(--ink);
+  color: var(--dim);
   overflow-wrap: anywhere;
 }
 .src-list li:last-child { margin-bottom: 0; }
-.src-list a {
-  color: var(--oxblood);
-  text-decoration: underline;
-  text-underline-offset: 2px;
-}
-.src-list a:hover { color: var(--teal-deep); }
+.src-list a { color: inherit; text-decoration-color: var(--line); }
+.src-list a:hover { color: var(--link); text-decoration-color: var(--link); }
 .src-g {
-  display: inline-block;
   font: 500 var(--t-label)/1.2 var(--mono);
-  letter-spacing: 0.1em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--teal-deep);
-  background: rgba(45, 107, 107, 0.12);
-  padding: 2px 6px;
-  border-radius: 3px;
+  color: var(--link);
   margin-right: 6px;
   white-space: nowrap;
 }
 .src-sub.src-sub {
-  margin: 14px 0 6px;
+  margin: 16px 0 6px;
   font: 500 var(--t-label)/1.2 var(--mono);
-  letter-spacing: 0.16em;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--teal);
+  color: var(--dim);
 }
 
-/* Prev / Next force nav */
+/* Share, then the previous and next force */
+.share { margin: clamp(2rem, 4vw, 2.6rem) 0 0; }
 .f-pager {
   margin: 2rem 0 0;
   padding-top: 1.2rem;
-  border-top: 1px solid var(--rule);
+  border-top: 1px solid var(--line);
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 10px;
-  font: 500 var(--t-meta)/1.4 var(--mono);
-}
-.f-pager a {
-  color: var(--teal-deep);
-  text-decoration: none;
-  border-bottom: 1px solid rgba(45, 107, 107, 0.4);
-}
-.f-pager a:hover { color: var(--oxblood); border-bottom-color: var(--oxblood); }
-
-/* Subtle share bar */
-.f-share {
-  margin: 1.8rem 0 0;
-  padding: 12px 15px;
-  background: var(--parchment);
-  border: 1px solid var(--card-line);
-  border-radius: var(--radius);
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px 14px;
-}
-.f-share-u {
-  font: 500 var(--t-meta)/1.3 var(--mono);
-  color: var(--dim);
-}
-.f-share-btn {
-  appearance: none;
-  border: 1px solid var(--teal);
-  background: transparent;
-  color: var(--teal-deep);
-  font: 500 var(--t-label)/1.2 var(--mono);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  padding: 7px 12px;
-  border-radius: 3px;
-  cursor: pointer;
-}
-.f-share-btn:hover, .f-share-btn:focus-visible {
-  background: var(--teal);
-  color: var(--parchment-soft);
+  font: 400 var(--t-meta)/1.4 var(--mono);
 }
 
 @media (max-width: 680px) {
-  .force-grid, .bvn-cols, .ex-grid, .dec-grid {
+  .bvn-cols, .ex-grid, .dec-grid {
     grid-template-columns: 1fr;
   }
 }
@@ -482,10 +281,10 @@ details.cor-src[open] > summary::after { content: "Hide"; }
 <!-- Built by forces/build.py from forces/forces_data.json. Do not edit by hand. -->
 <nav class="doors" aria-label="Demismatch"><div class="d-bar"><a class="dm" href="https://demismatch.com/"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><circle cx="13.2" cy="13.2" r="7.2"/><circle cx="14.3" cy="14.3" r="4.1"/><circle class="dot" cx="15.3" cy="15.3" r="2.1"/></svg><span>Demismatch</span></a><div class="d-links"><a href="https://demismatch.com/mismatch/"><span class="dl-t">Mismatch</span><span class="dl-s">why modern life feels bad</span></a><a href="https://demismatch.com/decodes/"><span class="dl-t">Decodes</span><span class="dl-s">what things really are</span></a><a href="https://demismatch.com/so-now-what/"><span class="dl-t">What to do</span><span class="dl-s">steps from here</span></a><a href="https://demismatch.com/manifesto/"><span class="dl-t">Findings</span><span class="dl-s">the fourteen points</span></a><a href="https://cor.demismatch.com/"><span class="dl-t">Cor</span><span class="dl-s">the evidence atlas</span></a><a href="https://demismatch.com/for-ai/"><span class="dl-t">For AI</span></a></div><div class="d-act"><a class="dt" href="https://demismatch.com/decode-talk/"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.3 7.6L3 21l1.4-5.2A8.5 8.5 0 1 1 21 12Z"/></svg>Decode Talk</a><details class="dmore"><summary><span class="dm-mc">More <span class="dm-ico" aria-hidden="true">&#9776;</span></span><span class="dm-mo">Close <span class="dm-ico" aria-hidden="true">&times;</span></span></summary><div class="dmore-p"><a href="https://demismatch.com/forces/">8 mismatch forces</a><a href="https://demismatch.com/premises/">The premises</a><a href="https://demismatch.com/evolutionary-psychology/">Objections answered</a><a href="https://demismatch.com/future/">The future</a><a href="https://demismatch.com/change/">What must change</a><a href="https://demismatch.com/faq.html">FAQ</a><a href="https://demismatch.com/about.html">About</a></div></details></div></div></nav>
 <div class="dstrip"><div class="ds-bar"><a class="ds-cor" href="https://cor.demismatch.com/"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><circle cx="13.2" cy="13.2" r="7.2"/><circle cx="14.3" cy="14.3" r="4.1"/><circle class="dot" cx="15.3" cy="15.3" r="2.1"/></svg><span class="ds-txt"><span class="ds-title"><span class="ds-mf">Made from Cor</span> <span class="ds-ar" aria-hidden="true">&rarr;</span></span><span class="ds-sep" aria-hidden="true">&middot;</span><span class="ds-sub"><span data-cor="findings">17,868</span> graded study findings</span></span></a><details class="ds-det"><summary><span class="ds-c">Details +</span><span class="ds-o">Hide</span></summary><div class="ds-in"><div class="ds-h">Everything on this site is written from Cor.</div><div class="ds-lead">Cor is an open atlas of <span data-cor="findings">17,868</span> findings from <span data-cor="works">15,464</span> published studies and books, drawn from evolutionary biology, anthropology, neuroscience, sleep research, immunology, medicine, psychology and psychiatry.</div><div class="ds-lbl">The bar for every finding</div><ol class="ds-ol"><li>It is checked against the study's full text or abstract.</li><li>It says no more than the study does.</li><li>Its grade never goes up to help a page.</li><li>If it fails to replicate, it is marked down, however widely it is cited.</li></ol><ul class="ds-boxes"><li><a href="https://cor.demismatch.com/mechanisms.html"><span class="ds-bt">The <span data-cor="mechanisms">24</span> systems <span aria-hidden="true">&rarr;</span></span><span class="ds-bd">What humans feel, and what each feeling needs.</span></a></li><li><a href="https://cor.demismatch.com/corpus.html"><span class="ds-bt">The studies <span aria-hidden="true">&rarr;</span></span><span class="ds-bd">Search all <span data-cor="works">15,464</span> works by title, author or DOI.</span></a></li><li><a href="https://cor.demismatch.com/about.html#how-built"><span class="ds-bt">How Cor is checked <span aria-hidden="true">&rarr;</span></span><span class="ds-bd">Where each finding comes from and how it is graded.</span></a></li><li><a href="https://cor.demismatch.com/objections.html"><span class="ds-bt">The attacks on Cor <span aria-hidden="true">&rarr;</span></span><span class="ds-bd">The strongest ones, and where Cor stands on each.</span></a></li></ul><a class="ds-open" href="https://cor.demismatch.com/">Open Cor <span aria-hidden="true">&rarr;</span></a></div></details></div></div><!-- /dstrip -->
-<main class="wrap">
-<article class="sheet"><nav class="crumb" aria-label="Breadcrumb"><a href="https://demismatch.com/mismatch/">Mismatch</a><span class="sep">/</span><a href="../">Forces</a><span class="sep">/</span><span>Lookalike</span></nav><header class="head"><svg class="dm-sym force-hero-sym" data-dm-sym="force-lookalike" viewBox="0 0 64 64" aria-hidden="true"><g stroke="none"><path d="M37 29.1V37H49.6A11.2 11.2 0 0 1 60.8 48.2V95H50.4V153H35.2V102H28.8V153H13.6V95H3.2V48.2A11.2 11.2 0 0 1 14.4 37H27V29.1A14 14 0 1 1 37 29.1Z" transform="translate(6.63 16) scale(0.26)" fill="var(--ink,#3a1218)"/><path d="M32 8V58" fill="none" stroke="var(--ink,#3a1218)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2.6 3"/><path d="M37 29.1V37H49.6A11.2 11.2 0 0 1 60.8 48.2V95H50.4V153H35.2V102H28.8V153H13.6V95H3.2V48.2A11.2 11.2 0 0 1 14.4 37H27V29.1A14 14 0 1 1 37 29.1Z" transform="translate(40.63 16) scale(0.26)" fill="none" stroke="var(--ink,#3a1218)" stroke-width="7.65" stroke-linejoin="round"/><path d="M43 34H55" fill="none" stroke="var(--ink,#3a1218)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2.4 2.6" opacity="0.7"/></g></svg><p class="kicker">Mismatch force 03 of 8</p><h1>Lookalike</h1><p class="lead">A lookalike resembles a real human arrangement closely enough to pass on paper. It lacks the part that settles the need: giving and getting back, people who stay, or a result you can see.</p><ul class="anchor-row" aria-label="In Cor"><li><a class="anchor-pill" href="https://cor.demismatch.com/derivation.html#deriv-DA9">Non-Substitutability of Mechanism Resolution</a></li><li><a class="anchor-pill" href="https://cor.demismatch.com/derivation.html#deriv-DA2">Socially Scaffolded Regulation</a></li><li><a class="anchor-pill" href="https://cor.demismatch.com/mechanism.html#M3">Social Bonding</a></li><li><a class="anchor-pill" href="https://cor.demismatch.com/mechanism.html#M11">Cooperation / Alliance</a></li><li><a class="anchor-pill" href="https://cor.demismatch.com/mechanism.html#M6">Controllability / Agency</a></li><li><a class="anchor-pill" href="https://cor.demismatch.com/mechanism.html#M16">Valued Contribution</a></li></ul></header><section class="sec-block" id="what-it-is"><h2>What this force is</h2><p>A lookalike is a modern form of social life, such as a room of familiar faces at work, a weekly hour with a paid listener, or a chat thread with old friends. It copies the outer shape of a human need and lacks the main thing the brain checks for. That happens even when nobody built it as a trap.</p><p>Humans look for people who rely on them and stay: people who need what you do, cannot replace you with a hire, and owe you back over time. When a setting has the look of it (same faces, shared meetings, friendly talk) and nobody truly depends on anybody, the brain stays unconvinced and you keep feeling empty.</p></section><section class="sec-block" id="before-vs-now"><h2>How it worked before vs now</h2><div class="bvn-list"><div class="bvn-row"><p class="bvn-dim">Work and usefulness</p><div class="bvn-cols"><div class="bvn-col"><span class="bvn-tag">How humans lived</span><p>Effort fed and sheltered specific people who knew who brought the food and depended on them.</p></div><div class="bvn-col now"><span class="bvn-tag">Now</span><p>An office gathers familiar faces around abstract tasks, pays a wage, and can replace any worker in a week.</p></div></div></div><div class="bvn-row"><p class="bvn-dim">Friendship maintenance</p><div class="bvn-cols"><div class="bvn-col"><span class="bvn-tag">How humans lived</span><p>Repeated visits, shared meals, and practical favours kept bonds alive across distance.</p></div><div class="bvn-col now"><span class="bvn-tag">Now</span><p>A group chat trades memes and thumbs-up reactions while nobody helps anyone move, cook, or watch the kids.</p></div></div></div><div class="bvn-row"><p class="bvn-dim">Being heard in distress</p><div class="bvn-cols"><div class="bvn-col"><span class="bvn-tag">How humans lived</span><p>Family and campmates heard your trouble because your fate was tied to theirs.</p></div><div class="bvn-col now"><span class="bvn-tag">Now</span><p>A therapist listens for fifty minutes for a fee and cannot become part of your actual life outside the room.</p></div></div></div><div class="bvn-row"><p class="bvn-dim">Community events</p><div class="bvn-cols"><div class="bvn-col"><span class="bvn-tag">How humans lived</span><p>Shared rituals cemented alliances with the same neighbours you relied on all year.</p></div><div class="bvn-col now"><span class="bvn-tag">Now</span><p>Weekend festivals and networking mixers produce intense warmth for 48 hours and vanish on Monday morning.</p></div></div></div></div></section><section class="sec-block" id="why-it-fires"><h2>Why it keeps firing</h2><p>The brain goes by what happens between people: whether you get back what you give, whether you have a say, whether someone is physically there. What the place is called makes no difference to it. In the combined data of 197,473 European employees from 13 long-running studies, workers with high demands and little control over their work had a 23% higher risk of coronary heart disease (Kivimaki et al. 2012). Across 11 such studies covering 90,164 employees, putting in more than you get back predicted heart disease on its own (Dragano et al. 2017). A review of 25 studies that followed people over time linked having little control at work to rising burnout (Aronsson et al. 2017).</p><p>The difference shows in the body&#x27;s hormones. In an experiment with 68 girls after a stress test in a laboratory, hearing their mother&#x27;s voice on the phone kept the stress hormone cortisol low and raised oxytocin, a hormone tied to closeness. Instant messages with their mother had no such calming effect (Seltzer et al. 2012). Holding the hand of a close partner makes the brain react less to a threat, and the effect grows the more the two feel that the bond goes both ways (Coan &amp; Sbarra 2015).</p><p>Paid listening shows the same thing. Across 295 psychotherapy studies covering more than 30,000 patients, the strength of the human bond between patient and therapist predicted how well it went, whatever the method (Fluckiger et al. 2018). The warm listener supplies part of what a real ally supplies. The payment keeps it from ever becoming a bond that goes both ways.</p></section><section class="sec-block" id="examples"><h2>Everyday examples</h2><ul class="ex-grid"><li class="ex-card"><h3>The &#x27;work family&#x27; that lays off a department on Friday</h3><p>Spending forty hours a week with coworkers makes them feel like your people, yet everyone knows the bond ends the day the contract stops. Dreading work comes from putting real effort into a place where you can be swapped for someone else.</p></li><li class="ex-card"><h3>An active group chat with nobody to call in an emergency</h3><p>Dozens of daily messages look like a circle of friends until you need a ride to the airport or soup when you are sick and realize nobody lives nearby or owes you a favour.</p></li><li class="ex-card"><h3>Paying someone to care for fifty minutes a week</h3><p>Therapy offers structured attention, yet the clock stops on the hour and the listener never needs anything from you in return.</p></li><li class="ex-card"><h3>Temporary festival tribes</h3><p>A week in the desert feels electric because it briefly brings back shared work and living close together. Coming home feels bleak because the group dissolves at the gate.</p></li></ul></section><section class="sec-block" id="related-decodes"><h2>Related decodes</h2><ul class="dec-grid"><li><a class="dec-card" href="https://demismatch.com/decodes/therapy/"><span class="dec-name">Therapy</span><span class="dec-big">A stranger you pay to do what your own people used to do.</span></a></li><li><a class="dec-card" href="https://demismatch.com/decodes/friendship/"><span class="dec-name">Friendship</span><span class="dec-big">Two people who help each other survive, get laid, or both.</span></a></li><li><a class="dec-card" href="https://demismatch.com/decodes/school/"><span class="dec-name">School</span><span class="dec-big">Same-age children at desks, ranked by strangers.</span></a></li><li><a class="dec-card" href="https://demismatch.com/decodes/self-improvement/"><span class="dec-name">Self-improvement</span><span class="dec-big">Trying to fix yourself alone, when what&#x27;s missing is other people.</span></a></li><li><a class="dec-card" href="https://demismatch.com/decodes/travelling-solo/"><span class="dec-name">Travelling solo</span><span class="dec-big">Your brain pulling you back to your people.</span></a></li><li><a class="dec-card" href="https://demismatch.com/decodes/work/"><span class="dec-name">Modern work</span><span class="dec-big">Working for money, instead of for people who need you.</span></a></li></ul></section><details class="cor-src"><summary>Sources in Cor (7 published findings)</summary><p class="src-sub">Published studies (linked to Cor findings)</p><ul class="src-list"><li><span class="src-g">tested many times</span><a href="https://cor.demismatch.com/corpus.html#e=817">Kivimaki M, Nyberg ST, Batty GD, et al. (2012). &quot;Job strain as a risk factor for coronary heart disease: a collaborative meta-analysis of individual participant data.&quot; The Lancet 380.</a></li><li><span class="src-g">tested many times</span><a href="https://cor.demismatch.com/corpus.html#e=2541">Dragano N, Siegrist J, Nyberg ST and others (2017). &quot;Effort-reward imbalance at work and incident coronary heart disease: a multicohort study of 90,164 individuals.&quot; Epidemiology 28.</a></li><li><span class="src-g">tested many times</span><a href="https://cor.demismatch.com/corpus.html#e=2436">Aronsson G, Theorell T, Grape T and others (2017). &quot;A systematic review including meta-analysis of work environment and burnout symptoms.&quot; BMC Public Health 17.</a></li><li><span class="src-g">tested</span><a href="https://cor.demismatch.com/corpus.html#e=820">Seltzer LJ, Prososki AR, Ziegler TE, Pollak SD (2012). &quot;Instant messages vs. speech: hormones and why we still need to hear each other.&quot; Evolution and Human Behavior 33.</a> (also: <a href="https://cor.demismatch.com/corpus.html#e=2087">finding 2</a>)</li><li><span class="src-g">tested many times</span><a href="https://cor.demismatch.com/corpus.html#e=125">Coan JA, Sbarra DA (2015). &quot;Social Baseline Theory: the social regulation of risk and effort.&quot; Current Opinion in Psychology 1.</a></li><li><span class="src-g">tested many times</span><a href="https://cor.demismatch.com/corpus.html#e=4575">Fluckiger C, Del Re AC, Wampold BE, Horvath AO (2018). &quot;The alliance in adult psychotherapy: A meta-analytic synthesis.&quot; Psychotherapy 55.</a></li></ul><p class="src-sub">In Cor</p><ul class="src-list"><li><a href="https://cor.demismatch.com/derivation.html#deriv-DA9">Non-Substitutability of Mechanism Resolution</a></li><li><a href="https://cor.demismatch.com/derivation.html#deriv-DA2">Socially Scaffolded Regulation</a></li><li><a href="https://cor.demismatch.com/mechanism.html#M3">Social Bonding</a></li><li><a href="https://cor.demismatch.com/mechanism.html#M11">Cooperation / Alliance</a></li><li><a href="https://cor.demismatch.com/mechanism.html#M6">Controllability / Agency</a></li><li><a href="https://cor.demismatch.com/mechanism.html#M16">Valued Contribution</a></li><li><a href="https://cor.demismatch.com/the-gap.html#EEA-SUBS-02">Effort-to-outcome contingency</a></li><li><a href="https://cor.demismatch.com/the-gap.html#EEA-SOC-07">Relationship longevity and maintenance</a></li><li><a href="https://cor.demismatch.com/the-gap.html#EEA-SOC-10">Leadership and dominance</a></li></ul></details><div class="f-share" aria-label="Share this page"><span class="f-share-u">demismatch.com/forces/lookalike/</span><button type="button" class="f-share-btn" data-copy="https://demismatch.com/forces/lookalike/">Copy link</button></div><nav class="f-pager" aria-label="Adjacent mismatch forces"><a href="../wrong-scale/">&larr; Wrong scale</a><a href="../">All 8 forces</a><a href="../proxy/">Proxy &rarr;</a></nav></article>
+<main class="pg">
+<div class="pg-read"><nav class="crumb" aria-label="Breadcrumb"><a href="https://demismatch.com/mismatch/">Mismatch</a><span class="sep">/</span><a href="../">Forces</a><span class="sep">/</span><span>Lookalike</span></nav><header class="head"><svg class="dm-sym force-hero-sym" data-dm-sym="force-lookalike" viewBox="0 0 64 64" aria-hidden="true"><g stroke="none"><path d="M37 29.1V37H49.6A11.2 11.2 0 0 1 60.8 48.2V95H50.4V153H35.2V102H28.8V153H13.6V95H3.2V48.2A11.2 11.2 0 0 1 14.4 37H27V29.1A14 14 0 1 1 37 29.1Z" transform="translate(6.63 16) scale(0.26)" fill="var(--ink,#3a1218)"/><path d="M32 8V58" fill="none" stroke="var(--ink,#3a1218)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2.6 3"/><path d="M37 29.1V37H49.6A11.2 11.2 0 0 1 60.8 48.2V95H50.4V153H35.2V102H28.8V153H13.6V95H3.2V48.2A11.2 11.2 0 0 1 14.4 37H27V29.1A14 14 0 1 1 37 29.1Z" transform="translate(40.63 16) scale(0.26)" fill="none" stroke="var(--ink,#3a1218)" stroke-width="7.65" stroke-linejoin="round"/><path d="M43 34H55" fill="none" stroke="var(--ink,#3a1218)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2.4 2.6" opacity="0.7"/></g></svg><p class="kicker pg-k">Mismatch force 03 of 8</p><h1 class="pg-t">Lookalike</h1><p class="lead">A lookalike resembles a real human arrangement closely enough to pass on paper. It lacks the part that settles the need: giving and getting back, people who stay, or a result you can see.</p><ul class="anchor-row" aria-label="In Cor"><li><a class="anchor-pill chip" href="https://cor.demismatch.com/derivation.html#deriv-DA9">Non-Substitutability of Mechanism Resolution</a></li><li><a class="anchor-pill chip" href="https://cor.demismatch.com/derivation.html#deriv-DA2">Socially Scaffolded Regulation</a></li><li><a class="anchor-pill chip" href="https://cor.demismatch.com/mechanism.html#M3">Social Bonding</a></li><li><a class="anchor-pill chip" href="https://cor.demismatch.com/mechanism.html#M11">Cooperation / Alliance</a></li><li><a class="anchor-pill chip" href="https://cor.demismatch.com/mechanism.html#M6">Controllability / Agency</a></li><li><a class="anchor-pill chip" href="https://cor.demismatch.com/mechanism.html#M16">Valued Contribution</a></li></ul></header><section class="sec-block" id="what-it-is"><h2>What this force is</h2><p>A lookalike is a modern form of social life, such as a room of familiar faces at work, a weekly hour with a paid listener, or a chat thread with old friends. It copies the outer shape of a human need and lacks the main thing the brain checks for. That happens even when nobody built it as a trap.</p><p>Humans look for people who rely on them and stay: people who need what you do, cannot replace you with a hire, and owe you back over time. When a setting has the look of it (same faces, shared meetings, friendly talk) and nobody truly depends on anybody, the brain stays unconvinced and you keep feeling empty.</p></section><section class="sec-block" id="before-vs-now"><h2>How it worked before vs now</h2><div class="bvn-list"><div class="bvn-row card"><p class="bvn-dim">Work and usefulness</p><div class="bvn-cols"><div class="bvn-col"><span class="bvn-tag">How humans lived</span><p>Effort fed and sheltered specific people who knew who brought the food and depended on them.</p></div><div class="bvn-col now"><span class="bvn-tag">Now</span><p>An office gathers familiar faces around abstract tasks, pays a wage, and can replace any worker in a week.</p></div></div></div><div class="bvn-row card"><p class="bvn-dim">Friendship maintenance</p><div class="bvn-cols"><div class="bvn-col"><span class="bvn-tag">How humans lived</span><p>Repeated visits, shared meals, and practical favours kept bonds alive across distance.</p></div><div class="bvn-col now"><span class="bvn-tag">Now</span><p>A group chat trades memes and thumbs-up reactions while nobody helps anyone move, cook, or watch the kids.</p></div></div></div><div class="bvn-row card"><p class="bvn-dim">Being heard in distress</p><div class="bvn-cols"><div class="bvn-col"><span class="bvn-tag">How humans lived</span><p>Family and campmates heard your trouble because your fate was tied to theirs.</p></div><div class="bvn-col now"><span class="bvn-tag">Now</span><p>A therapist listens for fifty minutes for a fee and cannot become part of your actual life outside the room.</p></div></div></div><div class="bvn-row card"><p class="bvn-dim">Community events</p><div class="bvn-cols"><div class="bvn-col"><span class="bvn-tag">How humans lived</span><p>Shared rituals cemented alliances with the same neighbours you relied on all year.</p></div><div class="bvn-col now"><span class="bvn-tag">Now</span><p>Weekend festivals and networking mixers produce intense warmth for 48 hours and vanish on Monday morning.</p></div></div></div></div></section><section class="sec-block" id="why-it-fires"><h2>Why it keeps firing</h2><p>The brain goes by what happens between people: whether you get back what you give, whether you have a say, whether someone is physically there. What the place is called makes no difference to it. In the combined data of 197,473 European employees from 13 long-running studies, workers with high demands and little control over their work had a 23% higher risk of coronary heart disease (Kivimaki et al. 2012). Across 11 such studies covering 90,164 employees, putting in more than you get back predicted heart disease on its own (Dragano et al. 2017). A review of 25 studies that followed people over time linked having little control at work to rising burnout (Aronsson et al. 2017).</p><p>The difference shows in the body&#x27;s hormones. In an experiment with 68 girls after a stress test in a laboratory, hearing their mother&#x27;s voice on the phone kept the stress hormone cortisol low and raised oxytocin, a hormone tied to closeness. Instant messages with their mother had no such calming effect (Seltzer et al. 2012). Holding the hand of a close partner makes the brain react less to a threat, and the effect grows the more the two feel that the bond goes both ways (Coan &amp; Sbarra 2015).</p><p>Paid listening shows the same thing. Across 295 psychotherapy studies covering more than 30,000 patients, the strength of the human bond between patient and therapist predicted how well it went, whatever the method (Fluckiger et al. 2018). The warm listener supplies part of what a real ally supplies. The payment keeps it from ever becoming a bond that goes both ways.</p></section><section class="sec-block" id="examples"><h2>Everyday examples</h2><ul class="ex-grid"><li class="ex-card card"><h3>The &#x27;work family&#x27; that lays off a department on Friday</h3><p>Spending forty hours a week with coworkers makes them feel like your people, yet everyone knows the bond ends the day the contract stops. Dreading work comes from putting real effort into a place where you can be swapped for someone else.</p></li><li class="ex-card card"><h3>An active group chat with nobody to call in an emergency</h3><p>Dozens of daily messages look like a circle of friends until you need a ride to the airport or soup when you are sick and realize nobody lives nearby or owes you a favour.</p></li><li class="ex-card card"><h3>Paying someone to care for fifty minutes a week</h3><p>Therapy offers structured attention, yet the clock stops on the hour and the listener never needs anything from you in return.</p></li><li class="ex-card card"><h3>Temporary festival tribes</h3><p>A week in the desert feels electric because it briefly brings back shared work and living close together. Coming home feels bleak because the group dissolves at the gate.</p></li></ul></section><section class="sec-block" id="related-decodes"><h2>Related decodes</h2><ul class="dec-grid"><li><a class="dec-card card" href="https://demismatch.com/decodes/therapy/"><span class="dec-name">Therapy</span><span class="dec-big">A stranger you pay to do what your own people used to do.</span></a></li><li><a class="dec-card card" href="https://demismatch.com/decodes/friendship/"><span class="dec-name">Friendship</span><span class="dec-big">Two people who help each other survive, get laid, or both.</span></a></li><li><a class="dec-card card" href="https://demismatch.com/decodes/school/"><span class="dec-name">School</span><span class="dec-big">Same-age children at desks, ranked by strangers.</span></a></li><li><a class="dec-card card" href="https://demismatch.com/decodes/self-improvement/"><span class="dec-name">Self-improvement</span><span class="dec-big">Trying to fix yourself alone, when what&#x27;s missing is other people.</span></a></li><li><a class="dec-card card" href="https://demismatch.com/decodes/travelling-solo/"><span class="dec-name">Travelling solo</span><span class="dec-big">Your brain pulling you back to your people.</span></a></li><li><a class="dec-card card" href="https://demismatch.com/decodes/work/"><span class="dec-name">Modern work</span><span class="dec-big">Working for money, instead of for people who need you.</span></a></li></ul></section><details class="cor-src src"><summary>Sources in Cor (7 published findings)</summary><p class="src-sub">Published studies (linked to Cor findings)</p><ul class="src-list"><li><span class="src-g">tested many times</span><a href="https://cor.demismatch.com/corpus.html#e=817">Kivimaki M, Nyberg ST, Batty GD, et al. (2012). &quot;Job strain as a risk factor for coronary heart disease: a collaborative meta-analysis of individual participant data.&quot; The Lancet 380.</a></li><li><span class="src-g">tested many times</span><a href="https://cor.demismatch.com/corpus.html#e=2541">Dragano N, Siegrist J, Nyberg ST and others (2017). &quot;Effort-reward imbalance at work and incident coronary heart disease: a multicohort study of 90,164 individuals.&quot; Epidemiology 28.</a></li><li><span class="src-g">tested many times</span><a href="https://cor.demismatch.com/corpus.html#e=2436">Aronsson G, Theorell T, Grape T and others (2017). &quot;A systematic review including meta-analysis of work environment and burnout symptoms.&quot; BMC Public Health 17.</a></li><li><span class="src-g">tested</span><a href="https://cor.demismatch.com/corpus.html#e=820">Seltzer LJ, Prososki AR, Ziegler TE, Pollak SD (2012). &quot;Instant messages vs. speech: hormones and why we still need to hear each other.&quot; Evolution and Human Behavior 33.</a> (also: <a href="https://cor.demismatch.com/corpus.html#e=2087">finding 2</a>)</li><li><span class="src-g">tested many times</span><a href="https://cor.demismatch.com/corpus.html#e=125">Coan JA, Sbarra DA (2015). &quot;Social Baseline Theory: the social regulation of risk and effort.&quot; Current Opinion in Psychology 1.</a></li><li><span class="src-g">tested many times</span><a href="https://cor.demismatch.com/corpus.html#e=4575">Fluckiger C, Del Re AC, Wampold BE, Horvath AO (2018). &quot;The alliance in adult psychotherapy: A meta-analytic synthesis.&quot; Psychotherapy 55.</a></li></ul><p class="src-sub">In Cor</p><ul class="src-list"><li><a href="https://cor.demismatch.com/derivation.html#deriv-DA9">Non-Substitutability of Mechanism Resolution</a></li><li><a href="https://cor.demismatch.com/derivation.html#deriv-DA2">Socially Scaffolded Regulation</a></li><li><a href="https://cor.demismatch.com/mechanism.html#M3">Social Bonding</a></li><li><a href="https://cor.demismatch.com/mechanism.html#M11">Cooperation / Alliance</a></li><li><a href="https://cor.demismatch.com/mechanism.html#M6">Controllability / Agency</a></li><li><a href="https://cor.demismatch.com/mechanism.html#M16">Valued Contribution</a></li><li><a href="https://cor.demismatch.com/the-gap.html#EEA-SUBS-02">Effort-to-outcome contingency</a></li><li><a href="https://cor.demismatch.com/the-gap.html#EEA-SOC-07">Relationship longevity and maintenance</a></li><li><a href="https://cor.demismatch.com/the-gap.html#EEA-SOC-10">Leadership and dominance</a></li></ul></details><div class="f-share share" aria-label="Share this page"><span class="f-share-u">demismatch.com/forces/lookalike/</span><button type="button" class="f-share-btn btn alt" data-copy="https://demismatch.com/forces/lookalike/">Copy link</button></div><nav class="f-pager" aria-label="Adjacent mismatch forces"><a href="../wrong-scale/">&larr; Wrong scale</a><a href="../">All 8 forces</a><a href="../proxy/">Proxy &rarr;</a></nav></div>
 </main>
-<footer class="ft"><p>Every claim traces to Cor, the evidence atlas at <a href="https://cor.demismatch.com/">cor.demismatch.com</a>. Part of <a href="https://demismatch.com">Demismatch</a>. Explore: <a href="https://demismatch.com/premises/">Premises</a>, <a href="https://demismatch.com/mismatch/">Mismatch</a>, <a href="https://demismatch.com/so-now-what/">What to do</a>, <a href="https://demismatch.com/decodes/">Decodes</a>, <a href="https://demismatch.com/forces/">Forces</a>, and <a href="https://cor.demismatch.com/">Cor</a>.</p><p class="nmd">General information, not medical advice.</p><p class="ft-dt"><a href="https://demismatch.com/decode-talk/">Decode Talk</a></p></footer>
+<footer class="ft"><p>Every claim traces to Cor, the evidence atlas at <a href="https://cor.demismatch.com/">cor.demismatch.com</a>. Part of <a href="https://demismatch.com">Demismatch</a>. Explore: <a href="https://demismatch.com/premises/">Premises</a>, <a href="https://demismatch.com/mismatch/">Mismatch</a>, <a href="https://demismatch.com/so-now-what/">What to do</a>, <a href="https://demismatch.com/decodes/">Decodes</a>, <a href="https://demismatch.com/forces/">Forces</a>, and <a href="https://cor.demismatch.com/">Cor</a>.</p><p class="nmd">General information, not medical advice.</p><nav class="ft-nav" aria-label="Demismatch pages"><a href="https://demismatch.com/mismatch/">Mismatch</a><a href="https://demismatch.com/decodes/">Decodes</a><a href="https://demismatch.com/so-now-what/">What to do</a><a href="https://demismatch.com/manifesto/">Findings</a><a href="https://cor.demismatch.com/">Cor</a><a href="https://demismatch.com/for-ai/">For AI</a><a href="https://demismatch.com/change/">What must change</a><a href="https://demismatch.com/faq.html">FAQ</a><a href="https://demismatch.com/about.html">About</a></nav><p class="ft-dt"><a href="https://demismatch.com/decode-talk/">Decode Talk</a></p></footer>
 <script>(function(){document.addEventListener("click",function(e){var b=e.target.closest("[data-copy]");if(!b)return;var u=b.getAttribute("data-copy");var o=b.getAttribute("data-orig")||b.textContent;b.setAttribute("data-orig",o);function ok(){b.textContent="Copied";clearTimeout(b._t);b._t=setTimeout(function(){b.textContent=o;},2200);}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(ok,function(){});}else{try{var ta=document.createElement("textarea");ta.value=u;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();document.execCommand("copy");document.body.removeChild(ta);ok();}catch(x){}}});})();</script>
 </body>
 </html>

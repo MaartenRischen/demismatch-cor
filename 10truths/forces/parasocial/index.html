@@ -17,147 +17,88 @@
 <meta name="twitter:description" content="Parasocial ties happen when screens or software supply a human face, voice, or warm reply in one direction. Your brain reads a known ally; the other side cannot know you, rely on you, or owe you anything.">
 <meta name="twitter:image" content="https://demismatch.com/og-demismatch.jpg">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<link rel="stylesheet" href="../look.css?v=19">
+<link rel="stylesheet" href="../look.css?v=20">
 <style>
-.wrap {
-  width: 100%;
-  max-width: 52rem;
-  margin: 0 auto;
-  padding: clamp(1.4rem, 4vw, 2.6rem) clamp(1rem, 3.6vw, 1.6rem) clamp(3rem, 6vw, 4.5rem);
-}
-.sheet {
-  background: var(--parchment-soft);
-  border: 1px solid var(--card-line);
-  border-radius: 14px;
-  padding: clamp(1.5rem, 4.8vw, 3.2rem) clamp(1.15rem, 4.6vw, 3rem) clamp(2rem, 5vw, 3.4rem);
-  box-shadow: 0 1px 2px rgba(26, 6, 8, 0.05), 0 14px 36px rgba(26, 6, 8, 0.06);
-}
+/* The 8 mismatch forces. The frame, the opening, headings, links, cards, chips, notes, the share box and the footer
+   come from the one calm look (look/calm.css in look.css; STYLE.md of LAUNCH POLISH 4). Layout of this page only. */
 .crumb {
-  margin: 0 0 1rem;
-  font: 500 var(--t-label)/1.4 var(--mono);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--teal);
+  margin: 0 0 14px;
+  font: 400 var(--t-meta)/1.4 var(--mono);
+  color: var(--dim);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 0.45rem;
 }
-.crumb a {
-  color: var(--teal);
-  text-decoration: none;
-  border-bottom: 1px solid rgba(45, 107, 107, 0.35);
-}
-.crumb a:hover { color: var(--oxblood); border-bottom-color: var(--oxblood); }
 .crumb .sep { color: var(--dim); }
 
-.head {
-  margin: 0 0 clamp(1.6rem, 3.5vw, 2.3rem);
-  padding-bottom: clamp(1.2rem, 2.8vw, 1.8rem);
-  border-bottom: 1px solid var(--rule);
-}
-.kicker.kicker {
-  margin: 0 0 0.6rem;
-  font: 500 var(--t-label)/1.35 var(--mono);
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--teal);
-}
-.sheet h1 {
-  margin: 0;
-  font-weight: 600;
-  font-size: clamp(2rem, 5vw, 3.1rem);
-  line-height: 1.06;
-  letter-spacing: -0.025em;
-  color: var(--oxblood);
-}
+.head { margin: 0; }
+.head .pg-k { margin-top: 0; }
 .lead {
-  margin: 0.95rem 0 0;
-  font-size: var(--t-lead);
-  line-height: 1.55;
-  color: var(--ink);
-  max-width: 42rem;
+  margin: 24px 0 0;
+  line-height: 1.6;
+  max-width: var(--col);
 }
-.lead + .lead { margin-top: 0.75rem; }
+.lead + .lead { margin-top: 1em; }
 
 .anchor-row {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
-  margin: 1.15rem 0 0;
+  margin: 20px 0 0;
   padding: 0;
   list-style: none;
 }
-.anchor-pill {
-  display: inline-block;
-  font: 500 var(--t-label)/1.25 var(--mono);
-  letter-spacing: 0.04em;
-  padding: 4px 9px;
-  border-radius: 4px;
-  border: 1px solid var(--card-line);
-  background: var(--parchment);
-  color: var(--oxblood);
-  text-decoration: none;
-}
-.anchor-pill:hover {
-  border-color: var(--teal);
-  color: var(--teal-deep);
-}
 
-/* Hub 8-force grid */
+/* Hub: the 8 forces across the frame */
+.force-sec { margin: clamp(2.4rem, 5vw, 3.4rem) 0 0; }
 .force-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
   gap: 14px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
+.force-grid > li { display: flex; }
 .force-card {
   display: flex;
+  flex: 1;
   flex-direction: column;
   justify-content: space-between;
-  padding: 18px 18px 16px;
-  background: var(--parchment);
-  border: 1px solid var(--card-line);
-  border-left: 4px solid var(--teal);
+  padding: clamp(16px, 2vw, 24px);
+  background: var(--card);
+  border: 1px solid var(--line);
   border-radius: var(--radius);
+  color: var(--ink);
   text-decoration: none;
-  transition: border-color 0.15s ease, transform 0.12s ease;
+  transition: border-color 0.15s ease;
 }
-.force-card:hover {
-  border-color: var(--oxblood);
-  transform: translateY(-1px);
-}
+.force-card:hover { border-color: var(--link); color: var(--ink); }
 .fc-num {
   font: 500 var(--t-label)/1.2 var(--mono);
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--teal);
+  color: var(--link);
 }
-.fc-name {
+.fc-name.fc-name {
   margin: 6px 0 0;
-  font: 600 var(--t-h3)/1.18 var(--serif);
-  color: var(--oxblood);
+  font: 500 var(--t-h3)/1.18 var(--serif);
+  color: var(--ink);
 }
 .fc-short {
   margin: 8px 0 0;
-  font: 400 var(--t-body)/1.5 var(--serif);
+  font: 400 var(--t-small)/1.5 var(--serif);
   color: var(--ink);
 }
 .fc-meta {
-  margin: 12px 0 0;
-  padding-top: 10px;
-  border-top: 1px solid var(--rule);
+  margin: 14px 0 0;
   display: flex;
   justify-content: flex-end;
-  align-items: center;
-  gap: 8px;
   font: 500 var(--t-label)/1.3 var(--mono);
-  color: var(--dim);
 }
 .fc-go {
-  color: var(--teal-deep);
+  color: var(--link);
   text-transform: uppercase;
   letter-spacing: 0.1em;
   white-space: nowrap;
@@ -165,55 +106,30 @@
 
 /* Body sections */
 .sec-block {
-  margin: clamp(1.8rem, 4vw, 2.6rem) 0 0;
+  margin: clamp(2.6rem, 5vw, 3.6rem) 0 0;
   scroll-margin-top: 1rem;
 }
-.sec-block h2 {
-  margin: 0 0 0.85rem;
-  font-weight: 600;
-  font-size: var(--t-card);
-  line-height: 1.15;
-  color: var(--oxblood);
-}
-.sec-block h3 {
-  margin: 1.35rem 0 0.5rem;
-  font-weight: 600;
-  font-size: var(--t-h3);
-  line-height: 1.25;
-  color: var(--oxblood);
-}
+.sec-block h2 { margin: 0 0 0.6em; }
+.sec-block h3 { margin: 1.4em 0 0.4em; }
 .sec-block p {
-  margin: 0 0 0.95rem;
-  font-size: var(--t-body);
-  line-height: 1.68;
-  max-width: 42rem;
+  margin: 0 0 1em;
+  line-height: 1.7;
   text-wrap: pretty;
 }
 .sec-block p:last-child { margin-bottom: 0; }
-.sec-block p a {
-  color: var(--teal-deep);
-  text-decoration: underline;
-  text-underline-offset: 2px;
-}
 
-/* Before vs Now table/cards */
+/* Before vs now */
 .bvn-list {
   display: grid;
   gap: 12px;
   margin-top: 0.6rem;
 }
-.bvn-row {
-  background: var(--parchment);
-  border: 1px solid var(--card-line);
-  border-radius: var(--radius);
-  padding: 14px 16px;
-}
 .bvn-dim {
   margin: 0 0 10px;
-  font: 600 var(--t-meta)/1.3 var(--mono);
-  letter-spacing: 0.12em;
+  font: 500 var(--t-label)/1.3 var(--mono);
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--oxblood);
+  color: var(--dim);
 }
 .bvn-cols {
   display: grid;
@@ -224,9 +140,7 @@
   padding-left: 12px;
   border-left: 3px solid var(--good);
 }
-.bvn-col.now {
-  border-left-color: var(--bad);
-}
+.bvn-col.now { border-left-color: var(--bad); }
 .bvn-tag {
   display: block;
   margin: 0 0 4px;
@@ -242,46 +156,19 @@
   line-height: 1.52;
 }
 
-/* Callout box (DA8/DA9/DC1 on hub & hyperstimulus; Safety box on signal-blunting) */
-.callout {
-  margin: clamp(2rem, 4.2vw, 2.8rem) 0 0;
-  padding: clamp(1.2rem, 3.2vw, 1.8rem);
-  background: var(--parchment);
-  border: 1px solid var(--card-line);
-  border-left: 4px solid var(--gold);
-  border-radius: var(--radius);
-}
-.callout.deep {
-  border-left-color: var(--teal);
-}
-.callout.safety {
-  border-left-color: var(--bad);
-  background: #f5e6dc;
-}
-.callout .kicker { margin-bottom: 0.45rem; }
-.callout h2 {
-  margin: 0 0 0.9rem;
-  font-weight: 600;
-  font-size: var(--t-card);
-  line-height: 1.15;
-  color: var(--oxblood);
-}
-.callout h3 {
-  margin: 1.2rem 0 0.4rem;
-  font-weight: 600;
-  font-size: var(--t-body);
-  color: var(--oxblood);
-}
+/* Notes (the deep box on the hub and on hyperstimulus; the safety box on signal blunting) */
+.callout { margin: clamp(2.6rem, 5vw, 3.6rem) 0 0; }
+.callout .pg-lab { margin-bottom: 0.45rem; }
+.callout h2 { margin: 0 0 0.6em; }
+.callout h3 { margin: 1.4em 0 0.4em; }
 .callout p {
-  margin: 0 0 0.85rem;
-  font-size: var(--t-body);
-  line-height: 1.65;
-  max-width: 42rem;
+  margin: 0 0 1em;
+  line-height: 1.7;
 }
 .callout p:last-child { margin-bottom: 0; }
 
-/* Everyday examples */
-.ex-grid {
+/* Everyday examples and related decodes */
+.ex-grid, .dec-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
@@ -289,45 +176,21 @@
   padding: 0;
   list-style: none;
 }
-.ex-card {
-  padding: 15px 16px;
-  background: var(--parchment);
-  border: 1px solid var(--card-line);
-  border-radius: var(--radius);
-}
 .ex-card h3 {
   margin: 0 0 6px;
   font: 600 var(--t-body)/1.25 var(--serif);
-  color: var(--oxblood);
 }
 .ex-card p {
   margin: 0;
   font-size: var(--t-small);
   line-height: 1.52;
 }
-
-/* Related decodes */
-.dec-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
-  margin: 0.6rem 0 0;
-  padding: 0;
-  list-style: none;
-}
-.dec-card {
-  display: block;
-  padding: 13px 15px;
-  background: var(--parchment);
-  border: 1px solid var(--card-line);
-  border-radius: var(--radius);
-  text-decoration: none;
-}
-.dec-card:hover { border-color: var(--teal); }
+.dec-grid > li { display: flex; }
+.dec-grid .card { flex: 1; }
 .dec-name {
   display: block;
   font: 600 var(--t-body)/1.25 var(--serif);
-  color: var(--oxblood);
+  color: var(--ink);
 }
 .dec-big {
   display: block;
@@ -336,123 +199,59 @@
   color: var(--dim);
 }
 
-/* Expandable Cor sources */
+/* Sources in Cor, folded */
 details.cor-src {
-  margin: clamp(2rem, 4vw, 2.8rem) 0 0;
-  padding: 14px 16px;
-  background: var(--parchment);
-  border: 1px solid var(--card-line);
-  border-radius: var(--radius);
+  margin: clamp(2.6rem, 5vw, 3.6rem) 0 0;
+  padding: 14px 0 0;
+  border-top: 1px solid var(--line);
 }
-details.cor-src > summary {
-  cursor: pointer;
-  list-style: none;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
-  font: 500 var(--t-meta)/1.35 var(--mono);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--teal-deep);
-}
-details.cor-src > summary::-webkit-details-marker { display: none; }
-details.cor-src > summary::after { content: "Show +"; font-weight: 600; white-space: nowrap; }
-details.cor-src[open] > summary::after { content: "Hide"; }
 .src-list {
-  margin: 14px 0 0;
-  padding: 12px 0 0;
-  border-top: 1px solid var(--rule);
+  margin: 10px 0 0;
+  padding: 0;
   list-style: none;
 }
 .src-list li {
   margin: 0 0 10px;
+  font-family: var(--serif);
   font-size: var(--t-small);
   line-height: 1.48;
-  color: var(--ink);
+  color: var(--dim);
   overflow-wrap: anywhere;
 }
 .src-list li:last-child { margin-bottom: 0; }
-.src-list a {
-  color: var(--oxblood);
-  text-decoration: underline;
-  text-underline-offset: 2px;
-}
-.src-list a:hover { color: var(--teal-deep); }
+.src-list a { color: inherit; text-decoration-color: var(--line); }
+.src-list a:hover { color: var(--link); text-decoration-color: var(--link); }
 .src-g {
-  display: inline-block;
   font: 500 var(--t-label)/1.2 var(--mono);
-  letter-spacing: 0.1em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--teal-deep);
-  background: rgba(45, 107, 107, 0.12);
-  padding: 2px 6px;
-  border-radius: 3px;
+  color: var(--link);
   margin-right: 6px;
   white-space: nowrap;
 }
 .src-sub.src-sub {
-  margin: 14px 0 6px;
+  margin: 16px 0 6px;
   font: 500 var(--t-label)/1.2 var(--mono);
-  letter-spacing: 0.16em;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--teal);
+  color: var(--dim);
 }
 
-/* Prev / Next force nav */
+/* Share, then the previous and next force */
+.share { margin: clamp(2rem, 4vw, 2.6rem) 0 0; }
 .f-pager {
   margin: 2rem 0 0;
   padding-top: 1.2rem;
-  border-top: 1px solid var(--rule);
+  border-top: 1px solid var(--line);
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 10px;
-  font: 500 var(--t-meta)/1.4 var(--mono);
-}
-.f-pager a {
-  color: var(--teal-deep);
-  text-decoration: none;
-  border-bottom: 1px solid rgba(45, 107, 107, 0.4);
-}
-.f-pager a:hover { color: var(--oxblood); border-bottom-color: var(--oxblood); }
-
-/* Subtle share bar */
-.f-share {
-  margin: 1.8rem 0 0;
-  padding: 12px 15px;
-  background: var(--parchment);
-  border: 1px solid var(--card-line);
-  border-radius: var(--radius);
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px 14px;
-}
-.f-share-u {
-  font: 500 var(--t-meta)/1.3 var(--mono);
-  color: var(--dim);
-}
-.f-share-btn {
-  appearance: none;
-  border: 1px solid var(--teal);
-  background: transparent;
-  color: var(--teal-deep);
-  font: 500 var(--t-label)/1.2 var(--mono);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  padding: 7px 12px;
-  border-radius: 3px;
-  cursor: pointer;
-}
-.f-share-btn:hover, .f-share-btn:focus-visible {
-  background: var(--teal);
-  color: var(--parchment-soft);
+  font: 400 var(--t-meta)/1.4 var(--mono);
 }
 
 @media (max-width: 680px) {
-  .force-grid, .bvn-cols, .ex-grid, .dec-grid {
+  .bvn-cols, .ex-grid, .dec-grid {
     grid-template-columns: 1fr;
   }
 }
@@ -482,10 +281,10 @@ details.cor-src[open] > summary::after { content: "Hide"; }
 <!-- Built by forces/build.py from forces/forces_data.json. Do not edit by hand. -->
 <nav class="doors" aria-label="Demismatch"><div class="d-bar"><a class="dm" href="https://demismatch.com/"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><circle cx="13.2" cy="13.2" r="7.2"/><circle cx="14.3" cy="14.3" r="4.1"/><circle class="dot" cx="15.3" cy="15.3" r="2.1"/></svg><span>Demismatch</span></a><div class="d-links"><a href="https://demismatch.com/mismatch/"><span class="dl-t">Mismatch</span><span class="dl-s">why modern life feels bad</span></a><a href="https://demismatch.com/decodes/"><span class="dl-t">Decodes</span><span class="dl-s">what things really are</span></a><a href="https://demismatch.com/so-now-what/"><span class="dl-t">What to do</span><span class="dl-s">steps from here</span></a><a href="https://demismatch.com/manifesto/"><span class="dl-t">Findings</span><span class="dl-s">the fourteen points</span></a><a href="https://cor.demismatch.com/"><span class="dl-t">Cor</span><span class="dl-s">the evidence atlas</span></a><a href="https://demismatch.com/for-ai/"><span class="dl-t">For AI</span></a></div><div class="d-act"><a class="dt" href="https://demismatch.com/decode-talk/"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.3 7.6L3 21l1.4-5.2A8.5 8.5 0 1 1 21 12Z"/></svg>Decode Talk</a><details class="dmore"><summary><span class="dm-mc">More <span class="dm-ico" aria-hidden="true">&#9776;</span></span><span class="dm-mo">Close <span class="dm-ico" aria-hidden="true">&times;</span></span></summary><div class="dmore-p"><a href="https://demismatch.com/forces/">8 mismatch forces</a><a href="https://demismatch.com/premises/">The premises</a><a href="https://demismatch.com/evolutionary-psychology/">Objections answered</a><a href="https://demismatch.com/future/">The future</a><a href="https://demismatch.com/change/">What must change</a><a href="https://demismatch.com/faq.html">FAQ</a><a href="https://demismatch.com/about.html">About</a></div></details></div></div></nav>
 <div class="dstrip"><div class="ds-bar"><a class="ds-cor" href="https://cor.demismatch.com/"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><circle cx="13.2" cy="13.2" r="7.2"/><circle cx="14.3" cy="14.3" r="4.1"/><circle class="dot" cx="15.3" cy="15.3" r="2.1"/></svg><span class="ds-txt"><span class="ds-title"><span class="ds-mf">Made from Cor</span> <span class="ds-ar" aria-hidden="true">&rarr;</span></span><span class="ds-sep" aria-hidden="true">&middot;</span><span class="ds-sub"><span data-cor="findings">17,868</span> graded study findings</span></span></a><details class="ds-det"><summary><span class="ds-c">Details +</span><span class="ds-o">Hide</span></summary><div class="ds-in"><div class="ds-h">Everything on this site is written from Cor.</div><div class="ds-lead">Cor is an open atlas of <span data-cor="findings">17,868</span> findings from <span data-cor="works">15,464</span> published studies and books, drawn from evolutionary biology, anthropology, neuroscience, sleep research, immunology, medicine, psychology and psychiatry.</div><div class="ds-lbl">The bar for every finding</div><ol class="ds-ol"><li>It is checked against the study's full text or abstract.</li><li>It says no more than the study does.</li><li>Its grade never goes up to help a page.</li><li>If it fails to replicate, it is marked down, however widely it is cited.</li></ol><ul class="ds-boxes"><li><a href="https://cor.demismatch.com/mechanisms.html"><span class="ds-bt">The <span data-cor="mechanisms">24</span> systems <span aria-hidden="true">&rarr;</span></span><span class="ds-bd">What humans feel, and what each feeling needs.</span></a></li><li><a href="https://cor.demismatch.com/corpus.html"><span class="ds-bt">The studies <span aria-hidden="true">&rarr;</span></span><span class="ds-bd">Search all <span data-cor="works">15,464</span> works by title, author or DOI.</span></a></li><li><a href="https://cor.demismatch.com/about.html#how-built"><span class="ds-bt">How Cor is checked <span aria-hidden="true">&rarr;</span></span><span class="ds-bd">Where each finding comes from and how it is graded.</span></a></li><li><a href="https://cor.demismatch.com/objections.html"><span class="ds-bt">The attacks on Cor <span aria-hidden="true">&rarr;</span></span><span class="ds-bd">The strongest ones, and where Cor stands on each.</span></a></li></ul><a class="ds-open" href="https://cor.demismatch.com/">Open Cor <span aria-hidden="true">&rarr;</span></a></div></details></div></div><!-- /dstrip -->
-<main class="wrap">
-<article class="sheet"><nav class="crumb" aria-label="Breadcrumb"><a href="https://demismatch.com/mismatch/">Mismatch</a><span class="sep">/</span><a href="../">Forces</a><span class="sep">/</span><span>Parasocial</span></nav><header class="head"><svg class="dm-sym force-hero-sym" data-dm-sym="force-parasocial" viewBox="0 0 64 64" aria-hidden="true"><g stroke="none"><rect x="3" y="8" width="28" height="40" rx="3" fill="var(--card,var(--parchment-soft,#f2e8cf))" stroke="var(--ink,#3a1218)" stroke-width="2.6"/><path d="M11 53H23" fill="none" stroke="var(--ink,#3a1218)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M37 29.1V37H49.6A11.2 11.2 0 0 1 60.8 48.2V95H50.4V153H35.2V102H28.8V153H13.6V95H3.2V48.2A11.2 11.2 0 0 1 14.4 37H27V29.1A14 14 0 1 1 37 29.1Z" transform="translate(11.14 14) scale(0.18)" fill="var(--gold,#c4962c)"/><path d="M33 24L40 24" fill="none" stroke="var(--ink,#3a1218)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M44 24L40 26.48L40 21.52Z" fill="var(--ink,#3a1218)"/><path d="M37 29.1V37H49.6A11.2 11.2 0 0 1 60.8 48.2V95H50.4V153H35.2V102H28.8V153H13.6V95H3.2V48.2A11.2 11.2 0 0 1 14.4 37H27V29.1A14 14 0 1 1 37 29.1Z" transform="translate(46.47 20) scale(0.24)" fill="var(--ink,#3a1218)"/><path d="M44 44H34" fill="none" stroke="var(--ink,#3a1218)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2.4 2.8" opacity="0.7"/></g></svg><p class="kicker">Mismatch force 06 of 8</p><h1>Parasocial</h1><p class="lead">Parasocial ties happen when screens or software supply a human face, voice, or warm reply in one direction. Your brain reads a known ally; the other side cannot know you, rely on you, or owe you anything.</p><ul class="anchor-row" aria-label="In Cor"><li><a class="anchor-pill" href="https://cor.demismatch.com/derivation.html#deriv-DA4">Proxy Hijacking via Open Loops</a></li><li><a class="anchor-pill" href="https://cor.demismatch.com/derivation.html#deriv-DA2">Socially Scaffolded Regulation</a></li><li><a class="anchor-pill" href="https://cor.demismatch.com/mechanism.html#M3">Social Bonding</a></li><li><a class="anchor-pill" href="https://cor.demismatch.com/mechanism.html#M5">Status Monitoring</a></li><li><a class="anchor-pill" href="https://cor.demismatch.com/mechanism.html#M14">Reproductive Motivation</a></li><li><a class="anchor-pill" href="https://cor.demismatch.com/mechanism.html#M23">Information Seeking</a></li></ul></header><section class="sec-block" id="what-it-is"><h2>What this force is</h2><p>For nearly all of human history, if you saw someone&#x27;s face up close every week and heard their voice speaking directly to you, they knew your name and stood a few feet away. Cameras, podcasts, livestreams, and companion chatbots broke that link.</p><p>A parasocial bond is one-way familiarity. A streamer looks straight into the lens, a podcast host laughs in your headphones every morning, or a chatbot answers in two seconds with affection made to fit you. The brain never evolved a filter for a one-way glass. It puts real attention and attachment into someone, or something, that cannot give anything back.</p></section><section class="sec-block" id="before-vs-now"><h2>How it worked before vs now</h2><div class="bvn-list"><div class="bvn-row"><p class="bvn-dim">Faces you see every week</p><div class="bvn-cols"><div class="bvn-col"><span class="bvn-tag">How humans lived</span><p>Every recurring face and voice belonged to a member of your camp or neighbouring group who also saw and knew you.</p></div><div class="bvn-col now"><span class="bvn-tag">Now</span><p>You spend hours each week with creators, hosts, and celebrities who do not know you exist.</p></div></div></div><div class="bvn-row"><p class="bvn-dim">Intimate conversation</p><div class="bvn-cols"><div class="bvn-col"><span class="bvn-tag">How humans lived</span><p>Warm, responsive back-and-forth happened only with another living human who had their own needs and limits.</p></div><div class="bvn-col now"><span class="bvn-tag">Now</span><p>AI companion apps imitate constant agreement and romantic attention. Nobody is there who can be hurt or has anything to lose.</p></div></div></div><div class="bvn-row"><p class="bvn-dim">Room for close people</p><div class="bvn-cols"><div class="bvn-col"><span class="bvn-tag">How humans lived</span><p>Your limited circle of close ties was filled by people who could help feed, defend, and comfort you.</p></div><div class="bvn-col now"><span class="bvn-tag">Now</span><p>Media figures and AI companions take up that room while your actual home stays empty.</p></div></div></div></div></section><section class="sec-block" id="why-it-fires"><h2>Why it keeps firing</h2><p>A meta-analysis of 120 studies spanning four decades found that one-way bonds with media figures grow from the same things that build relationships face to face, such as feeling alike. Ordinary people have them, with or without trouble making friends (Tukachinsky, Walter &amp; Saucier 2020). Among 151 US early adolescents asked about a favourite media figure, 61.1% saw that stranger as a relationship partner, such as a friend or mentor (Gleason et al. 2017).</p><p>Experiments can tell a better mood apart from belonging. Stein, Liebers and Faiss (2024) registered their plan before they started. They had 151 adults write about a real friend, a favourite media figure, or a topic that was not social. Thinking about the media figure lifted a bad mood roughly as much as thinking about a real friend, yet it failed to lower loneliness. The stand-in takes the sting off for a moment, and the need for people stays open.</p><p>AI companions push this further because they answer, in text or voice. Muldoon and Parke (2025) call it cruel companionship: the software sets off attachment and is built so that nothing real can come back. In a survey of 1,006 students who used the chatbot Replika, 90% scored as lonely (Maples et al. 2024). A close reading of 582 posts in the r/Replika community documented emotional dependence and distress when users became attached to the bot (Laestadius et al. 2022). An AI companion cannot hold a real place in your human circle because it has no body, no life at stake, and no need for you.</p></section><section class="sec-block" id="examples"><h2>Everyday examples</h2><ul class="ex-grid"><li class="ex-card"><h3>Podcasts and livestreams as background company</h3><p>Playing familiar voices in an empty flat calms the silence for an hour. Once you take the headphones off, nobody in your life knows how your week went.</p></li><li class="ex-card"><h3>Following a celebrity&#x27;s breakup as if they were a friend</h3><p>The want to know is built for news about people you deal with. In a brain-recording study of 24 adults, gossip about celebrities set off more reward-linked activity than trivia did. None of it is news about your own people.</p></li><li class="ex-card"><h3>AI companion apps and romantic chatbots</h3><p>A chatbot replies at 3 a.m., remembers details, and never disagrees or asks for help. It imitates closeness. Nobody there relies on you, and you cannot rely on it the way you rely on a person, so the alarm for missing your people stays on.</p></li><li class="ex-card"><h3>Political and online fandoms</h3><p>Feeling fiercely loyal to a public figure who speaks straight to the camera turns one-way broadcasting into a stand-in for allies close by.</p></li></ul></section><section class="sec-block" id="related-decodes"><h2>Related decodes</h2><ul class="dec-grid"><li><a class="dec-card" href="https://demismatch.com/decodes/celebrity/"><span class="dec-name">Celebrity</span><span class="dec-big">A person millions feel they know, who knows almost none of them.</span></a></li><li><a class="dec-card" href="https://demismatch.com/decodes/sabrina-carpenter/"><span class="dec-name">Sabrina Carpenter</span><span class="dec-big">A lover for the men, a best friend for the girls.</span></a></li><li><a class="dec-card" href="https://demismatch.com/decodes/donald-trump/"><span class="dec-name">Donald Trump</span><span class="dec-big">A man whose drive to be on top nobody can stop.</span></a></li><li><a class="dec-card" href="https://demismatch.com/decodes/social-media/"><span class="dec-name">Social media</span><span class="dec-big">Gossip and showing off with strangers, sold to advertisers.</span></a></li><li><a class="dec-card" href="https://demismatch.com/decodes/ai-companions/"><span class="dec-name">AI companions</span><span class="dec-big">A machine that bonds with you and never needs you back.</span></a></li><li><a class="dec-card" href="https://demismatch.com/decodes/loneliness/"><span class="dec-name">Loneliness</span><span class="dec-big">Having nobody who needs you, and nobody you need.</span></a></li><li><a class="dec-card" href="https://demismatch.com/decodes/politics/"><span class="dec-name">Politics</span><span class="dec-big">A feeling of belonging, from millions of strangers on your side.</span></a></li></ul></section><details class="cor-src"><summary>Sources in Cor (8 published findings)</summary><p class="src-sub">Published studies (linked to Cor findings)</p><ul class="src-list"><li><span class="src-g">tested</span><a href="https://cor.demismatch.com/corpus.html#e=1371">Stein JP, Liebers N, Faiss M (2024). &quot;Feeling Better...But Also Less Lonely? An Experimental Comparison of How Parasocial and Social Relationships Affect People&#x27;s Well-Being.&quot; Mass Communication and Society 27.</a></li><li><span class="src-g">tested many times</span><a href="https://cor.demismatch.com/corpus.html#e=4423">Tukachinsky R, Walter N, Saucier CJ (2020). &quot;Antecedents and effects of parasocial relationships: a meta-analysis.&quot; Journal of Communication 70.</a></li><li><span class="src-g">tested</span><a href="https://cor.demismatch.com/corpus.html#e=1043">Gleason TR, Theran SA, Newberg EM (2017). &quot;Parasocial interactions and relationships in early adolescence.&quot; Frontiers in Psychology 8.</a></li><li><span class="src-g">tested</span><a href="https://cor.demismatch.com/corpus.html#e=2028">Laestadius L, Bishop A, Gonzalez M and others (2022). &quot;Too human and not human enough: A grounded theory analysis of mental health harms from emotional dependence on the social chatbot Replika.&quot; New Media &amp; Society 26.</a></li><li><span class="src-g">tested</span><a href="https://cor.demismatch.com/corpus.html#e=2029">Maples B, Cerit M, Vishwanath A, Pea R (2024). &quot;Loneliness and suicide mitigation for students using GPT3-enabled chatbots.&quot; npj Mental Health Research 3.</a></li><li><a href="https://cor.demismatch.com/corpus.html#e=595">Muldoon J, Parke JJ (2025). &quot;Cruel companionship: How AI companions exploit loneliness and commodify intimacy.&quot; New Media &amp; Society 28.</a></li><li><a href="https://cor.demismatch.com/corpus.html#e=3486">De Backer CJS (2012). &quot;Blinded by the starlight: An evolutionary framework for studying celebrity culture and fandom.&quot; Review of General Psychology 16.</a></li><li><span class="src-g">tested</span><a href="https://cor.demismatch.com/corpus.html#e=14163">Alicart H, Cucurell D, Marco-Pallares J (2020). &quot;Gossip information increases reward-related oscillatory activity.&quot; NeuroImage 210.</a></li></ul><p class="src-sub">In Cor</p><ul class="src-list"><li><a href="https://cor.demismatch.com/derivation.html#deriv-DA4">Proxy Hijacking via Open Loops</a></li><li><a href="https://cor.demismatch.com/derivation.html#deriv-DA2">Socially Scaffolded Regulation</a></li><li><a href="https://cor.demismatch.com/mechanism.html#M3">Social Bonding</a></li><li><a href="https://cor.demismatch.com/mechanism.html#M5">Status Monitoring</a></li><li><a href="https://cor.demismatch.com/mechanism.html#M14">Reproductive Motivation</a></li><li><a href="https://cor.demismatch.com/mechanism.html#M23">Information Seeking</a></li><li><a href="https://cor.demismatch.com/the-gap.html#EEA-SOC-03">Camp size</a></li><li><a href="https://cor.demismatch.com/the-gap.html#EEA-SOC-07">Relationship longevity and maintenance</a></li><li><a href="https://cor.demismatch.com/the-gap.html#EEA-INFO-02">Gossip and narrative flow</a></li></ul></details><div class="f-share" aria-label="Share this page"><span class="f-share-u">demismatch.com/forces/parasocial/</span><button type="button" class="f-share-btn" data-copy="https://demismatch.com/forces/parasocial/">Copy link</button></div><nav class="f-pager" aria-label="Adjacent mismatch forces"><a href="../hyperstimulus/">&larr; Hyperstimulus</a><a href="../">All 8 forces</a><a href="../signal-blunting/">Signal blunting &rarr;</a></nav></article>
+<main class="pg">
+<div class="pg-read"><nav class="crumb" aria-label="Breadcrumb"><a href="https://demismatch.com/mismatch/">Mismatch</a><span class="sep">/</span><a href="../">Forces</a><span class="sep">/</span><span>Parasocial</span></nav><header class="head"><svg class="dm-sym force-hero-sym" data-dm-sym="force-parasocial" viewBox="0 0 64 64" aria-hidden="true"><g stroke="none"><rect x="3" y="8" width="28" height="40" rx="3" fill="var(--card,var(--parchment-soft,#f2e8cf))" stroke="var(--ink,#3a1218)" stroke-width="2.6"/><path d="M11 53H23" fill="none" stroke="var(--ink,#3a1218)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M37 29.1V37H49.6A11.2 11.2 0 0 1 60.8 48.2V95H50.4V153H35.2V102H28.8V153H13.6V95H3.2V48.2A11.2 11.2 0 0 1 14.4 37H27V29.1A14 14 0 1 1 37 29.1Z" transform="translate(11.14 14) scale(0.18)" fill="var(--gold,#c4962c)"/><path d="M33 24L40 24" fill="none" stroke="var(--ink,#3a1218)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M44 24L40 26.48L40 21.52Z" fill="var(--ink,#3a1218)"/><path d="M37 29.1V37H49.6A11.2 11.2 0 0 1 60.8 48.2V95H50.4V153H35.2V102H28.8V153H13.6V95H3.2V48.2A11.2 11.2 0 0 1 14.4 37H27V29.1A14 14 0 1 1 37 29.1Z" transform="translate(46.47 20) scale(0.24)" fill="var(--ink,#3a1218)"/><path d="M44 44H34" fill="none" stroke="var(--ink,#3a1218)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2.4 2.8" opacity="0.7"/></g></svg><p class="kicker pg-k">Mismatch force 06 of 8</p><h1 class="pg-t">Parasocial</h1><p class="lead">Parasocial ties happen when screens or software supply a human face, voice, or warm reply in one direction. Your brain reads a known ally; the other side cannot know you, rely on you, or owe you anything.</p><ul class="anchor-row" aria-label="In Cor"><li><a class="anchor-pill chip" href="https://cor.demismatch.com/derivation.html#deriv-DA4">Proxy Hijacking via Open Loops</a></li><li><a class="anchor-pill chip" href="https://cor.demismatch.com/derivation.html#deriv-DA2">Socially Scaffolded Regulation</a></li><li><a class="anchor-pill chip" href="https://cor.demismatch.com/mechanism.html#M3">Social Bonding</a></li><li><a class="anchor-pill chip" href="https://cor.demismatch.com/mechanism.html#M5">Status Monitoring</a></li><li><a class="anchor-pill chip" href="https://cor.demismatch.com/mechanism.html#M14">Reproductive Motivation</a></li><li><a class="anchor-pill chip" href="https://cor.demismatch.com/mechanism.html#M23">Information Seeking</a></li></ul></header><section class="sec-block" id="what-it-is"><h2>What this force is</h2><p>For nearly all of human history, if you saw someone&#x27;s face up close every week and heard their voice speaking directly to you, they knew your name and stood a few feet away. Cameras, podcasts, livestreams, and companion chatbots broke that link.</p><p>A parasocial bond is one-way familiarity. A streamer looks straight into the lens, a podcast host laughs in your headphones every morning, or a chatbot answers in two seconds with affection made to fit you. The brain never evolved a filter for a one-way glass. It puts real attention and attachment into someone, or something, that cannot give anything back.</p></section><section class="sec-block" id="before-vs-now"><h2>How it worked before vs now</h2><div class="bvn-list"><div class="bvn-row card"><p class="bvn-dim">Faces you see every week</p><div class="bvn-cols"><div class="bvn-col"><span class="bvn-tag">How humans lived</span><p>Every recurring face and voice belonged to a member of your camp or neighbouring group who also saw and knew you.</p></div><div class="bvn-col now"><span class="bvn-tag">Now</span><p>You spend hours each week with creators, hosts, and celebrities who do not know you exist.</p></div></div></div><div class="bvn-row card"><p class="bvn-dim">Intimate conversation</p><div class="bvn-cols"><div class="bvn-col"><span class="bvn-tag">How humans lived</span><p>Warm, responsive back-and-forth happened only with another living human who had their own needs and limits.</p></div><div class="bvn-col now"><span class="bvn-tag">Now</span><p>AI companion apps imitate constant agreement and romantic attention. Nobody is there who can be hurt or has anything to lose.</p></div></div></div><div class="bvn-row card"><p class="bvn-dim">Room for close people</p><div class="bvn-cols"><div class="bvn-col"><span class="bvn-tag">How humans lived</span><p>Your limited circle of close ties was filled by people who could help feed, defend, and comfort you.</p></div><div class="bvn-col now"><span class="bvn-tag">Now</span><p>Media figures and AI companions take up that room while your actual home stays empty.</p></div></div></div></div></section><section class="sec-block" id="why-it-fires"><h2>Why it keeps firing</h2><p>A meta-analysis of 120 studies spanning four decades found that one-way bonds with media figures grow from the same things that build relationships face to face, such as feeling alike. Ordinary people have them, with or without trouble making friends (Tukachinsky, Walter &amp; Saucier 2020). Among 151 US early adolescents asked about a favourite media figure, 61.1% saw that stranger as a relationship partner, such as a friend or mentor (Gleason et al. 2017).</p><p>Experiments can tell a better mood apart from belonging. Stein, Liebers and Faiss (2024) registered their plan before they started. They had 151 adults write about a real friend, a favourite media figure, or a topic that was not social. Thinking about the media figure lifted a bad mood roughly as much as thinking about a real friend, yet it failed to lower loneliness. The stand-in takes the sting off for a moment, and the need for people stays open.</p><p>AI companions push this further because they answer, in text or voice. Muldoon and Parke (2025) call it cruel companionship: the software sets off attachment and is built so that nothing real can come back. In a survey of 1,006 students who used the chatbot Replika, 90% scored as lonely (Maples et al. 2024). A close reading of 582 posts in the r/Replika community documented emotional dependence and distress when users became attached to the bot (Laestadius et al. 2022). An AI companion cannot hold a real place in your human circle because it has no body, no life at stake, and no need for you.</p></section><section class="sec-block" id="examples"><h2>Everyday examples</h2><ul class="ex-grid"><li class="ex-card card"><h3>Podcasts and livestreams as background company</h3><p>Playing familiar voices in an empty flat calms the silence for an hour. Once you take the headphones off, nobody in your life knows how your week went.</p></li><li class="ex-card card"><h3>Following a celebrity&#x27;s breakup as if they were a friend</h3><p>The want to know is built for news about people you deal with. In a brain-recording study of 24 adults, gossip about celebrities set off more reward-linked activity than trivia did. None of it is news about your own people.</p></li><li class="ex-card card"><h3>AI companion apps and romantic chatbots</h3><p>A chatbot replies at 3 a.m., remembers details, and never disagrees or asks for help. It imitates closeness. Nobody there relies on you, and you cannot rely on it the way you rely on a person, so the alarm for missing your people stays on.</p></li><li class="ex-card card"><h3>Political and online fandoms</h3><p>Feeling fiercely loyal to a public figure who speaks straight to the camera turns one-way broadcasting into a stand-in for allies close by.</p></li></ul></section><section class="sec-block" id="related-decodes"><h2>Related decodes</h2><ul class="dec-grid"><li><a class="dec-card card" href="https://demismatch.com/decodes/celebrity/"><span class="dec-name">Celebrity</span><span class="dec-big">A person millions feel they know, who knows almost none of them.</span></a></li><li><a class="dec-card card" href="https://demismatch.com/decodes/sabrina-carpenter/"><span class="dec-name">Sabrina Carpenter</span><span class="dec-big">A lover for the men, a best friend for the girls.</span></a></li><li><a class="dec-card card" href="https://demismatch.com/decodes/donald-trump/"><span class="dec-name">Donald Trump</span><span class="dec-big">A man whose drive to be on top nobody can stop.</span></a></li><li><a class="dec-card card" href="https://demismatch.com/decodes/social-media/"><span class="dec-name">Social media</span><span class="dec-big">Gossip and showing off with strangers, sold to advertisers.</span></a></li><li><a class="dec-card card" href="https://demismatch.com/decodes/ai-companions/"><span class="dec-name">AI companions</span><span class="dec-big">A machine that bonds with you and never needs you back.</span></a></li><li><a class="dec-card card" href="https://demismatch.com/decodes/loneliness/"><span class="dec-name">Loneliness</span><span class="dec-big">Having nobody who needs you, and nobody you need.</span></a></li><li><a class="dec-card card" href="https://demismatch.com/decodes/politics/"><span class="dec-name">Politics</span><span class="dec-big">A feeling of belonging, from millions of strangers on your side.</span></a></li></ul></section><details class="cor-src src"><summary>Sources in Cor (8 published findings)</summary><p class="src-sub">Published studies (linked to Cor findings)</p><ul class="src-list"><li><span class="src-g">tested</span><a href="https://cor.demismatch.com/corpus.html#e=1371">Stein JP, Liebers N, Faiss M (2024). &quot;Feeling Better...But Also Less Lonely? An Experimental Comparison of How Parasocial and Social Relationships Affect People&#x27;s Well-Being.&quot; Mass Communication and Society 27.</a></li><li><span class="src-g">tested many times</span><a href="https://cor.demismatch.com/corpus.html#e=4423">Tukachinsky R, Walter N, Saucier CJ (2020). &quot;Antecedents and effects of parasocial relationships: a meta-analysis.&quot; Journal of Communication 70.</a></li><li><span class="src-g">tested</span><a href="https://cor.demismatch.com/corpus.html#e=1043">Gleason TR, Theran SA, Newberg EM (2017). &quot;Parasocial interactions and relationships in early adolescence.&quot; Frontiers in Psychology 8.</a></li><li><span class="src-g">tested</span><a href="https://cor.demismatch.com/corpus.html#e=2028">Laestadius L, Bishop A, Gonzalez M and others (2022). &quot;Too human and not human enough: A grounded theory analysis of mental health harms from emotional dependence on the social chatbot Replika.&quot; New Media &amp; Society 26.</a></li><li><span class="src-g">tested</span><a href="https://cor.demismatch.com/corpus.html#e=2029">Maples B, Cerit M, Vishwanath A, Pea R (2024). &quot;Loneliness and suicide mitigation for students using GPT3-enabled chatbots.&quot; npj Mental Health Research 3.</a></li><li><a href="https://cor.demismatch.com/corpus.html#e=595">Muldoon J, Parke JJ (2025). &quot;Cruel companionship: How AI companions exploit loneliness and commodify intimacy.&quot; New Media &amp; Society 28.</a></li><li><a href="https://cor.demismatch.com/corpus.html#e=3486">De Backer CJS (2012). &quot;Blinded by the starlight: An evolutionary framework for studying celebrity culture and fandom.&quot; Review of General Psychology 16.</a></li><li><span class="src-g">tested</span><a href="https://cor.demismatch.com/corpus.html#e=14163">Alicart H, Cucurell D, Marco-Pallares J (2020). &quot;Gossip information increases reward-related oscillatory activity.&quot; NeuroImage 210.</a></li></ul><p class="src-sub">In Cor</p><ul class="src-list"><li><a href="https://cor.demismatch.com/derivation.html#deriv-DA4">Proxy Hijacking via Open Loops</a></li><li><a href="https://cor.demismatch.com/derivation.html#deriv-DA2">Socially Scaffolded Regulation</a></li><li><a href="https://cor.demismatch.com/mechanism.html#M3">Social Bonding</a></li><li><a href="https://cor.demismatch.com/mechanism.html#M5">Status Monitoring</a></li><li><a href="https://cor.demismatch.com/mechanism.html#M14">Reproductive Motivation</a></li><li><a href="https://cor.demismatch.com/mechanism.html#M23">Information Seeking</a></li><li><a href="https://cor.demismatch.com/the-gap.html#EEA-SOC-03">Camp size</a></li><li><a href="https://cor.demismatch.com/the-gap.html#EEA-SOC-07">Relationship longevity and maintenance</a></li><li><a href="https://cor.demismatch.com/the-gap.html#EEA-INFO-02">Gossip and narrative flow</a></li></ul></details><div class="f-share share" aria-label="Share this page"><span class="f-share-u">demismatch.com/forces/parasocial/</span><button type="button" class="f-share-btn btn alt" data-copy="https://demismatch.com/forces/parasocial/">Copy link</button></div><nav class="f-pager" aria-label="Adjacent mismatch forces"><a href="../hyperstimulus/">&larr; Hyperstimulus</a><a href="../">All 8 forces</a><a href="../signal-blunting/">Signal blunting &rarr;</a></nav></div>
 </main>
-<footer class="ft"><p>Every claim traces to Cor, the evidence atlas at <a href="https://cor.demismatch.com/">cor.demismatch.com</a>. Part of <a href="https://demismatch.com">Demismatch</a>. Explore: <a href="https://demismatch.com/premises/">Premises</a>, <a href="https://demismatch.com/mismatch/">Mismatch</a>, <a href="https://demismatch.com/so-now-what/">What to do</a>, <a href="https://demismatch.com/decodes/">Decodes</a>, <a href="https://demismatch.com/forces/">Forces</a>, and <a href="https://cor.demismatch.com/">Cor</a>.</p><p class="nmd">General information, not medical advice.</p><p class="ft-dt"><a href="https://demismatch.com/decode-talk/">Decode Talk</a></p></footer>
+<footer class="ft"><p>Every claim traces to Cor, the evidence atlas at <a href="https://cor.demismatch.com/">cor.demismatch.com</a>. Part of <a href="https://demismatch.com">Demismatch</a>. Explore: <a href="https://demismatch.com/premises/">Premises</a>, <a href="https://demismatch.com/mismatch/">Mismatch</a>, <a href="https://demismatch.com/so-now-what/">What to do</a>, <a href="https://demismatch.com/decodes/">Decodes</a>, <a href="https://demismatch.com/forces/">Forces</a>, and <a href="https://cor.demismatch.com/">Cor</a>.</p><p class="nmd">General information, not medical advice.</p><nav class="ft-nav" aria-label="Demismatch pages"><a href="https://demismatch.com/mismatch/">Mismatch</a><a href="https://demismatch.com/decodes/">Decodes</a><a href="https://demismatch.com/so-now-what/">What to do</a><a href="https://demismatch.com/manifesto/">Findings</a><a href="https://cor.demismatch.com/">Cor</a><a href="https://demismatch.com/for-ai/">For AI</a><a href="https://demismatch.com/change/">What must change</a><a href="https://demismatch.com/faq.html">FAQ</a><a href="https://demismatch.com/about.html">About</a></nav><p class="ft-dt"><a href="https://demismatch.com/decode-talk/">Decode Talk</a></p></footer>
 <script>(function(){document.addEventListener("click",function(e){var b=e.target.closest("[data-copy]");if(!b)return;var u=b.getAttribute("data-copy");var o=b.getAttribute("data-orig")||b.textContent;b.setAttribute("data-orig",o);function ok(){b.textContent="Copied";clearTimeout(b._t);b._t=setTimeout(function(){b.textContent=o;},2200);}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(ok,function(){});}else{try{var ta=document.createElement("textarea");ta.value=u;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();document.execCommand("copy");document.body.removeChild(ta);ok();}catch(x){}}});})();</script>
 </body>
 </html>
