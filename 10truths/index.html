@@ -74,7 +74,7 @@ main.hp{max-width:none;margin:0;padding:0}
 
 /* three boxes, also here */
 .hp-boxes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding-top:clamp(1.6rem,3.6vw,2.8rem)}
-.hp-box{display:flex;flex-direction:column;gap:.6rem;padding:clamp(1.15rem,2vw,1.5rem);background:var(--parchment-soft);border:1px solid #cdbd9a;border-radius:6px}
+.hp-box{display:flex;flex-direction:column;gap:.6rem;padding:clamp(1.15rem,2vw,1.5rem);background:var(--parchment-soft);border:1px solid rgba(58,18,24,.18);border-radius:6px}
 .hp-box h2{font:600 var(--t-h3)/1.2 var(--serif);letter-spacing:-.012em;color:var(--oxblood);margin:0}
 .hp-box p{font-size:var(--t-small);line-height:1.5;color:#5c4a40;margin:0}
 .hp-box ul{list-style:none;margin:.2rem 0 0;padding:0;display:grid;gap:.35rem}
@@ -88,9 +88,19 @@ main.hp{max-width:none;margin:0;padding:0}
 /* the usual objections */
 .hp-obj{margin-top:clamp(1.8rem,3.6vw,2.8rem);padding-bottom:1.4rem}
 .hp-obj h2{color:#5c4a40}
-.hp-obj ul{list-style:none;margin:.6rem 0 1rem;padding:0;border-bottom:1px solid #d3c39d}
-.hp-obj li{display:flex;justify-content:space-between;align-items:baseline;gap:1.5rem;padding:.6rem 0;border-top:1px solid #d3c39d;line-height:1.35}
+.hp-obj ul{list-style:none;margin:.6rem 0 1rem;padding:0;border-bottom:1px solid rgba(58,18,24,.18)}
+.hp-obj li{display:flex;justify-content:space-between;align-items:baseline;gap:1.5rem;padding:.6rem 0;border-top:1px solid rgba(58,18,24,.18);line-height:1.35}
 .hp-obj li a{flex:none;font-size:var(--t-small);white-space:nowrap}
+/* LAUNCH POLISH 4 (19 Dec 2026): below the hero, links and the footer follow the calm sheet (look/calm.css, STYLE.md rules 8 and 11).
+   main.hp is no main.pg, so the footer rules are repeated here with the sheet's values */
+.hp-box a,.hp-also a,.hp-obj a{color:#2d6b6b;border-bottom:0;text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:rgba(45,107,107,.45);text-underline-offset:3px}
+.hp-box a:hover,.hp-also a:hover,.hp-obj a:hover{color:#3a1218;text-decoration-color:#3a1218}
+main.hp~footer.ft{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;box-sizing:border-box;width:calc(100% - 2*clamp(16px,3.2vw,46px));max-width:calc(1240px - 2*clamp(16px,3.2vw,46px));margin:0 auto;padding:32px 0 48px;border:0;border-top:1px solid rgba(58,18,24,.18);background:none;justify-content:flex-start;font:400 1rem/1.6 var(--serif);letter-spacing:0;color:rgba(58,18,24,.68);text-align:left}
+main.hp~footer.ft>*{flex:0 0 100%;margin:0;max-width:none}
+main.hp~footer.ft>.ft-nav{display:contents}
+main.hp~footer.ft>.ft-nav>a,main.hp~footer.ft>.ft-dt{flex:0 0 auto;margin-top:12px}
+main.hp~footer.ft a{color:#2d6b6b;border:0;text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:rgba(45,107,107,.45);text-underline-offset:3px}
+main.hp~footer.ft a:hover{color:#3a1218;text-decoration-color:#3a1218}
 .hp-more{font-size:var(--t-small)}
 
 @media (max-width:900px){
@@ -306,38 +316,6 @@ main.hp{max-width:none;margin:0;padding:0}
 
   <script src="scroll-fx.js?v=12" onerror="document.documentElement.classList.remove('sfx-armed')"></script>
 
-<footer class="mo-site-footer" aria-label="Site directory" style="box-sizing:border-box;width:100%;max-width:1480px;margin:0 auto;padding:24px clamp(1rem,4vw,2rem) 48px">
-  <div style="background:var(--parchment);border-radius:14px;padding:clamp(1.4rem,3vw,2.2rem) clamp(1.4rem,4vw,3rem);box-shadow:0 1px 2px rgba(26,6,8,0.06),0 10px 28px rgba(26,6,8,0.05);display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1.4rem 2rem;font-family:var(--serif);color:var(--oxblood-ink)">
-    <div>
-      <p style="margin:0 0 0.55rem;font-family:var(--mono);font-size:0.68rem;letter-spacing:0.2em;text-transform:uppercase;font-weight:600;color:var(--teal)">Demismatch</p>
-      <ul style="list-style:none;margin:0;padding:0;display:grid;gap:0.32rem;font-size:0.95rem">
-        <li><a href="about.html" style="color:var(--oxblood);text-decoration:none;border-bottom:1px solid rgba(58,18,24,0.28)">About Demismatch</a></li>
-        <li><a href="faq.html" style="color:var(--oxblood);text-decoration:none;border-bottom:1px solid rgba(58,18,24,0.28)">FAQ</a></li>
-        <li><a href="manifesto/" style="color:var(--oxblood);text-decoration:none;border-bottom:1px solid rgba(58,18,24,0.28)">Key findings</a></li>
-        <li><a href="premises/" style="color:var(--oxblood);text-decoration:none;border-bottom:1px solid rgba(58,18,24,0.28)">The premises</a></li>
-        <li><a href="evolutionary-psychology/" style="color:var(--oxblood);text-decoration:none;border-bottom:1px solid rgba(58,18,24,0.28)">Objections answered</a></li>
-      </ul>
-    </div>
-    <div>
-      <p style="margin:0 0 0.55rem;font-family:var(--mono);font-size:0.68rem;letter-spacing:0.2em;text-transform:uppercase;font-weight:600;color:var(--teal)">Explore &amp; Apply</p>
-      <ul style="list-style:none;margin:0;padding:0;display:grid;gap:0.32rem;font-size:0.95rem">
-        <li><a href="https://demismatch.com/mismatch/" style="color:var(--oxblood);text-decoration:none;border-bottom:1px solid rgba(58,18,24,0.28)">Mismatch</a></li>
-        <li><a href="https://demismatch.com/forces/" style="color:var(--oxblood);text-decoration:none;border-bottom:1px solid rgba(58,18,24,0.28)">Mismatch forces</a></li>
-        <li><a href="https://demismatch.com/so-now-what/" style="color:var(--oxblood);text-decoration:none;border-bottom:1px solid rgba(58,18,24,0.28)">What to do</a></li>
-        <li><a href="https://demismatch.com/decodes/" style="color:var(--oxblood);text-decoration:none;border-bottom:1px solid rgba(58,18,24,0.28)">Decodes</a></li>
-        <li><a href="https://demismatch.com/decode-talk/" style="color:var(--oxblood);text-decoration:none;border-bottom:1px solid rgba(58,18,24,0.28)">Decode Talk</a></li>
-      </ul>
-    </div>
-    <div>
-      <p style="margin:0 0 0.55rem;font-family:var(--mono);font-size:0.68rem;letter-spacing:0.2em;text-transform:uppercase;font-weight:600;color:var(--teal)">Cor &amp; AI</p>
-      <ul style="list-style:none;margin:0;padding:0;display:grid;gap:0.32rem;font-size:0.95rem">
-        <li><a href="https://cor.demismatch.com/" style="color:var(--oxblood);text-decoration:none;border-bottom:1px solid rgba(58,18,24,0.28)">Cor atlas</a></li>
-        <li><a href="https://cor.demismatch.com/about.html" style="color:var(--oxblood);text-decoration:none;border-bottom:1px solid rgba(58,18,24,0.28)">About Cor</a></li>
-        <li><a href="https://demismatch.com/for-ai/" style="color:var(--oxblood);text-decoration:none;border-bottom:1px solid rgba(58,18,24,0.28)">For AI</a></li>
-        <li><a href="llms.txt" style="color:var(--oxblood);text-decoration:none;border-bottom:1px solid rgba(58,18,24,0.28)">Plain text (llms.txt)</a></li>
-      </ul>
-    </div>
-  </div>
-</footer>
+<footer class="ft"><p><a href="llms.txt">Plain text (llms.txt)</a></p><nav class="ft-nav" aria-label="Demismatch pages"><a href="https://demismatch.com/mismatch/">Mismatch</a><a href="https://demismatch.com/decodes/">Decodes</a><a href="https://demismatch.com/so-now-what/">What to do</a><a href="https://demismatch.com/manifesto/">Findings</a><a href="https://cor.demismatch.com/">Cor</a><a href="https://demismatch.com/for-ai/">For AI</a><a href="https://demismatch.com/change/">What must change</a><a href="https://demismatch.com/faq.html">FAQ</a><a href="https://demismatch.com/about.html">About</a></nav><p class="ft-dt"><a href="https://demismatch.com/decode-talk/">Decode Talk</a></p></footer>
 </body>
 </html>
