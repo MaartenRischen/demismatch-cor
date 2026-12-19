@@ -187,7 +187,7 @@ button{font-family:inherit}
     </div>
     <div class="hero-body">
       <div class="kpi-row">
-        <div class="kpi"><div class="kpi-v">53 steps / 74 routes</div><div class="kpi-l">Complete end-to-end map</div></div>
+        <div class="kpi"><div class="kpi-v">51 steps / 72 routes</div><div class="kpi-l">Complete end-to-end map</div></div>
         <div class="kpi"><div class="kpi-v">All of Cor</div><div class="kpi-l">Findings, works, records</div></div>
         <div class="kpi"><div class="kpi-v">Every system</div><div class="kpi-l">Has probes and variables</div></div>
         <div class="kpi"><div class="kpi-v">24h auto-wipe</div><div class="kpi-l">GDPR Art. 9 transient DO</div></div>
@@ -281,7 +281,7 @@ Benchmark (Opus 5.5): 99.0/100 eval score, 136s median decode, ~$0.42/decode.
 
 ## STAGE 1: DUAL-DOOR ENTRY & CONSENT (`start/index.html`)
 - Free text + optional Web Speech API voice dictation.
-- 6 Friction starters, 12 starters in five areas of life (your body, partner and family, your people, what you have, what you know) + 2 Curious starters under teal "Not struggling - just curious?" divider; `CURIOUS_TEXT_RE` auto-detects curious free text.
+- Step 1: you pick what you want decoded and say it in your own words.
 - Friction mode reveals optional multi-select Timing Anchor (`waking`, `midday`, `early_evening`, `late_night`, `all_day` exclusive). Curious mode hides Timing Anchor completely.
 - Mandatory 18+ and GDPR Art. 9 checkbox gates `POST /api/decode-talk/listen`.
 
@@ -365,7 +365,6 @@ const STAGES = [
     desc: 'Welcomes both people experiencing strain and people simply curious how their ordinary week stacks up against human biology.',
     rows: [
       { cols: 'c1', ids: ['S1'] },
-      { cols: 'c2', ids: ['DOOR_F', 'DOOR_C'] },
       { cols: 'c2', ids: ['ANCHOR', 'CONSENT'] },
     ]
   },
@@ -442,9 +441,7 @@ const STAGES = [
 ];
 
 const NODES = {
-  S1: { type: 'ui', tag: 'UI Screen 1', title: 'Dual-Door Entry + Voice', sub: 'Write, speak, or tap a starting point. Auto-detects curiosity or strain.', route: 'start/index.html', details: ['Subtitle & placeholder welcome both strain and curiosity.', 'CURIOUS_TEXT_RE detects curious free text ("just curious", "life is fine", "someone sent me").', 'Draft auto-saved locally in sessionStorage so refreshes never wipe input.'] },
-  DOOR_F: { type: 'ui', tag: 'Friction Door', title: 'Friction Starters', sub: '6 by how it feels, 12 by area of life.', details: ['By feeling: exhausted, wired or snapping, numbing loops, endless work, isolated, shifted.', 'By area: your body, partner and family, your people, what you have, what you know.', 'Sets entryMode = "friction".', 'Reveals optional multi-select Timing Anchor below.'] },
-  DOOR_C: { type: 'ui', tag: 'Curious Door', title: '2 Curious Starters', sub: 'Teal band: "Not struggling - just curious?" (Layout B).', details: ['1) Just curious what evolutionary science sees in my normal life.', '2) Someone sent me this / just checking it out.', 'Sets entryMode = "curious", clears sharpestWhen[], and hides Timing Anchor completely.'] },
+  S1: { type: 'ui', tag: 'UI Screen 1', title: 'Dual-Door Entry + Voice', sub: 'Step 1: you pick what you want decoded and say it in your own words.', route: 'start/index.html', details: ['Draft auto-saved locally in sessionStorage so refreshes never wipe input.'] },
   ANCHOR: { type: 'ui', tag: 'Timing Anchor', title: 'When Feel Most (Multi)', sub: 'Waking, Midday, Early evening, Late night, Constant all day (excl.).', details: ['Multi-select enabled ("Constant all day" clears others).', 'Hidden completely in Curious mode.'] },
   CONSENT: { type: 'det', tag: 'Hard Gate', title: '18+ & GDPR Art. 9 Consent', sub: 'Blocks all API calls until checked. Auto-wiped in 24h; no IP logged.', route: 'POST /listen', details: ['Server independently enforces body.consentAge === true && body.consentArt9 === true (HTTP 400 otherwise).'] },
 
@@ -506,11 +503,9 @@ const NODES = {
 };
 
 const EDGES = [
-  { from: 'S1', to: 'DOOR_F', lbl: 'friction', color: '#4a3525' },
-  { from: 'S1', to: 'DOOR_C', lbl: 'curious / RE', color: '#135454' },
-  { from: 'DOOR_F', to: 'ANCHOR', lbl: 'show timing', color: '#4a3525' },
+  { from: 'S1', to: 'ANCHOR', lbl: 'friction', color: '#4a3525' },
   { from: 'ANCHOR', to: 'CONSENT', lbl: 'sharpestWhen[]', color: '#4a3525' },
-  { from: 'DOOR_C', to: 'CONSENT', lbl: 'hide timing', color: '#135454' },
+  { from: 'S1', to: 'CONSENT', lbl: 'curious', color: '#135454' },
 
   { from: 'CONSENT', to: 'SAFE_A', lbl: 'POST /listen', color: '#8c1d1d' },
   { from: 'SAFE_A', to: 'EXIT_A', lbl: 'CRISIS', color: '#a81c1c' },
