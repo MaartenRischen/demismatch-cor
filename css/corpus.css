@@ -51,15 +51,15 @@
 .corpus-app .cx-search { position: relative; flex: 1 1 280px; min-width: 220px; }
 .corpus-app .cx-search input { width: 100%; font-family: var(--serif); font-size: var(--t-small); color: var(--ink);
   padding: 9px 12px 9px 34px; background: var(--parchment-soft); border: 1px solid var(--border);
-  border-radius: 8px; outline: none; }
+  border-radius: var(--radius); outline: none; }
 .corpus-app .cx-search input:focus { border-color: var(--teal); box-shadow: 0 0 0 3px rgba(45, 107, 107, .16); }
 .corpus-app .cx-search svg { position: absolute; left: 11px; top: 50%; transform: translateY(-50%);
   width: 15px; height: 15px; stroke: var(--muted); fill: none; }
 .corpus-app .cx-search kbd { position: absolute; right: 9px; top: 50%; transform: translateY(-50%);
   font-family: var(--mono); font-size: var(--t-label); color: var(--muted); border: 1px solid var(--border-soft);
-  border-radius: 4px; padding: 1px 5px; background: var(--parchment); }
+  border-radius: var(--radius); padding: 1px 5px; background: var(--parchment); }
 
-.corpus-app .cx-seg { display: inline-flex; border: 1px solid var(--border); border-radius: 8px;
+.corpus-app .cx-seg { display: inline-flex; border: 1px solid var(--border); border-radius: var(--radius);
   overflow: hidden; background: var(--parchment-soft); }
 .corpus-app .cx-seg button { font-family: var(--mono); font-size: var(--t-label); letter-spacing: .5px;
   text-transform: uppercase; padding: 8px 11px; border: 0; background: transparent; color: var(--oxblood-ink);
@@ -68,16 +68,16 @@
 .corpus-app .cx-seg button[aria-pressed="true"] { background: var(--oxblood); color: var(--parchment); }
 .corpus-app .cx-seg button.pill[aria-pressed="true"] { background: var(--gold-dim); }
 .corpus-app .cx-seg button.k[aria-pressed="true"] { background: var(--teal); }
-.corpus-app .cx-seg button.su[aria-pressed="true"] { background: var(--muted); }
+.corpus-app .cx-seg button.su[aria-pressed="true"] { background: #73544f; }
 
 .corpus-app select.cx-ctl { font-family: var(--mono); font-size: var(--t-label); letter-spacing: .5px;
   text-transform: uppercase; padding: 8px 28px 8px 11px; color: var(--oxblood-ink);
-  background: var(--parchment-soft); border: 1px solid var(--border); border-radius: 8px; cursor: pointer;
+  background: var(--parchment-soft); border: 1px solid var(--border); border-radius: var(--radius); cursor: pointer;
   appearance: none;
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6'><path d='M0 0l5 6 5-6z' fill='%238a7d5e'/></svg>");
   background-repeat: no-repeat; background-position: right 10px center; }
 .corpus-app .cx-btn { font-family: var(--mono); font-size: var(--t-label); letter-spacing: .7px; text-transform: uppercase;
-  padding: 8px 13px; border: 1px solid var(--border); border-radius: 8px; cursor: pointer;
+  padding: 8px 13px; border: 1px solid var(--border); border-radius: var(--radius); cursor: pointer;
   background: var(--parchment-soft); color: var(--oxblood-ink); display: inline-flex; align-items: center; gap: 7px; }
 .corpus-app .cx-btn:hover { border-color: var(--teal); color: var(--teal-deep); }
 .corpus-app .cx-count { margin-left: auto; font-family: var(--mono); font-size: var(--t-label); letter-spacing: .6px;
@@ -86,7 +86,7 @@
 
 /* pill used by the reader's meta row */
 .corpus-app .imp { font-family: var(--mono); font-size: var(--t-label); letter-spacing: 1px; text-transform: uppercase;
-  padding: 2px 7px; border-radius: 20px; font-weight: 600; }
+  padding: 2px 7px; border-radius: var(--radius); font-weight: 600; }
 .corpus-app .imp.pillar { background: rgba(196, 150, 44, .16); color: var(--gold-dim); }
 .corpus-app .imp.key { background: rgba(45, 107, 107, .14); color: var(--teal-deep); }
 .corpus-app .imp.supporting { background: rgba(138, 125, 94, .16); color: var(--muted); }
@@ -98,14 +98,14 @@
   grid-template-columns: repeat(auto-fill, minmax(224px, 1fr)); gap: 22px 20px; }
 .corpus-app .cx-card { padding: 0; border: 0; background: transparent; cursor: pointer; font: inherit;
   color: inherit; text-align: left; display: block; }
-.corpus-app .cx-sheet { position: relative; background: #faf8f2; border: 1px solid #e3dac7; border-radius: 3px;
+.corpus-app .cx-sheet { position: relative; background: #faf8f2; border: 1px solid var(--line); border-radius: var(--radius);
   aspect-ratio: .75; overflow: hidden; display: flex; flex-direction: column;
-  box-shadow: 0 1px 2px rgba(26, 6, 8, .14), 0 9px 20px rgba(26, 6, 8, .085);
+  box-shadow: none;
   transition: transform .17s var(--ease), box-shadow .17s var(--ease), border-color .17s var(--ease); }
 .corpus-app .cx-card:hover .cx-sheet, .corpus-app .cx-card:focus-visible .cx-sheet {
-  transform: translate(-2px, -4px); box-shadow: var(--shadow-hover); border-color: #dccfb6; }
+  transform: none; box-shadow: none; border-color: var(--line); }
 .corpus-app .cx-card:focus-visible { outline: none; }
-.corpus-app .cx-card:focus-visible .cx-sheet { box-shadow: var(--shadow-hover), 0 0 0 3px rgba(45, 107, 107, .3); }
+.corpus-app .cx-card:focus-visible .cx-sheet { box-shadow: 0 0 0 3px rgba(45, 107, 107, .3); }
 .corpus-app .band { height: 4px; flex: 0 0 auto; }
 .corpus-app .band.pillar { background: var(--gold); }
 .corpus-app .band.key { background: var(--teal); }
@@ -142,18 +142,18 @@
   pointer-events: none; transition: opacity .22s var(--ease); z-index: 60; backdrop-filter: blur(1px); }
 .corpus-app .cx-scrim.show { opacity: 1; pointer-events: auto; }
 .corpus-app .cx-reader { position: fixed; top: 0; right: 0; height: 100%; width: min(520px, 94vw); z-index: 70;
-  background: var(--parchment-soft); border-left: 1px solid var(--border); box-shadow: -24px 0 60px rgba(26, 6, 8, .28);
+  background: var(--parchment-soft); border-left: 1px solid var(--border); box-shadow: none;
   transform: translateX(102%); transition: transform .26s var(--ease); display: flex; flex-direction: column; }
 .corpus-app .cx-reader.show { transform: translateX(0); }
 .corpus-app .r-head { display: flex; align-items: center; gap: 8px; padding: 14px 18px;
   border-bottom: 1px solid var(--border); background: var(--parchment); }
 .corpus-app .r-nav { font-family: var(--mono); font-size: 15px; width: 34px; height: 34px; border: 1px solid var(--border);
-  background: var(--parchment-soft); border-radius: 7px; cursor: pointer; color: var(--oxblood-ink); }
+  background: var(--parchment-soft); border-radius: var(--radius); cursor: pointer; color: var(--oxblood-ink); }
 .corpus-app .r-nav:hover { border-color: var(--teal); color: var(--teal-deep); }
 .corpus-app .r-nav[disabled] { opacity: .35; cursor: default; }
 .corpus-app .r-pos { font-family: var(--mono); font-size: var(--t-label); letter-spacing: .6px; color: var(--muted); font-variant-numeric: tabular-nums; }
 .corpus-app .r-close { margin-left: auto; font-family: var(--mono); font-size: 19px; line-height: 1; width: 34px; height: 34px;
-  border: 1px solid var(--border); background: var(--parchment-soft); border-radius: 7px; cursor: pointer; color: var(--oxblood-ink); }
+  border: 1px solid var(--border); background: var(--parchment-soft); border-radius: var(--radius); cursor: pointer; color: var(--oxblood-ink); }
 .corpus-app .r-close:hover { border-color: var(--oxblood); color: var(--oxblood); }
 .corpus-app .r-body { padding: 24px 26px 40px; overflow-y: auto; }
 .corpus-app .r-meta { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; flex-wrap: wrap; }
@@ -190,14 +190,14 @@
 .corpus-app .r-sec.bgnote { border-left: 3px solid #8d88a8; padding-left: 16px; }
 .corpus-app .r-sec.finds { border-top: 1px solid var(--border); padding-top: 18px; }
 .corpus-app .cx-findings { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
-.corpus-app .cx-find { border: 1px solid var(--border-soft); border-radius: 8px; padding: 12px 14px; background: var(--parchment); }
+.corpus-app .cx-find { border: 1px solid var(--border-soft); border-radius: var(--radius); padding: 12px 14px; background: var(--parchment); }
 .corpus-app .cx-find.focus { border-color: var(--teal); box-shadow: 0 0 0 3px rgba(45, 107, 107, .16); }
 .corpus-app .cx-find p { margin: 6px 0 0; font-size: var(--t-small); line-height: 1.55; color: var(--ink); }
 .corpus-app .f-meta { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 .corpus-app .f-id { font-family: var(--mono); font-size: var(--t-label); letter-spacing: .5px; color: var(--teal-deep); text-decoration: none; }
 .corpus-app .f-id:hover { text-decoration: underline; }
 .corpus-app .f-grade, .corpus-app .f-tier { font-family: var(--mono); font-size: var(--t-label); letter-spacing: .8px; text-transform: uppercase;
-  border-radius: 4px; padding: 2px 6px; background: rgba(138, 125, 94, .16); color: var(--muted); }
+  border-radius: var(--radius); padding: 2px 6px; background: rgba(138, 125, 94, .16); color: var(--muted); }
 .corpus-app .f-grade.g-many { background: rgba(45, 107, 107, .14); color: var(--teal-deep); }
 .corpus-app .f-grade.g-contested { background: rgba(122, 30, 38, .12); color: var(--oxblood); }
 .corpus-app .f-tier { background: rgba(111, 106, 138, .14); color: #5b5674; }
@@ -208,7 +208,7 @@
 
 /* ---------- year range, load-more, reader mechanisms & citation export ---------- */
 .corpus-app .cx-yr { display: inline-flex; align-items: center; gap: 5px; background: var(--parchment-soft);
-  border: 1px solid var(--border); border-radius: 8px; padding: 0 8px; }
+  border: 1px solid var(--border); border-radius: var(--radius); padding: 0 8px; }
 .corpus-app .cx-yr-in { width: 66px; border: 0; background: transparent; padding: 8px 2px;
   font-family: var(--mono); font-size: var(--t-label); color: var(--oxblood-ink); outline: none;
   font-variant-numeric: tabular-nums; }
@@ -219,7 +219,7 @@
 .corpus-app .cx-more-wrap { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 4px 0 44px; }
 .corpus-app .cx-more-wrap[hidden] { display: none; }
 .corpus-app .cx-more-btn { font-family: var(--mono); font-size: var(--t-label); letter-spacing: .7px; text-transform: uppercase;
-  padding: 10px 20px; border: 1px solid var(--border); border-radius: 8px; cursor: pointer;
+  padding: 10px 20px; border: 1px solid var(--border); border-radius: var(--radius); cursor: pointer;
   background: var(--parchment-soft); color: var(--oxblood); }
 .corpus-app .cx-more-btn:hover, .corpus-app .cx-more-btn:focus-visible { border-color: var(--teal); color: var(--teal-deep); }
 .corpus-app .cx-more-note { font-family: var(--mono); font-size: var(--t-label); color: var(--muted); }
