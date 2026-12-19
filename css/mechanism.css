@@ -282,3 +282,11 @@
 .mech-example { margin: 0 0 clamp(16px, 2.5vw, 26px); font-size: var(--t-small); line-height: 1.55; color: var(--oxblood-ink); }
 .mech-example a { color: var(--teal-deep); text-decoration: underline; text-underline-offset: 2px; }
 .mech-readnote[hidden] { display: none; }
+
+/* Phones (Maarten, 19 Dec 2026, 13:54, launch polish): the note on the worked example moves below the system. */
+@media (max-width: 720px) {
+  #mech-main { display: flex; flex-direction: column; }
+  #mech-main > .mech-readnote { order: 0; }
+  #mech-main > #view { order: 1; }
+  #mech-main > .mech-example { order: 2; margin: 28px 0 0; }
+}

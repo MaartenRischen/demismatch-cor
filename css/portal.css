@@ -735,3 +735,17 @@ a.xref:hover { background: transparent; color: var(--ink); border-color: var(--l
 .site-footer .foot-canonical { font-size: 14px; margin: 0 0 8px; }
 .site-footer .foot-canonical a { color: var(--link); }
 .site-footer .ft-dt { margin: 0 0 16px; }
+
+/* Phones (Maarten, 19 Dec 2026, 13:54, launch polish): the Cor header takes one short row.
+   The tagline goes, the mark shrinks, and the two menu rows become one row that scrolls sideways. */
+@media (max-width: 720px) {
+  .masthead { padding-bottom: 6px; row-gap: 8px; }
+  .masthead .masthead-sub { display: none; }
+  .masthead .mark { width: 26px; height: 26px; }
+  .mast-brand { gap: 10px; }
+  .mast-nav { flex-wrap: nowrap; overflow-x: auto; gap: 0 16px; padding-bottom: 6px; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+  .mast-nav::-webkit-scrollbar { display: none; }
+  .mast-nav .nav-group { display: contents; }
+  .mast-nav .nav-sep { display: none; }
+  .mast-nav a { flex: none; }
+}

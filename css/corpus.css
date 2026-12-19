@@ -236,3 +236,17 @@
   background: var(--parchment); color: var(--oxblood-ink); }
 .corpus-app .r-exp-btn:hover, .corpus-app .r-exp-btn:focus-visible { border-color: var(--teal); color: var(--teal-deep); }
 .corpus-app .r-exp-btn.ok { border-color: var(--teal); background: rgba(45, 107, 107, .14); color: var(--teal-deep); }
+
+/* Phones (Maarten, 19 Dec 2026, 13:54, launch polish): two short cards a row, no drawn page lines,
+   and the filter block scrolls away with the page instead of covering half the screen. */
+@media (max-width: 720px) {
+  .corpus-app .cx-toolbar { position: static; }
+  .corpus-app .cx-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .corpus-app .cx-card { min-width: 0; }
+  .corpus-app .cx-sheet { aspect-ratio: auto; }
+  .corpus-app .p-body, .corpus-app .hr2 { display: none; }
+  .corpus-app .pad { padding: 10px 11px 9px; }
+  .corpus-app .p-title { font-size: 14px; -webkit-line-clamp: 5; }
+  .corpus-app .p-auth { font-size: 11.5px; }
+  .corpus-app .p-foot { font-size: 9px; }
+}

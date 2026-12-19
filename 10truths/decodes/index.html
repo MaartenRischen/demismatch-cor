@@ -14,7 +14,7 @@ body.index main.pg{max-width:var(--frame);margin:0 auto;padding:var(--under-nav)
 .hq-nf{font:var(--w-head) var(--t-h2)/1.05 var(--serif);letter-spacing:-.012em;margin:0 0 14px}
 .hq-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .hq{display:flex;flex-direction:column;align-items:center;text-align:center;background:var(--card);color:var(--ink);text-decoration:none;border:1px solid var(--card-line);border-radius:var(--radius);padding:10px 4px 11px}
-.hq-p{display:block;font:500 8.5px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--teal);margin:2px 0 10px;white-space:nowrap}
+.hq-p{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .hq-i{display:block;width:56px;height:56px;margin:0 0 6px;color:var(--ink);fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .hq-i .f{fill:currentColor;stroke:none}.hq-i .g{stroke-width:2.2;stroke-dasharray:2.2 3.2}.hq-i .w{stroke-width:3.2}
 .hq-i .k{stroke:var(--good)}.hq-i .kf{fill:var(--good);stroke:none}.hq-i .x{stroke:var(--bad)}
@@ -26,7 +26,7 @@ body.index main.pg{max-width:var(--frame);margin:0 auto;padding:var(--under-nav)
 .hq-how{max-width:var(--frame);margin:0 auto;padding:0 var(--gut)}
 .hq-how a{display:inline-block;border:1px solid var(--ink);border-radius:var(--radius);padding:12px 20px;text-decoration:none;color:var(--ink);font:500 var(--t-meta)/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase}
 .hq-how a:hover,.hq-how a:focus-visible{background:var(--ink);color:var(--bg)}
-@media (min-width:720px){.hq-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}.hq{padding:16px 10px}.hq-p{font-size:10px;letter-spacing:.14em}.hq-i{width:72px;height:72px;stroke-width:2.2}.hq-t{font-size:19px}}
+@media (min-width:720px){.hq-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}.hq{padding:16px 10px}.hq-i{width:72px;height:72px;stroke-width:2.2}.hq-t{font-size:19px}}
 .hq-sort{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:6px;align-items:center;margin:0 0 6px;font:500 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase}
 .hq-sort span{color:var(--dim);margin-right:4px}
 .hq-sort button{white-space:nowrap;flex:none;font:inherit;letter-spacing:inherit;text-transform:inherit;background:none;color:var(--ink);border:1px solid var(--line);border-radius:var(--radius);padding:7px 11px;cursor:pointer}
