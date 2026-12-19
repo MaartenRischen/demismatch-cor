@@ -389,3 +389,42 @@ main.ph-wrap .dec-hd-with-sym .dm-sym.dec-hd-sym{width:36px;height:36px}
 .ph-against-note{font:400 var(--t-body)/1.52 var(--serif);color:var(--ink);margin:0 0 12px}
 .ph-against-note a{color:var(--teal);text-decoration-thickness:1px;text-underline-offset:2px}
 
+
+/* LAUNCH POLISH 4 (19 Dec 2026): the calm sheet (look/calm.css; cor-needs/launch/polish-4/STYLE.md, rules 1 to 12) on the
+   decode pages. A decode page carries no main.pg: the sheet's element defaults would reach the Decode Talk box
+   (.dt-invite) and the Then and now film (.ph-line), which stay exactly as they are. So the rules sit here, scoped to
+   main.ph-wrap, and every selector names its own element; none reaches .ph-line or .dt-invite. Tabs, stakes chips, the
+   drawings and the step numbers keep their look. */
+/* 1, 4. space under the bars; "What really is:" is the page label */
+main.ph-wrap .ph-hd{padding-top:var(--under-nav,40px)}
+main.ph-wrap .ph-wri{margin:0 0 14px;font:500 var(--t-label)/1.35 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--link,#2d6b6b)}
+main.ph-wrap .ph-hd h1{letter-spacing:-.02em}
+/* 3, 7. one hairline between sections, where a 2px rule was */
+main.ph-wrap .ph-after,main.ph-wrap .ph-weigh,main.ph-wrap .mk-isnt,main.ph-wrap section.how,main.ph-wrap .mk-sells,main.ph-wrap .ph-real>ol{border-top:1px solid var(--line,rgba(58,18,24,.18))}
+/* 5. a heading inside a section: the sheet's h3, no rule over it */
+main.ph-wrap section.how:not(.ph-line *):not(.dt-invite *) h3{margin:1.6em 0 .4em;padding-top:0;border-top:0;font:600 1.2rem/1.25 var(--serif);letter-spacing:0;color:var(--ink)}
+/* 8. text links: teal, thin underline */
+main.ph-wrap .rf a:not(.ph-line *):not(.dt-invite *),main.ph-wrap .ph-verdict .rf a,main.ph-wrap p.more a:not(.ph-line *):not(.dt-invite *),main.ph-wrap .cta a:not(.btn):not(.ph-line *):not(.dt-invite *),main.ph-wrap details.more:not(.ph-line *):not(.dt-invite *)>summary .more-c{color:var(--link,#2d6b6b);text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:rgba(45,107,107,.45);text-underline-offset:3px}
+main.ph-wrap .rf a:not(.ph-line *):not(.dt-invite *):hover,main.ph-wrap p.more a:not(.ph-line *):not(.dt-invite *):hover,main.ph-wrap .cta a:not(.btn):not(.ph-line *):not(.dt-invite *):hover{color:var(--ink);text-decoration-color:var(--ink)}
+/* 9. source lines: one style, Mono, dim, the count in bold, "Full list" a text link */
+main.ph-wrap details.srcs:not(.ph-line *):not(.dt-invite *)>summary{font:400 var(--t-meta)/1.5 var(--mono);color:var(--dim)}
+main.ph-wrap details.srcs:not(.ph-line *):not(.dt-invite *)>summary .sl-n{font-weight:600;color:var(--dim)}
+main.ph-wrap details.srcs:not(.ph-line *):not(.dt-invite *)>summary .sl-c{font:400 var(--t-meta)/1.5 var(--mono);color:var(--link,#2d6b6b);text-decoration-color:rgba(45,107,107,.45)}
+main.ph-wrap .ph-verdict details.srcs .rf{color:var(--dim)}
+/* 6. notes: one rule at the left, no box behind; cards: one hairline, one radius */
+main.ph-wrap .fn-box,main.ph-wrap details.ph-cor[open]:not(.ph-line *):not(.dt-invite *),main.ph-wrap .mk-not{background:none;border-radius:0}
+main.ph-wrap .ph-case blockquote,main.ph-wrap .mk-num{border:1px solid var(--line,rgba(58,18,24,.18));border-radius:var(--radius,6px)}
+/* 7. buttons: ink, one radius */
+main.ph-wrap .tab-next,main.ph-wrap .cta a.btn{background:var(--ink);color:var(--bg);border-radius:var(--radius,6px)}
+main.ph-wrap .tab-next:hover,main.ph-wrap .cta a.btn:hover{background:var(--link,#2d6b6b);color:var(--bg)}
+/* 10. the share box */
+main.ph-wrap .ph-share-t1{padding:12px 16px;border:1px solid var(--line,rgba(58,18,24,.18));border-radius:var(--radius,6px);background:var(--card)}
+main.ph-wrap .ph-share-t1 .ph-st1-btn,main.ph-wrap .mk-sendsec button[data-copy]{border:1px solid var(--ink);border-radius:var(--radius,6px);background:transparent;color:var(--ink)}
+main.ph-wrap .ph-share-t1 .ph-st1-btn:hover,main.ph-wrap .ph-share-t1 .ph-st1-btn:focus-visible,main.ph-wrap .mk-sendsec button[data-copy]:hover{background:var(--ink);color:var(--bg)}
+/* 11. the one footer (look/calm.py footer()): the page's own lines, then the shared row of links, Decode Talk last */
+main.ph-wrap~footer.ft{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;box-sizing:border-box;width:calc(100% - 2*var(--gut,16px));max-width:calc(var(--frame,1240px) - 2*var(--gut,16px));margin:0 auto;padding:32px 0 48px;border:0;border-top:1px solid var(--line,rgba(58,18,24,.18));background:none;justify-content:flex-start;font:400 var(--t-small,1rem)/1.6 var(--serif);letter-spacing:0;color:var(--dim);text-align:left}
+main.ph-wrap~footer.ft>*{flex:0 0 100%;margin:0;max-width:none;font:inherit;color:inherit;letter-spacing:0;text-transform:none}
+main.ph-wrap~footer.ft>.ft-nav{display:contents}
+main.ph-wrap~footer.ft>.ft-nav>a,main.ph-wrap~footer.ft>.ft-dt{flex:0 0 auto;margin-top:12px}
+main.ph-wrap~footer.ft a{color:var(--link,#2d6b6b);text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:rgba(45,107,107,.45);text-underline-offset:3px;border:0;font:inherit;letter-spacing:0;text-transform:none}
+main.ph-wrap~footer.ft a:hover{color:var(--ink);text-decoration-color:var(--ink)}

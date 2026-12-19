@@ -3,28 +3,32 @@
    look for every Demismatch site. This file sets no colour, typeface or text size of its own: it only
    uses look.css names. Written by hand; wyfsb/page2/build.py writes index.html. */
 h1,h2,p,ol,ul,figure{margin:0}
+/* LAUNCH POLISH 4 (19 Dec 2026): main.pg gives the space under the bars, the opening and the footer; the sections
+   keep their own gutters so the bands stay full width */
+main.pg{max-width:none;padding-left:0;padding-right:0}
+.sec p.pg-k{font:500 var(--t-label)/1.35 var(--mono)}
+.sec.top .pg-k+.pg-t{margin-top:0}
 ol,ul{padding:0;list-style:none}
 
 /* ---- text ---- */
 .sec{padding:30px var(--gut) 32px}
 .sec > *{max-width:none;margin-left:auto;margin-right:auto}
 .sec > * + *{margin-top:16px}
-.sec.top{padding-top:34px;padding-bottom:10px}
+.sec.top{padding-top:0;padding-bottom:10px}
 .sec.tight{padding-top:20px;padding-bottom:14px}
 .sec.band{background:var(--band);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);margin-top:22px;padding-top:26px;padding-bottom:28px}
 .sec.band + .sec.band{margin-top:0;border-top:0}
-.sec.strong{box-shadow:inset 5px 0 0 var(--accent)}
 .sec p{font:400 var(--t-lead)/1.5 var(--serif)}
 .sec .big{font:var(--w-head) var(--t-h2)/1.12 var(--serif);letter-spacing:-.012em;text-wrap:balance}
 .sec .mid{font:400 var(--t-card)/1.26 var(--serif);letter-spacing:-.008em;text-wrap:balance}
 .sec .plain{font:400 var(--t-lead)/1.5 var(--serif)}
-.sec a{color:var(--link);text-decoration-thickness:1px;text-underline-offset:3px}
+.sec a{color:var(--link);text-decoration-thickness:1px;text-decoration-color:rgba(45,107,107,.45);text-underline-offset:3px}
 .term{font-weight:600}
 .term.g{color:var(--good)}
 .term.r{color:var(--bad)}
 .sec .note{font:400 var(--t-meta)/1.5 var(--mono);letter-spacing:.01em;color:var(--dim)}
 .sec .say-link{font:italic 400 var(--t-card)/1.3 var(--serif)}
-.sec .say-link a{color:var(--teal-deep)}
+.sec .say-link a{color:var(--link)}
 
 /* ---- a diagram ---- */
 .sec.flow{padding-top:10px;padding-bottom:14px}
@@ -178,13 +182,13 @@ ol,ul{padding:0;list-style:none}
 /* ---- the wall of complaints, what to do, where next ---- */
 .wall{margin-top:18px}
 .wall li + li{margin-top:9px}
-.sec .wall a{font:italic 400 var(--t-card)/1.24 var(--serif);color:var(--teal-deep)}
+.sec .wall a{font:italic 400 var(--t-card)/1.24 var(--serif);color:var(--link)}
 .snw,.next{padding-top:44px}
 .todo{margin-top:12px}
 .todo li{font:400 var(--t-lead)/1.45 var(--serif);padding:12px 0 11px;border-bottom:1px solid var(--rule)}
 .tiles{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-top:18px}
 .sec .tile{display:flex;flex-direction:column;gap:7px;background:var(--card);border:1px solid var(--card-line);border-radius:var(--radius);padding:16px 16px 15px;text-decoration:none;color:var(--ink)}
-.tile:hover{border-color:var(--teal)}
+.tile:hover{border-color:var(--link)}
 .t-n{font:var(--w-head) var(--t-card)/1.12 var(--serif);letter-spacing:-.012em}
 .t-a{flex:1;font:400 var(--t-body)/1.45 var(--serif)}
 .t-go{margin-top:5px;font:500 var(--t-label)/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--teal)}
@@ -198,7 +202,7 @@ ol,ul{padding:0;list-style:none}
 @media (min-width:720px){
   .sec{padding-top:40px;padding-bottom:42px}
   .sec.flow{padding-top:14px;padding-bottom:18px}
-  .sec.top{padding-top:48px;padding-bottom:28px;border-bottom:1px solid var(--rule)}
+  .sec.top{padding-top:0;padding-bottom:28px}
   .sec.band{padding-top:34px;padding-bottom:36px}
   /* desktop/tablet: one unified centered column (--page on mismatch, full --max on library) */
   .sec{padding-left:max(var(--gut),calc((100% - var(--page,calc(var(--max) - 2 * var(--gut))))/2));padding-right:max(var(--gut),calc((100% - var(--page,calc(var(--max) - 2 * var(--gut))))/2))}
@@ -245,8 +249,8 @@ ol,ul{padding:0;list-style:none}
    Multi-paragraph narrative beats flow in balanced two-column broadside spreads under a full-width
    headline (optimal ~56-62ch column measure); framed animation cards sit left with explanation right. ---- */
 @media (min-width:960px){
-  .sec.top{padding-top:56px;padding-bottom:34px}
-  .sec.top .hb{font-size:clamp(2.35rem,4.6vw,3.7rem);line-height:1.05;max-width:none}
+  .sec.top{padding-top:0;padding-bottom:34px}
+  .sec.top .pg-t{max-width:none}
   .sec.talk:has(.tp + .tp){columns:2;column-gap:48px}
   .sec.talk:has(.tp + .tp) > .hb{column-span:all;margin-bottom:22px;max-width:none}
   .sec.talk:has(.tp + .tp) > .tp{break-inside:avoid;margin-top:0;font-size:clamp(1.12rem,1.45vw,1.26rem);line-height:1.55}
