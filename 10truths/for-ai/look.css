@@ -380,16 +380,21 @@ main.pg>:first-child{margin-top:0}
   font:400 var(--t-meta,.78rem)/1.4 var(--mono,"JetBrains Mono",ui-monospace,Menlo,monospace);color:var(--dim,rgba(58,18,24,.68))}
 :where(main.pg) .share .btn{padding:7px 12px;font-size:var(--t-meta,.78rem)}
 
-/* 11. the footer: the page's own lines, then one shared row of links (calm.py ft_row()); the Decode Talk line
-   (p.ft-dt, look/footdt.py) ends the row */
-:where(main.pg) ~ footer.ft{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;box-sizing:border-box;
-  width:calc(100% - 2*var(--gut,16px));max-width:calc(var(--frame,1240px) - 2*var(--gut,16px));margin:0 auto;padding:32px 0 48px;
+/* 11. the footer, quiet (LAUNCH POLISH 5, 19 Dec 2026): the page's own lines in Spectral 14 px, dim, links teal with no
+   underline (underline on hover); then one row of page names (calm.py ft_row()) in small Mono capitals, ink, no
+   underline, the Decode Talk line (p.ft-dt, look/footdt.py) its last item. The first name carries the space above the
+   row; the other names line up with it on the baseline, so a wrapped row keeps its 4 px gap. */
+:where(main.pg) ~ footer.ft{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;box-sizing:border-box;
+  width:calc(100% - 2*var(--gut,16px));max-width:calc(var(--frame,1240px) - 2*var(--gut,16px));margin:0 auto;padding:22px 0 48px;
   border:0;border-top:1px solid var(--line,rgba(58,18,24,.18));background:none;justify-content:flex-start;
-  font:400 var(--t-small,1rem)/1.6 var(--serif,"Spectral",Georgia,serif);letter-spacing:0;color:var(--dim,rgba(58,18,24,.68));text-align:left}
-:where(main.pg) ~ footer.ft>*{flex:0 0 100%;margin:0;max-width:none}
+  font:400 14px/1.6 var(--serif,"Spectral",Georgia,serif);letter-spacing:0;color:var(--dim,rgba(58,18,24,.68));text-align:left}
+:where(main.pg) ~ footer.ft>*{flex:0 0 100%;margin:0 0 4px;max-width:none}
+:where(main.pg) ~ footer.ft>.nmd{font-weight:400;color:inherit}
+:where(main.pg) ~ footer.ft a{color:var(--link,#2d6b6b);text-decoration:none;border:0}
+:where(main.pg) ~ footer.ft a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
 :where(main.pg) ~ footer.ft>.ft-nav{display:contents}
-:where(main.pg) ~ footer.ft>.ft-nav>a,:where(main.pg) ~ footer.ft>.ft-dt{flex:0 0 auto;margin-top:12px}
-:where(main.pg) ~ footer.ft a{color:var(--link,#2d6b6b);text-decoration:underline;text-decoration-thickness:1px;
-  text-decoration-color:rgba(45,107,107,.45);text-underline-offset:3px}
-:where(main.pg) ~ footer.ft a:hover{color:var(--ink,#3a1218);text-decoration-color:var(--ink,#3a1218)}
+:where(main.pg) ~ footer.ft>.ft-nav>a,:where(main.pg) ~ footer.ft>.ft-dt{flex:0 0 auto;margin:0;
+  font:400 .7rem/1.8 var(--mono,"JetBrains Mono",ui-monospace,Menlo,monospace);letter-spacing:.1em;text-transform:uppercase;color:var(--ink,#3a1218)}
+:where(main.pg) ~ footer.ft>.ft-nav>a:first-child{margin-top:16px}
+:where(main.pg) ~ footer.ft>.ft-dt a{color:var(--ink,#3a1218)}
 /* CALM END */
