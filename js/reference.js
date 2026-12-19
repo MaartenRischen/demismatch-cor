@@ -252,11 +252,11 @@
 
     var table =
       '<p class="ref-cases-intro">Same operation, ' + esc(String(CASES.length)) +
-        " times. Each row: the presenting situation, the mechanism it is a signal " +
+        " times. Each row: the presenting situation, the system it is a signal " +
         "from, the mismatch producing it, the conventional reply, and what Cor " +
         "reads the signal as.</p>" +
       '<div class="ref-table-wrap"><table class="ref-table">' +
-        "<thead><tr><th>Case</th><th>Mechanism</th><th>Mismatch</th>" +
+        "<thead><tr><th>Case</th><th>System</th><th>Mismatch</th>" +
         "<th>Conventional advice</th><th>Cor prescription</th></tr></thead>" +
         "<tbody>" + rowsHTML + "</tbody>" +
       "</table></div>";
@@ -286,7 +286,7 @@
     var rows = D.applicationsForDisplay() || [];
     var html = rows.map(function (a) {
       var rel =
-        chipRowLabeled("Mechanisms", a.relevant_mechanisms) +
+        chipRowLabeled("Systems", a.relevant_mechanisms) +
         chipRowLabeled("Foundations", a.relevant_foundations);
       return '<article class="ref-card ref-card-wide">' +
         '<div class="ref-card-top">' + chip(a.code) + "</div>" +
@@ -342,7 +342,7 @@
           "<p>" + clean(c.p) + "</p>";
       }).join("") +
       "<p class=\"ref-prose-note\">These are the largest interpretive calls. " +
-      "Smaller calls are noted on the individual mechanism page where they apply.</p>" +
+      "Smaller calls are noted on the individual system page where they apply.</p>" +
       "</div>";
     fill("ref-interpretive-calls-body", html, "");
   });
@@ -461,7 +461,7 @@
             esc(nPillar.toLocaleString("en-US")) + ' pillar works &middot; ' +
             esc(nKey.toLocaleString("en-US")) + ' key works &middot; ' +
             esc(nSupp.toLocaleString("en-US")) + ' supporting works. ' +
-            'Search by title, author, DOI, mechanism, grade, or year and export BibTeX, APA, or RIS in the Corpus.' +
+            'Search by title, author, DOI, system, grade, or year and export BibTeX, APA, or RIS in the Corpus.' +
           '</p>' +
         '</div>' +
         '<a class="ref-worked-link" href="/corpus.html">Browse all ' + esc(totalWorks.toLocaleString("en-US")) + ' works in Corpus' +

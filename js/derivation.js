@@ -220,7 +220,7 @@
           ? '<span class="fm-name">' + C.clean(m.name) + "</span>"
           : "");
       a.setAttribute("aria-label",
-        "Forces mechanism " + C.clean(fm) + (m && has(m.name) ? " - " + C.clean(m.name) : ""));
+        "Forces system " + C.clean(fm) + (m && has(m.name) ? " - " + C.clean(m.name) : ""));
       row.appendChild(a);
       node.appendChild(row);
     }
@@ -321,7 +321,7 @@
   var mh = el("div", "layer-head");
   mh.id = "layer-mechanism";
   mh.appendChild(el("span", "layer-num", "06"));
-  mh.appendChild(el("span", "layer-name", "Mechanisms"));
+  mh.appendChild(el("span", "layer-name", "Systems"));
   mh.appendChild(el("span", "layer-desc", "Each opens its detail view."));
   mechBlock.appendChild(mh);
 
@@ -336,14 +336,14 @@
         '<span class="mc-code">' + C.clean(m.code) + "</span>" +
         '<span class="mc-name">' + C.clean(m.name) + "</span>" +
         '<span class="mc-ar" aria-hidden="true">-&gt;</span>';
-      a.setAttribute("aria-label", C.clean(m.code) + " " + C.clean(m.name) + " - open mechanism detail");
+      a.setAttribute("aria-label", C.clean(m.code) + " " + C.clean(m.name) + ": open system detail");
       grid.appendChild(a);
     });
     mRail.appendChild(grid);
     mRail.appendChild(el("p", "mech-note",
-      "Each mechanism carries its own resolution conditions and evidence. The detail view shows what resolves it and where the proxy fires the cue without supplying the resolving function."));
+      "Each system carries its own resolution conditions and evidence. The detail view shows what resolves it and where the proxy fires the cue without supplying the resolving function."));
   } else {
-    mRail.appendChild(el("div", "layer-empty", "No mechanisms recorded."));
+    mRail.appendChild(el("div", "layer-empty", "No systems recorded."));
   }
   mechBlock.appendChild(mRail);
   frag.appendChild(mechBlock);
@@ -365,7 +365,7 @@
     }
     add(ct.foundations, "foundations");
     add(ct.convergences, "convergences");
-    add(ct.mechanisms, "mechanisms");
+    add(ct.mechanisms, "systems");
     foot.textContent = parts.join("  /  ");
   }
 })();

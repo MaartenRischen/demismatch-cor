@@ -192,7 +192,7 @@
     if (pg.axes && pg.axes.length) {
       // M9-style: two separate scales, rendered side by side, never merged.
       body += gradNote(pg.preamble, "pre");
-      body += "<p class='grad-note axes-note'>This mechanism is described by <b>two separate scales</b>, not one ladder. They are shown separately below.</p>";
+      body += "<p class='grad-note axes-note'>This system is described by <b>two separate scales</b>, not one ladder. They are shown separately below.</p>";
       pg.axes.forEach(function (ax, ai) {
         body += "<div class='axis-block'>" +
           "<h3 class='axis-head'>" + esc(dash(ax.label)) + "</h3>" +
@@ -520,7 +520,7 @@
     return "<details class='ctx-drawer'>" +
       "<summary class='ctx-summary'>" +
         "<span class='ctx-sum-dia' aria-hidden='true'>&#9671;</span>" +
-        "<span class='ctx-sum-txt'>Where this mechanism sits - convergence, evidence, cases, applications</span>" +
+        "<span class='ctx-sum-txt'>Where this system sits: convergence, evidence, cases, applications</span>" +
         "<span class='ctx-sum-tw' aria-hidden='true'>&rsaquo;</span>" +
       "</summary>" +
       "<div class='ctx-body'>" + rows +
@@ -609,7 +609,7 @@
   function m3Operationalization(m) {
     var convChip = xchip("C5");
     var kpis = "<div class='ops-kpis'>" +
-      opsKpi(m.code, "Mechanism under test") +
+      opsKpi(m.code, "System under test") +
       "<div class='ops-kpi'><span class='ops-kpi-v'>" + convChip + "</span><span class='ops-kpi-l'>Convergence</span></div>" +
       opsKpi("draft", "Evaluation status (uncalibrated)") +
       opsKpi("kappa > 0.7", "Coder reliability target") +
@@ -633,7 +633,7 @@
 
     return "<section class='ops' id='" + esc(m.code) + "-operationalization' aria-labelledby='ops-head'>" +
       "<h2 class='sec-head' id='ops-head'><span class='idx'>Operationalization</span> <span>From reference to test</span></h2>" +
-      "<p class='ops-lede'>The first worked example of a Cor mechanism crossing the line from reference to a coding test. " +
+      "<p class='ops-lede'>The first worked example of a Cor system crossing the line from reference to a coding test. " +
       "Drafted from the converged evidence base under " + convChip + "; <b>not yet calibrated against pilot data</b>. " +
       "Shown so the path from spec to specification is concrete, today.</p>" +
       kpis +
@@ -657,12 +657,12 @@
 
       "<div class='ops-block'>" +
         "<div class='ops-block-head'><span class='dia' aria-hidden='true'></span> Falsification</div>" +
-        "<p class='ops-block-sub'>Conditions Cor will publicly accept as decisive against this evaluation. Any of them updates the evaluation, the mechanism, or both.</p>" +
+        "<p class='ops-block-sub'>Conditions Cor will publicly accept as decisive against this evaluation. Any of them updates the evaluation, the system, or both.</p>" +
         "<ul class='ops-falsifiers'>" + falsifiers + "</ul>" +
       "</div>" +
 
-      "<p class='ops-foot'>This is one mechanism operationalized. The full specification will carry a worked example of this " +
-      "shape for every mechanism, with thresholds calibrated against real data and reliability tested across independent coding teams.</p>" +
+      "<p class='ops-foot'>This is one system operationalized. The full specification will carry a worked example of this " +
+      "shape for every system, with thresholds calibrated against real data and reliability tested across independent coding teams.</p>" +
     "</section>";
   }
   function operationalization(m) {
@@ -701,7 +701,7 @@
     document.getElementById("view").innerHTML =
       "<div class='mech-welcome'>" +
         "<div class='mech-welcome-mark' aria-hidden='true'>" + ringMark() + "</div>" +
-        "<div class='mech-welcome-eyebrow'>Mechanism explorer</div>" +
+        "<div class='mech-welcome-eyebrow'>System explorer</div>" +
         "<h1 class='mech-welcome-title'>" + esc(heading) + "</h1>" +
         "<p class='mech-welcome-lead'>Each of the systems listed here produces wanting, distress, or relief in a human being. Select any one to see its resolution conditions and where modern proxies fire the cue without supplying what resolves it.</p>" +
         "<div class='mech-welcome-cues'>" +
@@ -713,7 +713,7 @@
   function renderMissing(code) {
     document.getElementById("view").innerHTML = "<section class='null-grad'><div class='null-body'>" +
       "<div class='null-kicker'>" + esc(code) + "</div><div class='null-title'>No record found for " + esc(code) + ".</div>" +
-      "<p class='null-expl'>This mechanism is not present in the current snapshot.</p></div></section>";
+      "<p class='null-expl'>This system is not present in the current snapshot.</p></div></section>";
   }
 
   // ---- the proxy-gradient interaction (per self-contained scale) -----------
@@ -868,7 +868,7 @@
     }
     // 16 Dec 2026 (7978 item 3): no count of ladders anywhere.
     var mc = document.getElementById("meta-count");
-    if (mc) mc.textContent = mechs.length + " mechanisms";
+    if (mc) mc.textContent = mechs.length + " systems";
   }
 
   function setRailOpen(open) {

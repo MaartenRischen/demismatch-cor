@@ -43,7 +43,7 @@
           footBits.push(v + " " + (v === 1 ? singular : plural));
         }
       };
-      pushCount("mechanisms", "mechanism", "mechanisms");
+      pushCount("mechanisms", "system", "systems");
       pushCount("convergences", "convergence", "convergences");
       pushCount("works", "work", "works");
       foot.textContent = footBits.length ? footBits.join(" - ") : "";
