@@ -7,17 +7,18 @@
 <meta name="description" content="That page is not on demismatch.com. Here are the pages that are.">
 <meta name="robots" content="noindex">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<link rel="stylesheet" href="/doors.css?v=6">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500;1,600&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/doors.css?v=7">
 <style>
+/* 404. The frame, the opening, the cards, links and the footer come from the one calm look (look/calm.css in
+   the shared bar sheet; STYLE.md of LAUNCH POLISH 4). Layout of this page only. */
 :root {
   --oxblood: #3a1218;
   --parchment: #ece0c4;
-  --parchment-soft: #f4eedf;
-  --ink: #1a0608;
-  --dim: #5e4742;
   --teal: #2d6b6b;
   --gold: #c4962c;
-  --rule: rgba(58, 18, 24, 0.16);
   --serif: 'Spectral', Georgia, 'Times New Roman', serif;
   --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 }
@@ -25,63 +26,16 @@
 html, body {
   margin: 0;
   padding: 0;
-  background: var(--parchment);
+  background: var(--bg);
   color: var(--ink);
   font-family: var(--serif);
   -webkit-font-smoothing: antialiased;
-}
-.wrap {
-  max-width: 50rem;
-  margin: 0 auto;
-  padding: clamp(1.6rem, 4.5vw, 3rem) clamp(1rem, 4vw, 1.8rem) clamp(3rem, 6vw, 4.5rem);
-}
-.sheet {
-  background: var(--parchment-soft);
-  border: 1px solid var(--rule);
-  border-radius: 14px;
-  padding: clamp(1.6rem, 5vw, 3.2rem) clamp(1.2rem, 4.5vw, 3rem);
-  box-shadow: 0 1px 2px rgba(26, 6, 8, 0.05), 0 14px 36px rgba(26, 6, 8, 0.06);
-}
-.eyebrow {
-  margin: 0 0 0.7rem;
-  font: 500 var(--t-label)/1.3 var(--mono);
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--teal);
-}
-h1 {
-  margin: 0 0 0.9rem;
-  font-weight: 600;
-  font-size: clamp(2rem, 5.5vw, 3.2rem);
-  line-height: 1.06;
-  letter-spacing: -0.025em;
-  color: var(--oxblood);
-}
-.lede {
-  margin: 0 0 2rem;
-  font-size: var(--t-body);
-  line-height: 1.55;
-  color: var(--ink);
-  max-width: 54ch;
 }
 .grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 14px;
-}
-.card {
-  background: var(--parchment);
-  border: 1px solid var(--rule);
-  border-left: 3px solid var(--teal);
-  border-radius: 6px;
-  padding: 1.15rem 1.25rem;
-}
-.card h2 {
-  margin: 0 0 0.7rem;
-  font: 500 var(--t-label)/1.3 var(--mono);
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--teal);
+  margin: clamp(2rem, 4vw, 2.6rem) 0 0;
 }
 .card ul {
   margin: 0;
@@ -94,28 +48,8 @@ h1 {
   line-height: 1.48;
 }
 .card li:last-child { margin-bottom: 0; }
-.card a {
-  color: var(--oxblood);
-  font-weight: 600;
-  text-decoration: underline;
-  text-decoration-color: rgba(45, 107, 107, 0.55);
-  text-underline-offset: 2px;
-}
-.card a:hover, .card a:focus-visible {
-  color: var(--teal);
-}
-.card span {
-  color: var(--dim);
-}
-.ft {
-  max-width: 50rem;
-  margin: 0 auto;
-  padding: 0 clamp(1rem, 4vw, 1.8rem) 2.5rem;
-  font-size: var(--t-small);
-  line-height: 1.5;
-  color: var(--dim);
-}
-.ft a { color: var(--teal); }
+.card a { font-weight: 500; }
+.card span { color: var(--dim); }
 @media (max-width: 660px) {
   .grid { grid-template-columns: 1fr; }
 }
@@ -124,40 +58,35 @@ h1 {
 <body>
 <nav class="doors" aria-label="Demismatch"><div class="d-bar"><a class="dm" href="https://demismatch.com/"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><circle cx="13.2" cy="13.2" r="7.2"/><circle cx="14.3" cy="14.3" r="4.1"/><circle class="dot" cx="15.3" cy="15.3" r="2.1"/></svg><span>Demismatch</span></a><div class="d-links"><a href="https://demismatch.com/mismatch/"><span class="dl-t">Mismatch</span><span class="dl-s">why modern life feels bad</span></a><a href="https://demismatch.com/decodes/"><span class="dl-t">Decodes</span><span class="dl-s">what things really are</span></a><a href="https://demismatch.com/so-now-what/"><span class="dl-t">What to do</span><span class="dl-s">steps from here</span></a><a href="https://demismatch.com/manifesto/"><span class="dl-t">Findings</span><span class="dl-s">the fourteen points</span></a><a href="https://cor.demismatch.com/"><span class="dl-t">Cor</span><span class="dl-s">the evidence atlas</span></a><a href="https://demismatch.com/for-ai/"><span class="dl-t">For AI</span></a></div><div class="d-act"><a class="dt" href="https://demismatch.com/decode-talk/"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.3 7.6L3 21l1.4-5.2A8.5 8.5 0 1 1 21 12Z"/></svg>Decode Talk</a><details class="dmore"><summary><span class="dm-mc">More <span class="dm-ico" aria-hidden="true">&#9776;</span></span><span class="dm-mo">Close <span class="dm-ico" aria-hidden="true">&times;</span></span></summary><div class="dmore-p"><a href="https://demismatch.com/forces/">8 mismatch forces</a><a href="https://demismatch.com/premises/">The premises</a><a href="https://demismatch.com/evolutionary-psychology/">Objections answered</a><a href="https://demismatch.com/future/">The future</a><a href="https://demismatch.com/change/">What must change</a><a href="https://demismatch.com/faq.html">FAQ</a><a href="https://demismatch.com/about.html">About</a></div></details></div></div></nav>
 <div class="dstrip"><div class="ds-bar"><a class="ds-cor" href="https://cor.demismatch.com/"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><circle cx="13.2" cy="13.2" r="7.2"/><circle cx="14.3" cy="14.3" r="4.1"/><circle class="dot" cx="15.3" cy="15.3" r="2.1"/></svg><span class="ds-txt"><span class="ds-title"><span class="ds-mf">Made from Cor</span> <span class="ds-ar" aria-hidden="true">&rarr;</span></span><span class="ds-sep" aria-hidden="true">&middot;</span><span class="ds-sub"><span data-cor="findings">17,868</span> graded study findings</span></span></a><details class="ds-det"><summary><span class="ds-c">Details +</span><span class="ds-o">Hide</span></summary><div class="ds-in"><div class="ds-h">Everything on this site is written from Cor.</div><div class="ds-lead">Cor is an open atlas of <span data-cor="findings">17,868</span> findings from <span data-cor="works">15,464</span> published studies and books, drawn from evolutionary biology, anthropology, neuroscience, sleep research, immunology, medicine, psychology and psychiatry.</div><div class="ds-lbl">The bar for every finding</div><ol class="ds-ol"><li>It is checked against the study's full text or abstract.</li><li>It says no more than the study does.</li><li>Its grade never goes up to help a page.</li><li>If it fails to replicate, it is marked down, however widely it is cited.</li></ol><ul class="ds-boxes"><li><a href="https://cor.demismatch.com/mechanisms.html"><span class="ds-bt">The <span data-cor="mechanisms">24</span> systems <span aria-hidden="true">&rarr;</span></span><span class="ds-bd">What humans feel, and what each feeling needs.</span></a></li><li><a href="https://cor.demismatch.com/corpus.html"><span class="ds-bt">The studies <span aria-hidden="true">&rarr;</span></span><span class="ds-bd">Search all <span data-cor="works">15,464</span> works by title, author or DOI.</span></a></li><li><a href="https://cor.demismatch.com/about.html#how-built"><span class="ds-bt">How Cor is checked <span aria-hidden="true">&rarr;</span></span><span class="ds-bd">Where each finding comes from and how it is graded.</span></a></li><li><a href="https://cor.demismatch.com/objections.html"><span class="ds-bt">The attacks on Cor <span aria-hidden="true">&rarr;</span></span><span class="ds-bd">The strongest ones, and where Cor stands on each.</span></a></li></ul><a class="ds-open" href="https://cor.demismatch.com/">Open Cor <span aria-hidden="true">&rarr;</span></a></div></details></div></div><!-- /dstrip -->
-<main class="wrap">
-  <article class="sheet">
-    <p class="eyebrow">404 &middot; Not found</p>
-    <h1>That page is not here.</h1>
-    <p class="lede">The address you opened does not exist on demismatch.com. Here are the real entry points across the project and Cor.</p>
+<main class="pg">
+    <p class="eyebrow pg-k">404 &middot; Not found</p>
+    <h1 class="pg-t">That page is not here.</h1>
+    <p class="lede pg-i">The address you opened does not exist on demismatch.com. Here are the real entry points across the project and Cor.</p>
 
     <div class="grid">
       <section class="card">
-        <h2>Explore Demismatch</h2>
+        <h2 class="pg-lab">Explore Demismatch</h2>
         <ul>
-          <li><a href="/">Home</a> <span>- the project overview.</span></li>
-          <li><a href="/mismatch/">Mismatch</a> <span>- humans evolved for one life and live in another.</span></li>
-          <li><a href="/forces/">The 8 mismatch forces</a> <span>- deprivation, wrong scale, proxies, hyperstimuli and more.</span></li>
-          <li><a href="/decodes/">Decodes</a> <span>- what feelings, labels and habits really are.</span></li>
-          <li><a href="/so-now-what/">What to do</a> <span>- small steps from where you are.</span></li>
+          <li><a href="/">Home</a><span>: the project overview.</span></li>
+          <li><a href="/mismatch/">Mismatch</a><span>: humans evolved for one life and live in another.</span></li>
+          <li><a href="/forces/">The 8 mismatch forces</a><span>: deprivation, wrong scale, proxies, hyperstimuli and more.</span></li>
+          <li><a href="/decodes/">Decodes</a><span>: what feelings, labels and habits really are.</span></li>
+          <li><a href="/so-now-what/">What to do</a><span>: small steps from where you are.</span></li>
         </ul>
       </section>
 
       <section class="card">
-        <h2>Foundations and Cor</h2>
+        <h2 class="pg-lab">Foundations and Cor</h2>
         <ul>
-          <li><a href="/premises/">The premises</a> <span>- what Demismatch rests on, and the evidence for each.</span></li>
-          <li><a href="/manifesto/">Key findings</a> <span>- fourteen points.</span></li>
-          <li><a href="/for-ai/">For AI</a> <span>- align AI to what humans need, not what they click.</span></li>
-          <li><a href="https://cor.demismatch.com/">cor.demismatch.com</a> <span>- the open evidence-graded atlas behind every page.</span></li>
-          <li><a href="https://cor.demismatch.com/objections.html">Objections to Cor</a> <span>- the strongest attacks and where Cor stands.</span></li>
+          <li><a href="/premises/">The premises</a><span>: what Demismatch rests on, and the evidence for each.</span></li>
+          <li><a href="/manifesto/">Key findings</a><span>: fourteen points.</span></li>
+          <li><a href="/for-ai/">For AI</a><span>: align AI to what humans need, not what they click.</span></li>
+          <li><a href="https://cor.demismatch.com/">cor.demismatch.com</a><span>: the open evidence-graded atlas behind every page.</span></li>
+          <li><a href="https://cor.demismatch.com/objections.html">Objections to Cor</a><span>: the strongest attacks and where Cor stands.</span></li>
         </ul>
       </section>
     </div>
-  </article>
 </main>
-<footer class="ft">
-  <p>Part of <a href="https://demismatch.com/">Demismatch</a>. Built on <a href="https://cor.demismatch.com/">Cor</a>.</p>
-  <p class="ft-dt"><a href="https://demismatch.com/decode-talk/">Decode Talk</a></p>
-</footer>
+<footer class="ft"><p>Part of <a href="https://demismatch.com/">Demismatch</a>. Built on <a href="https://cor.demismatch.com/">Cor</a>.</p><nav class="ft-nav" aria-label="Demismatch pages"><a href="https://demismatch.com/mismatch/">Mismatch</a><a href="https://demismatch.com/decodes/">Decodes</a><a href="https://demismatch.com/so-now-what/">What to do</a><a href="https://demismatch.com/manifesto/">Findings</a><a href="https://cor.demismatch.com/">Cor</a><a href="https://demismatch.com/for-ai/">For AI</a><a href="https://demismatch.com/change/">What must change</a><a href="https://demismatch.com/faq.html">FAQ</a><a href="https://demismatch.com/about.html">About</a></nav><p class="ft-dt"><a href="https://demismatch.com/decode-talk/">Decode Talk</a></p></footer>
 </body>
 </html>
