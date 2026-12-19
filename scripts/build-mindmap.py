@@ -190,7 +190,7 @@ def build():
     L.append("  - Built to ground AI alignment, clinical practice, environment design, policy")
     L.append("- Canonical counts (live from the snapshot)")
     order = [("foundations", "Foundations"), ("convergences", "Convergences"),
-             ("mechanisms", "Mechanisms"), ("researchers", "Researchers"),
+             ("mechanisms", "Systems"), ("researchers", "Researchers"),
              ("works", "Works / corpus"), ("extractions", "Extractions"),
              ("mechanism_evidence", "Mechanism-evidence links"),
              ("empirical_demonstrations", "Empirical demonstrations"),
@@ -246,7 +246,7 @@ def build():
     # 26 Nov 2026: systems are not grouped by tier and carry no single grade (both
     # fields go out of use). Listed by code; each shows how many of its findings
     # carry each public label.
-    L.append("## Mechanisms (" + str(COUNTS.get("mechanisms", len(mechanisms))) + ")")
+    L.append("## Systems (" + str(COUNTS.get("mechanisms", len(mechanisms))) + ")")
     for m in sorted(mechanisms, key=_mech_key):
         code = m["code"].upper()
         L.append("- " + link(code + " - " + m.get("name", ""), "mechanism.html#" + code))

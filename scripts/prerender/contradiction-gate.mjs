@@ -337,6 +337,7 @@ export async function runContradictionGate({ dist, snap, repoRoot, fetchImpl } =
     const LABELS = [
       ["Foundations", "foundations"],
       ["Mechanisms", "mechanisms"],
+      ["Systems", "mechanisms"],
       ["Convergences", "convergences"],
       ["Extractions", "extractions"],
       ["Findings", "extractions"],   // the public word for an extraction (1 Dec 2026)
@@ -411,13 +412,14 @@ export async function runContradictionGate({ dist, snap, repoRoot, fetchImpl } =
       // ("the remaining 10 mechanisms", "all 14 mechanisms" = the M-coded set),
       // so a mismatch here is read-and-judge, not an automatic block.
       if (C.mechanisms != null) {
-        const re = /(?<![\w-])(\d{1,4})\s+mechanisms\b/g;
+        // "systems" too: the group's reader-facing name since 19 Dec 2026 (launch polish 4).
+        const re = /(?<![\w-])(\d{1,4})\s+(?:mechanisms|systems)\b/g;
         let m;
         while ((m = re.exec(text)) !== null) {
           const n = Number(m[1]);
           if (n !== C.mechanisms) {
             const ctx = text.slice(Math.max(0, m.index - 70), m.index + 40).replace(/\s+/g, " ").trim();
-            softHits.push(`${rel}: "${n} mechanisms" vs DB ${C.mechanisms}  ...${ctx}...`);
+            softHits.push(`${rel}: "${m[0].trim()}" vs DB ${C.mechanisms}  ...${ctx}...`);
           }
         }
       }
@@ -576,6 +578,7 @@ export async function runContradictionGate({ dist, snap, repoRoot, fetchImpl } =
       ["Foundations", "foundations"],
       ["Convergences", "convergences"],
       ["Mechanisms", "mechanisms"],
+      ["Systems", "mechanisms"],
       ["Researchers", "researchers"],
       ["Works", "works"],
       ["Extractions", "extractions"],
