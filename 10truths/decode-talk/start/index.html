@@ -45,6 +45,9 @@ h1.title{font:600 clamp(1.45rem,4.4vw,2.05rem)/1.16 var(--serif);margin:0 0 8px;
 .btn:hover{background:#1f4f4f}
 .btn:active:not(:disabled){transform:scale(.99)}
 .btn:disabled{opacity:.42;cursor:not-allowed}
+/* The free first read takes up to 40 s: while it is written the button keeps its colour and moves, so it does not look stuck. */
+.btn.working:disabled{opacity:1;cursor:progress;animation:micpulse 1.6s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.btn.working:disabled{animation:none}}
 .btn.full{width:100%}
 .btn.ghost{background:transparent;color:var(--oxblood);border:1px solid var(--rule);font-weight:500}
 .btn.ghost:hover{background:rgba(58,18,24,.06)}
@@ -2657,7 +2660,7 @@ function renderFacts() {
       </div>
 
       <div class="cta-foot">
-        <button type="button" class="btn full" ${canSubmit ? '' : 'disabled'} onclick="runFreeFirstRead()">${S.busy ? 'Writing your free first read...' : (S.firstRead ? 'Update my free first read &rarr;' : 'Get my free first read &rarr;')}</button>
+        <button type="button" class="btn full${S.busy ? ' working' : ''}" ${S.busy ? 'aria-busy="true"' : ''} ${canSubmit ? '' : 'disabled'} onclick="runFreeFirstRead()">${S.busy ? 'Writing your free first read...' : (S.firstRead ? 'Update my free first read &rarr;' : 'Get my free first read &rarr;')}</button>
         ${helperMsg ? `<p class="cta-hint">${esc(helperMsg)}</p>` : ''}
       </div>
     </div>
@@ -3656,7 +3659,7 @@ window.runFreeFirstRead = async () => {
       entryMode: S.entryMode,
       facts: S.facts,
     }),
-  });
+  }).catch(() => ({ data: { ok: false } })); // the connection dropped during the wait: free the page, the answers are kept
   S.busy = false;
   if (data.ok && data.status === 'need_words') {
     // Fewer than 8 words of their own: back to the conversation with the server's question (8514 item 4).
