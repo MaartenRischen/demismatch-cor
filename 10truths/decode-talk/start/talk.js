@@ -195,8 +195,8 @@
 
   const names = (a) => { const l = String(a || '').split(/[,;]\s*/).filter(Boolean); return l.length > 3 ? l.slice(0, 3).join(', ') + ', et al.' : l.join(', '); };
   const dot = (s) => (/[.?!]$/.test(s) ? s : s + '.');
-  const cite = (s) => (s.year ? (names(s.authors) || s.short) + ' (' + s.year + '). ' : dot(names(s.authors) || s.short) + ' ') + dot(s.title);
-  const sources = (list) => (list && list.length ? el('ul', 'dt-src', list.map((s) => el('li', '', link(s.url, cite(s)), s.word ? ' ' + s.word + '.' : ''))) : null);
+  const cite = (s) => (s.cor ? s.title : s.year ? (names(s.authors) || s.short) + ' (' + s.year + '). ' : dot(names(s.authors) || s.short) + ' ') + dot(s.title);
+  const sources = (list) => (list && list.length ? el('ul', 'dt-src', list.map((s) => el('li', '', link(s.url, cite(s)), s.word ? el('span', 'dt-grade', s.word) : null))) : null);
   const part = (t) => el('div', 'dt-part', t);
   const inside = (kids) => {
     return el('details', '', el('summary', '', el('span', 'is-shut', T.read.open), el('span', 'is-open', T.read.close)), kids);
@@ -211,7 +211,8 @@
   const work = (t) => el('div', 'dt-work', el('i'), t);
 
   // The map: the free read is its top, the full read is the whole of it. Returns blocks for place().
-  function map(at, list, writing) {
+  function map(at, items_, writing) {
+    const list = [...items_].sort((a, b) => (a.o ?? 1e3) - (b.o ?? 1e3) || a.n - b.n);   // in the order it was written, not the order it was checked
     const of = (f) => list.filter(f);
     const top = list.find((i) => i.t === 'top');
     const full = at === 'full';
@@ -279,10 +280,12 @@
       sys.length === 24 ? el('div', 'dt-count', fill(T.wait.act1_done, { in: sys.filter((s) => s.in).length })) : null,
       sys.map((s) => el('div', 'dt-row ' + (s.in ? 'in' : 'out'), el('b', '', s.in ? T.wait.act1_in : T.wait.act1_out), el('span', '', el('strong', '', s.name + '. '), s.why))),
       live && sys.length < 24 ? work(T.wait.act1_checking) : null)]);
-    if (st.length) out.push(['w2' + live, [st.length, used], () => {
-      const rows = el('div', 'dt-studies', [...st].sort((a, b) => (b.kept ? 1 : 0) - (a.kept ? 1 : 0) || b.n - a.n).map(studyRow));
-      rows.tabIndex = 0;
-      return el('div', 'dt-wait', act(2, T.wait.act2_head, T.wait.act2_sub), el('div', 'dt-count', fill(T.wait.act2_count, { n: st.length }) + ' · ' + fill(T.wait.act2_used, { n: used })), rows);
+    if (st.length) out.push(['w2' + live, [st.length, used, live && view.work ? view.work.stage : ''], () => {
+      const list = (l) => { const n = el('div', 'dt-studies', l.sort((a, b) => b.n - a.n).map(studyRow)); n.tabIndex = 0; return n; };
+      const aside = st.filter((s) => !s.kept);
+      // While they are still being read, nobody has set anything aside yet.
+      const rest = aside.length && (!live || !view.work || view.work.stage !== 'studies') ? el('details', 'dt-aside', el('summary', '', fill(T.wait.act2_rest, { n: aside.length })), list(aside)) : null;
+      return el('div', 'dt-wait', act(2, T.wait.act2_head, T.wait.act2_sub), el('div', 'dt-count', fill(T.wait.act2_count, { n: st.length }) + ' · ' + fill(T.wait.act2_used, { n: used })), used ? list(st.filter((s) => s.kept)) : null, rest);
     }]);
     if (live && view.work && ['map', 'check'].includes(view.work.stage)) out.push(['w3', 1, () => el('div', 'dt-wait', act(3, T.wait.act3_head, T.wait.act3_sub))]);
     return out;
@@ -452,6 +455,12 @@
     }
     if (ask) kids.push(el('div', 'dt-priv', T.followup.head + ' · ' + fill(T.followup.left, { n: view.followups })));
     dock.replaceChildren(...kids);
+    // The answers to tap make the dock taller: the question they belong to stays in sight above them.
+    if (showOpts) requestAnimationFrame(() => {
+      const last = [...document.querySelectorAll('#thread .dt-q')].pop();
+      const over = last ? last.getBoundingClientRect().bottom + 14 - (dock.getBoundingClientRect().top + 22) : 0;
+      if (over > 0) scrollBy(0, over);
+    });
     if (t.value) grow(t);
     if (had || (asks && !matchMedia('(pointer: coarse)').matches)) t.focus({ preventScroll: true });
   }
