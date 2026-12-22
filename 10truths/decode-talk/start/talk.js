@@ -254,7 +254,8 @@
       const seen = new Map();
       for (const i of list) for (const s of i.studies || []) if (!seen.has(s.id)) seen.set(s.id, s);
       const all = [...seen.values()];
-      out.push([at + 'src', all.map((s) => s.id), () => el('div', '', part(T.read.part_sources), el('div', 'dt-note', fill(T.read.sources_count, { n: all.length })), sources(all))]);
+      out.push([at + 'src', all.map((s) => s.id), () => el('div', '', part(T.read.part_sources), el('div', 'dt-note', fill(T.read.sources_count, { n: all.length })), sources(all),
+        Object.keys(T.read.grades).filter((g) => all.some((s) => s.word === g)).map((g) => el('div', 'dt-note', T.read.grades[g])))]);
     }
     if (!writing) out.push([at + 'foot', 1, () => el('div', 'dt-foot', top && top.doctor ? [T.doctor, el('br')] : null, T.read.made)]);
     return out;

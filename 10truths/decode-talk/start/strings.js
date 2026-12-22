@@ -162,7 +162,14 @@ window.DT_STRINGS = {
   "source_system": "Cor on {{name}}: what it is for, how humans lived with it, and the studies behind it.",
   "part_ideal": "In an ideal world",
   "ideal_aside": "(That doesn't exist, we know.)",
-  "no_disease": "Nothing you describe is a disease. It is what a healthy human does in the days you have."
+  "no_disease": "Nothing you describe is a disease. It is what a healthy human does in the days you have.",
+  "grades": {
+   "tested many times": "Tested many times: several groups found it.",
+   "tested once": "Tested once: one good study found it, and no other group has repeated it yet.",
+   "seen in animals": "Seen in animals: not tested in people yet.",
+   "argued, not yet tested": "Argued, not yet tested: a reasoned case that nobody has tested directly.",
+   "contested": "Contested: there are studies on both sides."
+  }
  },
  "followup": {
   "head": "Ask a follow-up, or push back",
@@ -178,7 +185,7 @@ window.DT_STRINGS = {
   "main_button": "Go to the questions",
   "main_talk": "I'd rather just talk",
   "back": "Back",
-  "known": "{{n}} questions are left out, because you already told it.",
+  "known": "{{n}} questions are left out, because you already answered them.",
   "note": "Anything else about your days, in your own words",
   "sent": "The whole-life look: {{n}} questions answered",
   "failed": "Your answers did not get through. They are still here. Try again.",
@@ -284,5 +291,48 @@ window.DT_STRINGS = {
   "M22": "protecting what is hurt",
   "M23": "finding out what you need to know",
   "M24": "a safe place to come back to"
+ },
+ "how": {
+  "title": "How Decode Talk works",
+  "lead": "You say what is going on. It asks a few questions about what you said. Then it writes your read from the studies in Cor, and every study is linked.",
+  "parts": [
+   [
+    "You say it in your own words",
+    "One sentence is enough. Type it or say it out loud. If it is hard to put into words, tap \"Hard to put into words\" and it starts with what you did yesterday."
+   ],
+   [
+    "It asks at most five questions",
+    "Each question is made from what you just said. Nobody gets a fixed list. Under every question there is \"Give me options\": plain answers you can tap. One question is the same for everyone: whether you take or use anything on most days. The read needs to know, and it never tells you what to do about a medicine."
+   ],
+   [
+    "Your first read is free",
+    "It says in one sentence what is behind the thing you came with, and shows the first part of the map: what you feel, what that feeling is for, and one thing you had not put together. The studies are linked."
+   ],
+   [
+    "The full read costs $12, once",
+    "It is the whole map on one page: what is at work in you and what it was for when humans lived in camps of a few dozen, how it came about, your own part, what the small things you said show, and what to do this week and with whom. You can ask 3 follow-up questions. The whole-life look is included: one page of short questions about the rest of your days, and a read of those. No subscription."
+   ],
+   [
+    "What happens while you wait",
+    "The full read takes one to two minutes, and the page shows the work as it is done. Your brain and body run on 24 systems, such as hunger, fear and the need for company. Each is held against what you said. Then the studies are opened, and you see each one that says something about your case. Then the read is written, and every part is checked against its studies before it shows. You can lock your phone. It carries on."
+   ],
+   [
+    "Where it comes from",
+    "Everything comes out of Cor, an atlas of graded research on what humans need. Each study in your read is linked to its record there, with its grade. Tested many times: several groups found it. Tested once: one good study found it, and no other group has repeated it yet. Seen in animals: not tested in people yet. Argued, not yet tested: a reasoned case that nobody has tested directly. Contested: there are studies on both sides. A sentence about you alone has no study under it. That is the read drawing a conclusion from what you said."
+   ],
+   [
+    "Who writes it",
+    "An AI writes the questions and the read: Claude, made by Anthropic. A second pass checks each part against its studies, and a last one reads the whole text before you see it. No person reads your conversation."
+   ],
+   [
+    "What it is not",
+    "It is no therapy, no medical advice and no company. It cannot examine you, and it does not replace a doctor. If you are in danger or thinking of ending your life, it stops and gives you a helpline."
+   ],
+   [
+    "What happens to your words",
+    "There is no account and no name. To write your read, your words are sent to Anthropic. Anthropic deletes them within 30 days, unless it has to keep them longer to enforce its rules or by law. On our own server your conversation and your read are deleted 24 hours after you started, so save the read if you want to keep it."
+   ]
+  ],
+  "start": "Get your free first read"
  }
 };
