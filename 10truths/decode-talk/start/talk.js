@@ -224,7 +224,7 @@
     const full = at !== 'free';
     const out = [];
     if (top) {
-      out.push([at + 'head', [top.text, top.more, top.changed, top.well], () => el('div', 'dt-map-head', el('small', '', at === 'wide' ? T.wide.result_head : full ? T.read.head : T.free.head), el('h2', '', top.text), top.more ? el('p', '', top.more) : null,
+      out.push([at + 'head', [top.text, top.more, top.changed, top.well], () => el('div', 'dt-map-head', el('small', '', at === 'wide' ? T.wide.result_head : full && top.at !== 'free' ? T.read.head : T.free.head), el('h2', '', top.text), top.more ? el('p', '', top.more) : null,
         top.well ? el('p', 'dt-well', T.read.no_disease) : null,
         full && top.changed ? el('p', '', fill(T.read.changed, { why: top.changed })) : null)]);
     }
@@ -240,7 +240,7 @@
       const head = b.head || (first && full ? T.read.part_chain : '');
       if (head) out.push([b.id + 'h', head, () => part(head)]);
       else if (!first) out.push([b.id + 'a', 1, () => { const a = el('div', 'dt-arrow', '↓'); a.setAttribute('aria-hidden', 'true'); return a; }]);
-      out.push([b.id, b, () => box(b, full)]);
+      out.push([b.id, b, () => box(b, full && b.at !== 'free')]);
       first = false;
     }
     group('good', T.read.part_good, of((i) => i.part === 'good' && i.t === 'box'), (b) => box(b, true));
@@ -335,6 +335,11 @@
     const free = all.filter((i) => i.at === 'free'), full = all.filter((i) => i.at === 'full');
     const finished = all.some((i) => i.t === 'say') || st === 'full_ready' || st === 'answering' || (st === 'stuck' && full.some((i) => i.t === 'end') && view.followups < 3);
     const reading = !finished && (st === 'reading' || (st === 'stuck' && view.paid));
+    // While the full read is being written, the first one stands in its map: the systems come in over its boxes, then the new title, and
+    // with the first box of the new chain its own boxes go. Later it is in its fold.
+    const isChain = (i) => i.t === 'box' && i.part !== 'good' && i.part !== 'own';
+    const grows = reading && free.length > 0 && !full.some(isChain);
+    const fullMap = () => mapNode('fullmap', map('full', [...(grows ? free.filter((i) => i.t !== 'top' || !full.some((x) => x.t === 'top')) : []), ...full], !finished));
     const shown = {};
     const once = (k, f) => { if (!shown[k]) { shown[k] = 1; f(); } };
     const short = all.find((i) => i.t === 'wideq');
@@ -345,6 +350,7 @@
       else if (i.t === 'say') flow.push([i.id, i, () => el('div', 'dt-q say', i.text, sources(i.studies))]);
       else if (i.t === 'stop') flow.push([i.id, i, () => el('div', '', el('div', 'dt-line stop', i.text), i.paid ? el('div', 'dt-note', i.refunded ? T.error.refund_sent : T.error.refund_not_sent) : null)]);
       else if (i.at === 'free') once('free', () => {
+        if (grows) return;
         const m = mapNode('freemap', map('free', free, st === 'reading_free'));
         if (reading || finished) flow.push(['oldfree', 1, () => el('details', 'dt-old', el('summary', '', T.free.head))], ['freemap-in', 1, () => el('span')]);
         else flow.push(m);
@@ -354,9 +360,10 @@
         else { const n = all.filter((x) => x.t === 'study').length; flow.push(['read-record', n, () => el('details', 'dt-old dt-hide-print', el('summary', '', fill(T.wait.act2_count, { n })), ...waiting(all, false).map((w) => w[2]()))]); }
       });
       else if (i.at === 'wide') once('wideread', () => flow.push(mapNode('widemap', map('wide', all.filter((x) => x.at === 'wide'), st === 'answering' && view.work.stage === 'wide'))));
-      else if (i.at === 'full') once('full', () => flow.push(mapNode('fullmap', map('full', full, !finished))));
+      else if (i.at === 'full') once('full', () => flow.push(fullMap()));
     }
     if (reading && !shown.wait) flow.push(...waiting(all, true));
+    if (grows && !shown.full) flow.push(fullMap());
     if (me.unsent) flow.push(['unsent', me.unsent.cid, () => bubble(me.unsent.text || T.chat.vague, me.unsent.picked || me.unsent.hard)]);
     const open = all.filter((i) => i.t === 'open');
     if (misses >= 2) flow.push(['offline', 1, () => el('div', 'dt-err', T.error.offline)]);
