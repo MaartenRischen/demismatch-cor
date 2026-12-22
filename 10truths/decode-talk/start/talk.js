@@ -195,7 +195,7 @@
 
   const names = (a) => { const l = String(a || '').split(/[,;]\s*/).filter(Boolean); return l.length > 3 ? l.slice(0, 3).join(', ') + ', et al.' : l.join(', '); };
   const dot = (s) => (/[.?!]$/.test(s) ? s : s + '.');
-  const cite = (s) => (s.cor ? s.title : s.year ? (names(s.authors) || s.short) + ' (' + s.year + '). ' : dot(names(s.authors) || s.short) + ' ') + dot(s.title);
+  const cite = (s) => (s.cor ? s.title : (s.year ? (names(s.authors) || s.short) + ' (' + s.year + '). ' : dot(names(s.authors) || s.short) + ' ') + dot(s.title));
   const sources = (list) => (list && list.length ? el('ul', 'dt-src', list.map((s) => el('li', '', link(s.url, cite(s)), s.word ? el('span', 'dt-grade', s.word) : null))) : null);
   const part = (t) => el('div', 'dt-part', t);
   const inside = (kids) => {
@@ -215,10 +215,11 @@
     const list = [...items_].sort((a, b) => (a.o ?? 1e3) - (b.o ?? 1e3) || a.n - b.n);   // in the order it was written, not the order it was checked
     const of = (f) => list.filter(f);
     const top = list.find((i) => i.t === 'top');
-    const full = at === 'full';
+    const full = at !== 'free';
     const out = [];
     if (top) {
-      out.push([at + 'head', [top.text, top.more, top.changed], () => el('div', 'dt-map-head', el('small', '', full ? T.read.head : T.free.head), el('h2', '', top.text), top.more ? el('p', '', top.more) : null,
+      out.push([at + 'head', [top.text, top.more, top.changed, top.well], () => el('div', 'dt-map-head', el('small', '', at === 'wide' ? T.wide.result_head : full ? T.read.head : T.free.head), el('h2', '', top.text), top.more ? el('p', '', top.more) : null,
+        top.well ? el('p', 'dt-well', T.read.no_disease) : null,
         full && top.changed ? el('p', '', fill(T.read.changed, { why: top.changed })) : null)]);
     }
     let first = true;
@@ -240,6 +241,7 @@
     group('sys', T.read.part_system, of((i) => i.t === 'system'), (s) => el('div', 'dt-sys', el('b', '', s.name), s.age ? el('em', '', fill(T.read.system_age, { age: s.age })) : null, el('span', '', s.text), sources(s.studies)));
     for (const l of of((i) => i.t === 'line')) out.push([l.id, l, () => el('div', 'dt-line', l.text)]);
     for (const m of of((i) => i.t === 'med')) out.push([m.id, m, () => med(m)]);
+    group('ideal', T.read.part_ideal, of((i) => i.t === 'ideal'), (d) => el('div', 'dt-ideal', el('small', '', T.read.ideal_aside), el('p', '', d.text)));
     group('step', T.read.part_step, of((i) => i.t === 'step'), (s, i) => el('div', 'dt-step', el('i', '', String(i + 1)), el('div', '', el('h3', '', s.title), el('p', '', s.text), s.who ? el('u', '', T.read.step_who + ': ' + s.who) : null, sources(s.studies))));
     for (const e of of((i) => i.t === 'end')) out.push([e.id, e, () => el('div', 'dt-end', e.text)]);
     const shut = of((i) => i.t === 'closed');
@@ -253,7 +255,7 @@
       const all = [...seen.values()];
       out.push([at + 'src', all.map((s) => s.id), () => el('div', '', part(T.read.part_sources), el('div', 'dt-note', fill(T.read.sources_count, { n: all.length })), sources(all))]);
     }
-    if (!writing) out.push([at + 'foot', 1, () => el('div', 'dt-foot', T.doctor, el('br'), T.read.made)]);
+    if (!writing) out.push([at + 'foot', 1, () => el('div', 'dt-foot', top && top.doctor ? [T.doctor, el('br')] : null, T.read.made)]);
     return out;
   }
   function mapNode(key, blocks) {
@@ -278,7 +280,7 @@
     if (live) out.push(['w0', 1, () => el('div', '', el('div', 'dt-note', T.free.pay_done), el('p', '', T.wait.intro))]);
     if (sys.length || live) out.push(['w1' + live, sys, () => el('div', 'dt-wait', act(1, T.wait.act1_head, T.wait.act1_sub),
       sys.length === 24 ? el('div', 'dt-count', fill(T.wait.act1_done, { in: sys.filter((s) => s.in).length })) : null,
-      sys.map((s) => el('div', 'dt-row ' + (s.in ? 'in' : 'out'), el('b', '', s.in ? T.wait.act1_in : T.wait.act1_out), el('span', '', el('strong', '', s.name + '. '), s.why))),
+      [true, false].map((yes) => { const l = sys.filter((s) => s.in === yes); return l.length ? el('div', 'dt-rows ' + (yes ? 'in' : 'out'), el('b', '', yes ? T.wait.act1_in : T.wait.act1_out), l.map((s) => el('div', 'dt-row', el('strong', '', s.name + (s.does ? ': ' + s.does : '') + '. '), s.why))) : null; }),
       live && sys.length < 24 ? work(T.wait.act1_checking) : null)]);
     if (st.length) out.push(['w2' + live, [st.length, used, live && view.work ? view.work.stage : ''], () => {
       const list = (l) => { const n = el('div', 'dt-studies', l.sort((a, b) => b.n - a.n).map(studyRow)); n.tabIndex = 0; return n; };
@@ -312,7 +314,8 @@
     $('restart').hidden = !talking;
     const doors = $('doors');
     doors.hidden = talking || Boolean(me.unsent);
-    if (!doors.hidden) doors.replaceChildren(...DOORS.map((d) => { const b = btn('dt-door', T.landing['door_' + d], () => { keep({ door: d }); draw(); }); b.setAttribute('aria-pressed', String(me.door === d)); return b; }));
+    if (!doors.hidden) doors.replaceChildren(...DOORS.map((d) => { const b = btn('dt-door', T.landing['door_' + d], () => { keep({ door: d }); draw(); }); b.setAttribute('aria-pressed', String(me.door === d)); return b; }),
+      el('div', 'dt-doorline', T.landing['door_' + me.door + '_line'], me.door === 'world' ? el('p', '', T.landing.door_world_limit) : null));
 
     const door = (view && view.door) || me.door;
     const flow = [['open', door, () => el('div', 'dt-q', T.chat['open_' + door])]];
@@ -321,6 +324,8 @@
     const reading = !finished && (st === 'reading' || (st === 'stuck' && view.paid));
     const shown = {};
     const once = (k, f) => { if (!shown[k]) { shown[k] = 1; f(); } };
+    const short = all.find((i) => i.t === 'wideq');
+    const openWide = () => { keep({ wide: true }); history.pushState({ wide: 1 }, ''); draw(); scrollTo(0, 0); };
     for (const i of all) {
       if (i.t === 'me') flow.push([i.id, i, () => bubble(i.text, i.picked)]);
       else if (i.t === 'q') flow.push([i.id, i, () => el('div', 'dt-q', el('small', '', fill(T.chat.counter, { n: i.k })), i.text)]);
@@ -335,6 +340,7 @@
         if (reading) flow.push(...waiting(all, true));
         else { const n = all.filter((x) => x.t === 'study').length; flow.push(['read-record', n, () => el('details', 'dt-old dt-hide-print', el('summary', '', fill(T.wait.act2_count, { n })), ...waiting(all, false).map((w) => w[2]()))]); }
       });
+      else if (i.at === 'wide') once('wideread', () => flow.push(mapNode('widemap', map('wide', all.filter((x) => x.at === 'wide'), st === 'answering' && view.work.stage === 'wide'))));
       else if (i.at === 'full') once('full', () => flow.push(mapNode('fullmap', map('full', full, !finished))));
     }
     if (reading && !shown.wait) flow.push(...waiting(all, true));
@@ -346,7 +352,9 @@
       flow.push(['busyfree', 1, () => work(T.free.working)]);
       if (open.length && !free.length) flow.push(['openlist', open.length, () => el('div', 'dt-wait', el('h3', '', T.wait.act2_head), el('div', 'dt-studies', open.map(studyRow)))]);
     } else if (st === 'reading' && full.length) flow.push(['busyfull', 1, () => work(T.wait.act3_checking)]);
-    else if (st === 'answering') flow.push(['busyans', 1, () => work(T.followup.working)]);
+    else if (st === 'answering') flow.push(['busyans', 1, () => work(view.work && view.work.stage === 'wide' ? T.wide.working : T.followup.working)]);
+    if (short && short.road === 'main' && st === 'asking' && !me.unsent) flow.push(['widemain', 1, () => el('div', '', el('div', 'dt-q', T.wide.main), el('div', 'dt-under', btn('dt-btn go', T.wide.main_button, openWide), btn('dt-chip quiet', T.wide.main_talk, () => say(T.wide.main_talk, { picked: true }))))]);
+    if (short && short.road === 'extra' && st === 'full_ready' && !me.unsent) flow.push(['wideoffer', 1, () => el('div', 'dt-offer dt-hide-print', el('h3', '', T.wide.offer_title), el('p', '', T.wide.offer), btn('dt-btn wide', T.wide.offer_button, openWide))]);
     if (st === 'reading') flow.push(['clock', 1, () => el('div', 'dt-note clock')]);
     const err = all.find((i) => i.t === 'error');
     if (err && !(view && view.busy)) flow.push(['err', [err.text, reading], () => el('div', 'dt-err', reading ? T.error.read_failed : err.text, el('br'), btn('dt-btn go', T.error.again, again))]);
@@ -372,6 +380,12 @@
       forget();
       draw();
     }), btn('dt-btn', T.chat.menu_restart_no, () => { restarting = false; draw(); })))]);
+    const showWide = Boolean(me.wide && short && ((short.road === 'main' && st === 'asking') || (short.road === 'extra' && st === 'full_ready')));
+    if (me.wide && !showWide && view && !view.busy) keep({ wide: false });
+    drawWide(showWide ? short : null);
+    $('thread').hidden = showWide;
+    $('dock').hidden = showWide;
+    if (showWide) return;
     steady(() => {
       place($('thread'), flow);
       // The free read moves into its fold when the full one starts, and out again never.
@@ -382,8 +396,56 @@
     follow(st, all);
   }
 
+  // The whole-life look: one page of short questions. The answers are kept on this device until they are sent.
+  let wideFor = '';
+  function drawWide(form) {
+    const box = $('wide');
+    box.hidden = !form;
+    if (!form) { wideFor = ''; box.replaceChildren(); return; }
+    if (wideFor === me.id) return;
+    wideFor = me.id;
+    const given = () => me.answers || {};
+    let kind = '';
+    const ask = (text, body) => { const g = el('div', 'dt-set', el('div', 'dt-legend', text), body); g.setAttribute('role', 'group'); g.setAttribute('aria-label', text); return g; };
+    const sets = form.questions.map((q) => {
+      const chips = q.options.map((o) => { const b = btn('dt-chip', o, () => {
+        const a = { ...given() };
+        if (a[q.id] === o) delete a[q.id]; else a[q.id] = o;
+        keep({ answers: a });
+        chips.forEach((c) => c.setAttribute('aria-pressed', String(a[q.id] === c.textContent)));
+      }); b.setAttribute('aria-pressed', String(given()[q.id] === o)); return b; });
+      const head = q.group === kind ? null : el('div', 'dt-k', q.group);
+      kind = q.group;
+      return [head, ask(q.q, el('div', 'dt-opts', chips))];
+    });
+    const note = el('textarea');
+    note.id = 'wide-note'; note.rows = 2; note.value = me.wideNote || ''; note.maxLength = 4000;
+    note.setAttribute('aria-label', T.wide.note);
+    note.addEventListener('input', () => { grow(note); keep({ wideNote: note.value }); });
+    const miss = el('div', 'dt-err');
+    miss.hidden = true;
+    miss.setAttribute('role', 'alert');
+    const cid = Math.random().toString(36).slice(2) + Date.now().toString(36);
+    const go = btn('dt-btn go wide', T.wide.submit, async () => {
+      miss.hidden = true;
+      go.disabled = true;
+      let r = null;
+      try { r = await call('/talk/' + me.id + '/wide', { answers: given(), note: note.value, cid }, 20000); } catch (_) { /* said below */ }
+      go.disabled = false;
+      if (r && r.ok) { keep({ wide: false, answers: {}, wideNote: '' }); if (history.state && history.state.wide) history.back(); followed = ''; draw(); look(); return; }
+      miss.textContent = r && r.error && r.code < 500 ? r.error : T.wide.failed;
+      miss.hidden = false;
+    });
+    const back = btn('dt-chip quiet', T.wide.back, () => { if (history.state && history.state.wide) history.back(); else { keep({ wide: false }); draw(); } });
+    box.replaceChildren(el('div', 'dt-under', back), el('h1', '', T.wide.head), el('p', '', T.wide.sub), form.known ? el('p', 'dt-note', fill(T.wide.known, { n: form.known })) : null,
+      ...sets.flat().filter(Boolean), ask(T.wide.note, el('div', 'dt-box', note)), miss, go);
+  }
+  addEventListener('popstate', () => { if (me.wide) { keep({ wide: false }); draw(); } });
+
   // Moves the page to what is new, once for each new thing.
   let followed = '';
+  // True unless the last thing that came in is the whole-life read.
+  const mineAfterWide = (all) => { const w = all.filter((i) => i.at === 'wide').map((i) => i.n), me_ = all.filter((i) => i.t === 'me').map((i) => i.n); return !w.length || Math.max(...me_) > Math.max(...w); };
   function follow(st, all) {
     if (restarting) return;
     const q = all.filter((i) => i.t === 'q').pop();
@@ -392,6 +454,7 @@
       : st === 'asking' && q ? q.id
       : st === 'reading_free' || st === 'free_ready' ? (all.some((i) => i.at === 'free') ? 'freemap' : 'busyfree')
       : st === 'reading' ? (all.some((i) => i.at === 'full') ? 'fullmap' : 'w0')
+      : (st === 'answering' && view.work && view.work.stage === 'wide') || (st === 'full_ready' && !mineAfterWide(all)) ? (all.some((i) => i.at === 'wide') ? 'widemap' : 'busyans')
       : st === 'full_ready' || st === 'answering' ? (all.some((i) => i.t === 'say') || st === 'answering' ? mine && mine.id : 'fullmap')
       : st === 'stopped' ? 'stop' : '';
     if (!target || followed === target) return;
@@ -451,7 +514,7 @@
       const miss = el('div', 'dt-err', T.chat.consent_missing);
       miss.id = 'consent-miss'; miss.hidden = true; miss.setAttribute('role', 'alert');
       c.addEventListener('change', () => { if (c.checked) miss.hidden = true; });
-      kids.push(el('label', 'dt-consent', c, el('span', '', T.chat.consent)), miss, el('div', 'dt-priv', T.chat.privacy_short + ' ', link('../privacy.html', T.chat.menu_privacy)));
+      kids.push(el('label', 'dt-consent', c, el('span', '', T.chat.consent)), miss, el('div', 'dt-priv', T.chat.privacy_short + ' ', link('../privacy.html', T.chat.menu_privacy)), el('div', 'dt-priv', T.landing.legal));
     }
     if (ask) kids.push(el('div', 'dt-priv', T.followup.head + ' · ' + fill(T.followup.left, { n: view.followups })));
     dock.replaceChildren(...kids);

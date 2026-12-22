@@ -91,10 +91,10 @@
 .dt-wait h3{font:600 1.04rem/1.25 var(--serif);margin:0 0 3px;display:flex;gap:9px;align-items:baseline}
 .dt-wait h3 i{font:500 .7rem/1 var(--mono);font-style:normal;color:var(--gold-dim)}
 .dt-wait>p{margin:0 0 10px;font-size:.88rem;line-height:1.4;color:var(--dim)}
-.dt-row{display:grid;grid-template-columns:44px 1fr;gap:8px;align-items:baseline;padding:5px 0;border-top:1px solid var(--rule);font-size:.9rem;line-height:1.35}
-.dt-row b{font:500 .62rem/1 var(--mono);letter-spacing:.1em;text-transform:uppercase}
-.dt-row.in b{color:var(--good)} .dt-row.out b{color:var(--dim)} .dt-row.out{color:var(--dim)}
-.dt-row span strong{font-weight:600}
+.dt-rows>b{display:block;font:500 .66rem/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;margin:14px 0 8px}
+.dt-rows.in>b{color:var(--good)} .dt-rows.out>b,.dt-rows.out{color:var(--dim)}
+.dt-row{padding:6px 0;border-top:1px solid var(--rule);font-size:.9rem;line-height:1.35}
+.dt-row strong{font-weight:600}
 .dt-study{padding:7px 0;border-top:1px solid var(--rule);font-size:.86rem;line-height:1.36}
 .dt-study a{color:var(--link);text-decoration:none}
 .dt-study small{display:block;font:400 .7rem/1.4 var(--mono);color:var(--dim)}
@@ -103,8 +103,17 @@
 .dt-err{border:1px solid var(--bad);border-left:4px solid var(--bad);background:var(--card);border-radius:8px;padding:11px 12px;margin:14px 0;font-size:.95rem;line-height:1.42}
 .dt-err .dt-btn{margin-top:9px}
 /* the whole-life look: one scrolling page of short questions */
-.dt-wl fieldset{border:0;border-top:1px solid var(--rule);padding:14px 0 6px;margin:0}
-.dt-wl legend{font:600 1.02rem/1.3 var(--serif);padding:0}
+.dt-wl h1{font-size:1.9rem;margin:14px 0 8px}.dt-wl>p{margin:0 0 14px;line-height:1.45}
+.dt-wl .dt-k{margin:12px 0 8px;border-top:1px solid var(--rule);padding-top:16px}
+.dt-set .dt-box{margin-top:10px}.dt-wl>.dt-btn{margin:16px 0 40px}
+.dt-chip[aria-pressed=true]{background:var(--oxblood);color:var(--parchment-soft);border-color:var(--oxblood)}
+.dt-well{font-weight:600}
+.dt-ideal{border-left:3px solid var(--gold);padding:2px 0 2px 12px;margin:0 0 14px}.dt-ideal small{color:var(--dim)}.dt-ideal p{margin:4px 0 0;line-height:1.45}
+.dt-doors .dt-doorline{flex-basis:100%;grid-column:1/-1}.dt-doorline p{margin:6px 0 0}
+.dt-doorline{color:var(--dim);font-size:.95rem;line-height:1.42;margin:10px 0 0}
+.dt-legal{margin-top:14px;font-size:.8rem;color:var(--dim)}
+.dt-set{padding:4px 0 12px}
+.dt-legend{font:600 1.02rem/1.3 var(--serif)}
 .dt-wl .dt-opts{grid-template-columns:1fr 1fr}
 @media (min-width:900px){.dt{padding-bottom:170px}.dt-q{font-size:1.36rem}}
 

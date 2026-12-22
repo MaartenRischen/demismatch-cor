@@ -12,26 +12,26 @@ window.DT_STRINGS = {
  },
  "med": {
   "head": "What you take",
+  "own": "You said you take: {{takes}}",
   "full": "Where no fault in the body is the cause, the drug gets replaced by the real thing, such as people who need you and give back. The drug comes down while the real thing comes in, because the real thing is hard to build under the influence. The taper is not a rule for every medication. Where stopping suddenly is biologically dangerous, as with certain drugs and alcohol, never stop suddenly, and do it with a doctor. Where no fault is the cause, the imbalance is the drug itself, and \"relapse\" after stopping is the original signal returning plus withdrawal. Where a fault is the cause, the drug may be treating a disease.",
   "raised": "About the medication you mentioned. Where no fault in the body is the cause, the drug gets replaced by the real thing, such as people who need you and give back. The drug comes down while the real thing comes in, because the real thing is hard to build under the influence. The taper is not a rule for every medication. Where stopping suddenly is biologically dangerous, as with certain drugs and alcohol, never stop suddenly, and do it with a doctor. Where no fault is the cause, the imbalance is the drug itself, and \"relapse\" after stopping is the original signal returning plus withdrawal. Where a fault is the cause, the drug may be treating a disease.",
   "low": "What you take stands in for something your days do not give you. It gets replaced by the real thing, such as people who need you and give back. It comes down while the real thing comes in, because the real thing is hard to build under the influence.",
   "body": "What you take treats a fault in the body, so it stays with the doctor who treats that. Stopping it suddenly can be dangerous: never stop it suddenly, and change nothing about it without a doctor."
  },
  "body_line": {
-  "fault": "{{what}} can come from a fault in the body. Only a doctor can find or rule out one, and that check comes first.",
+  "fault": "\"{{what}}\" can come from a fault in the body. Only a doctor can find or rule out one, and that check comes first.",
   "label": "\"{{label}}\" is psychiatry's name for symptoms often seen together. A disease is a fault in the body, and whoever claims one has to show it. Where no fault is the cause, what you feel is a normal human response to a life that does not give a human what a human needs."
  },
  "landing": {
   "title": "Ask the research about your own life.",
-  "sub": "Say what is going on, in your own words. It asks a few questions about what you said. Then it shows what is behind it, and every claim links to the study it comes from.",
-  "start": "Start",
+  "start": "Get your free first read",
   "doors_head": "What do you want decoded?",
   "door_situation": "Decode my situation",
-  "door_situation_line": "Something in your own life: a feeling, a habit, a person, a place you are stuck.",
+  "door_situation_line": "For when you feel bad, stuck or worn out and want to know why. It asks a few questions about what you said, then shows what is driving it and what to change first, with the study behind each claim.",
   "door_world": "Decode something in the world",
-  "door_world_line": "Something you see around you: why people do it, why it is the way it is.",
+  "door_world_line": "A news story, a public figure, a trend. Read through the same research.",
   "door_science": "Explore the science",
-  "door_science_line": "Ask what the studies say about a human need, and read them yourself.",
+  "door_science_line": "No case of your own needed. Ask why humans gossip, fall in love or follow leaders, and get the answer with its studies.",
   "how_head": "How it goes",
   "how_1_title": "You say what is going on",
   "how_1": "One sentence is enough. Type it or say it out loud.",
@@ -41,9 +41,15 @@ window.DT_STRINGS = {
   "how_3": "What is behind it, said plainly, with the studies linked.",
   "how_4_title": "The full read, if you want it",
   "how_4": "The whole map: how it came about, what each small thing you said stands for, your own part, and what to do first and with whom.",
-  "price": "First read free. Full read $12, once, with 3 follow-up questions and a look at your whole life. No subscription. Adults 18+.",
-  "what_it_is": "Written by AI from the studies in Cor, an open collection of research on what humans need. It is no therapy, no medical advice and no company.",
-  "danger": "In danger right now, or thinking of ending your life? This cannot help with that. Find a helpline in your country at findahelpline.com."
+  "price": "First read free. Full read $12, once, with 3 follow-up questions. No subscription. Adults 18+.",
+  "danger": "In danger right now, or thinking of ending your life? This cannot help with that. Find a helpline in your country at findahelpline.com.",
+  "lead": "Everything on this site comes out of Cor, an atlas of graded research on what humans need. Decode Talk uses that same source on your own life. It asks a few questions about what you said, then tells you what the research says is going on, claim by claim, with the study next to each one.",
+  "who": "People use it when something in their life feels wrong, when they're curious why one part of it goes the way it does, or when they want the studies on a question of their own.",
+  "examples_head": "A full example",
+  "examples_more": "More examples",
+  "examples_note": "The examples are written for this page from Cor's records, and the people in them are made up.",
+  "door_world_limit": "Decode Talk can't look anything up, and what it knows stops some months back. It knows nothing about this week's news. For anything recent, describe what happened or paste the article.",
+  "legal": "General information, not medical advice."
  },
  "chat": {
   "title": "Decode Talk",
@@ -53,7 +59,7 @@ window.DT_STRINGS = {
   "menu_restart_no": "Keep it",
   "menu_privacy": "What happens to my words",
   "menu_help": "Help in a crisis",
-  "open_situation": "What is going on? Say it the way you would tell a friend. One sentence is enough.",
+  "open_situation": "What is going on? One sentence is enough.",
   "open_world": "What do you want to understand? Name the thing people do, or the thing that puzzles you.",
   "open_science": "What do you want to know? Ask it as a question, such as: why do people need to be needed?",
   "box": "Type it, or tap the microphone",
@@ -71,7 +77,7 @@ window.DT_STRINGS = {
    "Up late after a bad night",
    "No fixed time, every day differs"
   ],
-  "consent": "I am 18 or older, and I agree that what I write here is used to make my read.",
+  "consent": "I am 18 or older, and I agree that what I write here is sent to Anthropic's AI to make my read.",
   "consent_missing": "Tick the box first. It is needed once.",
   "privacy_short": "Private. Deleted from our server after 24 hours.",
   "counter": "Question {{n}} of at most 5",
@@ -99,18 +105,19 @@ window.DT_STRINGS = {
   "pay_cancelled": "The payment was not completed and nothing was charged. Your first read is still here.",
   "pay_done": "Paid. Your full read starts now.",
   "more_questions_one": "One more question before the full read.",
-  "more_questions_two": "Two more questions before the full read."
+  "more_questions_two": "Two more questions before the full read.",
+  "box": "Is something wrong or missing? Say it, and this first read is made again"
  },
  "wait": {
-  "intro": "This takes about 3 minutes. You can lock your phone or leave this page. The work carries on, and the read will be here when you come back.",
+  "intro": "This takes one to two minutes. You can lock your phone or leave this page. The work carries on, and the read will be here when you come back.",
   "act1_head": "Which of the 24 systems are part of this",
-  "act1_sub": "Every human has these 24 systems. Each one is held against what you said.",
+  "act1_sub": "Your brain and body run on 24 systems, such as hunger, fear and the need for company. Each one is held against what you said.",
   "act1_checking": "Checking",
-  "act1_in": "In",
-  "act1_out": "Out",
+  "act1_in": "Part of this",
+  "act1_out": "Not part of this",
   "act1_done": "{{in}} of 24 are part of this.",
   "act2_head": "Reading the studies",
-  "act2_sub": "Every study opened for your read is listed here as it is opened. Tap one to see its record in Cor.",
+  "act2_sub": "Every study opened for your read is counted here. The ones that say something about your case are listed. Tap one to see its record in Cor.",
   "act2_count": "{{n}} studies opened",
   "act2_used": "{{n}} say something about your case",
   "act2_link": "See it in Cor",
@@ -120,7 +127,8 @@ window.DT_STRINGS = {
   "slow": "This is taking longer than usual. It is still working and nothing is lost.",
   "done": "Your full read is ready.",
   "seconds": "{{s}} s",
-  "minutes": "{{m}} min {{s}} s"
+  "minutes": "{{m}} min {{s}} s",
+  "act2_rest": "Show the {{n}} that were opened and set aside"
  },
  "read": {
   "head": "Your full read",
@@ -131,7 +139,7 @@ window.DT_STRINGS = {
   "part_detail": "What the small things mean",
   "part_system": "The systems at work",
   "part_takes": "What you take",
-  "part_step": "So now what",
+  "part_step": "Realistically, this week",
   "part_sources": "How we know",
   "detail_said": "You said",
   "detail_means": "What it stands for",
@@ -149,7 +157,11 @@ window.DT_STRINGS = {
   "changed": "The main cause is named differently here than in your first read. {{why}}",
   "save": "Save as PDF",
   "save_hint": "Your read is deleted from our server 24 hours after you started. Save it if you want to keep it.",
-  "made": "Written by AI from the studies in Cor. No medical advice."
+  "made": "Written by AI from the studies in Cor. No medical advice.",
+  "source_system": "How humans lived, on {{name}}. From Cor, the collection of studies this read is made from.",
+  "part_ideal": "In an ideal world",
+  "ideal_aside": "(That doesn't exist, we know.)",
+  "no_disease": "Nothing you describe is a disease. It is what a healthy human does in the days you have."
  },
  "followup": {
   "head": "Ask a follow-up, or push back",
@@ -161,6 +173,14 @@ window.DT_STRINGS = {
   "box_changed_line": "Your answer changed one part of the read: {{title}}."
  },
  "wide": {
+  "main": "For a read of your whole life there is one page of short questions, most of them a tap. What you already told is left out.",
+  "main_button": "Go to the questions",
+  "main_talk": "I'd rather just talk",
+  "back": "Back",
+  "known": "{{n}} questions are left out, because you already told it.",
+  "note": "Anything else about your days, in your own words",
+  "sent": "The whole-life look: {{n}} questions answered",
+  "failed": "Your answers did not get through. They are still here. Try again.",
   "offer_title": "The whole-life look",
   "offer": "Your read is about what you brought. This reads the rest of your life the same way: sleep, daylight, food, movement, touch, people, work, home and money. One page of short questions, most of them a tap. It is part of what you paid for and uses none of your follow-ups.",
   "offer_button": "Start the whole-life look",
@@ -199,7 +219,7 @@ window.DT_STRINGS = {
   "receipt_body": "You paid $12 once for one full read, 3 follow-up questions and the whole-life look. There is no subscription and nothing more will be charged."
  },
  "privacy": {
-  "more": "To write your read, your words are sent to Anthropic, the company whose AI does the writing. Anthropic keeps them for up to 30 days and then deletes them. On our own server your conversation and your read are deleted 24 hours after you started."
+  "more": "To write your read, your words are sent to Anthropic, the company whose AI does the writing. Anthropic deletes them within 30 days, unless it has to keep them longer to enforce its rules or by law. On our own server your conversation and your read are deleted 24 hours after you started."
  },
  "hard": "Hard to put into words",
  "med_title": "What you take",
@@ -235,5 +255,31 @@ window.DT_STRINGS = {
   "M22": "Pain",
   "M23": "Wanting to know",
   "M24": "Home"
+ },
+ "systems_does": {
+  "M1": "spotting danger and getting away",
+  "M2": "the drive to search and try",
+  "M3": "lasting ties with people you trust",
+  "M4": "practice where a mistake costs little",
+  "M5": "how others value you",
+  "M6": "whether your effort changes anything",
+  "M7": "when you sleep and wake",
+  "M8": "what your body does when ill",
+  "M9": "raising children together",
+  "M10": "a body made to move every day",
+  "M11": "sharing work and help beyond family",
+  "M12": "keeping away from what makes you ill",
+  "M13": "getting enough to eat",
+  "M14": "finding a partner and bonding",
+  "M15": "being held by someone you trust",
+  "M16": "people relying on you",
+  "M17": "demanding better treatment",
+  "M18": "the fear of being replaced by a rival",
+  "M19": "getting and keeping what you live on",
+  "M20": "water and salt",
+  "M21": "keeping your body at the right temperature",
+  "M22": "protecting what is hurt",
+  "M23": "finding out what you need to know",
+  "M24": "a safe place to come back to"
  }
 };
