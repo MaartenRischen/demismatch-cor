@@ -8,7 +8,7 @@ window.DT_STRINGS = {
    "Alcohol most days",
    "Rather not say"
   ],
-  "placeholder": "What you take, in your own words"
+  "placeholder": "What you take"
  },
  "med": {
   "head": "What you take",
@@ -62,7 +62,7 @@ window.DT_STRINGS = {
   "open_situation": "What is going on? One sentence is enough.",
   "open_world": "What do you want to understand? Name the thing people do, or the thing that puzzles you.",
   "open_science": "What do you want to know? Ask it as a question, such as: why do people need to be needed?",
-  "box": "Type it, or tap the microphone",
+  "box": "Type or speak",
   "box_answer": "Your answer",
   "send": "Send",
   "mic": "Speak",
@@ -98,7 +98,7 @@ window.DT_STRINGS = {
   "closed_head": "In the full read",
   "closed_hint": "Opens with the full read",
   "offer_title": "The full read",
-  "offer": "It opens the {{n}} closed parts above and adds what to do first and with whom. Every claim links to its study. After it you can ask 3 follow-up questions and have the rest of your life read the same way.",
+  "offer": "It opens the {{n}} closed parts above and adds what to do first and with whom. Every study is linked. After it you can ask 3 follow-up questions and have the rest of your life read the same way.",
   "offer_button": "Get the full read - $12",
   "offer_small": "One payment of $12. No subscription.",
   "offer_refunds": "Refunds",
@@ -106,7 +106,8 @@ window.DT_STRINGS = {
   "pay_done": "Paid. Your full read starts now.",
   "more_questions_one": "One more question before the full read.",
   "more_questions_two": "Two more questions before the full read.",
-  "box": "Is something wrong or missing? Say it, and this first read is made again"
+  "box": "Something wrong? Say it",
+  "box_line": "Is something wrong or missing? Say it, and this first read is made again."
  },
  "wait": {
   "intro": "This takes one to two minutes. You can lock your phone or leave this page. The work carries on, and the read will be here when you come back.",
@@ -137,7 +138,7 @@ window.DT_STRINGS = {
   "part_good": "What already fits",
   "part_own": "Your part",
   "part_detail": "What the small things mean",
-  "part_system": "The systems at work",
+  "part_system": "What is at work in you",
   "part_takes": "What you take",
   "part_step": "Realistically, this week",
   "part_sources": "How we know",
@@ -158,14 +159,21 @@ window.DT_STRINGS = {
   "save": "Save as PDF",
   "save_hint": "Your read is deleted from our server 24 hours after you started. Save it if you want to keep it.",
   "made": "Written by AI from the studies in Cor. No medical advice.",
-  "source_system": "How humans lived, on {{name}}. From Cor, the collection of studies this read is made from.",
+  "source_system": "Cor on {{name}}: what it is for, how humans lived with it, and the studies behind it.",
   "part_ideal": "In an ideal world",
   "ideal_aside": "(That doesn't exist, we know.)",
-  "no_disease": "Nothing you describe is a disease. It is what a healthy human does in the days you have."
+  "no_disease": "Nothing you describe is a disease. It is what a healthy human does in the days you have.",
+  "grades": {
+   "tested many times": "Tested many times: several groups found it.",
+   "tested once": "Tested once: one good study found it, and no other group has repeated it yet.",
+   "seen in animals": "Seen in animals: not tested in people yet.",
+   "argued, not yet tested": "Argued, not yet tested: a reasoned case that nobody has tested directly.",
+   "contested": "Contested: there are studies on both sides."
+  }
  },
  "followup": {
   "head": "Ask a follow-up, or push back",
-  "box": "Ask about any part, or say where it is wrong",
+  "box": "Ask about any part",
   "left": "{{n}} of 3 left",
   "left_none": "You have used your 3 follow-up questions.",
   "working": "Reading your question against your read and the studies",
@@ -177,7 +185,7 @@ window.DT_STRINGS = {
   "main_button": "Go to the questions",
   "main_talk": "I'd rather just talk",
   "back": "Back",
-  "known": "{{n}} questions are left out, because you already told it.",
+  "known": "{{n}} questions are left out, because you already answered them.",
   "note": "Anything else about your days, in your own words",
   "sent": "The whole-life look: {{n}} questions answered",
   "failed": "Your answers did not get through. They are still here. Try again.",
@@ -198,7 +206,9 @@ window.DT_STRINGS = {
   "failed": "That did not work, and the fault is on our side. What you wrote is still here.",
   "again": "Try again",
   "read_failed": "Your full read could not be finished. Your payment is safe: run it again at no cost.",
-  "read_failed_twice": "It failed a second time. Write to {{email}} with the word REFUND and you get your $12 back.",
+  "read_failed_twice": "Your full read failed a second time, so you do not get it.",
+  "refund_sent": "Your payment was refunded in full. You do not have to do anything.",
+  "refund_not_sent": "The refund did not go through by itself. Write to help@demismatch.com with the word REFUND and we send it by hand.",
   "part_left_out": "One part could not be backed by a study and was left out.",
   "full_today": "Decode Talk is full for today. It opens again at midnight UTC. Your conversation is kept for 24 hours.",
   "too_long": "That is more than fits in one message. Send the first part, then the rest.",
@@ -281,5 +291,48 @@ window.DT_STRINGS = {
   "M22": "protecting what is hurt",
   "M23": "finding out what you need to know",
   "M24": "a safe place to come back to"
+ },
+ "how": {
+  "title": "How Decode Talk works",
+  "lead": "You say what is going on. It asks a few questions about what you said. Then it writes your read from the studies in Cor, and every study is linked.",
+  "parts": [
+   [
+    "You say it in your own words",
+    "One sentence is enough. Type it or say it out loud. If it is hard to put into words, tap \"Hard to put into words\" and it starts with what you did yesterday."
+   ],
+   [
+    "It asks at most five questions",
+    "Each question is made from what you just said. Nobody gets a fixed list. Under every question there is \"Give me options\": plain answers you can tap. One question is the same for everyone: whether you take or use anything on most days. The read needs to know, and it never tells you what to do about a medicine."
+   ],
+   [
+    "Your first read is free",
+    "It says in one sentence what is behind the thing you came with, and shows the first part of the map: what you feel, what that feeling is for, and one thing you had not put together. The studies are linked."
+   ],
+   [
+    "The full read costs $12, once",
+    "It is the whole map on one page: what is at work in you and what it was for when humans lived in camps of a few dozen, how it came about, your own part, what the small things you said show, and what to do this week and with whom. You can ask 3 follow-up questions. The whole-life look is included: one page of short questions about the rest of your days, and a read of those. No subscription."
+   ],
+   [
+    "What happens while you wait",
+    "The full read takes one to two minutes, and the page shows the work as it is done. Your brain and body run on 24 systems, such as hunger, fear and the need for company. Each is held against what you said. Then the studies are opened, and you see each one that says something about your case. Then the read is written, and every part is checked against its studies before it shows. You can lock your phone. It carries on."
+   ],
+   [
+    "Where it comes from",
+    "Everything comes out of Cor, an atlas of graded research on what humans need. Each study in your read is linked to its record there, with its grade. Tested many times: several groups found it. Tested once: one good study found it, and no other group has repeated it yet. Seen in animals: not tested in people yet. Argued, not yet tested: a reasoned case that nobody has tested directly. Contested: there are studies on both sides. A sentence about you alone has no study under it. That is the read drawing a conclusion from what you said."
+   ],
+   [
+    "Who writes it",
+    "An AI writes the questions and the read: Claude, made by Anthropic. A second pass checks each part against its studies, and a last one reads the whole text before you see it. No person reads your conversation."
+   ],
+   [
+    "What it is not",
+    "It is no therapy, no medical advice and no company. It cannot examine you, and it does not replace a doctor. If you are in danger or thinking of ending your life, it stops and gives you a helpline."
+   ],
+   [
+    "What happens to your words",
+    "There is no account and no name. To write your read, your words are sent to Anthropic. Anthropic deletes them within 30 days, unless it has to keep them longer to enforce its rules or by law. On our own server your conversation and your read are deleted 24 hours after you started, so save the read if you want to keep it."
+   ]
+  ],
+  "start": "Get your free first read"
  }
 };

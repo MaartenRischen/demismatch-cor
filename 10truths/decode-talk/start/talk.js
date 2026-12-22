@@ -222,6 +222,13 @@
         top.well ? el('p', 'dt-well', T.read.no_disease) : null,
         full && top.changed ? el('p', '', fill(T.read.changed, { why: top.changed })) : null)]);
     }
+    const group = (key, title, rows, make) => {
+      if (!rows.length) return;
+      out.push([at + key, title, () => part(title)]);
+      rows.forEach((r, i) => out.push([r.id, [r, i], () => make(r, i)]));
+    };
+    // The full read opens with what is at work, then the chain (F11).
+    group('sys', T.read.part_system, of((i) => i.t === 'system'), (s) => el('div', 'dt-sys', el('b', '', s.name + (s.does ? ': ' + s.does : '')), s.age ? el('em', '', fill(T.read.system_age, { age: s.age })) : null, el('span', '', s.text), sources(s.studies)));
     let first = true;
     for (const b of of((i) => i.t === 'box' && i.part !== 'good' && i.part !== 'own')) {
       const head = b.head || (first && full ? T.read.part_chain : '');
@@ -230,15 +237,9 @@
       out.push([b.id, b, () => box(b, full)]);
       first = false;
     }
-    const group = (key, title, rows, make) => {
-      if (!rows.length) return;
-      out.push([at + key, title, () => part(title)]);
-      rows.forEach((r, i) => out.push([r.id, [r, i], () => make(r, i)]));
-    };
     group('good', T.read.part_good, of((i) => i.part === 'good' && i.t === 'box'), (b) => box(b, true));
     group('own', T.read.part_own, of((i) => i.part === 'own' && i.t === 'box'), (b) => box(b, true));
     group('det', T.read.part_detail, of((i) => i.t === 'detail'), (d) => el('div', 'dt-det', el('q', '', d.said), el('span', '', d.means), sources(d.studies)));
-    group('sys', T.read.part_system, of((i) => i.t === 'system'), (s) => el('div', 'dt-sys', el('b', '', s.name), s.age ? el('em', '', fill(T.read.system_age, { age: s.age })) : null, el('span', '', s.text), sources(s.studies)));
     for (const l of of((i) => i.t === 'line')) out.push([l.id, l, () => el('div', 'dt-line', l.text)]);
     for (const m of of((i) => i.t === 'med')) out.push([m.id, m, () => med(m)]);
     group('ideal', T.read.part_ideal, of((i) => i.t === 'ideal'), (d) => el('div', 'dt-ideal', el('small', '', T.read.ideal_aside), el('p', '', d.text)));
@@ -253,7 +254,8 @@
       const seen = new Map();
       for (const i of list) for (const s of i.studies || []) if (!seen.has(s.id)) seen.set(s.id, s);
       const all = [...seen.values()];
-      out.push([at + 'src', all.map((s) => s.id), () => el('div', '', part(T.read.part_sources), el('div', 'dt-note', fill(T.read.sources_count, { n: all.length })), sources(all))]);
+      out.push([at + 'src', all.map((s) => s.id), () => el('div', '', part(T.read.part_sources), el('div', 'dt-note', fill(T.read.sources_count, { n: all.length })), sources(all),
+        Object.keys(T.read.grades).filter((g) => all.some((s) => s.word === g)).map((g) => el('div', 'dt-note', T.read.grades[g])))]);
     }
     if (!writing) out.push([at + 'foot', 1, () => el('div', 'dt-foot', top && top.doctor ? [T.doctor, el('br')] : null, T.read.made)]);
     return out;
@@ -330,7 +332,7 @@
       if (i.t === 'me') flow.push([i.id, i, () => bubble(i.text, i.picked)]);
       else if (i.t === 'q') flow.push([i.id, i, () => el('div', 'dt-q', el('small', '', fill(T.chat.counter, { n: i.k })), i.text)]);
       else if (i.t === 'say') flow.push([i.id, i, () => el('div', 'dt-q say', i.text, sources(i.studies))]);
-      else if (i.t === 'stop') flow.push([i.id, i, () => el('div', 'dt-line stop', i.text)]);
+      else if (i.t === 'stop') flow.push([i.id, i, () => el('div', '', el('div', 'dt-line stop', i.text), i.paid ? el('div', 'dt-note', i.refunded ? T.error.refund_sent : T.error.refund_not_sent) : null)]);
       else if (i.at === 'free') once('free', () => {
         const m = mapNode('freemap', map('free', free, st === 'reading_free'));
         if (reading || finished) flow.push(['oldfree', 1, () => el('details', 'dt-old', el('summary', '', T.free.head))], ['freemap-in', 1, () => el('span')]);
@@ -357,7 +359,7 @@
     if (short && short.road === 'extra' && st === 'full_ready' && !me.unsent) flow.push(['wideoffer', 1, () => el('div', 'dt-offer dt-hide-print', el('h3', '', T.wide.offer_title), el('p', '', T.wide.offer), btn('dt-btn wide', T.wide.offer_button, openWide))]);
     if (st === 'reading') flow.push(['clock', 1, () => el('div', 'dt-note clock')]);
     const err = all.find((i) => i.t === 'error');
-    if (err && !(view && view.busy)) flow.push(['err', [err.text, reading], () => el('div', 'dt-err', reading ? T.error.read_failed : err.text, el('br'), btn('dt-btn go', T.error.again, again))]);
+    if (err && !(view && view.busy)) flow.push(['err', [err.text, reading, err.over], () => err.over ? el('div', 'dt-err', T.error.read_failed_twice + ' ' + (err.refunded ? T.error.refund_sent : T.error.refund_not_sent)) : el('div', 'dt-err', reading ? T.error.read_failed : err.text, el('br'), btn('dt-btn go', T.error.again, again))]);
     if (notice) flow.push(['notice', notice, () => el('div', 'dt-err', notice)]);
     if (st === 'free_ready' && !me.unsent) {
       const n = free.filter((i) => i.t === 'closed').length;
@@ -540,7 +542,8 @@
 
   // Back from the payment page.
   const cs = asked.get('paid');
-  if (asked.has('paid') || asked.has('door')) history.replaceState(null, '', location.pathname);
+  if (asked.has('cancelled')) notice = T.free.pay_cancelled;
+  if (asked.has('paid') || asked.has('door') || asked.has('cancelled')) history.replaceState(null, '', location.pathname);
   draw();
   if (me.id && cs) { paying = true; call('/talk/' + me.id + '/paid', { checkoutSessionId: cs }, 20000).catch(() => {}).finally(() => { paying = false; look(); }); }
   if (me.id) look(); else if (me.unsent) send(me.unsent);
