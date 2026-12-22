@@ -44,7 +44,7 @@
 .corpus-app .cx-stat.supp .n { color: var(--muted); }
 
 /* ---------- toolbar ---------- */
-.corpus-app .cx-toolbar { position: sticky; top: 0; z-index: 30; margin: 22px 0 0;
+.corpus-app .cx-toolbar { position: sticky; top: var(--bar, 0px); transition: top .22s ease; z-index: 30; margin: 22px 0 0;
   background: rgba(236, 224, 196, .92); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
   border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
 .corpus-app .cx-tb-in { padding: 13px 0; display: flex; flex-wrap: wrap; gap: 12px 14px; align-items: center; }

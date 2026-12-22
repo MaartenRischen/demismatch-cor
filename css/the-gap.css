@@ -76,7 +76,7 @@
   border-bottom: 1px solid var(--border);
   padding-bottom: 0.55rem;
   margin: 0 0 1.2rem;
-  position: sticky; top: 0;
+  position: sticky; top: var(--bar, 0px); transition: top .22s ease;
   background: linear-gradient(var(--bg) 70%, transparent);
   z-index: 1;
 }
