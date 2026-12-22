@@ -143,7 +143,7 @@
   async function again() { notice = ''; try { await call('/talk/' + me.id + '/again', {}); } catch (_) { /* the look says how it is */ } look(); }
 
   // -- the microphone ----------------------------------------------------------------------------------------------
-  const Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const Rec = window.isSecureContext && (window.SpeechRecognition || window.webkitSpeechRecognition);   // on a plain http address the browser refuses the microphone
   let mic = null, micNote = '';
   function stopMic() { if (mic) { const m = mic; mic = null; micNote = ''; try { m.stop(); } catch (_) { /* gone */ } } }
   function startMic() {
