@@ -115,10 +115,10 @@
   }
   const say = (text, how = {}) => {
     const words = String(text || '').trim();
-    if (!words && !how.hard) return;
+    if (!words && !how.hard && !how.facts) return;
     if (words.length > 20000) { notice = T.error.too_long; draw(); return; }
     stopMic();
-    send({ text: words, picked: Boolean(how.picked), hard: Boolean(how.hard), cid: Math.random().toString(36).slice(2) + Date.now().toString(36) });
+    send({ text: words, picked: Boolean(how.picked), hard: Boolean(how.hard), ...(how.facts ? { facts: how.facts, list: how.list } : {}), cid: Math.random().toString(36).slice(2) + Date.now().toString(36) });
   };
 
   function forget() {
@@ -284,6 +284,70 @@
 
   // The wait: what the server really did, in the order it did it.
   const studyRow = (s) => el('div', 'dt-study' + (s.kept || s.t === 'open' ? ' used' : ''), link(s.url, s.title), el('small', '', [names(s.authors) || s.short, s.year].filter(Boolean).join(', ')));
+  // One screen of plain facts about yesterday. What is tapped stays on this device until it is sent.
+  function factList(form) {
+    const on = new Set(me.tapped || []);
+    const go = btn('dt-btn go', T.facts.send, () => { const l = form.list.filter((f) => on.has(f.id)); if (l.length) { keep({ tapped: null }); say('', { picked: true, facts: l.map((f) => f.id), list: l.map((f) => f.text) }); } });
+    const tell = () => { go.disabled = !on.size; };
+    const chips = form.list.map((f) => { const b = btn('dt-chip', f.text, () => { if (on.has(f.id)) on.delete(f.id); else on.add(f.id); b.setAttribute('aria-pressed', String(on.has(f.id))); keep({ tapped: [...on] }); tell(); }); b.setAttribute('aria-pressed', String(on.has(f.id))); return b; });
+    tell();
+    const none = (ids, text) => { keep({ tapped: null }); say('', { picked: true, facts: ids, list: [text] }); };
+    return el('div', 'dt-facts', el('div', 'dt-opts', chips), el('div', 'dt-under', go, btn('dt-chip quiet', T.facts.none, () => none([], T.facts.none)), btn('dt-chip quiet', T.chat.skip, () => none(['skip'], T.chat.skipped))));
+  }
+
+  // The wait of the first read, one true line at a time: their words, the system they are held against, how much there is on it, each
+  // study with what became of it. The systems that do not fit go by as well. "told" is how far the page has got; nothing is made up to fill it.
+  let told = 0, telling = 0;
+  function heldLines(all) {
+    const sys = all.filter((i) => i.t === 'held'), st = all.filter((i) => i.t === 'open'), out = [], done = new Set();
+    for (const h of [...sys].sort((a, b) => (b.in ? 1 : 0) - (a.in ? 1 : 0) || a.n - b.n)) {
+      if (!h.in) continue;
+      out.push(['h' + h.s, () => el('div', 'dt-hl in', h.said ? el('q', '', h.said) : null, el('strong', '', h.name), el('small', '', fill(T.held.findings, { n: h.found })), h.why ? el('span', '', h.why) : null)]);
+      for (const s of st.filter((x) => x.sys === h.name)) { done.add(s.id); out.push(['s' + s.id, () => heldStudy(s)]); }
+    }
+    const rest = st.filter((s) => !done.has(s.id)), no = sys.filter((h) => !h.in).sort((a, b) => a.n - b.n);
+    while (rest.length || no.length) {
+      const h = no.shift(), s = rest.shift();
+      if (h) out.push(['h' + h.s, () => el('div', 'dt-hl out', el('strong', '', h.name), el('small', '', fill(T.held.findings, { n: h.found })), el('span', '', T.held.out + ' ' + h.why))]);
+      if (s) out.push(['s' + s.id, () => heldStudy(s)]);
+    }
+    return out;
+  }
+  const heldStudy = (s) => el('div', 'dt-hl study' + (s.kept ? ' used' : ''), link(s.url, s.title), el('small', '', [names(s.authors) || s.short, s.year, s.kept ? T.held.kept : T.held.aside].filter(Boolean).join(' · ')));
+  function heldLive(all) {
+    let node = drawn.get('heldlive');
+    if (!node) {
+      const list = el('div', 'dt-held-list');
+      list.setAttribute('aria-live', 'off');
+      node = { sig: '""', node: el('div', 'dt-wait dt-held', el('h3', '', T.held.head), el('div', 'dt-count'), list) };
+      drawn.set('heldlive', node);
+      told = 0;
+    }
+    const step = () => {
+      clearTimeout(telling);
+      if (!node.node.isConnected && told) return;
+      const lines = heldLines([...items.values()].filter((i) => !i.gone));
+      const list = node.node.querySelector('.dt-held-list');
+      const has = new Set([...list.children].map((c) => c.dataset.line));
+      const next = lines.find(([k]) => !has.has(k));
+      if (next) { const n = next[1](); n.dataset.line = next[0]; n.classList.add('dt-new'); list.append(n); told++; list.scrollTop = list.scrollHeight; }
+      const s = list.querySelectorAll('.in,.out').length, n = list.querySelectorAll('.study').length;
+      node.node.querySelector('.dt-count').textContent = fill(T.held.count, { s, n });
+      telling = setTimeout(step, next ? 420 : 900);
+    };
+    if (!telling || !node.node.isConnected) { clearTimeout(telling); telling = setTimeout(step, 30); }
+    return ['heldlive', '', () => node.node];
+  }
+  // Afterwards: the first box of the read. What fits, with their words; everything else behind a tap.
+  function heldBox(all) {
+    const sys = all.filter((i) => i.t === 'held');
+    if (!sys.length) return null;
+    const inn = sys.filter((h) => h.in), top = inn.filter((h) => h.said).slice(0, 5);
+    return ['heldbox', [sys, all.filter((i) => i.t === 'open').length], () => el('div', 'dt-b dt-heldbox', el('h3', '', T.held.box_title), el('p', '', fill(T.held.box_line, { in: inn.length, out: sys.length - inn.length })),
+      top.length ? el('ul', '', top.map((h) => el('li', '', el('strong', '', h.name), ' ', el('q', '', h.said)))) : null,
+      el('details', 'dt-hide-print', el('summary', '', el('span', 'is-shut', T.held.box_all), el('span', 'is-open', T.read.close)), heldLines(all).map((l) => l[1]())))];
+  }
+
   function waiting(all, live) {
     const out = [];
     const sys = all.filter((i) => i.t === 'sys').sort((a, b) => (b.in ? 1 : 0) - (a.in ? 1 : 0) || a.n - b.n);
@@ -293,7 +357,7 @@
     if (live) out.push(['w0', 1, () => el('div', '', el('div', 'dt-note', T.free.pay_done), el('p', '', T.wait.intro))]);
     if (sys.length || live) out.push(['w1' + live, sys, () => el('div', 'dt-wait', act(1, T.wait.act1_head, T.wait.act1_sub),
       sys.length === 24 ? el('div', 'dt-count', sys.filter((s) => s.in).length === 1 ? T.wait.act1_done_one : fill(T.wait.act1_done, { in: sys.filter((s) => s.in).length })) : null,
-      [true, false].map((yes) => { const l = sys.filter((s) => s.in === yes); return l.length ? el('div', 'dt-rows ' + (yes ? 'in' : 'out'), el('b', '', yes ? T.wait.act1_in : T.wait.act1_out), l.map((s) => el('div', 'dt-row', el('strong', '', s.name + (s.does ? ': ' + s.does : '') + '. '), s.why))) : null; }),
+      [true, false].map((yes) => { const l = sys.filter((s) => s.in === yes); return l.length ? el('div', 'dt-rows ' + (yes ? 'in' : 'out'), el('b', '', yes ? T.wait.act1_in : T.wait.act1_out), l.map((s) => el('div', 'dt-row', el('strong', '', s.name + (s.does ? ': ' + s.does : '') + '. '), s.why, s.said ? el('q', '', s.said) : null, s.found ? el('small', '', fill(T.held.findings, { n: s.found })) : null))) : null; }),
       live && sys.length < 24 ? work(T.wait.act1_checking) : null)]);
     if (st.length) out.push(['w2' + live, [st.length, used, live && view.work ? view.work.stage : ''], () => {
       const list = (l) => { const n = el('div', 'dt-studies', l.sort((a, b) => b.n - a.n).map(studyRow)); n.tabIndex = 0; return n; };
@@ -350,13 +414,20 @@
     const short = all.find((i) => i.t === 'wideq');
     const openWide = () => { keep({ wide: true }); history.pushState({ wide: 1 }, ''); draw(); scrollTo(0, 0); };
     for (const i of all) {
-      if (i.t === 'me') flow.push([i.id, i, () => bubble(i.text, i.picked)]);
+      if (i.t === 'me') flow.push([i.id, i, () => (i.list ? el('div', 'dt-tapped', i.list.map((x) => bubble(x, true))) : bubble(i.text, i.picked))]);
+      else if (i.t === 'facts') {
+        flow.push([i.id, i.text, () => el('div', 'dt-q', i.text)]);
+        if (i.open && st === 'asking' && !me.unsent) flow.push(['factlist', 1, () => factList(i)]);
+      }
       else if (i.t === 'q') flow.push([i.id, [i, view && view.max], () => el('div', 'dt-q', el('small', '', fill(T.chat.counter, { n: i.k, max: Math.max(i.k, (view && view.max) || 5) })), i.text)]);
       else if (i.t === 'say') flow.push([i.id, i, () => el('div', 'dt-q say', i.text, sources(i.studies))]);
       else if (i.t === 'stop') flow.push([i.id, i, () => el('div', '', el('div', 'dt-line stop', i.text), i.paid ? el('div', 'dt-note', i.refunded ? T.error.refund_sent : T.error.refund_not_sent) : null)]);
       else if (i.at === 'free') once('free', () => {
         if (grows) return;
-        const m = mapNode('freemap', map('free', free, st === 'reading_free'));
+        const blocks = map('free', free, st === 'reading_free');
+        const held = heldBox(all);
+        if (held) blocks.splice(blocks.findIndex((b) => b[0] === 'freehead') + 1, 0, held);
+        const m = mapNode('freemap', blocks);
         if (reading || finished) flow.push(['oldfree', 1, () => el('details', 'dt-old', el('summary', '', T.free.head))], ['freemap-in', 1, () => el('span')]);
         else flow.push(m);
       });
@@ -369,13 +440,11 @@
     }
     if (reading && !shown.wait) flow.push(...waiting(all, true));
     if (grows && !shown.full) flow.push(fullMap());
-    if (me.unsent) flow.push(['unsent', me.unsent.cid, () => bubble(me.unsent.text || T.chat.vague, me.unsent.picked || me.unsent.hard)]);
-    const open = all.filter((i) => i.t === 'open');
+    if (me.unsent) flow.push(['unsent', me.unsent.cid, () => (me.unsent.list ? el('div', 'dt-tapped', me.unsent.list.map((x) => bubble(x, true))) : bubble(me.unsent.text || T.chat.vague, me.unsent.picked || me.unsent.hard))]);
     if (misses >= 2) flow.push(['offline', 1, () => el('div', 'dt-err', T.error.offline)]);
     else if (me.unsent || st === 'thinking' || (talking && !view)) flow.push(['busy', 1, () => work(T.chat.reading)]);
     else if (st === 'reading_free') {
-      flow.push(['busyfree', 1, () => work(T.free.working)]);
-      if (open.length && !free.length) flow.push(['openlist', open.length, () => el('div', 'dt-wait', el('h3', '', T.wait.act2_head), el('div', 'dt-studies', open.map(studyRow)))]);
+      flow.push(all.some((i) => i.t === 'held' || i.t === 'open') && !all.some((i) => i.at === 'free') ? heldLive(all) : ['busyfree', 1, () => work(T.free.working)]);
     } else if (st === 'reading' && full.length) flow.push(['busyfull', 1, () => work(T.wait.act3_checking)]);
     else if (st === 'answering') flow.push(['busyans', 1, () => work(view.work && view.work.stage === 'wide' ? T.wide.working : T.followup.working)]);
     if (short && short.road === 'main' && st === 'asking' && !me.unsent) flow.push(['widemain', 1, () => el('div', '', el('div', 'dt-q', T.wide.main), el('div', 'dt-under', btn('dt-btn go', T.wide.main_button, openWide), btn('dt-chip quiet', T.wide.main_talk, () => say(T.wide.main_talk, { picked: true }))))]);
@@ -477,8 +546,9 @@
     const q = all.filter((i) => i.t === 'q').pop();
     const mine = all.filter((i) => i.t === 'me').pop();
     const target = me.unsent ? 'unsent'
+      : st === 'asking' && all.some((i) => i.t === 'facts' && i.open) ? 'facts'
       : st === 'asking' && q ? q.id
-      : st === 'reading_free' || st === 'free_ready' ? (all.some((i) => i.at === 'free') ? 'freemap' : 'busyfree')
+      : st === 'reading_free' || st === 'free_ready' ? (all.some((i) => i.at === 'free') ? 'freemap' : drawn.get('heldlive')?.node.isConnected ? 'heldlive' : 'busyfree')
       : st === 'reading' ? (all.some((i) => i.at === 'full') ? 'fullmap' : 'w0')
       : (st === 'answering' && view.work && view.work.stage === 'wide') || (st === 'full_ready' && !mineAfterWide(all)) ? (all.some((i) => i.at === 'wide') ? 'widemap' : 'busyans')
       : st === 'full_ready' || st === 'answering' ? (all.some((i) => i.t === 'say') || st === 'answering' ? mine && mine.id : 'fullmap')
@@ -503,13 +573,14 @@
     const st = view ? view.status : 'new';
     const q = [...items.values()].filter((i) => i.t === 'q' && !i.gone).sort((a, b) => a.n - b.n).pop();
     const first = !me.id;
-    const asks = Boolean(st === 'asking' && q);
+    const facts = [...items.values()].find((i) => i.t === 'facts' && i.open && !i.gone);
+    const asks = Boolean(st === 'asking' && (q || facts));
     const redo = Boolean(st === 'free_ready' && view.redos > 0);
     const ask = Boolean(st === 'full_ready' && view.followups > 0);
     const on = !me.unsent && !sending && (first || asks || redo || ask);
-    const opts = asks && Array.isArray(q.options) && q.options.length > 0;
+    const opts = asks && !facts && Array.isArray(q.options) && q.options.length > 0;
     const showOpts = opts && noOptions !== q.id && (q.open || wantOptions === q.id);
-    const sig = JSON.stringify([on, first, me.door, asks && q.id, showOpts, redo, ask, view && view.followups, Boolean(mic), micNote, st === 'full_ready']);
+    const sig = JSON.stringify([on, first, me.door, asks && (facts ? 'facts' : q.id), showOpts, redo, ask, view && view.followups, Boolean(mic), micNote, st === 'full_ready']);
     if (sig === dockSig) return;
     dockSig = sig;
     const had = document.activeElement && document.activeElement.id === 'box';
@@ -531,8 +602,13 @@
     const kids = [el('div', 'dt-box', t, m, s)];
     if (micNote) kids.push(el('div', 'dt-priv', micNote));
     const hide = () => { wantOptions = ''; noOptions = q.id; drawDock(); };
-    if (showOpts) kids.push(el('div', 'dt-opts', q.options.map((o) => btn('dt-chip', o, () => say(o, { picked: true }))), btn('dt-chip quiet', T.chat.options_none, () => { hide(); $('box').focus(); })));
-    if (asks) kids.push(el('div', 'dt-under', opts ? btn('dt-chip', showOpts ? T.chat.options_hide : T.chat.options, () => { if (showOpts) hide(); else { noOptions = ''; wantOptions = q.id; drawDock(); } }) : null, btn('dt-chip quiet', T.chat.skip, () => say(T.chat.skipped, { picked: true }))));
+    if (showOpts && q.many) {
+      const on = new Set();
+      const send_ = btn('dt-btn go', T.chat.send_tapped, () => { if (on.size) say(q.options.filter((o) => on.has(o)).join(' / '), { picked: true }); });
+      send_.disabled = true;
+      kids.push(el('div', 'dt-priv', T.chat.many), el('div', 'dt-opts', q.options.map((o) => { const b = btn('dt-chip', o, () => { if (on.has(o)) on.delete(o); else on.add(o); b.setAttribute('aria-pressed', String(on.has(o))); send_.disabled = !on.size; }); b.setAttribute('aria-pressed', 'false'); return b; })), el('div', 'dt-under', send_, btn('dt-chip quiet', T.chat.options_none, () => say(T.chat.options_none, { picked: true }))));
+    } else if (showOpts) kids.push(el('div', 'dt-opts', q.options.map((o) => btn('dt-chip', o, () => say(o, { picked: true }))), btn('dt-chip quiet', T.chat.options_none, () => { hide(); $('box').focus(); })));
+    if (asks && !facts) kids.push(el('div', 'dt-under', opts ? btn('dt-chip', showOpts ? T.chat.options_hide : T.chat.options, () => { if (showOpts) hide(); else { noOptions = ''; wantOptions = q.id; drawDock(); } }) : null, btn('dt-chip quiet', T.chat.skip, () => say(T.chat.skipped, { picked: true }))));
     if (first) {
       if (me.door === 'situation') kids.push(el('div', 'dt-under', btn('dt-chip quiet', T.chat.vague, () => { if (agreed()) say('', { hard: true, picked: true }); })));
       const c = el('input');

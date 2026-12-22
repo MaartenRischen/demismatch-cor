@@ -1,5 +1,133 @@
 // Made by build-strings.mjs in decode-talk-worker from prompts/strings.json. Change the text there, never here.
 window.DT_STRINGS = {
+ "facts": {
+  "question": "Which of these were true yesterday? Tap everything that fits.",
+  "none": "None of these",
+  "send": "That was yesterday",
+  "list": [
+   {
+    "id": "short",
+    "area": "body",
+    "good": false,
+    "text": "I slept less than six hours"
+   },
+   {
+    "id": "job",
+    "area": "work",
+    "good": false,
+    "text": "I worked more than ten hours"
+   },
+   {
+    "id": "laugh",
+    "area": "people",
+    "good": true,
+    "text": "I laughed out loud with someone"
+   },
+   {
+    "id": "news",
+    "area": "input",
+    "good": false,
+    "text": "I read the news more than three times"
+   },
+   {
+    "id": "indoors",
+    "area": "body",
+    "good": false,
+    "text": "I was outside for less than half an hour"
+   },
+   {
+    "id": "bill",
+    "area": "work",
+    "good": false,
+    "text": "I thought about a bill I cannot pay"
+   },
+   {
+    "id": "touch",
+    "area": "family",
+    "good": true,
+    "text": "Someone hugged me"
+   },
+   {
+    "id": "made",
+    "area": "work",
+    "good": true,
+    "text": "I finished something I could see"
+   },
+   {
+    "id": "pain",
+    "area": "body",
+    "good": false,
+    "text": "Something in my body hurt"
+   },
+   {
+    "id": "row",
+    "area": "family",
+    "good": false,
+    "text": "I had words with someone at home"
+   },
+   {
+    "id": "alone",
+    "area": "people",
+    "good": false,
+    "text": "I ate every meal alone"
+   },
+   {
+    "id": "told",
+    "area": "work",
+    "good": false,
+    "text": "Somebody else decided what I did all day"
+   },
+   {
+    "id": "learn",
+    "area": "input",
+    "good": true,
+    "text": "I found something out that I wanted to know"
+   },
+   {
+    "id": "walk",
+    "area": "body",
+    "good": true,
+    "text": "I walked or worked with my body for an hour"
+   },
+   {
+    "id": "scroll",
+    "area": "input",
+    "good": false,
+    "text": "I was on my phone in bed"
+   },
+   {
+    "id": "child",
+    "area": "family",
+    "good": false,
+    "text": "A child woke me up"
+   },
+   {
+    "id": "noise",
+    "area": "input",
+    "good": false,
+    "text": "It was noisy where I live"
+   },
+   {
+    "id": "help",
+    "area": "people",
+    "good": true,
+    "text": "I helped someone who asked me"
+   }
+  ]
+ },
+ "held": {
+  "head": "Holding what you said against what is known about humans",
+  "you_said": "You said:",
+  "findings": "{{n}} findings in Cor",
+  "opening": "Opening",
+  "kept": "says something about you",
+  "aside": "set aside",
+  "out": "not this:",
+  "count": "{{s}} of 24 systems · {{n}} studies opened",
+  "box_title": "What your words were held against",
+  "box_line": "{{in}} of the 24 systems fit what you said, {{out}} do not.",
+  "box_all": "Show all 24 and the studies"
+ },
  "ask_takes": {
   "question": "One plain question every read needs: do you take any medication, or drink or use anything most days? If so, what?",
   "options": [
@@ -86,6 +214,8 @@ window.DT_STRINGS = {
   "options_hide": "Hide options",
   "options_none": "None of these",
   "skip": "Skip this one",
+  "send_tapped": "Send",
+  "many": "Tap everything that fits.",
   "skipped": "Skipped",
   "tapped_label": "Tapped",
   "spoken_label": "Spoken",

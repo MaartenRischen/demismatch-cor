@@ -149,6 +149,32 @@ main.dt :focus-visible{outline:2px solid var(--teal);outline-offset:2px}
 @keyframes dt-in{from{opacity:0;transform:translateY(6px)}}
 @media (prefers-reduced-motion:reduce){.dt-new{animation:none}}
 @media (min-width:900px){.dt{max-width:720px}}
+/* the screen of facts, and the wait of the first read */
+.dt-facts .dt-opts{gap:7px}
+.dt-facts .dt-under{margin-top:14px}
+.dt-btn:disabled{opacity:.45;cursor:default}
+.dt-opts .dt-chip[aria-pressed=true]{background:var(--oxblood)}
+.dt-tapped{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;margin:10px 0}
+.dt-tapped .dt-a{margin:0;border-radius:10px;font-size:.92rem;padding:6px 11px}
+.dt-tapped .dt-a.tapped::before{content:none}
+.dt-held .dt-count{margin:4px 0 10px}
+.dt-held-list{height:46vh;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;border-top:1px solid var(--rule)}
+.dt-held-list::-webkit-scrollbar{display:none}
+.dt-hl{padding:9px 0;border-bottom:1px solid var(--rule);font-size:.94rem;line-height:1.4;overflow-wrap:anywhere}
+.dt-hl q,.dt-row q{display:block;font-style:italic}
+.dt-heldbox q{font-style:italic;color:var(--dim)}
+.dt-hl strong{font-weight:600}
+.dt-hl small,.dt-row small{font:400 .7rem/1.4 var(--mono);color:var(--dim);margin-left:8px}
+.dt-hl span{display:block;color:var(--dim);font-size:.88rem}
+.dt-hl.in{border-left:3px solid var(--teal);padding-left:10px}
+.dt-hl.out{color:var(--dim)}
+.dt-hl.study{padding-left:13px;font-size:.86rem}
+.dt-hl.study a{color:var(--dim);text-decoration:none}
+.dt-hl.study.used a{color:var(--link)}
+.dt-hl.study small{display:block;margin:0}
+.dt-heldbox ul{list-style:none;margin:8px 0 6px;padding:0}
+.dt-heldbox li{padding:5px 0;border-top:1px solid var(--rule);font-size:.94rem;line-height:1.35}
+@media (min-width:560px){.dt-facts .dt-opts{grid-template-columns:1fr 1fr}}
 .dt-sheet{display:none}
 @media print{
   .dt-sheet{display:block;font:400 var(--t-meta)/1.4 var(--mono);color:#000;border-bottom:1px solid #000;padding:0 0 8px;margin:0 0 14px}
