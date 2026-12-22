@@ -102,7 +102,7 @@
     if (!r.ok) {
       keep({ unsent: null, draft: m.picked ? me.draft : m.text });
       if (r.code === 404 || r.code === 401) { forget(); notice = T.chat.expired; }
-      else if (r.code === 429 || r.full) notice = T.error.full_today;
+      else if (r.code === 429 || r.full) notice = r.resetsAt ? fill(T.error.full_today_at, { time: clock(Date.parse(r.resetsAt)) }) : T.error.full_today;
       else notice = r.code === 409 ? '' : T.error.failed;
       draw();
       if (me.id) look();
@@ -235,7 +235,6 @@
     };
     // The full read opens with what is at work, then the chain (F11).
     group('sys', T.read.part_system, of((i) => i.t === 'system'), (s) => el('div', 'dt-sys', el('b', '', s.name + (s.does ? ': ' + s.does : '')), s.age ? el('em', '', fill(T.read.system_age, { age: s.age })) : null, el('span', '', s.text), sources(s.studies)));
-    if (!top && full && list.length) out.push([at + 'prehead', 1, () => el('div', 'dt-map-head', el('small', '', at === 'wide' ? T.wide.result_head : T.read.head))]);
     let first = true;
     for (const b of of((i) => i.t === 'box' && i.part !== 'good' && i.part !== 'own')) {
       const head = b.head || (first && full ? T.read.part_chain : '');
@@ -288,7 +287,7 @@
     const act = (n, h, sub) => [el('h3', '', el('i', '', String(n)), h), el('p', '', sub)];
     if (live) out.push(['w0', 1, () => el('div', '', el('div', 'dt-note', T.free.pay_done), el('p', '', T.wait.intro))]);
     if (sys.length || live) out.push(['w1' + live, sys, () => el('div', 'dt-wait', act(1, T.wait.act1_head, T.wait.act1_sub),
-      sys.length === 24 ? el('div', 'dt-count', fill(T.wait.act1_done, { in: sys.filter((s) => s.in).length })) : null,
+      sys.length === 24 ? el('div', 'dt-count', sys.filter((s) => s.in).length === 1 ? T.wait.act1_done_one : fill(T.wait.act1_done, { in: sys.filter((s) => s.in).length })) : null,
       [true, false].map((yes) => { const l = sys.filter((s) => s.in === yes); return l.length ? el('div', 'dt-rows ' + (yes ? 'in' : 'out'), el('b', '', yes ? T.wait.act1_in : T.wait.act1_out), l.map((s) => el('div', 'dt-row', el('strong', '', s.name + (s.does ? ': ' + s.does : '') + '. '), s.why))) : null; }),
       live && sys.length < 24 ? work(T.wait.act1_checking) : null)]);
     if (st.length) out.push(['w2' + live, [st.length, used, live && view.work ? view.work.stage : ''], () => {
@@ -379,7 +378,7 @@
         const b = btn('dt-btn wide', T.free.offer_button, pay);
         b.id = 'pay';
         b.disabled = paying;
-        return el('div', 'dt-offer', el('h3', '', T.free.offer_title), el('p', '', fill(T.free.offer, { n })), view.dies ? el('p', 'dt-note', fill(T.free.until, { time: clock(view.dies) })) : null, b, el('small', '', T.free.offer_small + ' ', link('../refunds.html', T.free.offer_refunds)));
+        return el('div', 'dt-offer', el('h3', '', T.free.offer_title), el('p', '', fill(T.free['offer_' + me.door] || T.free.offer, { n })), view.dies ? el('p', 'dt-note', fill(T.free.until, { time: clock(view.dies) })) : null, b, el('small', '', T.free.offer_small + ' ', link('../refunds.html', T.free.offer_refunds)));
       }]);
     }
     if (finished) flow.push(['save', 1, () => el('div', 'dt-hide-print', el('div', 'dt-under', btn('dt-btn', T.read.save, () => print()), btn('dt-btn', T.read.open_all, (e) => {

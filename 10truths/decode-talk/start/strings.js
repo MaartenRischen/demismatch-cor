@@ -94,7 +94,7 @@ window.DT_STRINGS = {
   "expired": "This conversation was older than 24 hours and has been deleted, as promised. Start a new one whenever you want."
  },
  "free": {
-  "working": "Writing your first read. The first part shows in a few seconds.",
+  "working": "Writing your first read. This takes about half a minute.",
   "head": "Your first read",
   "closed_head": "In the full read",
   "closed_hint": "Opens with the full read",
@@ -109,7 +109,9 @@ window.DT_STRINGS = {
   "more_questions_two": "Two more questions before the full read.",
   "box": "Something wrong? Say it",
   "box_line": "Is something wrong or missing? Say it, and this first read is made again.",
-  "until": "Everything here is deleted at {{time}}. Save your read before then."
+  "until": "Everything here is deleted at {{time}}. Save your read before then.",
+  "offer_science": "It opens the {{n}} closed parts above: what has changed since humans lived in camps, and what cuts against this answer. Every study is linked. After it you can ask 3 follow-up questions.",
+  "offer_world": "It opens the {{n}} closed parts above: how it came about, what the people in it get from it and why it lasts. Every study is linked. After it you can ask 3 follow-up questions."
  },
  "wait": {
   "intro": "This takes one to two minutes. You can lock your phone or leave this page. The work carries on, and the read will be here when you come back.",
@@ -131,7 +133,8 @@ window.DT_STRINGS = {
   "done": "Your full read is ready.",
   "seconds": "{{s}} s",
   "minutes": "{{m}} min {{s}} s",
-  "act2_rest": "Show the {{n}} that were opened and set aside"
+  "act2_rest": "Show the {{n}} that were opened and set aside",
+  "act1_done_one": "1 of 24 is part of this."
  },
  "read": {
   "head": "Your full read",
@@ -209,14 +212,15 @@ window.DT_STRINGS = {
   "failed": "That did not work, and the fault is on our side. What you wrote is still here.",
   "again": "Try again",
   "read_failed": "Your full read could not be finished. Your payment is safe: run it again at no cost.",
-  "read_failed_twice": "Your full read failed a second time, so you do not get it.",
+  "read_failed_twice": "Your full read failed a second time. The fault is on our side, and you get your money back.",
   "refund_sent": "Your payment was refunded in full. You do not have to do anything.",
   "refund_not_sent": "The refund did not go through by itself. Write to help@demismatch.com with the word REFUND and we send it by hand.",
   "part_left_out": "One part could not be backed by a study and was left out.",
   "full_today": "Decode Talk is full for today. It opens again at midnight UTC. Your conversation is kept for 24 hours.",
   "too_long": "That is more than fits in one message. Send the first part, then the rest.",
   "safety_down": "The check that runs on every message is not answering, so nothing was sent on. Try again in a minute.",
-  "pay_failed": "The payment did not go through and nothing was charged. Try again, or use another card."
+  "pay_failed": "The payment did not go through and nothing was charged. Try again, or use another card.",
+  "full_today_at": "Decode Talk is full for today. It opens again at {{time}}. What you wrote is kept for 24 hours."
  },
  "pdf": {
   "title": "Decode Talk - your read",
