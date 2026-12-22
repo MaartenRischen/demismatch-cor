@@ -330,7 +330,7 @@
       if (i.t === 'me') flow.push([i.id, i, () => bubble(i.text, i.picked)]);
       else if (i.t === 'q') flow.push([i.id, i, () => el('div', 'dt-q', el('small', '', fill(T.chat.counter, { n: i.k })), i.text)]);
       else if (i.t === 'say') flow.push([i.id, i, () => el('div', 'dt-q say', i.text, sources(i.studies))]);
-      else if (i.t === 'stop') flow.push([i.id, i, () => el('div', 'dt-line stop', i.text)]);
+      else if (i.t === 'stop') flow.push([i.id, i, () => el('div', '', el('div', 'dt-line stop', i.text), i.paid ? el('div', 'dt-note', i.refunded ? T.error.refund_sent : T.error.refund_not_sent) : null)]);
       else if (i.at === 'free') once('free', () => {
         const m = mapNode('freemap', map('free', free, st === 'reading_free'));
         if (reading || finished) flow.push(['oldfree', 1, () => el('details', 'dt-old', el('summary', '', T.free.head))], ['freemap-in', 1, () => el('span')]);
@@ -357,7 +357,7 @@
     if (short && short.road === 'extra' && st === 'full_ready' && !me.unsent) flow.push(['wideoffer', 1, () => el('div', 'dt-offer dt-hide-print', el('h3', '', T.wide.offer_title), el('p', '', T.wide.offer), btn('dt-btn wide', T.wide.offer_button, openWide))]);
     if (st === 'reading') flow.push(['clock', 1, () => el('div', 'dt-note clock')]);
     const err = all.find((i) => i.t === 'error');
-    if (err && !(view && view.busy)) flow.push(['err', [err.text, reading], () => el('div', 'dt-err', reading ? T.error.read_failed : err.text, el('br'), btn('dt-btn go', T.error.again, again))]);
+    if (err && !(view && view.busy)) flow.push(['err', [err.text, reading, err.over], () => err.over ? el('div', 'dt-err', T.error.read_failed_twice + ' ' + (err.refunded ? T.error.refund_sent : T.error.refund_not_sent)) : el('div', 'dt-err', reading ? T.error.read_failed : err.text, el('br'), btn('dt-btn go', T.error.again, again))]);
     if (notice) flow.push(['notice', notice, () => el('div', 'dt-err', notice)]);
     if (st === 'free_ready' && !me.unsent) {
       const n = free.filter((i) => i.t === 'closed').length;
@@ -540,7 +540,8 @@
 
   // Back from the payment page.
   const cs = asked.get('paid');
-  if (asked.has('paid') || asked.has('door')) history.replaceState(null, '', location.pathname);
+  if (asked.has('cancelled')) notice = T.free.pay_cancelled;
+  if (asked.has('paid') || asked.has('door') || asked.has('cancelled')) history.replaceState(null, '', location.pathname);
   draw();
   if (me.id && cs) { paying = true; call('/talk/' + me.id + '/paid', { checkoutSessionId: cs }, 20000).catch(() => {}).finally(() => { paying = false; look(); }); }
   if (me.id) look(); else if (me.unsent) send(me.unsent);

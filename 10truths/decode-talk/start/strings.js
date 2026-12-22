@@ -8,7 +8,7 @@ window.DT_STRINGS = {
    "Alcohol most days",
    "Rather not say"
   ],
-  "placeholder": "What you take, in your own words"
+  "placeholder": "What you take"
  },
  "med": {
   "head": "What you take",
@@ -62,7 +62,7 @@ window.DT_STRINGS = {
   "open_situation": "What is going on? One sentence is enough.",
   "open_world": "What do you want to understand? Name the thing people do, or the thing that puzzles you.",
   "open_science": "What do you want to know? Ask it as a question, such as: why do people need to be needed?",
-  "box": "Type it, or tap the microphone",
+  "box": "Type or speak",
   "box_answer": "Your answer",
   "send": "Send",
   "mic": "Speak",
@@ -106,7 +106,8 @@ window.DT_STRINGS = {
   "pay_done": "Paid. Your full read starts now.",
   "more_questions_one": "One more question before the full read.",
   "more_questions_two": "Two more questions before the full read.",
-  "box": "Is something wrong or missing? Say it, and this first read is made again"
+  "box": "Something wrong? Say it",
+  "box_line": "Is something wrong or missing? Say it, and this first read is made again."
  },
  "wait": {
   "intro": "This takes one to two minutes. You can lock your phone or leave this page. The work carries on, and the read will be here when you come back.",
@@ -165,7 +166,7 @@ window.DT_STRINGS = {
  },
  "followup": {
   "head": "Ask a follow-up, or push back",
-  "box": "Ask about any part, or say where it is wrong",
+  "box": "Ask about any part",
   "left": "{{n}} of 3 left",
   "left_none": "You have used your 3 follow-up questions.",
   "working": "Reading your question against your read and the studies",
@@ -198,7 +199,9 @@ window.DT_STRINGS = {
   "failed": "That did not work, and the fault is on our side. What you wrote is still here.",
   "again": "Try again",
   "read_failed": "Your full read could not be finished. Your payment is safe: run it again at no cost.",
-  "read_failed_twice": "It failed a second time. Write to {{email}} with the word REFUND and you get your $12 back.",
+  "read_failed_twice": "Your full read failed a second time, so you do not get it.",
+  "refund_sent": "Your payment was refunded in full. You do not have to do anything.",
+  "refund_not_sent": "The refund did not go through by itself. Write to help@demismatch.com with the word REFUND and we send it by hand.",
   "part_left_out": "One part could not be backed by a study and was left out.",
   "full_today": "Decode Talk is full for today. It opens again at midnight UTC. Your conversation is kept for 24 hours.",
   "too_long": "That is more than fits in one message. Send the first part, then the rest.",
