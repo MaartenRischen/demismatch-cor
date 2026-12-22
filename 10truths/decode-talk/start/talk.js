@@ -222,6 +222,13 @@
         top.well ? el('p', 'dt-well', T.read.no_disease) : null,
         full && top.changed ? el('p', '', fill(T.read.changed, { why: top.changed })) : null)]);
     }
+    const group = (key, title, rows, make) => {
+      if (!rows.length) return;
+      out.push([at + key, title, () => part(title)]);
+      rows.forEach((r, i) => out.push([r.id, [r, i], () => make(r, i)]));
+    };
+    // The full read opens with what is at work, then the chain (F11).
+    group('sys', T.read.part_system, of((i) => i.t === 'system'), (s) => el('div', 'dt-sys', el('b', '', s.name + (s.does ? ': ' + s.does : '')), s.age ? el('em', '', fill(T.read.system_age, { age: s.age })) : null, el('span', '', s.text), sources(s.studies)));
     let first = true;
     for (const b of of((i) => i.t === 'box' && i.part !== 'good' && i.part !== 'own')) {
       const head = b.head || (first && full ? T.read.part_chain : '');
@@ -230,15 +237,9 @@
       out.push([b.id, b, () => box(b, full)]);
       first = false;
     }
-    const group = (key, title, rows, make) => {
-      if (!rows.length) return;
-      out.push([at + key, title, () => part(title)]);
-      rows.forEach((r, i) => out.push([r.id, [r, i], () => make(r, i)]));
-    };
     group('good', T.read.part_good, of((i) => i.part === 'good' && i.t === 'box'), (b) => box(b, true));
     group('own', T.read.part_own, of((i) => i.part === 'own' && i.t === 'box'), (b) => box(b, true));
     group('det', T.read.part_detail, of((i) => i.t === 'detail'), (d) => el('div', 'dt-det', el('q', '', d.said), el('span', '', d.means), sources(d.studies)));
-    group('sys', T.read.part_system, of((i) => i.t === 'system'), (s) => el('div', 'dt-sys', el('b', '', s.name), s.age ? el('em', '', fill(T.read.system_age, { age: s.age })) : null, el('span', '', s.text), sources(s.studies)));
     for (const l of of((i) => i.t === 'line')) out.push([l.id, l, () => el('div', 'dt-line', l.text)]);
     for (const m of of((i) => i.t === 'med')) out.push([m.id, m, () => med(m)]);
     group('ideal', T.read.part_ideal, of((i) => i.t === 'ideal'), (d) => el('div', 'dt-ideal', el('small', '', T.read.ideal_aside), el('p', '', d.text)));
