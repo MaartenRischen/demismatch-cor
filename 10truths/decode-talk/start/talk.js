@@ -204,6 +204,11 @@
   // What Cor is stands at the first of its pages on the screen, and the short name at every later one.
   const nameCor = () => $('thread').querySelectorAll('a[data-long]').forEach((a, i) => { const t = i ? a.dataset.short : a.dataset.long; if (a.textContent !== t) a.textContent = t; });
   const part = (t) => el('div', 'dt-part', t);
+  // A page of Cor is not a study, so it is not counted as one.
+  const counted = (list) => {
+    const p = list.filter((s) => s.cor).length, n = list.length - p;
+    return [n && (n === 1 ? T.read.sources_study : fill(T.read.sources_studies, { n })), p && (p === 1 ? T.read.sources_page : fill(T.read.sources_pages, { n: p }))].filter(Boolean).join(' and ');
+  };
   const inside = (kids) => {
     return el('details', '', el('summary', '', el('span', 'is-shut', T.read.open), el('span', 'is-open', T.read.close)), kids);
   };
@@ -260,7 +265,7 @@
       const seen = new Map();
       for (const i of list) for (const s of i.studies || []) if (!seen.has(s.id)) seen.set(s.id, s);
       const all = [...seen.values()];
-      out.push([at + 'src', all.map((s) => s.id), () => el('div', '', part(T.read.part_sources), el('div', 'dt-note', fill(T.read.sources_count, { n: all.length })), sources(all),
+      out.push([at + 'src', all.map((s) => s.id), () => el('div', '', part(T.read.part_sources), el('div', 'dt-note', fill(T.read.sources_count, { what: counted(all) })), sources(all),
         Object.keys(T.read.grades).filter((g) => all.some((s) => s.word === g)).map((g) => el('div', 'dt-note', T.read.grades[g])))]);
     }
     if (!writing) out.push([at + 'foot', 1, () => el('div', 'dt-foot', top && top.doctor ? [T.doctor, el('br')] : null, T.read.made)]);
@@ -555,6 +560,9 @@
     const s = Math.max(0, Math.round((Date.now() + view.skew - view.began) / 1000));
     c.textContent = (s < 60 ? fill(T.wait.seconds, { s }) : fill(T.wait.minutes, { m: Math.floor(s / 60), s: s % 60 })) + (s > 240 ? ' · ' + T.wait.slow : '');
   }, 1000);
+  // On paper and in the saved PDF: what this is, where it comes from and the day. On the screen it is not shown.
+  const sheet = el('div', 'dt-sheet', fill(T.read.print_head, { date: new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) }));
+  $('thread').before(sheet);
   addEventListener('beforeprint', () => { opened = [...document.querySelectorAll('.dt-map details:not([open])')]; opened.forEach((d) => { d.open = true; }); });
   addEventListener('afterprint', () => { (opened || []).forEach((d) => { d.open = false; }); });
   $('restart').addEventListener('click', () => { restarting = true; draw(); const n = drawn.get('restart'); if (n) n.node.scrollIntoView({ block: 'center' }); });

@@ -149,7 +149,12 @@ main.dt :focus-visible{outline:2px solid var(--teal);outline-offset:2px}
 @keyframes dt-in{from{opacity:0;transform:translateY(6px)}}
 @media (prefers-reduced-motion:reduce){.dt-new{animation:none}}
 @media (min-width:900px){.dt{max-width:720px}}
+.dt-sheet{display:none}
 @media print{
+  .dt-sheet{display:block;font:400 var(--t-meta)/1.4 var(--mono);color:#000;border-bottom:1px solid #000;padding:0 0 8px;margin:0 0 14px}
+  .dt-a,.dt-a.tapped{background:transparent!important;color:#000!important;border:1px solid #999!important}
+  .dt-q small{display:none}
+  .dt-part{break-after:avoid}
   .dt-bar,.dt-doors,.dt-dock,.dt-offer,.dt-wait,.dt-old,.dt-under,.dt-hide-print{display:none!important}
   body,main.dt,.dt-map,.dt-b,.dt-flow{background:#fff!important}
   main.dt{max-width:none;padding:0}
