@@ -446,6 +446,7 @@ window.DT_STRINGS = {
   "out_head": "Looked at and ruled out",
   "working": "Reading what was kept, next to what you said",
   "box_all": "Show all 24 and the studies",
+  "count": "{{s}} of 24 systems · {{n}} studies",
   "box_title": "What your words were held against",
   "box_line": "{{in}} of the 24 systems are part of this. {{opened}} studies were opened and {{kept}} kept."
  },

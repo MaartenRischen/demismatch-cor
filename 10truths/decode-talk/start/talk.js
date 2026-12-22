@@ -298,18 +298,26 @@
   // The wait of the first read, one true line at a time: their words, the system they are held against, how much there is on it, each
   // study with what became of it. The systems that do not fit go by as well. "told" is how far the page has got; nothing is made up to fill it.
   let told = 0, telling = 0;
+  // The systems that fit, the one with the most kept studies first; each study goes under the first of them it belongs to.
+  function heldIn(all) {
+    const inn = all.filter((i) => i.t === 'held' && i.in), kept = all.filter((i) => i.t === 'open' && i.kept);
+    const n = (h) => kept.filter((s) => (s.sys || []).includes(h.s)).length;
+    return inn.map((h) => [h, n(h) + (h.said ? 100 : 0)]).sort((a, b) => b[1] - a[1] || a[0].n - b[0].n).map((x) => x[0]);
+  }
   function heldLines(all) {
-    const sys = all.filter((i) => i.t === 'held'), st = all.filter((i) => i.t === 'open'), out = [], done = new Set();
-    for (const h of [...sys].sort((a, b) => (b.in ? 1 : 0) - (a.in ? 1 : 0) || a.n - b.n)) {
-      if (!h.in) continue;
+    const st = all.filter((i) => i.t === 'open'), out = [], done = new Set();
+    const add = (s) => { done.add(s.id); out.push(['s' + s.id, () => heldStudy(s)]); };
+    for (const h of heldIn(all)) {
       out.push(['h' + h.s, () => el('div', 'dt-hl in', h.said ? el('em', '', fill(T.held.you_said, { said: h.said })) : null, el('strong', '', fill(T.held.against, { system: h.name, does: h.does })), el('small', '', fill(T.held.findings, { n: h.found, system: h.name })), h.why ? el('span', '', h.why) : null)]);
-      for (const s of st.filter((x) => x.sys === h.name)) { done.add(s.id); out.push(['s' + s.id, () => heldStudy(s)]); }
+      const own = st.filter((x) => !done.has(x.id) && (x.sys || []).includes(h.s));
+      own.filter((x) => x.kept).slice(0, 3).forEach(add);
+      own.filter((x) => !x.kept).slice(0, 1).forEach(add);
     }
-    const rest = st.filter((s) => !done.has(s.id)), no = sys.filter((h) => !h.in).sort((a, b) => a.n - b.n);
+    const rest = st.filter((s) => !done.has(s.id)).sort((a, b) => (b.kept ? 1 : 0) - (a.kept ? 1 : 0) || a.n - b.n), no = all.filter((i) => i.t === 'held' && !i.in).sort((a, b) => a.n - b.n);
     while (rest.length || no.length) {
       const h = no.shift(), s = rest.shift();
       if (h) out.push(['h' + h.s, () => el('div', 'dt-hl out', el('small', '', T.held.out_head), el('span', '', fill(T.held.out, { system: h.name, why: h.why })))]);
-      if (s) out.push(['s' + s.id, () => heldStudy(s)]);
+      if (s) add(s);
     }
     return out;
   }
@@ -332,11 +340,11 @@
       const next = lines.find(([k]) => !has.has(k));
       if (next) { const n = next[1](); n.dataset.line = next[0]; n.classList.add('dt-new'); list.append(n); told++; list.scrollTop = list.scrollHeight; }
       const s = list.querySelectorAll('.in,.out').length, n = list.querySelectorAll('.study').length;
-      node.node.querySelector('.dt-count').textContent = s + ' / 24 · ' + fill(T.wait.act2_count, { n });
+      node.node.querySelector('.dt-count').textContent = fill(T.held.count, { s, n });
       // Everything that happened has been told, and the read is still being written: that is what it says.
       const rest = node.node.querySelector('.dt-next');
       if (Boolean(next) === Boolean(rest.firstChild)) rest.replaceChildren(...(next ? [] : [work(T.held.working)]));
-      telling = setTimeout(step, next ? 420 : 900);
+      telling = setTimeout(step, !next ? 600 : /^h/.test(next[0]) ? 1100 : 700);   // long enough to read what went by
     };
     if (!telling || !node.node.isConnected) { clearTimeout(telling); telling = setTimeout(step, 30); }
     return ['heldlive', '', () => node.node];
@@ -345,7 +353,7 @@
   function heldBox(all) {
     const sys = all.filter((i) => i.t === 'held');
     if (!sys.length) return null;
-    const inn = sys.filter((h) => h.in), top = inn.filter((h) => h.said).slice(0, 5);
+    const inn = heldIn(all), top = inn.filter((h) => h.said).slice(0, 5);
     const st = all.filter((i) => i.t === 'open');
     return ['heldbox', [sys, st.length], () => el('div', 'dt-b dt-heldbox', el('h3', '', T.held.box_title), el('p', '', fill(T.held.box_line, { in: inn.length, opened: st.length, kept: st.filter((s) => s.kept).length })),
       top.length ? el('ul', '', top.map((h) => el('li', '', el('strong', '', h.name), ' ', el('q', '', h.said)))) : null,
@@ -611,8 +619,9 @@
       const send_ = btn('dt-btn go', T.chat.send_tapped, () => { if (on.size) say(q.options.filter((o) => on.has(o)).join(' / '), { picked: true }); });
       send_.disabled = true;
       kids.push(el('div', 'dt-priv', T.chat.many), el('div', 'dt-opts', q.options.map((o) => { const b = btn('dt-chip', o, () => { if (on.has(o)) on.delete(o); else on.add(o); b.setAttribute('aria-pressed', String(on.has(o))); send_.disabled = !on.size; }); b.setAttribute('aria-pressed', 'false'); return b; })), el('div', 'dt-under', send_, btn('dt-chip quiet', T.chat.options_none, () => say(T.chat.options_none, { picked: true }))));
-    } else if (showOpts) kids.push(el('div', 'dt-opts', q.options.map((o) => btn('dt-chip', o, () => say(o, { picked: true }))), btn('dt-chip quiet', T.chat.options_none, () => { hide(); $('box').focus(); })));
-    if (asks && !facts) kids.push(el('div', 'dt-under', opts ? btn('dt-chip', showOpts ? T.chat.options_hide : T.chat.options, () => { if (showOpts) hide(); else { noOptions = ''; wantOptions = q.id; drawDock(); } }) : null, btn('dt-chip quiet', T.chat.skip, () => say(T.chat.skipped, { picked: true }))));
+    } else if (showOpts) kids.push(el('div', 'dt-opts', q.options.map((o) => btn('dt-chip', o, () => say(o, { picked: true }))), btn('dt-chip quiet', T.chat.options_none, () => { if (q.open) return say(T.chat.options_none, { picked: true }); hide(); $('box').focus(); })));
+    if (showOpts && q.open) kids.push(...kids.splice(0, micNote ? 2 : 1));   // who taps gets the answers first and the box to type under them
+    if (asks && !facts) kids.push(el('div', 'dt-under', opts && !q.open ? btn('dt-chip', showOpts ? T.chat.options_hide : T.chat.options, () => { if (showOpts) hide(); else { noOptions = ''; wantOptions = q.id; drawDock(); } }) : null, btn('dt-chip quiet', T.chat.skip, () => say(T.chat.skipped, { picked: true }))));
     if (first) {
       if (me.door === 'situation') kids.push(el('div', 'dt-under', btn('dt-chip quiet', T.chat.vague, () => { if (agreed()) say('', { hard: true, picked: true }); })));
       const c = el('input');
