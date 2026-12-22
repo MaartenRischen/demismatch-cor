@@ -304,6 +304,11 @@
     if (hit) { const d = hit[0].getBoundingClientRect().top - hit[1]; if (Math.abs(d) > 1) scrollBy(0, d); }
   }
 
+  // "14:20 tomorrow", in the visitor's own time.
+  function clock(ms) {
+    const d = new Date(ms), t = d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    return t + (d.toDateString() === new Date().toDateString() ? ' today' : ' tomorrow');
+  }
   const bubble = (text, tapped) => { const a = el('div', 'dt-a' + (tapped ? ' tapped' : ''), text); a.dataset.k = T.chat.tapped_label; return a; };
 
   function draw() {
@@ -330,7 +335,7 @@
     const openWide = () => { keep({ wide: true }); history.pushState({ wide: 1 }, ''); draw(); scrollTo(0, 0); };
     for (const i of all) {
       if (i.t === 'me') flow.push([i.id, i, () => bubble(i.text, i.picked)]);
-      else if (i.t === 'q') flow.push([i.id, i, () => el('div', 'dt-q', el('small', '', fill(T.chat.counter, { n: i.k })), i.text)]);
+      else if (i.t === 'q') flow.push([i.id, [i, view && view.max], () => el('div', 'dt-q', el('small', '', fill(T.chat.counter, { n: i.k, max: Math.max(i.k, (view && view.max) || 5) })), i.text)]);
       else if (i.t === 'say') flow.push([i.id, i, () => el('div', 'dt-q say', i.text, sources(i.studies))]);
       else if (i.t === 'stop') flow.push([i.id, i, () => el('div', '', el('div', 'dt-line stop', i.text), i.paid ? el('div', 'dt-note', i.refunded ? T.error.refund_sent : T.error.refund_not_sent) : null)]);
       else if (i.at === 'free') once('free', () => {
@@ -367,7 +372,7 @@
         const b = btn('dt-btn wide', T.free.offer_button, pay);
         b.id = 'pay';
         b.disabled = paying;
-        return el('div', 'dt-offer', el('h3', '', T.free.offer_title), el('p', '', fill(T.free.offer, { n })), b, el('small', '', T.free.offer_small + ' ', link('../refunds.html', T.free.offer_refunds)));
+        return el('div', 'dt-offer', el('h3', '', T.free.offer_title), el('p', '', fill(T.free.offer, { n })), view.dies ? el('p', 'dt-note', fill(T.free.until, { time: clock(view.dies) })) : null, b, el('small', '', T.free.offer_small + ' ', link('../refunds.html', T.free.offer_refunds)));
       }]);
     }
     if (finished) flow.push(['save', 1, () => el('div', 'dt-hide-print', el('div', 'dt-under', btn('dt-btn', T.read.save, () => print()), btn('dt-btn', T.read.open_all, (e) => {

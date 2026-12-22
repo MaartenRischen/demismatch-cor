@@ -60,8 +60,8 @@ window.DT_STRINGS = {
   "menu_privacy": "What happens to my words",
   "menu_help": "Help in a crisis",
   "open_situation": "What is going on? One sentence is enough.",
-  "open_world": "What do you want to understand? Name the thing people do, or the thing that puzzles you.",
-  "open_science": "What do you want to know? Ask it as a question, such as: why do people need to be needed?",
+  "open_world": "What in the world do you want decoded? Describe it, or paste the article.",
+  "open_science": "What do you want to know about humans? Ask it as a question, such as: why do people gossip?",
   "box": "Type or speak",
   "box_answer": "Your answer",
   "send": "Send",
@@ -80,7 +80,7 @@ window.DT_STRINGS = {
   "consent": "I am 18 or older, and I agree that what I write here is sent to Anthropic's AI to make my read.",
   "consent_missing": "Tick the box first. It is needed once.",
   "privacy_short": "Private. Deleted from our server after 24 hours.",
-  "counter": "Question {{n}} of at most 5",
+  "counter": "Question {{n}} of at most {{max}}",
   "options": "Give me options",
   "options_hide": "Hide options",
   "options_none": "None of these",
@@ -107,7 +107,8 @@ window.DT_STRINGS = {
   "more_questions_one": "One more question before the full read.",
   "more_questions_two": "Two more questions before the full read.",
   "box": "Something wrong? Say it",
-  "box_line": "Is something wrong or missing? Say it, and this first read is made again."
+  "box_line": "Is something wrong or missing? Say it, and this first read is made again.",
+  "until": "Everything here is deleted at {{time}}. Save your read before then."
  },
  "wait": {
   "intro": "This takes one to two minutes. You can lock your phone or leave this page. The work carries on, and the read will be here when you come back.",
@@ -159,7 +160,7 @@ window.DT_STRINGS = {
   "save": "Save as PDF",
   "save_hint": "Your read is deleted from our server 24 hours after you started. Save it if you want to keep it.",
   "made": "Written by AI from the studies in Cor. No medical advice.",
-  "source_system": "Cor on {{name}}: what it is for, how humans lived with it, and the studies behind it.",
+  "source_system": "Cor's page on {{name}}: what it is for, how humans lived with it, and the studies behind it. Cor is the atlas of research this read is made from.",
   "part_ideal": "In an ideal world",
   "ideal_aside": "(That doesn't exist, we know.)",
   "no_disease": "Nothing you describe is a disease. It is what a healthy human does in the days you have.",
