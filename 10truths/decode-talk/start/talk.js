@@ -1,0 +1,475 @@
+// Decode Talk, the one screen. It never holds a line open to the server: it asks "what is new since number v?" and draws the
+// answer. A lost connection, a locked phone or a reload cost nothing, because everything stands on the server until 24 hours pass.
+(() => {
+  'use strict';
+  const T = window.DT_STRINGS;
+  const API = String(window.DECODE_TALK_API || '/api/decode-talk').replace(/\/$/, '');
+  const KEY = 'dt.talk.1';
+  const $ = (id) => document.getElementById(id);
+  const fill = (s, v) => String(s).replace(/\{\{(\w+)\}\}/g, (_, k) => (v[k] == null ? '' : v[k]));
+  const el = (tag, cls, ...kids) => {
+    const e = document.createElement(tag);
+    if (cls) e.className = cls;
+    for (const k of kids.flat()) if (k != null && k !== false && k !== '') e.append(k);
+    return e;
+  };
+  const btn = (cls, text, onclick) => { const b = el('button', cls, text); b.type = 'button'; b.addEventListener('click', onclick); return b; };
+  const link = (href, text) => { const a = el('a', '', text); a.href = href; a.target = '_blank'; a.rel = 'noopener'; return a; };
+
+  // -- what this device keeps: the key to the conversation and the words not sent yet. Nothing else. -------------
+  const store = {
+    get() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (_) { return {}; } },
+    set(o) { try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (_) { /* private window: the page still works until it closes */ } },
+  };
+  let me = store.get();                       // { id, token, door, draft, unsent: { text, picked, hard, cid } }
+  const keep = (o) => { me = { ...me, ...o }; store.set(me); };
+
+  const DOORS = ['situation', 'world', 'science'];
+  const asked = new URLSearchParams(location.search);
+  if (!me.id) me.door = DOORS.includes(asked.get('door')) ? asked.get('door') : me.door || 'situation';
+
+  let v = 0, view = null, items = new Map(), wantOptions = '', noOptions = '', notice = '', restarting = false, paying = false, opened = null;
+
+  // -- the server ------------------------------------------------------------------------------------------------
+  async function call(path, body, ms = 12000) {
+    const stop = new AbortController();
+    const timer = setTimeout(() => stop.abort(), ms);
+    try {
+      const r = await fetch(API + path, {
+        method: body ? 'POST' : 'GET', signal: stop.signal, cache: 'no-store',
+        headers: { ...(body ? { 'content-type': 'application/json' } : {}), ...(me.token ? { authorization: 'Bearer ' + me.token } : {}) },
+        body: body && JSON.stringify(body),
+      });
+      const o = await r.json();
+      return { ...o, code: r.status };
+    } finally { clearTimeout(timer); }
+  }
+
+  let timer = 0, asking = null, misses = 0, last = 0;
+  function plan(ms) { clearTimeout(timer); timer = setTimeout(look, ms); }
+  // One look at a time. A look that hangs is dropped after 6 seconds and started again.
+  async function look() {
+    clearTimeout(timer);
+    if (!me.id) return;
+    const mine = asking = {};
+    last = Date.now();
+    let r;
+    try { r = await call('/talk/' + me.id + '/view?after=' + v, null, 6000); } catch (_) { r = null; }
+    if (asking !== mine || !me.id) return;
+    if (!r || r.code >= 500) {
+      misses++;
+      if (misses === 2) draw();
+      return plan(Math.min(5000, 700 * misses));
+    }
+    const back = misses >= 2;
+    misses = 0;
+    if (r.code === 404 || r.code === 401) { forget(); notice = T.chat.expired; return draw(); }
+    if (!r.ok) return plan(3000);
+    const fresh = r.v !== v || !view || view.status !== r.status || view.busy !== r.busy;
+    v = r.v;
+    r.skew = r.now - Date.now();
+    for (const it of r.items) items.set(it.id, it);
+    view = r;
+    if (fresh || back) draw();
+    if (me.unsent) return send(me.unsent);
+    if (r.busy) plan(document.hidden ? 4000 : 650);
+  }
+  // The phone comes back, the line comes back, the page comes back out of the browser's memory: look at once.
+  const wake = () => { if (document.hidden) return; if (me.id) { misses = Math.min(misses, 1); look(); } else if (me.unsent) send(me.unsent); };
+  document.addEventListener('visibilitychange', wake);
+  for (const e of ['online', 'pageshow', 'focus']) window.addEventListener(e, wake);
+  setInterval(() => { if (me.id && !document.hidden && (!view || view.busy || misses) && Date.now() - last > 12000) look(); }, 3000);
+
+  let sending = false;
+  async function send(m) {
+    if (sending) return;
+    sending = true;
+    keep({ unsent: m });
+    draw();
+    let r = null;
+    try {
+      if (!me.id) r = await call('/talk', { adult: true, agree: true, door: me.door, text: m.text, hard: m.hard }, 20000);
+      else r = await call('/talk/' + me.id + '/say', m, 20000);
+    } catch (_) { /* no answer: kept, and sent again */ }
+    sending = false;
+    if (!r || (r.code >= 500 && !r.error)) {
+      misses = Math.max(misses, 2);
+      draw();
+      setTimeout(() => { if (me.unsent) { if (me.id) look(); else send(me.unsent); } }, 3000);
+      return;
+    }
+    misses = 0;
+    if (!r.ok) {
+      keep({ unsent: null, draft: m.picked ? me.draft : m.text });
+      if (r.code === 404 || r.code === 401) { forget(); notice = T.chat.expired; }
+      else if (r.code === 429 || r.full) notice = T.error.full_today;
+      else notice = r.code === 409 ? '' : T.error.failed;
+      draw();
+      if (me.id) look();
+      return;
+    }
+    keep({ ...(r.token ? { id: r.id, token: r.token } : {}), unsent: null, draft: m.picked ? me.draft : '' });
+    wantOptions = '';
+    notice = '';
+    look();
+  }
+  const say = (text, how = {}) => {
+    const words = String(text || '').trim();
+    if (!words && !how.hard) return;
+    if (words.length > 20000) { notice = T.error.too_long; draw(); return; }
+    stopMic();
+    send({ text: words, picked: Boolean(how.picked), hard: Boolean(how.hard), cid: Math.random().toString(36).slice(2) + Date.now().toString(36) });
+  };
+
+  function forget() {
+    me = { door: me.door };
+    store.set(me);
+    v = 0; view = null; items = new Map(); drawn.clear(); asking = null; followed = ''; clearTimeout(timer);
+    $('thread').replaceChildren();
+  }
+
+  async function pay() {
+    if (paying) return;
+    paying = true;
+    draw();
+    let r = null;
+    try { r = await call('/talk/' + me.id + '/pay', {}, 20000); } catch (_) { /* below */ }
+    if (r && r.ok && r.checkoutUrl) { location.href = r.checkoutUrl; return; }
+    paying = false;
+    if (!r || !r.ok) notice = r && r.error === 'paid' ? '' : T.error.pay_failed;
+    draw();
+    look();
+  }
+  async function again() { notice = ''; try { await call('/talk/' + me.id + '/again', {}); } catch (_) { /* the look says how it is */ } look(); }
+
+  // -- the microphone ----------------------------------------------------------------------------------------------
+  const Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
+  let mic = null, micNote = '';
+  function stopMic() { if (mic) { const m = mic; mic = null; micNote = ''; try { m.stop(); } catch (_) { /* gone */ } } }
+  function startMic() {
+    const box = $('box');
+    if (!Rec) { micNote = T.chat.mic_none; drawDock(); return; }
+    const start = box.value ? box.value.trim() + ' ' : '';
+    const m = new Rec();
+    m.lang = navigator.language || 'en-US';
+    m.continuous = true;
+    m.interimResults = true;
+    m.onresult = (e) => {
+      let text = '';
+      for (let i = 0; i < e.results.length; i++) text += e.results[i][0].transcript;
+      const b = $('box');
+      if (b && mic === m) { b.value = start + text; grow(b); keep({ draft: b.value }); }
+    };
+    m.onerror = (e) => { mic = null; micNote = e.error === 'not-allowed' || e.error === 'service-not-allowed' ? T.chat.mic_off : ''; drawDock(); };
+    m.onend = () => { if (mic === m) { mic = null; micNote = ''; drawDock(); } };
+    mic = m;
+    micNote = T.chat.mic_on;
+    try { m.start(); } catch (_) { mic = null; micNote = ''; }
+    drawDock();
+  }
+
+  // -- drawing -------------------------------------------------------------------------------------------------------
+  // Every block has a key and the data it was made from. Only a block whose data changed is made again, so an open box stays open.
+  const drawn = new Map();
+  function place(parent, list) {
+    const want = [];
+    for (const [key, src, make] of list) {
+      const old = drawn.get(key);
+      const sig = JSON.stringify(src);
+      if (old && old.sig === sig) { want.push(old.node); continue; }
+      const node = make();
+      node.dataset.key = key;
+      if (old) {
+        const was = old.node.querySelectorAll('details'), now = node.querySelectorAll('details');
+        was.forEach((d, i) => { if (d.open && now[i]) now[i].open = true; });
+        const a = old.node.querySelector('.dt-studies'), b = node.querySelector('.dt-studies');
+        if (a && b && a.scrollTop) requestAnimationFrame(() => { b.scrollTop = a.dataset.top || 0; });
+      } else node.classList.add('dt-new');
+      drawn.set(key, { sig, node });
+      want.push(node);
+    }
+    let at = parent.firstChild;
+    for (const n of want) { if (n === at) at = at.nextSibling; else parent.insertBefore(n, at); }
+    while (at) { const next = at.nextSibling; at.remove(); at = next; }
+  }
+
+  const names = (a) => { const l = String(a || '').split(/[,;]\s*/).filter(Boolean); return l.length > 3 ? l.slice(0, 3).join(', ') + ', et al.' : l.join(', '); };
+  const dot = (s) => (/[.?!]$/.test(s) ? s : s + '.');
+  const cite = (s) => (s.year ? (names(s.authors) || s.short) + ' (' + s.year + '). ' : dot(names(s.authors) || s.short) + ' ') + dot(s.title);
+  const sources = (list) => (list && list.length ? el('ul', 'dt-src', list.map((s) => el('li', '', link(s.url, cite(s)), s.word ? ' ' + s.word + '.' : ''))) : null);
+  const part = (t) => el('div', 'dt-part', t);
+  const inside = (kids) => {
+    return el('details', '', el('summary', '', el('span', 'is-shut', T.read.open), el('span', 'is-open', T.read.close)), kids);
+  };
+  function box(b, folded) {
+    const cls = 'dt-b' + (b.part === 'good' ? ' good' : b.part === 'own' ? ' own' : '') + (b.changed ? ' changed' : '');
+    const src = sources(b.studies);
+    return el('div', cls, b.changed ? el('span', 'dt-tag', T.followup.box_changed) : null, el('h3', '', b.title), el('p', '', b.text),
+      folded && (b.more || src) ? inside([b.more ? el('p', '', b.more) : null, src]) : src);
+  }
+  const med = (m) => el('div', 'dt-b own', el('h3', '', m.title), m.own ? el('p', '', m.own) : null, el('p', 'dt-fixed', m.text));
+  const work = (t) => el('div', 'dt-work', el('i'), t);
+
+  // The map: the free read is its top, the full read is the whole of it. Returns blocks for place().
+  function map(at, list, writing) {
+    const of = (f) => list.filter(f);
+    const top = list.find((i) => i.t === 'top');
+    const full = at === 'full';
+    const out = [];
+    if (top) {
+      out.push([at + 'head', [top.text, top.more, top.changed], () => el('div', 'dt-map-head', el('small', '', full ? T.read.head : T.free.head), el('h2', '', top.text), top.more ? el('p', '', top.more) : null,
+        full && top.changed ? el('p', '', fill(T.read.changed, { why: top.changed })) : null)]);
+    }
+    let first = true;
+    for (const b of of((i) => i.t === 'box' && i.part !== 'good' && i.part !== 'own')) {
+      const head = b.head || (first && full ? T.read.part_chain : '');
+      if (head) out.push([b.id + 'h', head, () => part(head)]);
+      else if (!first) out.push([b.id + 'a', 1, () => { const a = el('div', 'dt-arrow', '↓'); a.setAttribute('aria-hidden', 'true'); return a; }]);
+      out.push([b.id, b, () => box(b, full)]);
+      first = false;
+    }
+    const group = (key, title, rows, make) => {
+      if (!rows.length) return;
+      out.push([at + key, title, () => part(title)]);
+      rows.forEach((r, i) => out.push([r.id, [r, i], () => make(r, i)]));
+    };
+    group('good', T.read.part_good, of((i) => i.part === 'good' && i.t === 'box'), (b) => box(b, true));
+    group('own', T.read.part_own, of((i) => i.part === 'own' && i.t === 'box'), (b) => box(b, true));
+    group('det', T.read.part_detail, of((i) => i.t === 'detail'), (d) => el('div', 'dt-det', el('q', '', d.said), el('span', '', d.means), sources(d.studies)));
+    group('sys', T.read.part_system, of((i) => i.t === 'system'), (s) => el('div', 'dt-sys', el('b', '', s.name), s.age ? el('em', '', fill(T.read.system_age, { age: s.age })) : null, el('span', '', s.text), sources(s.studies)));
+    for (const l of of((i) => i.t === 'line')) out.push([l.id, l, () => el('div', 'dt-line', l.text)]);
+    for (const m of of((i) => i.t === 'med')) out.push([m.id, m, () => med(m)]);
+    group('step', T.read.part_step, of((i) => i.t === 'step'), (s, i) => el('div', 'dt-step', el('i', '', String(i + 1)), el('div', '', el('h3', '', s.title), el('p', '', s.text), s.who ? el('u', '', T.read.step_who + ': ' + s.who) : null, sources(s.studies))));
+    for (const e of of((i) => i.t === 'end')) out.push([e.id, e, () => el('div', 'dt-end', e.text)]);
+    const shut = of((i) => i.t === 'closed');
+    if (shut.length) {
+      out.push([at + 'shut', 1, () => part(T.free.closed_head)]);
+      for (const c of shut) out.push([c.id, c, () => { const d = el('div', 'dt-closed', c.title); d.title = T.free.closed_hint; return d; }]);
+    }
+    if (full && !writing) {
+      const seen = new Map();
+      for (const i of list) for (const s of i.studies || []) if (!seen.has(s.id)) seen.set(s.id, s);
+      const all = [...seen.values()];
+      out.push([at + 'src', all.map((s) => s.id), () => el('div', '', part(T.read.part_sources), el('div', 'dt-note', fill(T.read.sources_count, { n: all.length })), sources(all))]);
+    }
+    if (!writing) out.push([at + 'foot', 1, () => el('div', 'dt-foot', T.doctor, el('br'), T.read.made)]);
+    return out;
+  }
+  function mapNode(key, blocks) {
+    const old = drawn.get(key);
+    const node = old ? old.node : el('section', 'dt-map', el('div'), el('div', 'dt-flow'));
+    if (!old) drawn.set(key, { sig: '""', node });
+    const [head, flow] = node.children;
+    place(head, blocks.filter((b) => b[0].endsWith('head')));
+    place(flow, blocks.filter((b) => !b[0].endsWith('head')));
+    node.dataset.key = key;
+    return [key, '', () => node];
+  }
+
+  // The wait: what the server really did, in the order it did it.
+  const studyRow = (s) => el('div', 'dt-study' + (s.kept || s.t === 'open' ? ' used' : ''), link(s.url, s.title), el('small', '', [names(s.authors) || s.short, s.year].filter(Boolean).join(', ')));
+  function waiting(all, live) {
+    const out = [];
+    const sys = all.filter((i) => i.t === 'sys').sort((a, b) => (b.in ? 1 : 0) - (a.in ? 1 : 0) || a.n - b.n);
+    const st = all.filter((i) => i.t === 'study');
+    const used = st.filter((s) => s.kept).length;
+    const act = (n, h, sub) => [el('h3', '', el('i', '', String(n)), h), el('p', '', sub)];
+    if (live) out.push(['w0', 1, () => el('div', '', el('div', 'dt-note', T.free.pay_done), el('p', '', T.wait.intro))]);
+    if (sys.length || live) out.push(['w1' + live, sys, () => el('div', 'dt-wait', act(1, T.wait.act1_head, T.wait.act1_sub),
+      sys.length === 24 ? el('div', 'dt-count', fill(T.wait.act1_done, { in: sys.filter((s) => s.in).length })) : null,
+      sys.map((s) => el('div', 'dt-row ' + (s.in ? 'in' : 'out'), el('b', '', s.in ? T.wait.act1_in : T.wait.act1_out), el('span', '', el('strong', '', s.name + '. '), s.why))),
+      live && sys.length < 24 ? work(T.wait.act1_checking) : null)]);
+    if (st.length) out.push(['w2' + live, [st.length, used], () => {
+      const rows = el('div', 'dt-studies', [...st].sort((a, b) => (b.kept ? 1 : 0) - (a.kept ? 1 : 0) || b.n - a.n).map(studyRow));
+      rows.tabIndex = 0;
+      return el('div', 'dt-wait', act(2, T.wait.act2_head, T.wait.act2_sub), el('div', 'dt-count', fill(T.wait.act2_count, { n: st.length }) + ' · ' + fill(T.wait.act2_used, { n: used })), rows);
+    }]);
+    if (live && view.work && ['map', 'check'].includes(view.work.stage)) out.push(['w3', 1, () => el('div', 'dt-wait', act(3, T.wait.act3_head, T.wait.act3_sub))]);
+    return out;
+  }
+
+  // What stands at the top of the window stays there while something above it opens, closes or goes.
+  function steady(f) {
+    const at = [...document.querySelectorAll('#thread [data-key]')].filter((n) => { const r = n.getBoundingClientRect(); return r.height && r.bottom > 0 && r.top < innerHeight && r.top > -40; });
+    const was = at.map((n) => [n, n.getBoundingClientRect().top]);
+    f();
+    const hit = was.find(([n]) => n.isConnected);
+    if (hit) { const d = hit[0].getBoundingClientRect().top - hit[1]; if (Math.abs(d) > 1) scrollBy(0, d); }
+  }
+
+  const bubble = (text, tapped) => { const a = el('div', 'dt-a' + (tapped ? ' tapped' : ''), text); a.dataset.k = T.chat.tapped_label; return a; };
+
+  function draw() {
+    const all = [...items.values()].filter((i) => !i.gone).sort((a, b) => a.n - b.n);
+    const st = view ? view.status : 'new';
+    const talking = Boolean(me.id);
+    $('bar-title').textContent = T.chat.title;
+    $('help').textContent = T.chat.menu_help;
+    $('restart').textContent = T.chat.menu_restart;
+    $('restart').hidden = !talking;
+    const doors = $('doors');
+    doors.hidden = talking || Boolean(me.unsent);
+    if (!doors.hidden) doors.replaceChildren(...DOORS.map((d) => { const b = btn('dt-door', T.landing['door_' + d], () => { keep({ door: d }); draw(); }); b.setAttribute('aria-pressed', String(me.door === d)); return b; }));
+
+    const door = (view && view.door) || me.door;
+    const flow = [['open', door, () => el('div', 'dt-q', T.chat['open_' + door])]];
+    const free = all.filter((i) => i.at === 'free'), full = all.filter((i) => i.at === 'full');
+    const finished = all.some((i) => i.t === 'say') || st === 'full_ready' || st === 'answering' || (st === 'stuck' && full.some((i) => i.t === 'end') && view.followups < 3);
+    const reading = !finished && (st === 'reading' || (st === 'stuck' && view.paid));
+    const shown = {};
+    const once = (k, f) => { if (!shown[k]) { shown[k] = 1; f(); } };
+    for (const i of all) {
+      if (i.t === 'me') flow.push([i.id, i, () => bubble(i.text, i.picked)]);
+      else if (i.t === 'q') flow.push([i.id, i, () => el('div', 'dt-q', el('small', '', fill(T.chat.counter, { n: i.k })), i.text)]);
+      else if (i.t === 'say') flow.push([i.id, i, () => el('div', 'dt-q say', i.text, sources(i.studies))]);
+      else if (i.t === 'stop') flow.push([i.id, i, () => el('div', 'dt-line stop', i.text)]);
+      else if (i.at === 'free') once('free', () => {
+        const m = mapNode('freemap', map('free', free, st === 'reading_free'));
+        if (reading || finished) flow.push(['oldfree', 1, () => el('details', 'dt-old', el('summary', '', T.free.head))], ['freemap-in', 1, () => el('span')]);
+        else flow.push(m);
+      });
+      else if (i.t === 'sys' || i.t === 'study') once('wait', () => {
+        if (reading) flow.push(...waiting(all, true));
+        else { const n = all.filter((x) => x.t === 'study').length; flow.push(['read-record', n, () => el('details', 'dt-old dt-hide-print', el('summary', '', fill(T.wait.act2_count, { n })), ...waiting(all, false).map((w) => w[2]()))]); }
+      });
+      else if (i.at === 'full') once('full', () => flow.push(mapNode('fullmap', map('full', full, !finished))));
+    }
+    if (reading && !shown.wait) flow.push(...waiting(all, true));
+    if (me.unsent) flow.push(['unsent', me.unsent.cid, () => bubble(me.unsent.text || T.chat.vague, me.unsent.picked || me.unsent.hard)]);
+    const open = all.filter((i) => i.t === 'open');
+    if (misses >= 2) flow.push(['offline', 1, () => el('div', 'dt-err', T.error.offline)]);
+    else if (me.unsent || st === 'thinking' || (talking && !view)) flow.push(['busy', 1, () => work(T.chat.reading)]);
+    else if (st === 'reading_free') {
+      flow.push(['busyfree', 1, () => work(T.free.working)]);
+      if (open.length && !free.length) flow.push(['openlist', open.length, () => el('div', 'dt-wait', el('h3', '', T.wait.act2_head), el('div', 'dt-studies', open.map(studyRow)))]);
+    } else if (st === 'reading' && full.length) flow.push(['busyfull', 1, () => work(T.wait.act3_checking)]);
+    else if (st === 'answering') flow.push(['busyans', 1, () => work(T.followup.working)]);
+    if (st === 'reading') flow.push(['clock', 1, () => el('div', 'dt-note clock')]);
+    const err = all.find((i) => i.t === 'error');
+    if (err && !(view && view.busy)) flow.push(['err', [err.text, reading], () => el('div', 'dt-err', reading ? T.error.read_failed : err.text, el('br'), btn('dt-btn go', T.error.again, again))]);
+    if (notice) flow.push(['notice', notice, () => el('div', 'dt-err', notice)]);
+    if (st === 'free_ready' && !me.unsent) {
+      const n = free.filter((i) => i.t === 'closed').length;
+      flow.push(['offer', [paying, n], () => {
+        const b = btn('dt-btn wide', T.free.offer_button, pay);
+        b.id = 'pay';
+        b.disabled = paying;
+        return el('div', 'dt-offer', el('h3', '', T.free.offer_title), el('p', '', fill(T.free.offer, { n })), b, el('small', '', T.free.offer_small + ' ', link('../refunds.html', T.free.offer_refunds)));
+      }]);
+    }
+    if (finished) flow.push(['save', 1, () => el('div', 'dt-hide-print', el('div', 'dt-under', btn('dt-btn', T.read.save, () => print()), btn('dt-btn', T.read.open_all, (e) => {
+      const ds = [...document.querySelectorAll('.dt-map details')], on = ds.some((d) => !d.open);
+      ds.forEach((d) => { d.open = on; });
+      e.target.textContent = on ? T.read.close_all : T.read.open_all;
+    })), el('p', 'dt-note', T.read.save_hint))]);
+    if (restarting) flow.push(['restart', 1, () => el('div', 'dt-ask', el('p', '', T.chat.menu_restart_ask), el('div', 'dt-under', btn('dt-btn go', T.chat.menu_restart_yes, () => {
+      const old = me;
+      restarting = false; notice = '';
+      call('/talk/' + old.id + '/delete', {}).catch(() => {});
+      forget();
+      draw();
+    }), btn('dt-btn', T.chat.menu_restart_no, () => { restarting = false; draw(); })))]);
+    steady(() => {
+      place($('thread'), flow);
+      // The free read moves into its fold when the full one starts, and out again never.
+      const fold = drawn.get('oldfree'), fm = drawn.get('freemap');
+      if (fold && fold.node.isConnected && fm && fm.node.parentNode !== fold.node) fold.node.append(fm.node);
+      drawDock();
+    });
+    follow(st, all);
+  }
+
+  // Moves the page to what is new, once for each new thing.
+  let followed = '';
+  function follow(st, all) {
+    if (restarting) return;
+    const q = all.filter((i) => i.t === 'q').pop();
+    const mine = all.filter((i) => i.t === 'me').pop();
+    const target = me.unsent ? 'unsent'
+      : st === 'asking' && q ? q.id
+      : st === 'reading_free' || st === 'free_ready' ? (all.some((i) => i.at === 'free') ? 'freemap' : 'busyfree')
+      : st === 'reading' ? (all.some((i) => i.at === 'full') ? 'fullmap' : 'w0')
+      : st === 'full_ready' || st === 'answering' ? (all.some((i) => i.t === 'say') || st === 'answering' ? mine && mine.id : 'fullmap')
+      : st === 'stopped' ? 'stop' : '';
+    if (!target || followed === target) return;
+    const first = followed === '';
+    followed = target;
+    const d = drawn.get(target);
+    if (!d || !d.node.isConnected) return;
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches || first;
+    const big = d.node.classList.contains('dt-map');
+    const y = d.node.getBoundingClientRect().top + scrollY - (big ? 12 : Math.round(innerHeight * 0.25));
+    scrollTo({ top: Math.max(0, y), behavior: calm ? 'auto' : 'smooth' });
+  }
+
+  function grow(b) { b.style.height = 'auto'; b.style.height = Math.min(b.scrollHeight, innerHeight * 0.38) + 'px'; }
+  const MIC = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v4M8 21h8"/></svg>';
+  const agreed = () => { const c = $('consent'); if (!c || c.checked) return true; $('consent-miss').hidden = false; c.focus(); return false; };
+  let dockSig = '';
+  function drawDock() {
+    const dock = $('dock');
+    const st = view ? view.status : 'new';
+    const q = [...items.values()].filter((i) => i.t === 'q' && !i.gone).sort((a, b) => a.n - b.n).pop();
+    const first = !me.id;
+    const asks = Boolean(st === 'asking' && q);
+    const redo = Boolean(st === 'free_ready' && view.redos > 0);
+    const ask = Boolean(st === 'full_ready' && view.followups > 0);
+    const on = !me.unsent && !sending && (first || asks || redo || ask);
+    const opts = asks && Array.isArray(q.options) && q.options.length > 0;
+    const showOpts = opts && noOptions !== q.id && (q.open || wantOptions === q.id);
+    const sig = JSON.stringify([on, first, me.door, asks && q.id, showOpts, redo, ask, view && view.followups, Boolean(mic), micNote, st === 'full_ready']);
+    if (sig === dockSig) return;
+    dockSig = sig;
+    const had = document.activeElement && document.activeElement.id === 'box';
+    const ticked = $('consent') && $('consent').checked;
+    if (!on) { dock.replaceChildren(...(st === 'full_ready' && !view.followups ? [el('div', 'dt-priv', T.followup.left_none)] : [])); return; }
+    const t = el('textarea');
+    t.id = 'box'; t.rows = innerWidth < 560 ? 2 : 1; t.value = me.draft || ''; t.maxLength = 20000;
+    t.placeholder = first ? T.chat.box : asks ? T.chat.box_answer : redo ? T.free.box || T.followup.box : T.followup.box;
+    t.setAttribute('aria-label', t.placeholder);
+    t.addEventListener('input', () => { grow(t); keep({ draft: t.value }); });
+    const go = () => { if (agreed()) say(t.value); };
+    t.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && !matchMedia('(pointer: coarse)').matches) { e.preventDefault(); go(); } });
+    const m = btn('dt-btn', '', () => { if (mic) { stopMic(); drawDock(); } else startMic(); });
+    m.innerHTML = MIC; m.id = 'mic';
+    m.setAttribute('aria-label', T.chat.mic);
+    m.setAttribute('aria-pressed', String(Boolean(mic)));
+    const s = btn('dt-btn go', T.chat.send, go);
+    s.id = 'send';
+    const kids = [el('div', 'dt-box', t, m, s)];
+    if (micNote) kids.push(el('div', 'dt-priv', micNote));
+    const hide = () => { wantOptions = ''; noOptions = q.id; drawDock(); };
+    if (showOpts) kids.push(el('div', 'dt-opts', q.options.map((o) => btn('dt-chip', o, () => say(o, { picked: true }))), btn('dt-chip quiet', T.chat.options_none, () => { hide(); $('box').focus(); })));
+    if (asks) kids.push(el('div', 'dt-under', opts ? btn('dt-chip', showOpts ? T.chat.options_hide : T.chat.options, () => { if (showOpts) hide(); else { noOptions = ''; wantOptions = q.id; drawDock(); } }) : null, btn('dt-chip quiet', T.chat.skip, () => say(T.chat.skipped, { picked: true }))));
+    if (first) {
+      if (me.door === 'situation') kids.push(el('div', 'dt-under', btn('dt-chip quiet', T.chat.vague, () => { if (agreed()) say('', { hard: true, picked: true }); })));
+      const c = el('input');
+      c.type = 'checkbox'; c.id = 'consent'; c.checked = Boolean(ticked);
+      const miss = el('div', 'dt-err', T.chat.consent_missing);
+      miss.id = 'consent-miss'; miss.hidden = true; miss.setAttribute('role', 'alert');
+      c.addEventListener('change', () => { if (c.checked) miss.hidden = true; });
+      kids.push(el('label', 'dt-consent', c, el('span', '', T.chat.consent)), miss, el('div', 'dt-priv', T.chat.privacy_short + ' ', link('../privacy.html', T.chat.menu_privacy)));
+    }
+    if (ask) kids.push(el('div', 'dt-priv', T.followup.head + ' · ' + fill(T.followup.left, { n: view.followups })));
+    dock.replaceChildren(...kids);
+    if (t.value) grow(t);
+    if (had || (asks && !matchMedia('(pointer: coarse)').matches)) t.focus({ preventScroll: true });
+  }
+
+  setInterval(() => {
+    const c = document.querySelector('.clock');
+    if (!c || !view || !view.began) return;
+    const s = Math.max(0, Math.round((Date.now() + view.skew - view.began) / 1000));
+    c.textContent = (s < 60 ? fill(T.wait.seconds, { s }) : fill(T.wait.minutes, { m: Math.floor(s / 60), s: s % 60 })) + (s > 240 ? ' · ' + T.wait.slow : '');
+  }, 1000);
+  addEventListener('beforeprint', () => { opened = [...document.querySelectorAll('.dt-map details:not([open])')]; opened.forEach((d) => { d.open = true; }); });
+  addEventListener('afterprint', () => { (opened || []).forEach((d) => { d.open = false; }); });
+  $('restart').addEventListener('click', () => { restarting = true; draw(); const n = drawn.get('restart'); if (n) n.node.scrollIntoView({ block: 'center' }); });
+
+  // Back from the payment page.
+  const cs = asked.get('paid');
+  if (asked.has('paid') || asked.has('door')) history.replaceState(null, '', location.pathname);
+  draw();
+  if (me.id && cs) { paying = true; call('/talk/' + me.id + '/paid', { checkoutSessionId: cs }, 20000).catch(() => {}).finally(() => { paying = false; look(); }); }
+  if (me.id) look(); else if (me.unsent) send(me.unsent);
+})();
