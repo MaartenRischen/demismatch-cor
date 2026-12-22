@@ -65,9 +65,9 @@ async function main() {
     check(file, "#switcher data-prerendered", mountPrerendered(h, "switcher"));
     check(file, "#view data-prerendered", mountPrerendered(h, "view"));
     const btn = count(h, /class="mech-btn[ "]/g);
-    check(file, `15 mech-btn in switcher`, btn === C.mechanisms, `found ${btn}, expected ${C.mechanisms}`);
+    check(file, `${C.mechanisms} mech-btn in switcher`, btn === C.mechanisms, `found ${btn}, expected ${C.mechanisms}`);
     const wraps = count(h, /id="prerender-/g);
-    check(file, `15 prerender-* wrappers in #view`, wraps === C.mechanisms, `found ${wraps}, expected ${C.mechanisms}`);
+    check(file, `${C.mechanisms} prerender-* wrappers in #view`, wraps === C.mechanisms, `found ${wraps}, expected ${C.mechanisms}`);
     const hidden = count(h, /id="prerender-[A-Za-z0-9]+" hidden>/g);
     check(file, `exactly one wrapper visible (rest hidden)`, hidden === C.mechanisms - 1, `${hidden} hidden of ${wraps}`);
     check(file, `default wrapper #prerender-${def} present`, new RegExp(`id="prerender-${def}"[ >]`).test(h));
@@ -85,13 +85,13 @@ async function main() {
     const conv = count(h, /class="node cnode"/g);
     check("derivation.html", `convergence nodes == counts.convergences`, conv === C.convergences, `found ${conv}, expected ${C.convergences}`);
     const cells = count(h, /class="mech-cell"/g);
-    check("derivation.html", `15-cell mech grid`, cells === C.mechanisms, `found ${cells}, expected ${C.mechanisms}`);
+    check("derivation.html", `${C.mechanisms}-cell mech grid`, cells === C.mechanisms, `found ${cells}, expected ${C.mechanisms}`);
   }
 
   // --- the-gap.html ---
   {
     const h = await read("the-gap.html");
-    for (const id of ["gap-honesty", "gap-asof", "gap-body"]) {
+    for (const id of ["gap-body"]) {
       check("the-gap.html", `#${id} data-prerendered`, mountPrerendered(h, id));
     }
     const doms = count(h, /class="gap-domain"/g);
@@ -119,10 +119,22 @@ async function main() {
   // --- index.html ---
   {
     const h = await read("index.html");
-    check("index.html", "#stat-grid data-prerendered", mountPrerendered(h, "stat-grid"));
-    check("index.html", "#door-a-mech data-prerendered", mountPrerendered(h, "door-a-mech"));
-    const stats = count(h, /class="stat stat-/g);
-    check("index.html", "6 stat tiles baked", stats === 6, `found ${stats}, expected 6`);
+    check("index.html", "#sys-list data-prerendered", mountPrerendered(h, "sys-list"));
+    const sys = count(h, /class="sys-item"/g);
+    check("index.html", "system links baked == counts.mechanisms", sys === C.mechanisms, `found ${sys}, expected ${C.mechanisms}`);
+    const nums = ["works", "extractions", "mechanisms"].filter((k) => {
+      const key = k === "extractions" ? "findings" : k;
+      const m = h.match(new RegExp(`<dd data-cor="${key}">([^<]*)</dd>`));
+      return m && m[1] === C[k].toLocaleString("en-US");
+    });
+    check("index.html", "3 counts filled from the snapshot", nums.length === 3, `ok: ${nums.join(", ")}`);
+    // The people count is the number of people the full list on reference.html prints (19 Dec 2026), never the number of
+    // rows in the researchers table, which leaves out people only a supporting row names.
+    const listed = [...(await read("reference.html")).matchAll(/<h4 class="ref-tier-head">([^<]*?) ?<span class="ref-tier-n">(\d+)</g)]
+      .filter((m) => m[1].trim() !== "Frameworks").reduce((n, m) => n + Number(m[2]), 0);
+    const said = [...h.matchAll(/data-cor="people">([^<]*)</g)].map((m) => m[1]);
+    check("index.html", "people count == people in the full list", said.length >= 1 && said.every((x) => x === String(listed)), `said ${said.join(", ")}, listed ${listed}`);
+    check("index.html", "search box placeholder count", h.includes(`placeholder="Search ${C.works.toLocaleString("en-US")} studies`));
   }
 
   // --- mindmap.html ---
@@ -136,12 +148,22 @@ async function main() {
       /<svg id="markmap"[^>]*><\/svg>/.test(h) && !mountPrerendered(h, "markmap"));
   }
 
+  // --- corpus.html ---
+  {
+    const h = await read("corpus.html");
+    check("corpus.html", "#cx-stats data-prerendered", mountPrerendered(h, "cx-stats"));
+    check("corpus.html", "#cx-grid data-prerendered", mountPrerendered(h, "cx-grid"));
+    const stats = count(h, /class="cx-stat[ "]/g);
+    check("corpus.html", "6 cx-stat tiles baked", stats === 6, `found ${stats}, expected 6`);
+    const cards = count(h, /class="cx-card"/g);
+    check("corpus.html", "40 pillar works baked in #cx-grid", cards === 40, `found ${cards}, expected 40`);
+  }
+
   // --- size floors: baked must have grown past the empty shell ---
   // Ratio floors work where the bake injects a large fraction of the page
   // (derivation, the-gap, reference, mechanisms). index.html and mindmap.html
-  // carry big static shells - index now holds the full corpus title list - so
-  // there the bake is a small FIXED injection (index: stat tiles + door text;
-  // mindmap: the fallback tree). A ratio floor mismodels that; use an absolute
+  // carry big static shells, so there the bake is a small FIXED injection
+  // (index: the list of systems; mindmap: the fallback tree). A ratio floor mismodels that; use an absolute
   // baked-minus-orig byte delta instead. The direct mount checks above already
   // prove those bakes landed; this is just the belt-and-braces size guard.
   const FLOOR = { // min baked/orig ratio
@@ -179,7 +201,7 @@ async function main() {
       { file: "derivation.html", sel: "#stack article.node", baked: (h) => count(h, /class="node( cnode)?"/g) },
       { file: "the-gap.html", sel: "#gap-body .gap-card", baked: (h) => count(h, /class="gap-card"/g) },
       { file: "reference.html", sel: ".ref-content .ref-card", baked: (h) => count(h, /class="ref-card[ "]/g) },
-      { file: "index.html", sel: "#stat-grid .stat", baked: (h) => count(h, /class="stat stat-/g) },
+      { file: "index.html", sel: "#sys-list .sys-item", baked: (h) => count(h, /class="sys-item"/g) },
     ];
     for (const e of eq) {
       const h = await read(e.file);
@@ -190,16 +212,25 @@ async function main() {
       check(e.file, `JS-on: no double-inject (${e.sel})`, domN === bakedN, `baked ${bakedN}, after-JS ${domN}`);
     }
 
-    // mechanism pages: client REPLACES the 15 baked wrappers with one live mechanism.
+    // mechanism pages: client REPLACES the baked wrappers with one live mechanism.
     for (const file of ["mechanisms.html", "mechanism.html"]) {
       await page.goto(`${base}/${file}`, { waitUntil: "load", timeout: RENDER_TIMEOUT });
       await page.waitForSelector("#view .ident-code", { state: "attached", timeout: RENDER_TIMEOUT }).catch(() => {});
       const btns = await page.$$eval("#switcher .mech-btn", (els) => els.length);
       const wraps = await page.$$eval("#view .prerender-mech", (els) => els.length);
       const identOk = await page.$eval("#view .ident-code", (el) => el.textContent.trim().length > 0).catch(() => false);
-      check(file, "JS-on: switcher still 15 buttons", btns === 15, `${btns}`);
+      check(file, `JS-on: switcher still ${C.mechanisms} buttons`, btns === C.mechanisms, `found ${btns}, expected ${C.mechanisms}`);
       check(file, "JS-on: #view rendered (ident present)", identOk);
       check(file, "JS-on: baked wrappers replaced, not appended", wraps === 0, `${wraps} prerender-mech left (expect 0)`);
+    }
+
+    // corpus: client hydrates cleanly to initial 60-card batch (no double-inject of 40 baked + 60 = 100).
+    {
+      await page.goto(`${base}/corpus.html`, { waitUntil: "load", timeout: RENDER_TIMEOUT });
+      await page.waitForSelector("#cx-grid .cx-card", { state: "attached", timeout: RENDER_TIMEOUT }).catch(() => {});
+      const cards = await page.$$eval("#cx-grid .cx-card", (els) => els.length);
+      const domN = await page.evaluate(() => document.querySelectorAll("*").length);
+      check("corpus.html", "JS-on: hydrated cleanly to 60-card batch (no double-inject)", cards === 60, `cards ${cards}, total DOM ${domN}`);
     }
 
     // mindmap: the client removes #mindmap-fallback after Markmap.create succeeds.

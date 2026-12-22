@@ -104,16 +104,30 @@ function hasAuthorQuote(e) {
 
 /* ---- read-only anon fetch of extraction content (D4/D5 only) --------------- */
 async function fetchExtractionContent() {
+  const PAGE = 1000;
   const url =
     `${API_URL}/v2_extractions?select=id,author_quote,content,source_type&tier=eq.core&order=id`;
-  // Hard timeout so a slow/hung endpoint can never stall the deploy (the gate is
-  // fail-soft, but only if it actually returns).
-  const resp = await fetch(url, {
-    headers: { apikey: ANON_KEY, Authorization: `Bearer ${ANON_KEY}` },
-    signal: AbortSignal.timeout(15000),
-  });
-  if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-  return resp.json();
+  const all = [];
+  for (let offset = 0; ; offset += PAGE) {
+    // Hard per-page timeout so a slow/hung endpoint can never stall the deploy
+    // (the gate is fail-soft, but only if it actually returns).
+    const resp = await fetch(url, {
+      headers: {
+        apikey: ANON_KEY,
+        Authorization: `Bearer ${ANON_KEY}`,
+        Range: `${offset}-${offset + PAGE - 1}`,
+        "Range-Unit": "items",
+      },
+      signal: AbortSignal.timeout(15000),
+    });
+    if (resp.status === 416) break;
+    if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+    const batch = await resp.json();
+    if (!Array.isArray(batch) || batch.length === 0) break;
+    all.push(...batch);
+    if (batch.length < PAGE) break;
+  }
+  return all;
 }
 
 /* ---- text-readable shipped assets (D7, D9, D10) ---------------------------
@@ -323,6 +337,7 @@ export async function runContradictionGate({ dist, snap, repoRoot, fetchImpl } =
     const LABELS = [
       ["Foundations", "foundations"],
       ["Mechanisms", "mechanisms"],
+      ["Systems", "mechanisms"],
       ["Convergences", "convergences"],
       ["Extractions", "extractions"],
       ["Findings", "extractions"],   // the public word for an extraction (1 Dec 2026)
@@ -397,13 +412,14 @@ export async function runContradictionGate({ dist, snap, repoRoot, fetchImpl } =
       // ("the remaining 10 mechanisms", "all 14 mechanisms" = the M-coded set),
       // so a mismatch here is read-and-judge, not an automatic block.
       if (C.mechanisms != null) {
-        const re = /(?<![\w-])(\d{1,4})\s+mechanisms\b/g;
+        // "systems" too: the group's reader-facing name since 19 Dec 2026 (launch polish 4).
+        const re = /(?<![\w-])(\d{1,4})\s+(?:mechanisms|systems)\b/g;
         let m;
         while ((m = re.exec(text)) !== null) {
           const n = Number(m[1]);
           if (n !== C.mechanisms) {
             const ctx = text.slice(Math.max(0, m.index - 70), m.index + 40).replace(/\s+/g, " ").trim();
-            softHits.push(`${rel}: "${n} mechanisms" vs DB ${C.mechanisms}  ...${ctx}...`);
+            softHits.push(`${rel}: "${m[0].trim()}" vs DB ${C.mechanisms}  ...${ctx}...`);
           }
         }
       }
@@ -424,8 +440,9 @@ export async function runContradictionGate({ dist, snap, repoRoot, fetchImpl } =
       count: softHits.length,
       hits: softHits,
       note:
-        `DB mechanisms=${C.mechanisms}. Partial senses are legitimate (the 10 associated ` +
-        "mechanisms; the 14 systems beside touch, M15). Soft: check each hit is a partial, not a stale total.",
+        `DB mechanisms=${C.mechanisms}. Partial senses are legitimate (for example the ` +
+        `${C.mechanisms - new Set((T.convergences || []).map((c) => String(c.forces_mechanism || "").trim()).filter(Boolean)).size} ` +
+        "associated mechanisms, counted from the snapshot). Soft: check each hit is a partial, not a stale total.",
     });
   }
 
@@ -561,6 +578,7 @@ export async function runContradictionGate({ dist, snap, repoRoot, fetchImpl } =
       ["Foundations", "foundations"],
       ["Convergences", "convergences"],
       ["Mechanisms", "mechanisms"],
+      ["Systems", "mechanisms"],
       ["Researchers", "researchers"],
       ["Works", "works"],
       ["Extractions", "extractions"],
@@ -579,10 +597,10 @@ export async function runContradictionGate({ dist, snap, repoRoot, fetchImpl } =
       assetRead = true;
       for (const [label, key] of LABELS) {
         // matches "- 23 Research domains" inside the JS string literal
-        const re = new RegExp("(\\d+)\\s+" + label.replace(/[-/]/g, "\\$&"));
+        const re = new RegExp("(\\d[\\d,]*)\\s+" + label.replace(/[-/]/g, "\\$&"));
         const m = mm.match(re);
         if (!m) continue;
-        const asset = Number(m[1]);
+        const asset = Number(m[1].replace(/,/g, ""));
         const live = C[key];
         if (live != null && asset !== live) {
           hits.push(`mindmap: ${label} shows ${asset}, DB has ${live}`);

@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Demismatch - FAQ</title>
+<link rel="canonical" href="https://demismatch.com/faq.html">
   <meta name="description" content="Human systems signal when their conditions are not met, and modern environments withhold those conditions at scale, so the signal fires and keeps firing.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Demismatch">
@@ -27,7 +28,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500;1,600&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="cor.css?v=2">
+  <link rel="stylesheet" href="cor.css?v=3">
   <!-- EXPERIMENT: scroll-reveal layer (arm before paint to avoid flash; self-disables under reduced-motion) -->
   <script>(function(){try{if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))document.documentElement.className+=' sfx-armed';}catch(e){}})();</script>
   <link rel="stylesheet" href="scroll-fx.css?v=7">
@@ -85,7 +86,7 @@
     }
     .bd-corner-link {
       font-family: var(--mono);
-      font-size: 0.66rem;
+      font-size: var(--t-label);
       letter-spacing: 0.2em;
       text-transform: uppercase;
       font-weight: 500;
@@ -97,14 +98,14 @@
     .bd-corner-link:hover, .bd-corner-link:focus-visible { color: var(--oxblood); border-bottom-color: var(--oxblood); }
     @media (max-width: 560px) {
       .bd-corner-nav { top: 0.7rem; right: 0.9rem; gap: 1rem; }
-      .bd-corner-link { font-size: 0.58rem; letter-spacing: 0.14em; }
+      .bd-corner-link { font-size: var(--t-label); letter-spacing: 0.14em; }
     }
 
     /* ── Top kicker - the cross-site line, folded into an eyebrow ── */
     .bd-kicker {
       margin: 0 0 clamp(1rem, 2.1vw, 1.45rem);
       font-family: var(--mono);
-      font-size: 0.74rem;
+      font-size: var(--t-label);
       letter-spacing: 0.24em;
       text-transform: uppercase;
       font-weight: 500;
@@ -144,7 +145,7 @@
       font-family: var(--serif);
       font-style: italic;
       font-weight: 400;
-      font-size: clamp(1.3rem, 2.8vw, 1.95rem);
+      font-size: var(--t-card);
       letter-spacing: -0.01em;
       color: var(--teal);
     }
@@ -152,7 +153,7 @@
     .bd-lede {
       font-family: var(--serif);
       font-weight: 400;
-      font-size: clamp(0.9rem, 1.4vw, 1.1rem);
+      font-size: var(--t-body);
       line-height: 1.55;
       color: var(--oxblood-ink);
       margin: 0;
@@ -176,7 +177,7 @@
     .bd-inv-head {
       display: block;
       font-family: var(--mono);
-      font-size: clamp(0.58rem, 0.8vw, 0.66rem);
+      font-size: var(--t-label);
       letter-spacing: 0.18em;
       text-transform: uppercase;
       font-weight: 600;
@@ -187,7 +188,7 @@
     .bd-inv-list li {
       font-family: var(--serif);
       font-weight: 400;
-      font-size: clamp(0.85rem, 1.1vw, 0.98rem);
+      font-size: var(--t-small);
       line-height: 1.45;
       color: var(--oxblood-ink);
     }
@@ -209,7 +210,7 @@
       display: inline-block;
       margin-top: clamp(1.1rem, 2vw, 1.5rem);
       font-family: var(--mono);
-      font-size: 0.74rem;
+      font-size: var(--t-label);
       letter-spacing: 0.18em;
       text-transform: uppercase;
       font-weight: 500;
@@ -233,7 +234,7 @@
       list-style: none;
       cursor: pointer;
       font-family: var(--mono);
-      font-size: 0.74rem;
+      font-size: var(--t-label);
       letter-spacing: 0.18em;
       text-transform: uppercase;
       font-weight: 500;
@@ -272,7 +273,7 @@
       display: block;
       font-family: var(--serif);
       font-weight: 600;
-      font-size: clamp(1.42rem, 2.5vw, 1.95rem);
+      font-size: var(--t-card);
       line-height: 1.04;
       letter-spacing: -0.02em;
       color: var(--oxblood);
@@ -290,7 +291,7 @@
       display: block;
       font-family: var(--serif);
       font-weight: 600;
-      font-size: clamp(1rem, 1.3vw, 1.12rem);
+      font-size: var(--t-body);
       line-height: 1.2;
       letter-spacing: -0.008em;
       color: var(--oxblood);
@@ -300,7 +301,7 @@
       margin-top: 0.16rem;
       font-family: var(--serif);
       font-weight: 400;
-      font-size: clamp(0.85rem, 1vw, 0.93rem);
+      font-size: var(--t-small);
       line-height: 1.4;
       color: var(--oxblood-ink);
       opacity: 0.78;
@@ -321,7 +322,7 @@
       display: inline-flex; align-items: center; gap: 0.7rem;
       margin-top: clamp(1.2rem, 2.2vw, 1.7rem);
       padding: 0.55rem 1.15rem 0.55rem 0.65rem;
-      font-family: var(--mono); font-size: 0.74rem; letter-spacing: 0.14em;
+      font-family: var(--mono); font-size: var(--t-label); letter-spacing: 0.14em;
       text-transform: uppercase; font-weight: 500; color: var(--oxblood);
       text-decoration: none; background: var(--parchment-soft);
       border: 1px solid rgba(58, 18, 24, 0.4); border-radius: 999px;
@@ -370,7 +371,7 @@
     .faq-col-cor { box-shadow: 4px 4px 0 var(--teal); }
     .faq-col-head {
       margin: 0 0 clamp(0.9rem, 1.8vw, 1.3rem);
-      font-size: clamp(0.74rem, 1.4vw, 0.92rem);
+      font-size: var(--t-small);
       letter-spacing: 0.22em;
     }
     .faq-col-head-cor {
@@ -411,7 +412,7 @@
     }
     .bd-card-num {
       font-family: var(--mono);
-      font-size: 0.82rem;
+      font-size: var(--t-meta);
       font-weight: 500;
       letter-spacing: 0.12em;
       color: var(--gold);
@@ -421,7 +422,7 @@
       font-family: var(--serif);
       font-style: normal;
       font-weight: 600;
-      font-size: clamp(1.18rem, 1.8vw, 1.38rem);
+      font-size: var(--t-h3);
       line-height: 1.1;
       letter-spacing: -0.01em;
       color: var(--oxblood);
@@ -430,7 +431,7 @@
     .bd-card-desc {
       font-family: var(--serif);
       font-weight: 400;
-      font-size: clamp(0.96rem, 1.2vw, 1.04rem);
+      font-size: var(--t-body);
       line-height: 1.5;
       color: var(--oxblood-ink);
       margin: 0;
@@ -466,11 +467,11 @@
       transform: translate(-1px, -1px);
     }
     .bd-card-lead .bd-card-title {
-      font-size: clamp(1.5rem, 2.6vw, 2rem);
+      font-size: var(--t-card);
       margin-bottom: 0.7rem;
     }
     .bd-card-lead .bd-card-desc {
-      font-size: clamp(1.04rem, 1.4vw, 1.18rem);
+      font-size: var(--t-body);
       line-height: 1.52;
       max-width: 56ch;
     }
@@ -498,7 +499,7 @@
     .bd-quote {
       font-family: var(--serif);
       font-weight: 400;
-      font-size: clamp(1.3rem, 2.6vw, 1.78rem);
+      font-size: var(--t-card);
       line-height: 1.3;
       letter-spacing: -0.015em;
       color: var(--oxblood);
@@ -508,7 +509,7 @@
     .bd-read {
       font-family: var(--serif);
       font-weight: 400;
-      font-size: clamp(1.06rem, 1.5vw, 1.24rem);
+      font-size: var(--t-body);
       line-height: 1.56;
       color: var(--oxblood-ink);
       margin: 0 0 clamp(1.8rem, 3.4vw, 2.6rem);
@@ -516,7 +517,7 @@
     }
     .bd-read-label {
       font-family: var(--mono);
-      font-size: 0.74rem;
+      font-size: var(--t-label);
       font-weight: 500;
       letter-spacing: 0.22em;
       text-transform: uppercase;
@@ -541,7 +542,7 @@
     .dt-label {
       display: block;
       font-family: var(--mono);
-      font-size: 0.7rem;
+      font-size: var(--t-label);
       letter-spacing: 0.28em;
       text-transform: uppercase;
       color: var(--teal);
@@ -556,7 +557,7 @@
       border-radius: 10px;
       margin: 0 0 clamp(0.7rem, 1.4vw, 1rem) clamp(1.4rem, 14%, 7rem);
       font-family: var(--serif);
-      font-size: clamp(1.04rem, 1.8vw, 1.22rem);
+      font-size: var(--t-body);
       line-height: 1.4;
       box-shadow: 4px 4px 0 var(--gold);
     }
@@ -571,7 +572,7 @@
     .dt-a p {
       font-family: var(--serif);
       font-weight: 400;
-      font-size: clamp(0.97rem, 1.3vw, 1.08rem);
+      font-size: var(--t-body);
       line-height: 1.6;
       color: var(--oxblood-ink);
       margin: 0;
@@ -586,7 +587,7 @@
     }
     .dt-spec dt {
       font-family: var(--mono);
-      font-size: 0.62rem;
+      font-size: var(--t-label);
       letter-spacing: 0.22em;
       text-transform: uppercase;
       color: var(--teal);
@@ -594,7 +595,7 @@
     }
     .dt-spec dd {
       font-family: var(--serif);
-      font-size: 0.98rem;
+      font-size: var(--t-small);
       color: var(--oxblood);
       line-height: 1.5;
       margin: 0;
@@ -610,7 +611,7 @@
     .bd-network {
       margin: clamp(1.8rem, 3.4vw, 2.6rem) 0 0;
       font-family: var(--mono);
-      font-size: 0.74rem;
+      font-size: var(--t-label);
       letter-spacing: 0.1em;
       color: var(--muted-warm);
       display: flex;
@@ -674,23 +675,23 @@
 
     .cx-text { padding: clamp(1.4rem, 2.8vw, 2.4rem); display: flex; flex-direction: column;
                justify-content: center; gap: clamp(.6rem,1.3vw,.95rem); min-width: 0; }
-    .cx-kicker { font-family: var(--mono); font-size: .66rem; letter-spacing: .26em;
+    .cx-kicker { font-family: var(--mono); font-size: var(--t-label); letter-spacing: .26em;
                  text-transform: uppercase; font-weight: 500; color: var(--accent);
                  display: flex; align-items: baseline; gap: .7rem; }
     .cx-kicker .num { color: var(--gold); }
     .cx-h { font-family: var(--serif); font-weight: 600; line-height: 1.04;
             letter-spacing: -.022em; color: var(--oxblood); margin: 0;
-            font-size: clamp(1.55rem, 3.2vw, 2.3rem); text-wrap: balance; }
+            font-size: var(--t-h2); text-wrap: balance; }
     .cx-body { font-family: var(--serif); font-weight: 400; line-height: 1.5;
                color: var(--oxblood-ink); margin: 0; max-width: 42ch;
-               font-size: clamp(.98rem, 1.4vw, 1.12rem); }
+               font-size: var(--t-body); }
 
     .cx-rigor { margin-top: .4rem; display: flex; flex-direction: column; gap: .7rem; }
     .cx-figs { display: flex; flex-wrap: wrap; gap: .35rem 1.1rem; font-family: var(--serif);
-               color: var(--teal-deep); font-size: clamp(.92rem,1.3vw,1.04rem); }
+               color: var(--teal-deep); font-size: var(--t-body); }
     .cx-figs b { font-weight: 600; color: var(--oxblood); font-variant-numeric: tabular-nums; }
     .cx-grades { display: flex; flex-wrap: wrap; gap: .5rem; }
-    .cx-grade { font-family: var(--mono); font-size: .58rem; letter-spacing: .14em;
+    .cx-grade { font-family: var(--mono); font-size: var(--t-label); letter-spacing: .14em;
                 text-transform: uppercase; padding: .26rem .6rem; border-radius: 999px;
                 border: 1px solid currentColor; display: inline-flex; align-items: center; gap: .4rem; }
     .cx-grade::before { content:""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
@@ -700,14 +701,14 @@
 
     .cx-examples { margin-top: clamp(.4rem,1vw,.7rem); display: flex; flex-direction: column; }
     .cx-ex { display: flex; align-items: baseline; gap: .5rem; line-height: 1.25; padding: .22rem 0;
-             border-bottom: 1px solid rgba(58,18,24,.10); font-size: clamp(.8rem, 1vw, .94rem); }
+             border-bottom: 1px solid rgba(58,18,24,.10); font-size: var(--t-small); }
     .cx-ex:last-child { border-bottom: 0; }
     .cx-ex .fake { font-family: var(--serif); font-weight: 600; color: var(--oxblood); }
     .cx-ex .arr { color: var(--accent); flex: 0 0 auto; font-family: var(--mono); font-size: .82em; }
     .cx-ex .need { font-family: var(--serif); font-style: italic; color: var(--oxblood-warm); }
     .cx-beat--list .cx-text { gap: .35rem; padding-top: clamp(1rem,2vw,1.4rem); padding-bottom: clamp(1rem,2vw,1.4rem); }
-    .cx-beat--list .cx-h { font-size: clamp(1.35rem, 2.6vw, 1.85rem); }
-    .cx-beat--list .cx-body { font-size: clamp(.9rem,1.2vw,1rem); }
+    .cx-beat--list .cx-h { font-size: var(--t-card); }
+    .cx-beat--list .cx-body { font-size: var(--t-small); }
     .cx-beat--list .cx-ex { padding: .14rem 0; }
 
     .cx-figure { position: relative; margin: 0; min-width: 0; min-height: clamp(160px, 22vh, 210px);
@@ -735,7 +736,7 @@
     .cx-nav:hover, .cx-nav:focus-visible { transform: translate(-1px,-1px); box-shadow: 5px 5px 0 var(--teal); outline: none; }
     .cx-nav svg { width: 15px; height: 15px; fill: currentColor; display: block; }
     .cx-nav:disabled { opacity: .3; cursor: default; box-shadow: 2px 2px 0 rgba(45,107,107,.35); transform: none; }
-    .cx-counter { font-family: var(--mono); font-size: .68rem; letter-spacing: .16em;
+    .cx-counter { font-family: var(--mono); font-size: var(--t-label); letter-spacing: .16em;
                   text-transform: uppercase; color: var(--muted-warm); flex: 0 0 auto;
                   font-variant-numeric: tabular-nums; }
     .cx-counter b { color: var(--oxblood); }
@@ -747,7 +748,7 @@
     .cx-seg-bar { height: 4px; border-radius: 3px; background: rgba(58,18,24,.16); overflow: hidden; }
     .cx-seg-bar i { display: block; height: 100%; width: 0; background: var(--accent); border-radius: 3px; }
     .cx-seg.done .cx-seg-bar i { width: 100% !important; }
-    .cx-seg-lbl { font-family: var(--mono); font-size: .5rem; letter-spacing: .12em;
+    .cx-seg-lbl { font-family: var(--mono); font-size: var(--t-label); letter-spacing: .12em;
                   text-transform: uppercase; color: var(--muted-warm); white-space: nowrap;
                   overflow: hidden; text-overflow: ellipsis; transition: color .2s ease; }
     .cx-seg.active .cx-seg-lbl { color: var(--oxblood); }
@@ -755,9 +756,9 @@
 
     .cx-foot { margin-top: clamp(.8rem,1.6vw,1.1rem); display:flex; justify-content: space-between;
                align-items:center; gap:1rem; flex-wrap: wrap; }
-    .cx-hint { font-family: var(--mono); font-size: .6rem; letter-spacing: .1em;
+    .cx-hint { font-family: var(--mono); font-size: var(--t-label); letter-spacing: .1em;
                text-transform: uppercase; color: var(--muted-warm); }
-    .cx-more { font-family: var(--mono); font-size: .68rem; letter-spacing: .14em;
+    .cx-more { font-family: var(--mono); font-size: var(--t-label); letter-spacing: .14em;
                text-transform: uppercase; color: var(--teal); text-decoration: none;
                border-bottom: 1px solid rgba(45,107,107,.4); transition: color .16s, border-color .16s; }
     .cx-more:hover, .cx-more:focus-visible { color: var(--oxblood); border-bottom-color: var(--oxblood); }
@@ -766,9 +767,9 @@
               align-items: center; justify-content: center; flex-direction: column; gap: 1rem;
               background: rgba(42,12,17,.78); color: var(--parchment); text-align: center; padding: 2rem; }
     .cx.is-ended .cx-end { display: flex; }
-    .cx-end p { font-family: var(--serif); font-style: italic; font-size: clamp(1.1rem,2.4vw,1.5rem);
+    .cx-end p { font-family: var(--serif); font-style: italic; font-size: var(--t-h3);
                 margin: 0; max-width: 24ch; line-height: 1.3; }
-    .cx-replay { font-family: var(--mono); font-size: .72rem; letter-spacing: .18em; text-transform: uppercase;
+    .cx-replay { font-family: var(--mono); font-size: var(--t-label); letter-spacing: .18em; text-transform: uppercase;
                  color: var(--parchment); background: none; border: 1px solid var(--parchment-tan);
                  padding: .7rem 1.3rem; border-radius: 4px; cursor: pointer; display:inline-flex; gap:.6rem; align-items:center; }
     .cx-replay:hover, .cx-replay:focus-visible { border-color: var(--gold); color: var(--gold); outline: none; }
@@ -776,11 +777,11 @@
 
     @media (max-width: 620px) {
       .cx-seg-lbl { display: none; } .cx-seg-bar { height: 5px; }
-      .cx-eyebrow { font-size: .58rem; letter-spacing: .14em; }
+      .cx-eyebrow { font-size: var(--t-label); letter-spacing: .14em; }
       .cx-head { flex-wrap: wrap; gap: .6rem; }
       .cx-rule { display: none; }
       .cx-foot { flex-direction: column; align-items: flex-start; gap: .55rem; }
-      .cx-hint { font-size: .55rem; }
+      .cx-hint { font-size: var(--t-label); }
     }
     @media (max-width: 759px) {
       .cx-figure { order: -1; min-height: 38vh; }
@@ -836,7 +837,7 @@
       list-style: none;
       font-family: var(--serif);
       font-weight: 500;
-      font-size: clamp(1.04rem, 1.4vw, 1.18rem);
+      font-size: var(--t-body);
       line-height: 1.35;
       color: var(--oxblood);
       user-select: none;
@@ -860,7 +861,7 @@
       padding: 0 0 clamp(1rem, 1.8vw, 1.4rem);
       font-family: var(--serif);
       font-weight: 400;
-      font-size: clamp(1rem, 1.3vw, 1.1rem);
+      font-size: var(--t-body);
       line-height: 1.62;
       color: var(--oxblood-ink);
       max-width: 68ch;
@@ -869,7 +870,7 @@
     .faq-group-label {
       display: block;
       font-family: var(--mono);
-      font-size: 0.68rem;
+      font-size: var(--t-label);
       letter-spacing: 0.26em;
       text-transform: uppercase;
       font-weight: 500;
@@ -913,7 +914,7 @@
     .panel-demo > div:first-child { max-width: var(--read); margin-inline: auto; text-align: center; } /* "Try Decode:Talk" row - centred */
     .panel-demo > div:first-child .button { /* enlarged CTA, scoped to this one button */
       padding: clamp(1.2rem, 2.4vw, 1.7rem) clamp(2rem, 4vw, 3rem);
-      font-size: clamp(0.95rem, 1.4vw, 1.2rem); gap: 0.7rem;
+      font-size: var(--t-body); gap: 0.7rem;
       box-shadow: 5px 5px 0 var(--teal);
     }
     .panel-demo > div:first-child .button:hover,
@@ -951,7 +952,7 @@
     }
     .bd-needs-toggle:hover, .bd-needs-toggle:focus-visible,
     .bd-needs-cor:hover, .bd-needs-cor:focus-visible { color: var(--oxblood); border-bottom-color: var(--oxblood); }
-    .bd-needs-toggle-icon { font-size: 1.08rem; line-height: 1; }
+    .bd-needs-toggle-icon { font-size: var(--t-body); line-height: 1; }
     .bd-needs-toggle-icon::before { content: "+"; }
     .bd-needs-toggle[aria-expanded="true"] .bd-needs-toggle-icon::before { content: "–"; }
 
@@ -984,7 +985,7 @@
     .bd-essay-link:hover, .bd-essay-link:focus-visible { color: var(--oxblood); border-bottom-color: var(--oxblood); }
     .bd-essay-sub {
       display: block; margin-top: 0.45rem;
-      font-family: var(--mono); font-size: 0.72rem;
+      font-family: var(--mono); font-size: var(--t-label);
       letter-spacing: 0.04em; font-weight: 400;
       color: var(--muted-warm);
     }
@@ -1006,7 +1007,7 @@
     .bd-needs-fold .bd-need-link {
       justify-self: center;
       margin-top: clamp(0.1rem, 0.5vw, 0.4rem);
-      font-size: clamp(0.9rem, 1.2vw, 1.02rem);
+      font-size: var(--t-body);
       letter-spacing: 0.14em;
     }
     @media (prefers-reduced-motion: reduce) {
@@ -1085,7 +1086,7 @@
       padding: clamp(1.6rem, 4vw, 2.4rem) clamp(0.6rem, 1.5vw, 1rem) clamp(0.55rem, 1.3vw, 0.85rem);
       pointer-events: none; text-align: center;
       font-family: var(--mono);
-      font-size: clamp(0.62rem, 0.82vw, 0.72rem);
+      font-size: var(--t-label);
       letter-spacing: 0.2em; text-transform: uppercase; font-weight: 500;
       color: var(--muted-warm);
       text-shadow: 0 1px 8px rgba(0, 0, 0, 0.7);
@@ -1178,17 +1179,17 @@
     }
     .bd-arm-right .bd-conclusion-fig { margin-left: auto; }
     .bd-arm-kicker {
-      display: block; font-family: var(--mono); font-size: 0.85rem;
+      display: block; font-family: var(--mono); font-size: var(--t-meta);
       letter-spacing: 0.36em; text-transform: uppercase; font-variant: normal; font-weight: 600;
       color: var(--teal); margin-bottom: 0.5rem;
     }
     .bd-arm-title {
       font-family: var(--serif); font-style: italic; font-weight: 600;
-      font-size: clamp(1.69rem, 2.7vw, 2.35rem); line-height: 1; letter-spacing: -0.015em;
+      font-size: var(--t-h2); line-height: 1; letter-spacing: -0.015em;
       color: var(--oxblood); margin: 0 0 0.55rem;
     }
     .bd-arm-tag {
-      font-family: var(--serif); font-size: clamp(0.92rem, 1.15vw, 1.02rem);
+      font-family: var(--serif); font-size: var(--t-small);
       line-height: 1.45; color: var(--oxblood-ink); margin: 0; max-width: 34ch;
     }
     .bd-arm-tag em { font-style: italic; color: var(--teal); }
@@ -1198,7 +1199,7 @@
     /* paper link — the alignment artefact, always visible under the machines tagline */
     .bd-arm-paper {
       display: inline-block; margin-top: clamp(0.7rem, 1.4vw, 1rem);
-      font-family: var(--mono); font-size: 0.81rem; letter-spacing: 0.12em; text-transform: uppercase;
+      font-family: var(--mono); font-size: var(--t-meta); letter-spacing: 0.12em; text-transform: uppercase;
       font-weight: 600; color: var(--teal); text-decoration: none;
       border-bottom: 1px solid color-mix(in srgb, currentColor 42%, transparent); padding-bottom: 2px;
       transition: color 0.16s ease, border-color 0.16s ease;
@@ -1211,7 +1212,7 @@
     .bd-arm-fold > summary {
       list-style: none; cursor: pointer; width: max-content;
       display: inline-flex; align-items: center; gap: 0.55rem;
-      font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase;
+      font-family: var(--mono); font-size: var(--t-label); letter-spacing: 0.14em; text-transform: uppercase;
       font-weight: 500; color: var(--teal);
       background: var(--parchment-soft); border: 1px solid rgba(45,107,107,0.45); border-radius: 999px;
       padding: 0.42rem 0.9rem;
@@ -1252,19 +1253,19 @@
     }
     .bd-node[open] > summary::after { content: "–"; }
     .bd-node-name {
-      font-family: var(--serif); font-weight: 600; font-size: 1.02rem; line-height: 1.15;
+      font-family: var(--serif); font-weight: 600; font-size: var(--t-body); line-height: 1.15;
       color: var(--oxblood); display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;
     }
     .bd-node-line {
-      font-family: var(--serif); font-size: 0.9rem; line-height: 1.42; color: var(--oxblood-ink);
+      font-family: var(--serif); font-size: var(--t-small); line-height: 1.42; color: var(--oxblood-ink);
     }
     .bd-node-body { padding: 0 0.9rem 0.85rem; }
     .bd-node-body dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 0.28rem 0.85rem; }
     .bd-node-body dt {
-      font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.14em; text-transform: uppercase;
+      font-family: var(--mono); font-size: var(--t-label); letter-spacing: 0.14em; text-transform: uppercase;
       color: var(--teal); padding-top: 0.22rem;
     }
-    .bd-node-body dd { margin: 0; font-family: var(--serif); font-size: 0.88rem; line-height: 1.42; color: var(--oxblood-ink); }
+    .bd-node-body dd { margin: 0; font-family: var(--serif); font-size: var(--t-small); line-height: 1.42; color: var(--oxblood-ink); }
     .bd-node-body a { color: var(--teal); text-decoration: none; border-bottom: 1px solid rgba(45,107,107,0.35); white-space: nowrap; }
 
     /* visual inside an expanded card — glyph (machines) or screenshot (people) */
@@ -1282,14 +1283,14 @@
 
     /* live / build badges */
     .bd-badge {
-      font-family: var(--mono); font-size: 0.58rem; letter-spacing: 0.1em; text-transform: uppercase;
+      font-family: var(--mono); font-size: var(--t-label); letter-spacing: 0.1em; text-transform: uppercase;
       font-weight: 500; padding: 0.16em 0.55em; border-radius: 999px; transform: translateY(-1px);
     }
     .bd-badge-live { background: var(--teal); color: var(--parchment-soft); }
     .bd-badge-build { background: transparent; color: var(--muted-warm); border: 1px solid rgba(138,125,94,0.55); }
 
     .bd-arm-more {
-      font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.16em; text-transform: uppercase;
+      font-family: var(--mono); font-size: var(--t-label); letter-spacing: 0.16em; text-transform: uppercase;
       color: var(--muted-warm); padding: 0.35rem 0.2rem 0; text-align: center;
     }
     .bd-arm-right .bd-arm-more { /* keep centred */ }
@@ -1349,30 +1350,30 @@
     .bd-links .node { fill: var(--teal-bright); stroke: var(--parchment-soft); stroke-width: 1.5; }
     .bd-links .head { fill: var(--teal); }
 
-    .bd-source-kicker { font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.28em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.85rem; }
+    .bd-source-kicker { font-family: var(--mono); font-size: var(--t-label); letter-spacing: 0.28em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.85rem; }
     .bd-source-mark { width: clamp(116px, 15vw, 176px); height: auto; margin: 0 auto 0.55rem; display: block; }
     .bd-source-mark .rings circle { stroke: var(--parchment); stroke-width: 5; fill: none; }
     .bd-source-mark .dot { fill: var(--teal-bright); }
     .bd-source-mark .wm { fill: var(--parchment); font-family: var(--serif); font-weight: 500; }
     .bd-source-mark .wm text { font-size: 116px; text-anchor: middle; }
-    .bd-source-title { font-family: var(--serif); font-weight: 500; font-style: italic; font-size: clamp(1.5rem, 2.3vw, 2.05rem); line-height: 1.05; letter-spacing: -0.015em; color: var(--parchment); margin: 0 0 0.3rem; }
-    .bd-source-spec { font-family: var(--serif); font-size: 1rem; color: #c4b894; margin: 0 0 0.55rem; }
+    .bd-source-title { font-family: var(--serif); font-weight: 500; font-style: italic; font-size: var(--t-card); line-height: 1.05; letter-spacing: -0.015em; color: var(--parchment); margin: 0 0 0.3rem; }
+    .bd-source-spec { font-family: var(--serif); font-size: var(--t-small); color: #c4b894; margin: 0 0 0.55rem; }
 
     .bd-source-answers { width: 100%; margin: 0 0 1.2rem; padding: 1.1rem 0 0; border-top: 1px solid rgba(236,224,196,0.22); }
-    .bd-source-answers-label { font-family: var(--mono); font-size: 0.6rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); display: block; margin-bottom: 0.7rem; }
+    .bd-source-answers-label { font-family: var(--mono); font-size: var(--t-label); letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); display: block; margin-bottom: 0.7rem; }
     .bd-source-answers ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.42rem; }
-    .bd-source-answers li { font-family: var(--serif); font-size: clamp(0.92rem, 1.1vw, 1rem); line-height: 1.35; color: var(--parchment); }
-    .bd-source-answers li .t { font-family: var(--mono); font-size: 0.58rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); margin-left: 0.4rem; white-space: nowrap; }
+    .bd-source-answers li { font-family: var(--serif); font-size: var(--t-small); line-height: 1.35; color: var(--parchment); }
+    .bd-source-answers li .t { font-family: var(--mono); font-size: var(--t-label); letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); margin-left: 0.4rem; white-space: nowrap; }
 
     .bd-source-stats { width: 100%; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.6rem 0.3rem; padding-top: 1.1rem; border-top: 1px solid rgba(236,224,196,0.22); }
     .bd-source-stats .stat { position: relative; text-align: center; }
     .bd-source-stats .stat:not(:last-child)::after { content: ""; position: absolute; top: 16%; bottom: 16%; right: -0.15rem; width: 1px; background: rgba(236,224,196,0.16); }
     .bd-source-stats .n { font-family: var(--serif); font-weight: 500; font-size: clamp(1.5rem, 2.2vw, 1.95rem); line-height: 1; color: var(--gold); display: block; margin-bottom: 0.32rem; letter-spacing: -0.01em; }
     .bd-source-stats .l { font-family: var(--mono); font-size: 0.55rem; letter-spacing: 0.12em; text-transform: uppercase; color: #c4b894; display: block; line-height: 1.3; }
-    .bd-source-note { font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.04em; color: #a08f6a; margin: 0.85rem 0 0; }
-    .bd-source-cta { display: inline-block; margin-top: clamp(1.1rem, 2vw, 1.5rem); font-family: var(--mono); font-size: clamp(0.78rem, 1vw, 0.9rem); letter-spacing: 0.16em; text-transform: uppercase; font-weight: 600; color: #a08f6a; text-decoration: none; transition: color 0.16s ease; }
+    .bd-source-note { font-family: var(--mono); font-size: var(--t-label); letter-spacing: 0.04em; color: #a08f6a; margin: 0.85rem 0 0; }
+    .bd-source-cta { display: inline-block; margin-top: clamp(1.1rem, 2vw, 1.5rem); font-family: var(--mono); font-size: var(--t-meta); letter-spacing: 0.16em; text-transform: uppercase; font-weight: 600; color: #a08f6a; text-decoration: none; transition: color 0.16s ease; }
     .bd-source-cta:hover, .bd-source-cta:focus-visible { color: var(--parchment); }
-    .bd-source-vid { display: inline-block; margin-top: clamp(0.6rem, 1.2vw, 0.85rem); font-family: var(--mono); font-size: clamp(0.66rem, 0.86vw, 0.76rem); letter-spacing: 0.16em; text-transform: uppercase; font-weight: 500; color: #a08f6a; text-decoration: none; transition: color 0.16s ease; }
+    .bd-source-vid { display: inline-block; margin-top: clamp(0.6rem, 1.2vw, 0.85rem); font-family: var(--mono); font-size: var(--t-label); letter-spacing: 0.16em; text-transform: uppercase; font-weight: 500; color: #a08f6a; text-decoration: none; transition: color 0.16s ease; }
     .bd-source-vid:hover, .bd-source-vid:focus-visible { color: var(--parchment); }
 
     /* ── Horizon strip ── */
@@ -1390,17 +1391,17 @@
       display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.45rem 1rem;
     }
     .bd-horizon > summary::-webkit-details-marker { display: none; }
-    .bd-horizon-kicker { font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.24em; text-transform: uppercase; color: var(--teal); }
-    .bd-horizon-title { font-family: var(--serif); font-style: italic; font-weight: 500; font-size: clamp(1.3rem, 2vw, 1.65rem); line-height: 1.05; color: var(--oxblood); }
-    .bd-horizon-tag { font-family: var(--serif); font-size: 0.98rem; line-height: 1.4; color: var(--oxblood-ink); flex: 1 1 16rem; }
-    .bd-horizon-open { margin-left: auto; font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--teal); }
+    .bd-horizon-kicker { font-family: var(--mono); font-size: var(--t-label); letter-spacing: 0.24em; text-transform: uppercase; color: var(--teal); }
+    .bd-horizon-title { font-family: var(--serif); font-style: italic; font-weight: 500; font-size: var(--t-card); line-height: 1.05; color: var(--oxblood); }
+    .bd-horizon-tag { font-family: var(--serif); font-size: var(--t-small); line-height: 1.4; color: var(--oxblood-ink); flex: 1 1 16rem; }
+    .bd-horizon-open { margin-left: auto; font-family: var(--mono); font-size: var(--t-label); letter-spacing: 0.16em; text-transform: uppercase; color: var(--teal); }
     .bd-horizon[open] .bd-horizon-open { color: var(--muted-warm); }
     .bd-horizon[open] .bd-horizon-open::after { content: " ✕"; }
     .bd-horizon-body {
       padding: 0 clamp(1rem, 2vw, 1.5rem) clamp(1rem, 2vw, 1.4rem);
       columns: 2; column-gap: clamp(1.6rem, 3vw, 3rem);
     }
-    .bd-horizon-body p { break-inside: avoid; margin: 0 0 0.78rem; font-family: var(--serif); font-size: 0.95rem; line-height: 1.48; color: var(--oxblood-ink); }
+    .bd-horizon-body p { break-inside: avoid; margin: 0 0 0.78rem; font-family: var(--serif); font-size: var(--t-small); line-height: 1.48; color: var(--oxblood-ink); }
     .bd-horizon-body strong { color: var(--oxblood); font-weight: 600; }
     .bd-horizon-body em { font-style: italic; color: var(--teal); }
 
@@ -1441,7 +1442,7 @@
     }
     .bd-heromark .dot { fill: var(--teal); }
     .bd-heromotto {
-      font-family: var(--mono); font-size: clamp(0.72rem, 1vw, 0.82rem);
+      font-family: var(--mono); font-size: var(--t-meta);
       letter-spacing: 0.16em; text-transform: uppercase; color: var(--teal);
       text-align: center; margin: 0;
     }
@@ -1463,22 +1464,22 @@
 
     /* Built on the work of - compact credit inside the Cor placard */
     .bd-source-credit { width: 100%; margin: clamp(1.3rem, 2.6vw, 1.9rem) 0 1.2rem; padding-top: clamp(1rem, 2vw, 1.3rem); border-top: 1px solid rgba(236,224,196,0.22); }
-    .bd-source-credit-label { display: block; font-family: var(--mono); font-size: 0.56rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.5rem; }
+    .bd-source-credit-label { display: block; font-family: var(--mono); font-size: var(--t-label); letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.5rem; }
     .bd-source-credit-names { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: clamp(0.32rem, 0.8vw, 0.45rem); }
     .cr-pill { /* credit pill tuned for the dark card - warm gold outline, cream text */
       display: inline-flex; align-items: center; padding: 0.26rem 0.58rem;
       border: 1px solid rgba(196, 150, 44, 0.5);
       background: rgba(196, 150, 44, 0.08);
       color: var(--parchment); font-family: var(--mono);
-      font-size: clamp(0.6rem, 0.82vw, 0.7rem); letter-spacing: 0.04em;
+      font-size: var(--t-label); letter-spacing: 0.04em;
       border-radius: 0; box-shadow: 2px 2px 0 rgba(196, 150, 44, 0.28); white-space: nowrap;
     }
-    .bd-source-credit-names .more { color: #c4b894; font-style: italic; white-space: nowrap; font-size: 0.72rem; margin-left: 0.2rem; }
+    .bd-source-credit-names .more { color: #c4b894; font-style: italic; white-space: nowrap; font-size: var(--t-label); margin-left: 0.2rem; }
   
     /* ===== Mobile-only optimisations ===== */
     @media (max-width: 480px) {
       /* cross-site nav fits cleanly */
-      .bd-kicker { font-size: 0.62rem; letter-spacing: 0.12em; gap: 0.4rem; }
+      .bd-kicker { font-size: var(--t-label); letter-spacing: 0.12em; gap: 0.4rem; }
       /* Cor placard stats: 2x2 instead of cramped 4-up */
       .bd-source-stats { grid-template-columns: repeat(2, 1fr); gap: 1.1rem 0.5rem; }
       .bd-source-stats .stat::after { display: none; }
@@ -1540,15 +1541,15 @@
     .vid-facade:hover .vid-play { transform: translate(-50%,-50%) scale(1.08); background: var(--teal); }
     .vid-dur {
       position: absolute; right: 10px; bottom: 10px; z-index: 2;
-      font-family: var(--mono); font-size: .72rem; letter-spacing: .04em; color: var(--parchment);
+      font-family: var(--mono); font-size: var(--t-label); letter-spacing: .04em; color: var(--parchment);
       background: rgba(26,6,8,.78); padding: .2rem .5rem; border-radius: 5px;
     }
     .vid-embed { border: 0; }
 
     .vid-meta { margin-top: clamp(.9rem, 1.8vw, 1.3rem); display: flex; flex-direction: column; gap: .35rem; }
-    .vid-title { font-family: var(--serif); font-weight: 600; font-size: clamp(1.1rem, 1.7vw, 1.34rem);
+    .vid-title { font-family: var(--serif); font-weight: 600; font-size: var(--t-h3);
                  line-height: 1.15; letter-spacing: -.01em; color: var(--oxblood); }
-    .vid-yt { align-self: flex-start; font-family: var(--mono); font-size: .72rem; letter-spacing: .14em;
+    .vid-yt { align-self: flex-start; font-family: var(--mono); font-size: var(--t-label); letter-spacing: .14em;
               text-transform: uppercase; font-weight: 500; color: var(--teal); text-decoration: none;
               border-bottom: 1px solid rgba(45,107,107,.4); transition: color .16s, border-color .16s; }
     .vid-yt:hover, .vid-yt:focus-visible { color: var(--oxblood); border-bottom-color: var(--oxblood); }
@@ -1566,7 +1567,7 @@
     }
     .bd-conclusions-intro {
       display: block; text-align: center;
-      font-family: var(--mono); font-size: 0.85rem;
+      font-family: var(--mono); font-size: var(--t-meta);
       letter-spacing: 0.36em; text-transform: uppercase; font-variant: normal; font-weight: 600;
       color: var(--teal); margin-bottom: clamp(1.3rem, 2.6vw, 2rem);
     }
@@ -1614,17 +1615,17 @@
     .bd-sequence-inner { max-width: var(--read); margin: 0 auto; text-align: left; }
     .bd-sequence-title {
       font-family: var(--serif); font-style: italic; font-weight: 500;
-      font-size: clamp(1.55rem, 3vw, 2.25rem); line-height: 1.06; letter-spacing: -0.015em;
+      font-size: var(--t-h2); line-height: 1.06; letter-spacing: -0.015em;
       color: var(--oxblood); margin: 0 0 clamp(1.1rem, 2.2vw, 1.5rem);
     }
     .bd-sequence-inner p {
       font-family: var(--serif); font-weight: 400;
-      font-size: clamp(0.98rem, 1.25vw, 1.1rem); line-height: 1.6;
+      font-size: var(--t-body); line-height: 1.6;
       color: var(--oxblood-ink); margin: 0 0 clamp(0.9rem, 1.8vw, 1.25rem);
     }
     .bd-sequence-link {
       display: inline-block; margin-top: clamp(0.4rem, 1vw, 0.7rem);
-      font-family: var(--mono); font-size: clamp(0.82rem, 1vw, 0.92rem);
+      font-family: var(--mono); font-size: var(--t-meta);
       letter-spacing: 0.14em; text-transform: uppercase; font-weight: 500;
       color: var(--teal); text-decoration: none;
       border-bottom: 1px solid rgba(45,107,107,0.4); padding-bottom: 2px;
@@ -1656,7 +1657,7 @@
     ]
   }
   </script>
-<link rel="stylesheet" href="doors.css?v=4"><!-- doors-css -->
+<link rel="stylesheet" href="doors.css?v=11"><!-- doors-css -->
 <style>
   .fq-hero {
     display: grid;
@@ -1664,48 +1665,37 @@
     gap: clamp(1.2rem, 2.8vw, 2.2rem);
     align-items: center;
   }
-  .fq-hero h1 {
-    font-family: var(--serif);
-    font-weight: 500;
-    font-size: clamp(2rem, 4vw, 3.1rem);
-    line-height: 1.05;
-    letter-spacing: -0.025em;
-    color: var(--oxblood);
-    margin: 0 0 0.7rem;
-  }
-  .fq-hero p {
-    font-family: var(--serif);
-    font-size: clamp(1rem, 1.25vw, 1.12rem);
-    line-height: 1.52;
-    color: var(--oxblood-ink);
-    margin: 0 0 1rem;
-  }
   .fq-quick-links {
     display: flex;
     flex-wrap: wrap;
     gap: 0.5rem 1.1rem;
     font-family: var(--mono);
-    font-size: 0.72rem;
+    font-size: var(--t-label);
     letter-spacing: 0.14em;
     text-transform: uppercase;
   }
-  .fq-quick-links a {
-    color: var(--teal);
-    text-decoration: none;
-    border-bottom: 1.5px solid rgba(45,107,107,0.45);
-    padding-bottom: 2px;
-  }
-  .fq-quick-links a:hover { color: var(--oxblood); border-bottom-color: var(--oxblood); }
-  .fq-cor-card {
-    background: var(--parchment-soft);
-    border: 1px solid rgba(58, 18, 24, 0.35);
-    border-radius: var(--radius-sm);
-    padding: 1.2rem 1.35rem;
-    box-shadow: 4px 4px 0 var(--teal);
-  }
   .fq-cor-card .faq-col-head { margin-bottom: 0.65rem; justify-content: flex-start; }
-  .fq-cor-card .faq-a { margin: 0; font-size: 0.96rem; line-height: 1.5; }
+  .fq-cor-card .faq-a { margin: 0; font-size: var(--t-body); line-height: 1.5; }
   .faq-cols { grid-template-columns: 1fr !important; margin-top: 0 !important; }
+  /* LAUNCH POLISH 4 (19 Dec 2026): the calm sheet (doors.css) sets frame, opening, links and card; these lines undo the
+     front-door rules this page shares with the home page: the paper panels, the boxed FAQ column, the off-colour body. */
+  html, body { background: var(--bg, #ece0c4); }
+  main.pg, main.pg ~ footer.ft { --col: 680px; --ink: #3a1218; }
+  .fq-top { margin: 0; }
+  .fq-body { margin: clamp(40px, 5vw, 64px) 0 0; }
+  .fq-quick-links { margin-top: 24px; font: 400 var(--t-body)/1.5 var(--serif); letter-spacing: 0; text-transform: none; }
+  .fq-cor-card .faq-col-head { font-size: var(--t-label); letter-spacing: .2em; color: var(--dim); }
+  main.pg .faq-cols { max-width: none; margin: 0; }
+  main.pg .faq-col { border: 0; border-radius: 0; background: none; padding: 0; box-shadow: none; }
+  main.pg .faq-col-head { text-align: left; margin: 0 0 14px; }
+  main.pg .faq-group-label { color: var(--dim); letter-spacing: .2em; }
+  main.pg .faq-item, main.pg .faq-item:last-child { border-color: var(--line); }
+  main.pg .faq-item summary { color: var(--ink); }
+  main.pg .faq-item summary:hover, main.pg .faq-item summary::after { color: var(--link); }
+  main.pg .faq-a { max-width: var(--col); }
+  main.pg a:not(.card) { color: var(--link); text-decoration: underline; text-decoration-thickness: 1px; text-decoration-color: rgba(45,107,107,.45); text-underline-offset: 3px; border-bottom: 0; }
+  main.pg ~ footer.ft a { border-bottom: 0; }
+  main.pg a:not(.card):hover { color: var(--ink); text-decoration-color: var(--ink); }
   .faq-col-cor { display: none; }
   .faq-list {
     display: grid;
@@ -1723,17 +1713,18 @@
 </style>
 </head>
 <body data-page="home">
-<nav class="doors" aria-label="Demismatch"><div class="d-bar"><a class="dm" href="https://demismatch.com/"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><circle cx="13.2" cy="13.2" r="7.2"/><circle cx="14.3" cy="14.3" r="4.1"/><circle class="dot" cx="15.3" cy="15.3" r="2.1"/></svg><span>Demismatch</span></a><div class="d-links"><a href="https://demismatch.com/mismatch/">Mismatch</a><a href="https://demismatch.com/so-now-what/">What to do</a><a href="https://demismatch.com/decodes/">Decodes</a><a class="cor" href="https://cor.demismatch.com/"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><circle cx="13.2" cy="13.2" r="7.2"/><circle cx="14.3" cy="14.3" r="4.1"/><circle class="dot" cx="15.3" cy="15.3" r="2.1"/></svg>Cor</a></div><div class="d-act"><a class="dt" href="https://demismatch.com/decode-talk/"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.3 7.6L3 21l1.4-5.2A8.5 8.5 0 1 1 21 12Z"/></svg>Decode Talk</a><details class="dmore"><summary><span class="dm-mc">More <span class="dm-ico" aria-hidden="true">&#9776;</span></span><span class="dm-mo">Close <span class="dm-ico" aria-hidden="true">&times;</span></span></summary><div class="dmore-p"><div class="dmore-g"><div class="dmore-h">Explore</div><a href="https://demismatch.com/">Home</a><a href="https://demismatch.com/forces/">8 mismatch forces</a><a href="https://demismatch.com/manifesto/">Key findings</a><a href="https://demismatch.com/premises/">Premises</a></div><div class="dmore-g"><div class="dmore-h">Project &amp; AI</div><a href="https://demismatch.com/for-ai/">For AI</a><a href="https://demismatch.com/evolutionary-psychology/">Evolutionary psychology</a><a href="https://demismatch.com/faq.html" aria-current="page">FAQ</a><a href="https://demismatch.com/about.html">About</a></div></div></details></div></div></nav>
-<details class="dstrip"><summary><span class="ds-t"><span class="ds-full">Human science. <span data-cor="findings">6,938</span> findings from published studies, checked and graded.</span><span class="ds-short"><strong>Cor</strong> &middot; <span data-cor="findings">6,938</span> graded study findings</span></span><span class="ds-b"><span class="ds-c">Details +</span><span class="ds-o">Hide</span></span></summary><div class="ds-in"><p style="margin:0 0 10px">Published studies go in. Frontier models from several companies selected the studies, wrote each finding, set each grade and checked each other against the source texts. No human chose a study, wrote a finding or set a grade.</p><p style="margin:0 0 10px">The three checks, for every finding in Cor:</p><ol style="margin:0 0 10px"><li>Every finding is checked against the study's full text or abstract. Summaries, search snippets and Wikipedia don't count.</li><li>The finding says no more than the study does.</li><li>Every grade names the strongest study behind it and that study's main weakness.</li></ol><p style="margin:0 0 10px">Every page and every Decode Talk conversation is made from Cor. None of it comes from a model's training data.</p><ul class="ds-go"><li><a href="https://demismatch.com/decodes/how-a-decode-is-made/">How a decode is made</a></li><li><a href="https://cor.demismatch.com/about.html">About Cor</a></li><li><a href="https://demismatch.com/manifesto/">Key findings</a></li></ul></div></details>
+<nav class="doors" aria-label="Demismatch"><div class="d-bar"><a class="dm" href="https://demismatch.com/"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><circle cx="13.2" cy="13.2" r="7.2"/><circle cx="14.3" cy="14.3" r="4.1"/><circle class="dot" cx="15.3" cy="15.3" r="2.1"/></svg><span>Demismatch</span></a><div class="d-links"><a href="https://demismatch.com/mismatch/"><span class="dl-t">Mismatch</span><span class="dl-s"><span class="dl-b">why modern</span> <span class="dl-b">life feels bad</span></span></a><a href="https://demismatch.com/decodes/"><span class="dl-t">Decodes</span><span class="dl-s"><span class="dl-b">what things</span> <span class="dl-b">really are</span></span></a><a href="https://demismatch.com/so-now-what/"><span class="dl-t">What to do</span><span class="dl-s"><span class="dl-b">steps from</span> <span class="dl-b">here</span></span></a><a href="https://demismatch.com/manifesto/"><span class="dl-t">Findings</span><span class="dl-s"><span class="dl-b">the fourteen</span> <span class="dl-b">points</span></span></a><a href="https://cor.demismatch.com/"><span class="dl-t">Cor</span><span class="dl-s"><span class="dl-b">the evidence</span> <span class="dl-b">atlas</span></span></a><a href="https://demismatch.com/for-ai/"><span class="dl-t">For AI</span><span class="dl-s dl-m"><span class="dl-b">what to</span> <span class="dl-b">align it to</span></span></a></div><div class="d-act"><a class="dt" href="https://demismatch.com/decode-talk/"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.3 7.6L3 21l1.4-5.2A8.5 8.5 0 1 1 21 12Z"/></svg>Decode Talk</a><details class="dmore"><summary><span class="dm-mc"><span class="dm-w">More</span><span class="dm-p">Menu</span> <span class="dm-ico" aria-hidden="true">&#9776;</span></span><span class="dm-mo">Close <span class="dm-ico" aria-hidden="true">&times;</span></span></summary><div class="dmore-p"><a href="https://demismatch.com/forces/"><span class="dl-t">8 mismatch forces</span><span class="dl-s dl-m">eight ways modern life stopped fitting humans</span></a><a href="https://demismatch.com/premises/"><span class="dl-t">The premises</span><span class="dl-s dl-m">what all of this rests on, with the evidence</span></a><a href="https://demismatch.com/evolutionary-psychology/"><span class="dl-t">Objections answered</span><span class="dl-s dl-m">the usual arguments against evolutionary psychology</span></a><a href="https://demismatch.com/future/"><span class="dl-t">The future</span><span class="dl-s dl-m">demismatch first, then augment</span></a><a href="https://demismatch.com/change/"><span class="dl-t">What must change</span><span class="dl-s dl-m">twenty-two changes for those in power</span></a><a href="https://demismatch.com/faq.html" aria-current="page"><span class="dl-t">FAQ</span><span class="dl-s dl-m">short answers to common questions</span></a><a href="https://demismatch.com/about.html"><span class="dl-t">About</span><span class="dl-s dl-m">what this project is and who is behind it</span></a></div></details></div></div><script>(function(){var n=document.currentScript.parentNode,d=n.querySelector(".dmore"),r=document.documentElement,q=matchMedia("(max-width:1159px)"),y=Math.max(0,scrollY);function f(){var s=Math.max(0,scrollY),a;n.classList.toggle("mini",s>110);if(Math.abs(s-y)>7){n.classList.toggle("away",s>y&&s>140&&!d.open);y=s}a=n.classList.contains("away")||!q.matches||s<=110;r.style.setProperty("--bar",a?"0px":"80px")}addEventListener("scroll",f,{passive:true});addEventListener("keydown",function(e){if(e.key==="Escape")d.open=false});n.addEventListener("click",function(e){if(e.target.closest("a"))d.open=false});f()})()</script></nav>
+<div class="dstrip"><div class="ds-bar"><a class="ds-cor" href="https://cor.demismatch.com/"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><circle cx="13.2" cy="13.2" r="7.2"/><circle cx="14.3" cy="14.3" r="4.1"/><circle class="dot" cx="15.3" cy="15.3" r="2.1"/></svg><span class="ds-txt"><span class="ds-title"><span class="ds-mf">Made from Cor</span> <span class="ds-ar" aria-hidden="true">&rarr;</span></span><span class="ds-sep" aria-hidden="true">&middot;</span><span class="ds-sub"><span data-cor="findings">17,964</span> <span class="ds-w2">graded </span><span class="ds-w">study </span>findings</span></span></a><details class="ds-det"><summary><span class="ds-c">Details +</span><span class="ds-o">Hide</span></summary><div class="ds-in"><div class="ds-h">Everything on this site is written from Cor.</div><div class="ds-lead">Cor is an open atlas of <span data-cor="findings">17,964</span> findings from <span data-cor="works">15,560</span> published studies and books, drawn from evolutionary biology, anthropology, neuroscience, physiology, medicine, epidemiology, the social sciences, psychology and psychiatry.</div><div class="ds-lbl">The bar for every finding</div><ol class="ds-ol"><li>It is checked against the study's full text or abstract.</li><li>It says no more than the study does.</li><li>Its grade never goes up to help a page.</li><li>If it fails to replicate, it is marked down, however widely it is cited.</li></ol><ul class="ds-boxes"><li><a href="https://cor.demismatch.com/mechanisms.html"><span class="ds-bt">The <span data-cor="mechanisms">24</span> systems <span aria-hidden="true">&rarr;</span></span><span class="ds-bd">What humans feel, and what each feeling needs.</span></a></li><li><a href="https://cor.demismatch.com/corpus.html"><span class="ds-bt">The studies <span aria-hidden="true">&rarr;</span></span><span class="ds-bd">Search all <span data-cor="works">15,560</span> works by title, author or DOI.</span></a></li><li><a href="https://cor.demismatch.com/about.html#how-built"><span class="ds-bt">How Cor is checked <span aria-hidden="true">&rarr;</span></span><span class="ds-bd">Where each finding comes from and how it is graded.</span></a></li><li><a href="https://cor.demismatch.com/objections.html"><span class="ds-bt">The attacks on Cor <span aria-hidden="true">&rarr;</span></span><span class="ds-bd">The strongest ones, and where Cor stands on each.</span></a></li></ul><a class="ds-open" href="https://cor.demismatch.com/">Open Cor <span aria-hidden="true">&rarr;</span></a></div></details></div></div><!-- /dstrip -->
 
-  <main class="cover">
+  <main class="pg">
 
     <!-- Panel 1 - Broadside FAQ header + Cor FAQ card -->
-    <section class="panel reveal d1">
+    <section class="fq-top">
       <div class="fq-hero">
         <div>
-          <h1>Frequently asked questions</h1>
-          <p>Plain answers on what Demismatch is, why distress is treated as a working signal rather than a disease without a shown fault, and how Cor is built and checked.</p>
+          <p class="pg-k">FAQ</p>
+          <h1 class="pg-t">Frequently asked questions</h1>
+          <p class="pg-i">Plain answers on what Demismatch is, why distress is treated as a working signal rather than a disease without a shown fault, and how Cor is built and checked.</p>
           <div class="fq-quick-links">
             <a href="index.html">Home &#8594;</a>
             <a href="about.html">About Demismatch &#8594;</a>
@@ -1741,7 +1732,7 @@
             <a href="manifesto/">Key findings &#8594;</a>
           </div>
         </div>
-        <div class="fq-cor-card">
+        <div class="fq-cor-card card">
           <span class="bd-eyebrow faq-col-head faq-col-head-cor">
             <span class="cor-seal" aria-hidden="true"><svg viewBox="120 50 560 560" role="img" fill="none"><g stroke="currentColor" stroke-width="14" fill="none"><circle cx="399.5" cy="329" r="271"/><circle cx="446.5" cy="376.5" r="200"/><circle cx="488" cy="418" r="129"/></g><circle class="dot" cx="523" cy="453" r="59"/></svg></span>
             <span>Frequently asked about Cor</span>
@@ -1753,14 +1744,14 @@
 
 
     <!-- Panel - Demismatch FAQ -->
-    <section class="panel reveal d3">
+    <section class="fq-body">
 
       <div class="faq-cols">
 
       <!-- Left column: the Demismatch FAQ -->
       <div class="faq-col faq-col-demismatch">
 
-      <span class="bd-eyebrow faq-col-head">Frequently asked about Demismatch</span>
+      <span class="pg-lab faq-col-head">Frequently asked about Demismatch</span>
 
       <div class="faq-list">
 
@@ -1829,7 +1820,7 @@
         </details>
         <details class="faq-item">
           <summary>Why does a project about human feelings care about AI?</summary>
-          <p class="faq-a">AI is starting to design and run the places people live their lives, and it learns what a human is from the internet, where pop psychology and marketing outnumber research. AI aimed at what people click builds better stand-ins for what they need, and the mismatch grows. AI checked against what humans need can help build the opposite. <a href="https://demismatch.com/for-ai/">For AI</a> has the detail.</p>
+          <p class="faq-a">AI is starting to design and run the places people live their lives, and it learns what humans need from the internet, where pop psychology and marketing outnumber research. AI aimed at what people click builds better stand-ins for what they need, and the mismatch grows. AI checked against what humans need can help build the opposite. <a href="https://demismatch.com/for-ai/">For AI</a> has the detail.</p>
         </details>
         <details class="faq-item">
           <summary>What would prove this wrong?</summary>
@@ -1839,8 +1830,8 @@
           <summary>Can I use it or build on it?</summary>
           <p class="faq-a">Yes. Cor is open: anyone can read it, use it, argue with it or build on it, in technology, policy, education, clinical work or design. If you think part of it is wrong, every grade names its strongest study and that study's main weakness.</p>
         </details><!-- how-to-read:start (built by how-to-read/build.py; edit text.md, not this) -->
-<span class="faq-group-label">The premises</span>
-<details class="faq-item"><summary>What premises does Demismatch rest on?</summary><p class="faq-a">Demismatch rests on three premises from evolutionary biology. Positions follow from them, and several of those part with the usual view of feelings and psychiatry: that the trouble is inside the person, and a label or a pill names it. Each item below gives the premise or the position, the usual view where there is one, and the evidence in Cor, Demismatch's evidence atlas. Every item links to the place where Cor states it.</p><p class="faq-a">A review that starts from the usual view will often find Demismatch wrong for not sharing it. That settles nothing about the evidence. To test Demismatch, test these. The results that would prove it wrong are listed on Cor's research programme page.</p><p class="faq-a">Every premise and position, each with its studies in Cor: <a href="https://demismatch.com/premises/">The premises, and the evidence for each</a>.</p></details>
+<span class="faq-group-label" id="premises">The premises</span>
+<details class="faq-item"><summary>What premises does Demismatch rest on?</summary><p class="faq-a">Demismatch rests on three premises from evolutionary biology. Conclusions follow from them, and several of those part with the usual view of feelings and psychiatry: that the trouble is inside the person, and a label or a pill names it. Each item below gives the premise or the conclusion, the usual view where there is one, and the evidence in Cor, Demismatch's evidence atlas. Every item links to the place where Cor states it.</p><p class="faq-a">A review that starts from the usual view will often find Demismatch wrong for not sharing it. That settles nothing about the evidence. To test Demismatch, test these. The results that would prove it wrong are listed on Cor's research programme page.</p><p class="faq-a">Every premise and what follows from it, each with its studies in Cor: <a href="https://demismatch.com/premises/">The premises, and the evidence for each</a>.</p></details>
 <details class="faq-item"><summary>What does Demismatch mean by survival and reproduction?</summary><p class="faq-a">Every human system exists because it helped ancestors survive and have children, and helped their relatives do the same. Biologists call that one measure inclusive fitness. Survival counts because the dead do not reproduce. Nobody calculates it while living. The systems respond to cues that went with it over evolutionary time.</p><p class="faq-a">With its sources: <a href="https://demismatch.com/premises/#a1">The premises, and the evidence for each, item 1</a>.</p></details>
 <details class="faq-item"><summary>Does Demismatch treat a human as a set of separate modules?</summary><p class="faq-a">Hunger, fear, attachment, standing among others, sleep, the immune system and many more: each is a built system that expects certain conditions, and each affects the others. They work together in one organism, brain and body included.</p><p class="faq-a">With its sources: <a href="https://demismatch.com/premises/#a2">The premises, and the evidence for each, item 2</a>.</p></details>
 <details class="faq-item"><summary>What is mismatch?</summary><p class="faq-a">Where it does, the systems are pushed outside the range they can regulate. This happens in three ways: something they expect is missing, demands pull in opposite directions at once, or a false cue sets them off harder than anything real did. Modern life also brought clean water, safety and painkillers. The mismatch sits in specific conditions, and Cor sets each one against how humans lived.</p><p class="faq-a">With its sources: <a href="https://demismatch.com/premises/#a3">The premises, and the evidence for each, item 3</a>.</p></details>
@@ -1849,8 +1840,8 @@
 <details class="faq-item"><summary>Does pointing at how humans lived mean you want people to go back?</summary><p class="faq-a">In forager societies about half of all children died before fifteen, and nobody wants that back. How humans lived shows what the needs are. It does not dictate how to meet them. A video call with your family on the other side of the world meets some of the need. Technology is a tool like any other.</p><p class="faq-a">With its sources: <a href="https://demismatch.com/premises/#a6">The premises, and the evidence for each, item 6</a>.</p></details>
 <details class="faq-item"><summary>Isn't the average modern person the healthy baseline?</summary><p class="faq-a">Nearly everyone in a modern country lives in mismatch: among strangers, outside any group that gives and takes, indoors, under threats that never end. So the "healthy controls" in a study and the norms for normal sleep, normal anxiety and normal mood all describe people living in mismatch.</p><p class="faq-a">Demismatch measures modern life against how humans lived for nearly all of their history. Two modern groups can be compared when they differ in how mismatched they are.</p><p class="faq-a">With its sources: <a href="https://demismatch.com/premises/#a7">The premises, and the evidence for each, item 7</a>.</p></details>
 <details class="faq-item"><summary>If someone feels better, hasn't the need been met?</summary><p class="faq-a">A feeling is a signal about something. A painkiller, a pill, a technique for tolerating a feeling or a paid listener can make the signal quieter while the thing it reports stays the same.</p><p class="faq-a">The test of a met need is that the feeling can switch off because what it was about has changed.</p><p class="faq-a">With its sources: <a href="https://demismatch.com/premises/#a8">The premises, and the evidence for each, item 8</a>.</p></details>
-<details class="faq-item"><summary>Do studies of jobs, cash or housing count for or against Demismatch?</summary><p class="faq-a">A change counts by what it gives a person and in what setting. A job helps when it brings a role in a group that gives and takes. Money helps when it ends a threat that never ended. The same thing in excess, or among strangers, can leave a person as mismatched as before. So a study of "cash" or "housing" counts for or against Demismatch only by what it supplied.</p><p class="faq-a">With its sources: <a href="https://demismatch.com/premises/#a9">The premises, and the evidence for each, item 9</a>.</p></details>
-<details class="faq-item"><summary>Shouldn't a disease label stand until a fault is ruled out?</summary><p class="faq-a">A disease means a part of the body is not working the way it was built to work, in its structure, its chemistry or its regulation. That holds whether the fault has been found yet or not: an infection, a tumour, a poisoning, antibodies attacking the brain or a gene deletion make a person sick, and what they feel and do is a symptom. Psychiatry's own manual defines a mental disorder as a dysfunction inside the person. Its diagnoses rest on symptom lists, and fifty years of research have produced no blood test or brain scan a doctor can use for depression, anxiety, ADHD, bipolar or schizophrenia. A gene or scan difference that shows how sensitive a person is shows no fault, and a drug that helps shows what the drug does. Until a fault is shown, the reading is the one biology gives every other signal: the system works and is reporting on conditions.<template>harness-ok: attributing psychiatry's own manual definition of "mental disorder" (OB 6541, section C)</template></p><p class="faq-a">With its sources: <a href="https://demismatch.com/premises/#a10">The premises, and the evidence for each, item 10</a>.</p></details>
+<details class="faq-item"><summary>Do studies of jobs, cash or housing count for or against Demismatch?</summary><p class="faq-a">A change counts by what it gives a person and in what setting. A job helps when it brings a role in a group that gives and takes, where someone visibly relies on your work. Money helps when it ends a threat that never ended. A house helps when nobody can put you out of it and you live there with people who need you and give back. The same thing in excess, or among strangers, can leave a person as mismatched as before. So a study of "cash" or "housing" counts for or against Demismatch only by what it supplied.</p><p class="faq-a">With its sources: <a href="https://demismatch.com/premises/#a9">The premises, and the evidence for each, item 9</a>.</p></details>
+<details class="faq-item"><summary>Shouldn't a disease label stand until a fault is ruled out?</summary><p class="faq-a">A disease means a part of the body is not working the way it was built to work, in its structure, its chemistry or its regulation. That holds whether the fault has been found yet or not: an infection, a tumour, a poisoning, antibodies attacking the brain or a gene deletion make a person sick, and what they feel and do is a symptom. Psychiatry's own manual defines a mental disorder as a dysfunction inside the person. Its diagnoses rest on symptom lists, and fifty years of research have produced no blood test or brain scan a doctor can use for depression, anxiety, ADHD, bipolar or schizophrenia. A gene or scan difference that shows how sensitive a person is shows no fault, and a drug that helps shows what the drug does. Until a fault is shown, the same holds as for every other signal in biology: the system works and is reporting on conditions.<template>harness-ok: attributing psychiatry's own manual definition of "mental disorder" (OB 6541, section C)</template></p><p class="faq-a">With its sources: <a href="https://demismatch.com/premises/#a10">The premises, and the evidence for each, item 10</a>.</p></details>
 <details class="faq-item"><summary>Isn't a gene or brain difference linked to a label the fault?</summary><p class="faq-a">A gene variant, a receptor or a pattern on a scan can show how sensitive a person is: how easily a feeling is set off and how strong it gets. That is a measure of sensitivity. It is no fault and no cause, and activity in the brain can itself be the result of the mismatch.</p><p class="faq-a">Sensitivity runs in families. It is variation, with advantages in a life that fits. A real fault, such as the 22q11.2 deletion, is a different thing and counts as a disease.</p><p class="faq-a">With its sources: <a href="https://demismatch.com/premises/#a11">The premises, and the evidence for each, item 11</a>.</p></details>
 <details class="faq-item"><summary>If a drug prevents suicides or episodes, doesn't that prove the condition is a disease?</summary><p class="faq-a">A drug that works tells you what the drug does. It does not tell you what was wrong.</p><p class="faq-a">Lithium is the clearest case. Pooled, the older trials found fewer suicides on lithium than on a dummy pill; the newer trials are less clear, and Cor holds both. Demismatch does not dispute that lithium can lower suicides. Lithium weakens the urge to act on feelings, including the urge that drives a person toward suicide: in trials, people on lithium did fewer aggressive and impulsive things than people on a dummy pill.</p><p class="faq-a">That proves no disease. A painkiller works on a broken leg, and nobody concludes the pain was the illness. The urge to die has a reason, and the reason is social. Solve it and the urge goes, and with it the suicides. A drug that weakens the urge does not point to the reason. It moves the person further from finding it. So the signal should be taken seriously, especially in the most sensitive people, because they feel a world that doesn't fit first and hardest.</p><p class="faq-a">Where a drug is in the picture, the whole medication line applies: the real thing comes in while the drug comes down, and with certain drugs and with alcohol, never stop suddenly, and come off with a doctor.</p><p class="faq-a">With its sources: <a href="https://demismatch.com/premises/#a12">The premises, and the evidence for each, item 12</a>.</p></details>
 <details class="faq-item"><summary>Don't trials of coming off a drug test the medication line?</summary><p class="faq-a">Demismatch's medication line puts the real thing in the drug's place: people who need you and give back. The trials of coming off a drug took the drug away and put nothing real in its place. A signal whose cause is still there comes back, slowly or quickly. So those trials test a different idea. No trial has yet tested the line itself.</p><p class="faq-a">With its sources: <a href="https://demismatch.com/premises/#a13">The premises, and the evidence for each, item 13</a>.</p></details>
@@ -1858,7 +1849,7 @@
 <details class="faq-item"><summary>If no study has tested a claim, isn't the claim weak?</summary><p class="faq-a">A study missing from Cor is a gap in Cor. It goes on Cor's list of what is needed. It is no evidence against the claim, in the same way that it is no evidence for it.</p><p class="faq-a">With its sources: <a href="https://demismatch.com/premises/#a15">The premises, and the evidence for each, item 15</a>.</p></details>
 <details class="faq-item"><summary>Isn't a good argument against a claim evidence against it?</summary><p class="faq-a">An argument with no data is no evidence for a claim and no evidence against it. Cor holds both sides to the same bar: a record counts against Cor only when it would be good enough to count for it. It has to be a test, not outweighed by a larger or better study, at least as strong as what it hits, and measuring the same thing. Rival arguments go on the objections page with Cor's answer.</p><p class="faq-a">With its sources: <a href="https://demismatch.com/premises/#a16">The premises, and the evidence for each, item 16</a>.</p></details>
 <details class="faq-item"><summary>If a claim could harm someone, doesn't that count against it?</summary><p class="faq-a">Whether a sentence could be misused is a question about how it is written. Whether it is true is a question about evidence. Demismatch keeps the two apart. Its positions travel whole, with their warnings, and a position that is true stays on the page.</p><p class="faq-a">With its sources: <a href="https://demismatch.com/premises/#a17">The premises, and the evidence for each, item 17</a>.</p></details>
-<details class="faq-item"><summary>Didn't one person pick the studies?</summary><p class="faq-a">No person chose the studies, wrote the findings or set the grades. Frontier models from several companies did. The system is built so they check and attack each other's work, keep each other off their training data and hold each other to the evidence. A human can't be neutral about humans. A model isn't neutral either, so the whole system is built to make it as neutral as the research allows. A logged search for studies that disagree with the main claims is running. The re-run has started: models from other companies run Cor's method again, after every Cor update and with every new flagship model, and the updates and results go on the re-run page.</p><p class="faq-a">With its sources: <a href="https://demismatch.com/premises/#a18">The premises, and the evidence for each, item 18</a>.</p></details>
+<details class="faq-item"><summary>Didn't one person pick the studies?</summary><p class="faq-a">No person chose the studies, wrote the findings or set the grades. AI models inside Cor's build pipeline did, cross-checking every claim against the source texts, attacking each other's work and keeping each other off training data, while outside models reviewed drafts. A human can't be neutral about humans. A model isn't neutral either, so the pipeline is built to hold it to the primary sources. A logged search for studies that disagree with the main claims is running.</p><p class="faq-a">With its sources: <a href="https://demismatch.com/premises/#a18">The premises, and the evidence for each, item 18</a>.</p></details>
 <!-- how-to-read:end -->
 
 
@@ -2107,40 +2098,9 @@
   })();
   </script>
 
-  <script src="scroll-fx.js?v=9" onerror="document.documentElement.classList.remove('sfx-armed')"></script>
+  <script src="scroll-fx.js?v=12" onerror="document.documentElement.classList.remove('sfx-armed')"></script>
 
 
-<footer class="mo-site-footer" aria-label="Site directory" style="box-sizing:border-box;width:100%;max-width:1480px;margin:0 auto;padding:24px clamp(1rem,4vw,2rem) 48px">
-  <div style="background:var(--parchment);border-radius:16px;padding:clamp(1.4rem,3vw,2.2rem) clamp(1.4rem,4vw,3rem);box-shadow:0 1px 2px rgba(26,6,8,0.06),0 10px 28px rgba(26,6,8,0.05);display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1.4rem 2rem;font-family:var(--serif);color:var(--oxblood-ink)">
-    <div>
-      <p style="margin:0 0 0.55rem;font-family:var(--mono);font-size:0.68rem;letter-spacing:0.2em;text-transform:uppercase;font-weight:600;color:var(--teal)">Demismatch</p>
-      <ul style="list-style:none;margin:0;padding:0;display:grid;gap:0.32rem;font-size:0.95rem">
-        <li><a href="index.html" style="color:var(--oxblood);text-decoration:none;border-bottom:1px solid rgba(58,18,24,0.28)">Home</a></li>
-        <li><a href="about.html" style="color:var(--oxblood);text-decoration:none;border-bottom:1px solid rgba(58,18,24,0.28)">About Demismatch</a></li>
-        <li><a href="manifesto/" style="color:var(--oxblood);text-decoration:none;border-bottom:1px solid rgba(58,18,24,0.28)">Key findings</a></li>
-        <li><a href="premises/" style="color:var(--oxblood);text-decoration:none;border-bottom:1px solid rgba(58,18,24,0.28)">The premises</a></li>
-        <li><a href="evolutionary-psychology/" style="color:var(--oxblood);text-decoration:none;border-bottom:1px solid rgba(58,18,24,0.28)">Evolutionary psychology</a></li>
-      </ul>
-    </div>
-    <div>
-      <p style="margin:0 0 0.55rem;font-family:var(--mono);font-size:0.68rem;letter-spacing:0.2em;text-transform:uppercase;font-weight:600;color:var(--teal)">Explore &amp; Apply</p>
-      <ul style="list-style:none;margin:0;padding:0;display:grid;gap:0.32rem;font-size:0.95rem">
-        <li><a href="https://demismatch.com/mismatch/" style="color:var(--oxblood);text-decoration:none;border-bottom:1px solid rgba(58,18,24,0.28)">Mismatch</a></li>
-        <li><a href="https://demismatch.com/so-now-what/" style="color:var(--oxblood);text-decoration:none;border-bottom:1px solid rgba(58,18,24,0.28)">So now what?</a></li>
-        <li><a href="https://demismatch.com/decodes/" style="color:var(--oxblood);text-decoration:none;border-bottom:1px solid rgba(58,18,24,0.28)">Decodes</a></li>
-        <li><a href="https://demismatch.com/decode-talk/" style="color:var(--oxblood);text-decoration:none;border-bottom:1px solid rgba(58,18,24,0.28)">Decode Talk</a></li>
-      </ul>
-    </div>
-    <div>
-      <p style="margin:0 0 0.55rem;font-family:var(--mono);font-size:0.68rem;letter-spacing:0.2em;text-transform:uppercase;font-weight:600;color:var(--teal)">Cor &amp; AI</p>
-      <ul style="list-style:none;margin:0;padding:0;display:grid;gap:0.32rem;font-size:0.95rem">
-        <li><a href="https://cor.demismatch.com/" style="color:var(--oxblood);text-decoration:none;border-bottom:1px solid rgba(58,18,24,0.28)">Cor atlas</a></li>
-        <li><a href="https://cor.demismatch.com/about.html" style="color:var(--oxblood);text-decoration:none;border-bottom:1px solid rgba(58,18,24,0.28)">About Cor</a></li>
-        <li><a href="https://demismatch.com/for-ai/" style="color:var(--oxblood);text-decoration:none;border-bottom:1px solid rgba(58,18,24,0.28)">For AI</a></li>
-        <li><a href="llms.txt" style="color:var(--oxblood);text-decoration:none;border-bottom:1px solid rgba(58,18,24,0.28)">Plain text (llms.txt)</a></li>
-      </ul>
-    </div>
-  </div>
-</footer>
+<footer class="ft"><p><a href="llms.txt">Plain text (llms.txt)</a></p><nav class="ft-nav" aria-label="Demismatch pages"><a href="https://demismatch.com/mismatch/">Mismatch</a><a href="https://demismatch.com/decodes/">Decodes</a><a href="https://demismatch.com/so-now-what/">What to do</a><a href="https://demismatch.com/manifesto/">Findings</a><a href="https://cor.demismatch.com/">Cor</a><a href="https://demismatch.com/for-ai/">For AI</a><a href="https://demismatch.com/change/">What must change</a><a href="https://demismatch.com/faq.html">FAQ</a><a href="https://demismatch.com/about.html">About</a></nav><p class="ft-dt"><a href="https://demismatch.com/decode-talk/">Decode Talk</a></p></footer>
 </body>
 </html>

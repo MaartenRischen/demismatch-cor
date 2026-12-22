@@ -3,7 +3,7 @@
 mainstream form, a generic change used as evidence, and the other entries of the list. It is a RATCHET: every hit that
 exists today is recorded in baseline.json and has to be worked off; any NEW hit stops the work (exit 1).
 
-Usage:  python3 harness/check.py all | pages | cor | briefs | traits | sources | site   (named sets; 'site' runs inside a site repo)
+Usage:  python3 harness/check.py all | pages | cor | briefs | traits | sources | db | site   (named sets; 'site' runs inside a site repo)
         python3 harness/check.py path <file> [<file> ...] --scope page|cor|brief
         python3 harness/check.py --text "..." --scope page
         add --update-baseline to record the current hits; add --list to print every hit, old and new
@@ -37,7 +37,10 @@ def hits_in_text(text, scope, path=''):
             fl = c['file_level']
             if re.search(fl['if'], text, re.I):
                 missing = [r for r in fl['require_all'] if not re.search(r, text, re.I)]
-                if missing and 'harness-ok' not in text:
+                # Only a scoped marker (e.g. "harness-ok: medication-whole") may waive a file-level rule;
+                # an unrelated harness-ok on another line never bypasses medication-whole.
+                scoped_ok = re.search(r"harness-ok:\s*" + re.escape(c['id']) + r"\b", text, re.I)
+                if missing and not scoped_ok:
                     m = re.search(fl['if'], text, re.I)
                     res.append({'concept': c['id'], 'sentence': '[whole text] ' + text[max(0, m.start() - 60):m.end() + 90].strip(), 'why': c['why'], 'ask': c['ask'] + ' Missing: ' + ' ; '.join(missing)})
             continue
@@ -122,10 +125,9 @@ def targets(name, root):
         return [('page', f) for f in G('DEMISMATCH COR WEBSITE/*.html', 'DEMISMATCH COR WEBSITE/10truths/*.html',
                                        'DEMISMATCH COR WEBSITE/10truths/decodes/*/index.html', 'DEMISMATCH COR WEBSITE/10truths/decodes/index.html',
                                        'DEMISMATCH COR WEBSITE/10truths/for-ai/index.html',
-                                       'whatreally/pages/*.json', 'whatreally/working-copy/index.html',
-                                       'manifesto/manifesto-draft.md')]
+                                       'whatreally/pages/*.json', 'whatreally/working-copy/index.html')]
     if name == 'briefs':
-        return [('brief', f) for f in G('CLAUDE.md', '*/CLAUDE.md', 'PROJECT_BIBLE.md', 'GRADING-RUBRIC-v2.md', 'cor-needs/*.md', 'cor-needs/growth/*.md', 'cor-needs/objections/*.md',
+        return [('brief', f) for f in G('CLAUDE.md', '*/CLAUDE.md', 'BANNED-FRAMINGS.md', 'GRADING-RUBRIC-v2.md', 'cor-needs/*.md', 'cor-needs/growth/*.md', 'cor-needs/objections/*.md',
                                         'cor-needs/objections/triage/RULES.md', 'cor-needs/objections/triage/BRIEF.md', 'cor-app/tier2/_work/*/BRIEF.md', 'cor-app/tier2/GATE.md',
                                         'cor-app/decode-engine/rules.md', 'cor-app/decode-engine/prompts/*.md', 'wyfsb/library/corcheck/brief.md', 'whatreally/README.md',
                                         'harness/CORE.txt', 'captain/terminal-memory/*.md')]
@@ -237,9 +239,142 @@ def sources_hits(root):
 
 def key(rel, h): return hashlib.sha1((rel + '|' + h['concept'] + '|' + re.sub(r'\s+', ' ', h['sentence'])[:200]).encode()).hexdigest()[:16]
 
+def db_check(root):
+    """Verify Cor DB structural invariants and additional prose tables against snapshot.json.
+    Checks: v2_extractions, v2_gaps, v2_domains, v2_mechanism_ages, array-vs-junction drift,
+    orphan counts, duplicate DOIs/PMIDs/ISBNs, and em/en dashes. Returns exit code (0 = clean, 1 = failures)."""
+    p = os.path.join(root, 'Cor Portal v2', 'data', 'snapshot.json')
+    if not os.path.exists(p): p = os.path.join(root, 'data', 'snapshot.json')
+    if not os.path.exists(p):
+        print('harness db: snapshot.json not found', file=sys.stderr)
+        return 1
+    snap = json.load(open(p))
+    T = snap.get('tables') or {}
+    BG = snap.get('background') or {}
+    works = T.get('works') or []
+    bg_works = BG.get('works') or []
+    exts = T.get('extractions') or []
+    bg_exts = BG.get('extractions') or []
+    me = T.get('mechanism_evidence') or []
+    pe = T.get('parameter_evidence') or []
+    mechs = T.get('mechanisms') or []
+    gaps = T.get('gaps') or []
+    domains = T.get('domains') or []
+    ages = T.get('mechanism_ages') or []
+
+    all_work_ids = {w.get('id') for w in works} | {w.get('id') for w in bg_works}
+    core_ext_ids = {e.get('id') for e in exts}
+    all_ext_ids = core_ext_ids | {e.get('id') for e in bg_exts}
+    mech_codes = {m.get('code') for m in mechs}
+
+    # 1. Array-vs-junction drift
+    arr_pairs = {(mc, e.get('id')) for e in exts for mc in (e.get('mechanism_codes') or [])}
+    me_pairs = {(r.get('mechanism_code'), r.get('extraction_id')) for r in me}
+    arr_not_me = sorted(arr_pairs - me_pairs)
+    me_not_arr = sorted(me_pairs - arr_pairs)
+
+    # 2. Orphans
+    orphan_exts = [e.get('id') for e in exts + bg_exts if e.get('work_id') not in all_work_ids]
+    orphan_me_ext = [r.get('id') for r in me if r.get('extraction_id') not in core_ext_ids]
+    orphan_me_mech = [r.get('id') for r in me if r.get('mechanism_code') not in mech_codes]
+    orphan_pe = [r.get('id') for r in pe if r.get('extraction_id') not in all_ext_ids]
+    orphan_ages = [r.get('id') for r in ages if r.get('mechanism_code') not in mech_codes]
+    orphan_domains = [r.get('name') for r in domains if r.get('primary_mechanism') and r.get('primary_mechanism') not in mech_codes]
+    total_orphans = len(orphan_exts) + len(orphan_me_ext) + len(orphan_me_mech) + len(orphan_pe) + len(orphan_ages) + len(orphan_domains)
+
+    # 3. Duplicate DOIs / PMIDs / ISBNs across core + background works
+    def _dups(field, lower=False):
+        seen = {}
+        for w in works + bg_works:
+            v = (w.get(field) or '').strip()
+            if lower: v = v.lower()
+            if v: seen.setdefault(v, []).append(w.get('id'))
+        return {k: v for k, v in seen.items() if len(v) > 1}
+    dup_dois = _dups('doi', lower=True)
+    dup_pmids = _dups('pmid')
+    dup_isbns = _dups('isbn')
+
+    # 4. Em/en dash check on v2_gaps, v2_domains, v2_mechanism_ages, and v2_extractions (corpus-findings.json if present)
+    dash_re = re.compile(r'[\u2013\u2014]')
+    dash_hits = []
+    for tab, rows, fields in (
+        ('v2_gaps', gaps, ('name', 'what_is_missing', 'why_it_matters', 'current_approach')),
+        ('v2_domains', domains, ('name', 'description')),
+        ('v2_mechanism_ages', ages, ('age_label', 'dates_what', 'grade_line', 'note')),
+    ):
+        for r in rows:
+            for f in fields:
+                if isinstance(r.get(f), str) and dash_re.search(r[f]):
+                    dash_hits.append(f"{tab}[{r.get('code') or r.get('id')}].{f}")
+    cf_path = os.path.join(os.path.dirname(p), 'corpus-findings.json')
+    cf_count = 0
+    if os.path.exists(cf_path):
+        cf = json.load(open(cf_path))
+        for wid, items in cf.items():
+            for it in items:
+                cf_count += 1
+                for f in ('content', 'note'):
+                    if isinstance(it.get(f), str) and dash_re.search(it[f]):
+                        dash_hits.append(f"v2_extractions[{it.get('id')}].{f}")
+
+    # 5. Concept audit on v2_gaps, v2_domains, v2_mechanism_ages (informational unless --strict-prose)
+    prose_hits = []
+    for tab, rows, fields in (
+        ('gaps', gaps, ('name', 'what_is_missing', 'why_it_matters', 'current_approach')),
+        ('domains', domains, ('name', 'description')),
+        ('mechanism_ages', ages, ('age_label', 'dates_what', 'grade_line', 'note')),
+    ):
+        for r in rows:
+            code = r.get('code') or r.get('name') or r.get('id')
+            for f in fields:
+                v = r.get(f)
+                if isinstance(v, str) and v.strip():
+                    for h in hits_in_text(v, 'cor', f"cor:{tab}:{code}:{f}"):
+                        prose_hits.append((f"cor:{tab}:{code}:{f}", h))
+
+    print(
+        f"harness db ({os.path.relpath(p, root)}): "
+        f"works={len(works)}+{len(bg_works)}bg, extractions={len(exts)}+{len(bg_exts)}bg"
+        f"{f' ({cf_count} corpus)' if cf_count else ''}, "
+        f"gaps={len(gaps)}, domains={len(domains)}, mechanism_ages={len(ages)} | "
+        f"drift={len(arr_not_me)}+{len(me_not_arr)}, orphans={total_orphans}, "
+        f"dup_doi={len(dup_dois)}, dup_pmid={len(dup_pmids)}, dup_isbn={len(dup_isbns)}, "
+        f"dashes={len(dash_hits)}, prose_notes={len(prose_hits)}"
+    )
+    problems = 0
+    if arr_not_me:
+        problems += len(arr_not_me)
+        print(f"  FAIL array->junction drift ({len(arr_not_me)}): {arr_not_me[:10]}")
+    if me_not_arr:
+        problems += len(me_not_arr)
+        print(f"  FAIL junction->array drift ({len(me_not_arr)}): {me_not_arr[:10]}")
+    if total_orphans:
+        problems += total_orphans
+        print(f"  FAIL orphans: exts={orphan_exts[:10]} me_ext={orphan_me_ext[:10]} me_mech={orphan_me_mech[:10]} pe={orphan_pe[:10]} ages={orphan_ages[:10]} domains={orphan_domains[:10]}")
+    if dup_dois:
+        problems += len(dup_dois)
+        print(f"  FAIL duplicate DOIs ({len(dup_dois)}): {list(dup_dois.items())[:10]}")
+    if dup_pmids:
+        problems += len(dup_pmids)
+        print(f"  FAIL duplicate PMIDs ({len(dup_pmids)}): {list(dup_pmids.items())[:10]}")
+    if dup_isbns:
+        problems += len(dup_isbns)
+        print(f"  FAIL duplicate ISBNs ({len(dup_isbns)}): {list(dup_isbns.items())[:10]}")
+    if dash_hits:
+        problems += len(dash_hits)
+        print(f"  FAIL em/en dashes ({len(dash_hits)}): {dash_hits[:10]}")
+    for lab, h in prose_hits:
+        print(f"  NOTE {lab} [{h['concept']}]: {h['sentence'][:140]}")
+    if '--strict-prose' in sys.argv and prose_hits:
+        problems += len(prose_hits)
+    return 1 if problems else 0
+
+
 def main():
     a = sys.argv[1:]
     root = os.path.abspath(a[a.index('--root') + 1]) if '--root' in a else os.path.dirname(HERE)
+    if a and a[0] == 'db':
+        return db_check(root)
     basef = a[a.index('--baseline') + 1] if '--baseline' in a else os.path.join(HERE, 'baseline.json')
     scope = a[a.index('--scope') + 1] if '--scope' in a else 'page'
     items, extra = [], []                                        # (scope, label, text); extra: (label, hit) from structural checks

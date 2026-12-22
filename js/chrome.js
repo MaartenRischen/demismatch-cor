@@ -27,7 +27,7 @@
   // destinations (the spec itself); SECONDARY are utilities + reference. The
   // logo is the home link, so "Home" is no longer a nav item.
   var NAV_PRIMARY = Object.freeze([
-    Object.freeze({ key: "mechanisms",  label: "Mechanisms", href: "mechanisms.html" }),
+    Object.freeze({ key: "mechanisms",  label: "Systems", href: "mechanisms.html" }),
     Object.freeze({ key: "the-gap",     label: "The Gap",    href: "the-gap.html" }),
     Object.freeze({ key: "derivation",  label: "Derivation", href: "derivation.html" })
   ]);
@@ -91,23 +91,29 @@
     return MAST_LINE;
   }
 
-  function navLinks(list, navKey, cls) {
+  function resolveHref(href, rootPrefix) {
+    if (!rootPrefix || !href) return href;
+    if (/^(?:[a-z]+:|\/\/|\/|#|\.\.\/)/i.test(href)) return href;
+    return rootPrefix + href;
+  }
+
+  function navLinks(list, navKey, cls, rootPrefix) {
     return list.map(function (item) {
       var current = item.key === navKey;
-      return '<a href="' + esc(item.href) + '"' +
+      return '<a href="' + esc(resolveHref(item.href, rootPrefix)) + '"' +
         ' class="' + cls + (current ? ' is-current' : '') + '"' +
         (current ? ' aria-current="page"' : '') +
         '>' + esc(item.label) + '</a>';
     }).join("");
   }
 
-  function mastheadHTML(pageKey) {
+  function mastheadHTML(pageKey, rootPrefix) {
     var navKey = navKeyFor(pageKey);
-    var primary = navLinks(NAV_PRIMARY, navKey, "nav-primary");
-    var secondary = navLinks(NAV_SECONDARY, navKey, "nav-secondary");
+    var primary = navLinks(NAV_PRIMARY, navKey, "nav-primary", rootPrefix);
+    var secondary = navLinks(NAV_SECONDARY, navKey, "nav-secondary", rootPrefix);
 
     return '' +
-      '<a class="mast-brand" href="index.html">' +
+      '<a class="mast-brand" href="' + esc(resolveHref("index.html", rootPrefix)) + '">' +
         BRAND_MARK +
         '<span class="masthead-txt">' +
           '<span class="masthead-title">Cor</span>' +
@@ -123,18 +129,20 @@
 
   /* ---------- footer ---------- */
 
-  // Live count signature line. Never hardcoded; reads CorData.counts().
+  // Live count signature line. Never hardcoded; reads CorData.counts() or window.COR_COUNTS.
   function countSignature() {
-    if (!D || typeof D.counts !== "function") return "counts unavailable";
-    var c = D.counts() || {};
+    var c = (D && typeof D.counts === "function" && D.counts()) ||
+      (window.COR_COUNTS && window.COR_COUNTS.counts) ||
+      (window.COR_SNAPSHOT && window.COR_SNAPSHOT.counts) || null;
+    if (!c) return "counts unavailable";
     var bits = [];
     function push(key, singular, plural) {
       var v = c[key];
       if (typeof v === "number" && isFinite(v)) {
-        bits.push(v + " " + (v === 1 ? singular : plural));
+        bits.push(v.toLocaleString("en-US") + " " + (v === 1 ? singular : plural));
       }
     }
-    push("mechanisms", "mechanism", "mechanisms");
+    push("mechanisms", "system", "systems");
     push("foundations", "foundation", "foundations");
     push("convergences", "convergence", "convergences");
     push("works", "work", "works");
@@ -149,7 +157,7 @@
       links: [
         { label: "Home",        href: "index.html" },
         { label: "About Cor",   href: "about.html" },
-        { label: "Mechanisms",  href: "mechanisms.html" },
+        { label: "Systems",     href: "mechanisms.html" },
         { label: "The Corpus",  href: "corpus.html" },
         { label: "Derivation",  href: "derivation.html" },
         { label: "Map",         href: "mindmap.html" }
@@ -171,9 +179,7 @@
       head: "Papers",
       links: [
         { label: "The premises, and the evidence for each", href: "https://demismatch.com/premises/" },
-        { label: "The Optimizer Without a Target", href: "bridge-paper.html" },
-        { label: "Re-run by other models", href: "rerun.html" },
-        { label: "Constitutional",  href: "constitutional.html" },
+        { label: "What You Are Talking To",  href: "constitutional.html" },
         { label: "Research Programme", href: "programme.html" },
         { label: "Objections", href: "objections.html" }
       ]
@@ -187,10 +193,10 @@
     { head: "COR",        role: "The how", desc: "the atlas",      href: "https://cor.demismatch.com/", current: true }
   ];
 
-  function sitemapHTML() {
+  function sitemapHTML(rootPrefix) {
     var cols = SITEMAP.map(function (col) {
       var items = col.links.map(function (l) {
-        return '<li><a href="' + esc(l.href) + '">' + esc(l.label) + '</a></li>';
+        return '<li><a href="' + esc(resolveHref(l.href, rootPrefix)) + '">' + esc(l.label) + '</a></li>';
       }).join("");
       return '<div class="foot-col">' +
         '<h2 class="foot-col-head">' + esc(col.head) + '</h2>' +
@@ -212,15 +218,13 @@
     return '<nav class="foot-xsite" aria-label="Demismatch network">' + cells + '</nav>';
   }
 
-  function footerHTML() {
+  function footerHTML(rootPrefix) {
     return '' +
       '<div class="foot-top">' +
-        sitemapHTML() +
+        sitemapHTML(rootPrefix) +
         xsiteHTML() +
       '</div>' +
-      '<p class="foot-canonical">Demismatch is the project. Cor is its central ' +
-        'reference work: the diagnostic tools, the alignment outputs, and the ' +
-        'environment design are all built on it. ' +
+      '<p class="foot-canonical">Demismatch is the project. Cor is the atlas it is built on. ' +
         '<a href="https://demismatch.com/premises/">The premises, and the evidence for each</a>: ' +
         'what Demismatch rests on.</p>' +
       // the one plain Decode Talk link in every footer (OB 6464, 3 Dec 2026); Decode Talk is out of the bar
@@ -229,7 +233,6 @@
         '<span>Cor</span><span class="sep">/</span>' +
         '<span>a living atlas, built toward the specification</span>' +
         '<span class="sep">/</span><span id="foot-counts">' + esc(countSignature()) + '</span>' +
-        '<span class="sep">/</span><span data-cor-honesty></span>' +
       '</div>';
   }
 
@@ -240,12 +243,14 @@
   function mountInto(masthead, footer) {
     if (masthead) {
       var pageKey = masthead.getAttribute("data-page") || "home";
+      var mRoot = masthead.getAttribute("data-root") || "";
       masthead.className = "masthead";
-      masthead.innerHTML = mastheadHTML(pageKey);
+      masthead.innerHTML = mastheadHTML(pageKey, mRoot);
     }
     if (footer) {
+      var fRoot = footer.getAttribute("data-root") || (masthead && masthead.getAttribute("data-root")) || "";
       footer.className = "site-footer";
-      footer.innerHTML = footerHTML();
+      footer.innerHTML = footerHTML(fRoot);
     }
   }
 

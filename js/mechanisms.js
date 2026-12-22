@@ -1,8 +1,8 @@
 /* ============================================================================
    Cor Portal v2 - mechanism INDEX renderer.
-   Builds a scannable grid of all 15 real mechanisms from the baked snapshot
-   (CorData). Whole card links to mechanism.html#<code>. Only M14 carries the
-   derived-proxy badge. Never fabricates: every count is live, a thin field is
+   Builds a scannable grid of all mechanisms from the baked snapshot
+   (CorData). Whole card links to mechanism.html#<code>. Mechanisms with a
+   derived proxy gradient carry the badge. Never fabricates: every count is live, a thin field is
    omitted, evidence is shown with an honest "index in progress" note.
    Degrades to a calm empty state; never white-screens, never throws.
    ============================================================================ */
@@ -43,7 +43,7 @@
           footBits.push(v + " " + (v === 1 ? singular : plural));
         }
       };
-      pushCount("mechanisms", "mechanism", "mechanisms");
+      pushCount("mechanisms", "system", "systems");
       pushCount("convergences", "convergence", "convergences");
       pushCount("works", "work", "works");
       foot.textContent = footBits.length ? footBits.join(" - ") : "";
@@ -54,7 +54,10 @@
 
   var esc = D.esc, clean = D.clean;
 
+  // 16 Dec 2026 (Maarten, Open Brain 7977; 7978 item 3): no ladder is shown, so no card carries the badge.
+  var SHOW_LADDER = false;
   function hasGradient(m) {
+    if (!SHOW_LADDER) return false;
     var pg = m && m.proxy_gradient_parsed;
     return !!(pg && ((pg.levels && pg.levels.length) || (pg.axes && pg.axes.length)));
   }
@@ -63,7 +66,8 @@
     var ev = D.evidenceCount(m.code);
     // 26 Nov 2026: no single grade and no tier per system. The card shows how many
     // of the system's findings carry each public label (rubric order, zero labels out).
-    var labels = D.mechanismLabelCounts ? D.mechanismLabelCounts(m.code) : [];
+    // 15 Dec 2026 (Open Brain 7932, 7940 item 8): the counts per grade word are off the page.
+    var labels = [];
 
     var top =
       "<div class='mx-top'>" +
@@ -73,7 +77,7 @@
         }).join("") +
         (hasGradient(m)
           ? "<span class='mx-badge'><span class='pip' aria-hidden='true'></span>Proxy gradient</span>"
-          : "<span class='mx-badge mx-badge-pending'>Gradient: not yet derived</span>") +
+          : "") +  // an empty gradient prints nothing (step 5, A5)
       "</div>";
 
     var name = "<h2 class='mx-name'>" + clean(m.name || m.code) + "</h2>";
@@ -92,8 +96,8 @@
         "</div>"
       : "<div class='mx-stat'><span class='lbl'>evidence count unavailable</span></div>";
 
-    // 25 Nov 2026: no depth bars and no single age per system on the card. The dated parts of
-    // each system, with their grades, are on the system's own page.
+    // 25 Nov 2026: no depth bars and no single age per system on the card. Since 15 Dec 2026 the ages are not
+    // printed anywhere until each part has its finding (Open Brain 7933 item 5).
     var phyloRow = "";
 
     var foot = "<div class='mx-foot'>" + evRow + phyloRow + "</div>";

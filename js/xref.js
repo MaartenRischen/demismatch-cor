@@ -1,6 +1,6 @@
 /* ============================================================================
    Cor Portal v2 - cross-reference resolver (window.CorXref).
-   A single source of truth for turning a taxonomy code (M1-M15, OF/P/DA/DC
+   A single source of truth for turning a taxonomy code (M* mechanisms, OF/P/DA/DC
    foundations, C* convergences, ED* demonstrations, A* applications, G* gaps,
    BT* bridge thesis) into { label, href }.
 

@@ -19,6 +19,17 @@
   function esc(v) { return D ? D.esc(v) : String(v == null ? "" : v); }
   function clean(v) { return D ? D.clean(v) : esc(v); }
   function cleanML(v) { return D ? D.cleanMultiline(v) : esc(v); }
+  function field(v, opts) {
+    if (!v) return "";
+    opts = opts || {};
+    var o = {
+      paraClass: opts.paraClass || "ref-card-body",
+      prefixHtml: opts.prefixHtml || "",
+      foldClass: "cor-fold--ref",
+      claim: opts.claim
+    };
+    return D && D.renderField ? D.renderField(v, o) : ('<p class="' + esc(o.paraClass) + '">' + o.prefixHtml + clean(v) + "</p>");
+  }
 
   // A code chip via CorXref (link if a surface exists, else plain text).
   function chip(code, text) {
@@ -57,6 +68,8 @@
   // shows those marks, in order, in place of the one field value (which holds
   // only the first claim's grade). The marks stay in the statement text.
   function foundationGradeTag(f) {
+    // 15 Dec 2026 (Maarten, Open Brain 7933 item 4, 7940 item 12): no grade chip on a principle.
+    return "";
     var marks = D && D.gradeMarks ? D.gradeMarks(f.statement) : [];
     var label = marks.length ? marks.map(gradeLabel).join(" \u00b7 ") : (f.epistemic_grade ? gradeLabel(f.epistemic_grade) : "");
     return label ? '<span class="ref-tag ref-tag-grade">' + esc(label) + "</span>" : "";
@@ -105,7 +118,7 @@
         foundationGradeTag(f) +
         "</div>";
       var name = '<h3 class="ref-card-name">' + clean(f.name || f.code) + "</h3>";
-      var stmt = f.statement ? '<p class="ref-card-body">' + clean(f.statement) + "</p>" : "";
+      var stmt = f.statement ? field(f.statement, { claim: { node: f.code, field: "statement" } }) : "";
       return '<article class="ref-card">' + head + name + stmt + "</article>";
     }).join("");
     fill("ref-foundations-body",
@@ -125,18 +138,16 @@
             return "<li>" + clean(l) + "</li>";
           }).join("") + "</ul>"
         : "";
-      // forces_mechanism is often null - only show the chip when present.
-      var forces = (c.forces_mechanism)
-        ? chipRowLabeled("Forces", [c.forces_mechanism])
-        : "";
+      // 15 Dec 2026 (Maarten, 18:02 and 18:28; Open Brain 7931, 7940 item 12): no "Forces" row and no grade chip.
+      // The convergence is shown as where separate fields of research agree, under its own stored text.
+      var forces = "";
       var head = '<div class="ref-card-top">' +
         chip(c.code) +
-        (c.epistemic_grade ? '<span class="ref-tag ref-tag-grade">' + esc(gradeLabel(c.epistemic_grade)) + "</span>" : "") +
         "</div>";
       return '<article class="ref-card">' +
         head +
         '<h3 class="ref-card-name">' + clean(c.name || c.code) + "</h3>" +
-        (c.statement ? '<p class="ref-card-body">' + clean(c.statement) + "</p>" : "") +
+        (c.statement ? field(c.statement, { claim: { node: c.code, field: "statement" } }) : "") +
         (litList ? '<div class="ref-sub"><span class="ref-sub-lbl">Independent literatures</span>' + litList + "</div>" : "") +
         forces +
         "</article>";
@@ -160,8 +171,12 @@
         var w = D.workById(d.source_work_id);
         if (w) {
           var cite = [w.authors, w.year].filter(Boolean).join(", ");
-          src = '<p class="ref-cite">' + clean(w.title || "") +
-            (cite ? ' <span class="ref-cite-meta">' + clean(cite) + "</span>" : "") + "</p>";
+          var doiVal = w.doi || (window.COR_DOIS && window.COR_DOIS[String(w.id)]);
+          var doiHtml = doiVal
+            ? ' &middot; <a href="https://doi.org/' + encodeURI(doiVal) + '" target="_blank" rel="noopener">DOI &#8599;</a>'
+            : "";
+          src = '<p class="ref-cite"><a href="/corpus.html#w=' + esc(w.id) + '">' + clean(w.title || "View work in Corpus") + "</a>" +
+            (cite ? ' <span class="ref-cite-meta">' + clean(cite) + "</span>" : "") + doiHtml + "</p>";
         }
       }
       var grounds =
@@ -173,8 +188,8 @@
         "</div>" +
         '<h3 class="ref-card-name">' + clean(d.name || d.code) + "</h3>" +
         metric +
-        (d.what_it_demonstrates ? '<p class="ref-card-body"><b>What it demonstrates.</b> ' + clean(d.what_it_demonstrates) + "</p>" : "") +
-        (d.narrative ? '<p class="ref-card-body">' + clean(d.narrative) + "</p>" : "") +
+        (d.what_it_demonstrates ? field(d.what_it_demonstrates, { prefixHtml: "<b>What it demonstrates.</b> " }) : "") +
+        (d.narrative ? field(d.narrative) : "") +
         grounds +
         src +
         "</article>";
@@ -217,10 +232,10 @@
         title: "The synthetic childhood",
         mechanism: "M4",
         mechanismText: "M4 Play, M3 Attachment, M7 Circadian",
-        mismatch: "Developmental windows calibrate to a world designed to hold attention, not to the inputs the systems evolved to need.",
+        mismatch: "A child spends her days in a world designed to hold attention, short of the inputs her systems evolved to need.",
         conventional: "Set screen-time limits; pick better apps.",
-        prescription: "Restore outdoor unstructured play, stable adult relationships, morning daylight, and movement. The windows close on whatever is present.",
-        recognition: "Developmental windows close on a world designed to hold attention, not on a world calibrated to what those systems evolved to need."
+        prescription: "Restore outdoor unstructured play, stable adult relationships, morning daylight, and movement. Her systems respond to them at every age.",
+        recognition: "The child is answering the world she is in, and that world leaves out what she needs."
       }
     ];
 
@@ -237,11 +252,11 @@
 
     var table =
       '<p class="ref-cases-intro">Same operation, ' + esc(String(CASES.length)) +
-        " times. Each row: the presenting situation, the mechanism it is a signal " +
+        " times. Each row: the presenting situation, the system it is a signal " +
         "from, the mismatch producing it, the conventional reply, and what Cor " +
         "reads the signal as.</p>" +
       '<div class="ref-table-wrap"><table class="ref-table">' +
-        "<thead><tr><th>Case</th><th>Mechanism</th><th>Mismatch</th>" +
+        "<thead><tr><th>Case</th><th>System</th><th>Mismatch</th>" +
         "<th>Conventional advice</th><th>Cor prescription</th></tr></thead>" +
         "<tbody>" + rowsHTML + "</tbody>" +
       "</table></div>";
@@ -271,12 +286,12 @@
     var rows = D.applicationsForDisplay() || [];
     var html = rows.map(function (a) {
       var rel =
-        chipRowLabeled("Mechanisms", a.relevant_mechanisms) +
+        chipRowLabeled("Systems", a.relevant_mechanisms) +
         chipRowLabeled("Foundations", a.relevant_foundations);
       return '<article class="ref-card ref-card-wide">' +
         '<div class="ref-card-top">' + chip(a.code) + "</div>" +
         '<h3 class="ref-card-name">' + clean(a.name || a.code) + "</h3>" +
-        (a.description ? '<p class="ref-card-body">' + clean(a.description) + "</p>" : "") +
+        (a.description ? field(a.description) : "") +
         rel +
         "</article>";
     }).join("");
@@ -327,7 +342,7 @@
           "<p>" + clean(c.p) + "</p>";
       }).join("") +
       "<p class=\"ref-prose-note\">These are the largest interpretive calls. " +
-      "Smaller calls are noted on the individual mechanism page where they apply.</p>" +
+      "Smaller calls are noted on the individual system page where they apply.</p>" +
       "</div>";
     fill("ref-interpretive-calls-body", html, "");
   });
@@ -336,7 +351,10 @@
      7. EVIDENCE / Gaps - high -> medium -> low.
      ====================================================================== */
   safe(function () {
-    var rows = D.gapsByPriority() || [];
+    // 15 Dec 2026 (Open Brain 7940 item 12): gap priority is not printed and does not order the list; code order.
+    var rows = (D.gapsByPriority() || []).slice().sort(function (a, b) {
+      return (parseInt(String(a.code).replace(/\D/g, ""), 10) || 0) - (parseInt(String(b.code).replace(/\D/g, ""), 10) || 0);
+    });
     // Reconcile the legacy hero's hardcoded "14 gaps": the count is now driven
     // live from CorData (snapshot Content-Range), surfaced as a section badge,
     // never a literal. If snapshot + legacy ever disagreed, the snapshot wins.
@@ -346,15 +364,13 @@
         ' <span class="ref-sec-count">' + esc(String(rows.length)) + "</span>");
     }
     var html = rows.map(function (g) {
-      var pr = String(g.priority || "").toLowerCase();
       return '<article class="ref-card">' +
         '<div class="ref-card-top">' + chip(g.code) +
-          (pr ? '<span class="ref-tag ref-prio ref-prio-' + esc(pr) + '">' + esc(pr) + " priority</span>" : "") +
         "</div>" +
         '<h3 class="ref-card-name">' + clean(g.name || g.code) + "</h3>" +
-        (g.what_is_missing ? '<p class="ref-card-body"><b>Missing.</b> ' + clean(g.what_is_missing) + "</p>" : "") +
-        (g.why_it_matters ? '<p class="ref-card-body"><b>Why it matters.</b> ' + clean(g.why_it_matters) + "</p>" : "") +
-        (g.current_approach ? '<p class="ref-card-body ref-muted"><b>Current approach.</b> ' + clean(g.current_approach) + "</p>" : "") +
+        (g.what_is_missing ? field(g.what_is_missing, { prefixHtml: "<b>Missing.</b> " }) : "") +
+        (g.why_it_matters ? field(g.why_it_matters, { prefixHtml: "<b>Why it matters.</b> " }) : "") +
+        (g.current_approach ? field(g.current_approach, { paraClass: "ref-card-body ref-muted", prefixHtml: "<b>Current approach.</b> " }) : "") +
         "</article>";
     }).join("");
     fill("ref-gaps-body", '<div class="ref-grid">' + html + "</div>", "No open questions recorded in this snapshot.");
@@ -375,12 +391,17 @@
           (d.cross_cutting ? '<span class="ref-tag ref-tag-cross">Cross-cutting</span>' : "") +
         "</div>" +
         '<h3 class="ref-card-name">' + clean(d.name || "Domain") + "</h3>" +
-        (d.description ? '<p class="ref-card-body">' + clean(d.description) + "</p>" : "") +
+        (d.description ? field(d.description) : "") +
         pm +
         "</article>";
     }).join("");
     fill("ref-domains-body", '<div class="ref-grid">' + html + "</div>", "No domains in this snapshot.");
   });
+
+  // The names behind Cor's researcher records: js/people-data.js, shared with scripts/corcounts.py.
+  var PEOPLE = (window.COR_PEOPLE || {}).people || {};
+  // Records that are a framework, not a person.
+  var FRAMEWORKS = (window.COR_PEOPLE || {}).frameworks || {};
 
   /* ======================================================================
      9. EVIDENCE / Thinkers + works. Tier groups, then the bibliography.
@@ -394,52 +415,62 @@
       adjacent: "Adjacent",
       other: "Other"
     };
-    var tierHTML = ["foundational", "empirical", "adjacent", "other"].map(function (k) {
-      var arr = groups[k] || [];
-      if (!arr.length) return "";
-      var names = arr.map(function (r) {
-        var inst = (r.institution) ? ' <span class="ref-inst">' + clean(r.institution) + "</span>" : "";
-        return '<li>' + clean(r.name || "") + inst + "</li>";
-      }).join("");
+    function tierBlock(label, items) {
+      if (!items.length) return "";
       return '<div class="ref-tier">' +
-        '<h4 class="ref-tier-head">' + esc(TIER_LABEL[k]) + ' <span class="ref-tier-n">' + esc(String(arr.length)) + "</span></h4>" +
-        '<ul class="ref-tier-list">' + names + "</ul>" +
+        '<h4 class="ref-tier-head">' + esc(label) + ' <span class="ref-tier-n">' + esc(String(items.length)) + "</span></h4>" +
+        '<ul class="ref-tier-list">' + items.map(function (p) {
+          var inst = p.inst ? ' <span class="ref-inst">' + clean(p.inst) + "</span>" : "";
+          return "<li>" + clean(p.name) + inst + "</li>";
+        }).join("") + "</ul>" +
         "</div>";
-    }).join("");
+    }
+    var frameworks = [];
+    // Who was listed already: a person in two records (Mark Leary, Joseph Henrich) prints once.
+    var seen = {};
+    var tierHTML = ["foundational", "empirical", "adjacent", "other"].map(function (k) {
+      var people = [];
+      (groups[k] || []).forEach(function (r) {
+        var raw = r.name || "";
+        if (FRAMEWORKS[raw]) { frameworks.push({ name: FRAMEWORKS[raw] }); return; }
+        (PEOPLE[raw] || [["", raw]]).forEach(function (p) {
+          var name = (p[0] + " " + p[1]).trim();
+          var inst = p.length > 2 ? p[2] : r.institution;
+          if (seen[name]) { seen[name].inst = seen[name].inst || inst; return; }
+          seen[name] = { name: name, sort: p[1].replace(/^(van|von|de) /, "") + " " + p[0], inst: inst };
+          people.push(seen[name]);
+        });
+      });
+      people.sort(function (a, b) { return a.sort.localeCompare(b.sort, "en"); });
+      return tierBlock(TIER_LABEL[k], people);
+    }).join("") + tierBlock("Frameworks", frameworks);
 
-    // Bibliography: importance buckets (pillar > key > supporting), counts live.
+    // Bibliography summary: live importance counts + direct handoff to /corpus.html
+    // (avoids baking 4,985 <li> rows into reference.html; saves ~900 KB).
     var works = D.worksOrdered() || [];
-    function workLine(w) {
-      var bits = [w.authors, w.year].filter(Boolean).join(", ");
-      var typ = w.work_type ? humanize(w.work_type) : "";
-      return "<li>" +
-        '<span class="ref-work-title">' + clean(w.title || "Untitled") + "</span>" +
-        (bits ? ' <span class="ref-work-meta">' + clean(bits) + "</span>" : "") +
-        (typ ? ' <span class="ref-work-type">' + esc(typ) + "</span>" : "") +
-        "</li>";
-    }
-    function bucket(level, label) {
-      var arr = D.worksByImportance(level) || [];
-      if (!arr.length) return "";
-      return '<div class="ref-workbucket">' +
-        '<h4 class="ref-tier-head">' + esc(label) + ' <span class="ref-tier-n">' + esc(String(arr.length)) + "</span></h4>" +
-        '<ul class="ref-work-list">' + arr.map(workLine).join("") + "</ul>" +
-        "</div>";
-    }
-    var biblio =
-      bucket("pillar", "Pillar works") +
-      bucket("key", "Key works") +
-      bucket("supporting", "Supporting works");
-
     var totalWorks = works.length;
+    var nPillar = (D.worksByImportance("pillar") || []).length;
+    var nKey = (D.worksByImportance("key") || []).length;
+    var nSupp = (D.worksByImportance("supporting") || []).length;
+    var bibSummary =
+      '<div class="ref-worked" style="margin-top:1.4rem">' +
+        '<span class="dia" aria-hidden="true"></span>' +
+        '<div class="ref-worked-body">' +
+          '<h3 class="ref-worked-title">Full bibliography (' + esc(totalWorks.toLocaleString("en-US")) + ' works)</h3>' +
+          '<p class="ref-worked-sub">' +
+            esc(nPillar.toLocaleString("en-US")) + ' pillar works &middot; ' +
+            esc(nKey.toLocaleString("en-US")) + ' key works &middot; ' +
+            esc(nSupp.toLocaleString("en-US")) + ' supporting works. ' +
+            'Search by title, author, DOI, system, grade, or year and export BibTeX, APA, or RIS in the Corpus.' +
+          '</p>' +
+        '</div>' +
+        '<a class="ref-worked-link" href="/corpus.html">Browse all ' + esc(totalWorks.toLocaleString("en-US")) + ' works in Corpus' +
+          '<span aria-hidden="true"> -&gt;</span></a>' +
+      '</div>';
+
     var html =
       '<div class="ref-thinkers-grid">' + tierHTML + "</div>" +
-      '<details class="ref-biblio">' +
-        '<summary class="ref-biblio-summary">Bibliography' +
-          (totalWorks ? ' <span class="ref-tier-n">' + esc(String(totalWorks)) + "</span>" : "") +
-        "</summary>" +
-        (biblio || '<p class="ref-empty">No works in this snapshot.</p>') +
-      "</details>";
+      bibSummary;
 
     fill("ref-thinkers-body", html, "No thinkers in this snapshot.");
   });
@@ -465,20 +496,25 @@
         // Citation: prefer the pre-joined string, else assemble from parts.
         var cite = r.citation ||
           [r.authors || r.researcher, r.year].filter(Boolean).join(", ");
+        var chHref = r.extraction_id != null
+          ? ("/corpus.html#e=" + esc(r.extraction_id))
+          : (r.work_id != null ? ("/corpus.html#w=" + esc(r.work_id)) : "");
         var citeHTML = cite
-          ? '<p class="ref-cite"><span class="ref-cite-meta">' + clean(cite) + "</span></p>"
+          ? '<p class="ref-cite">' +
+              (chHref ? ('<a href="' + chHref + '"><span class="ref-cite-meta">' + clean(cite) + "</span></a>")
+                      : ('<span class="ref-cite-meta">' + clean(cite) + "</span>")) +
+            "</p>"
           : "";
         // Mechanisms / foundations this challenge bears on -> xref chips.
         var bears =
           chipRowLabeled("Bears on", r.mechanism_codes) +
           chipRowLabeled("Bears on", r.foundation_codes);
-        var grade = r.evidence_quality
-          ? '<span class="ref-tag ref-tag-grade">' + esc(D.gradePublic ? D.gradePublic(r.evidence_quality) : humanize(r.evidence_quality)) + "</span>"
-          : "";
+        // No grade word on a study (Open Brain 7940 item 8); the full reference stays.
+        var grade = "";
         return '<article class="ref-card">' +
           (grade ? '<div class="ref-card-top">' + grade + "</div>" : "") +
           (title ? '<h3 class="ref-card-name">' + clean(title) + "</h3>" : "") +
-          (body ? '<p class="ref-card-body">' + clean(body) + "</p>" : "") +
+          (body ? field(body) : "") +
           bears +
           citeHTML +
           "</article>";
@@ -583,11 +619,6 @@
 
     var PAPERS = [
       {
-        href: "bridge-paper.html",
-        title: "The Optimizer Without a Target",
-        abstract: "The AI-alignment wedge: why an optimizer with no model of what resolves a human mechanism cannot be aligned by preference satisfaction alone."
-      },
-      {
         href: "constitutional.html",
         title: "Constitutional",
         abstract: "The model, written for the systems that will design our environments and for the people building them."
@@ -600,7 +631,7 @@
       {
         href: "about.html",
         title: "About Cor",
-        abstract: "Start here. What Cor is in plain words, how the atlas was built, what its counts mean, and how to read the framework's epistemic tiers - the ordinal proxy gradient, a cue that fires without supplying what resolves it."
+        abstract: "Start here. What Cor is in plain words, how the atlas was built, what its counts mean, how to read the framework's epistemic tiers, and the one idea: a cue that fires without supplying what resolves it."
       }
     ];
     var shelf = '<div class="ref-papers-shelf">' + PAPERS.map(function (p) {

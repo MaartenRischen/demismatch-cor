@@ -1,7 +1,8 @@
 /* how.css - the "How a decode is made" page (whatreally.is/how-a-decode-is-made/). 24 Nov 2026, claude-web.
    Loads after look.css and uses look.css's names only: no colour, typeface or text size of its own. */
 
-.hm{max-width:var(--max);margin:0 auto;padding:0 var(--gut)}
+/* LAUNCH POLISH 4 (19 Dec 2026): frame (main.pg), opening, headings, links and footer from the calm sheet in look.css */
+.hm{margin:0 auto}
 :where(.hm) :where(p,ol,ul,h1,h2,h3){margin:0}
 :where(.hm) :where(ol,ul){padding:0;list-style:none}
 .hm a{text-decoration-thickness:1px;text-underline-offset:3px}
@@ -9,19 +10,17 @@
 .q{font-style:italic}
 
 /* the head of the page */
-.hm-hd{padding:26px 0 0;max-width:var(--read)}
-.hm-kick{font:500 var(--t-label)/1.35 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim);padding-bottom:10px}
+.hm-hd{padding:0;max-width:var(--col)}
 .hm-lead{font:400 var(--t-lead)/1.45 var(--serif);padding-top:16px}
-.hm-stamp{display:inline-grid;grid-template-columns:auto auto;margin-top:20px;border:1.5px solid var(--ink);border-radius:4px;text-decoration:none;font:500 var(--t-label)/1 var(--mono);letter-spacing:.14em;text-transform:uppercase}
+.hm-stamp{display:inline-grid;grid-template-columns:auto auto;margin-top:20px;border:1px solid var(--ink);border-radius:var(--radius);overflow:hidden;color:var(--ink);text-decoration:none;font:500 var(--t-label)/1 var(--mono);letter-spacing:.14em;text-transform:uppercase}
 .hm-stamp b{font-weight:500;background:var(--ink);color:var(--parchment-soft);padding:9px 11px 8px}
 .hm-stamp span{padding:9px 11px 8px}
 .hm-stampnote{font:400 var(--t-meta)/1.5 var(--mono);color:var(--dim);padding-top:9px}
-.hm-jump{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:22px;padding:11px 0 10px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);font:500 var(--t-label)/1.5 var(--mono);letter-spacing:.14em;text-transform:uppercase}
-.hm-jump a{display:inline-block;padding:6px 0;text-decoration:none;border-bottom:2px solid transparent}
-.hm-jump a:hover{border-color:var(--gold)}
+.hm-jump{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:22px;padding:11px 0 10px;font:500 var(--t-label)/1.5 var(--mono);letter-spacing:.14em;text-transform:uppercase}
+.hm-jump a{display:inline-block;padding:6px 0}
 
 /* a section */
-.sec{margin-top:46px;padding-top:15px;border-top:2px solid var(--ink)}
+.sec{margin-top:46px;padding-top:15px;border-top:1px solid var(--line)}
 .sec>.lk-label{display:block;color:var(--dim);padding-bottom:7px}
 .sec>h2{max-width:var(--read)}
 .sec-in{max-width:var(--read)}
@@ -136,7 +135,7 @@ a.dg-row:hover .dg-t b{text-decoration:underline;text-decoration-thickness:1px;t
 .ft p{margin:0}
 
 @media (min-width:860px){
-  .hm-hd{padding-top:44px}
+  .hm-hd{padding-top:0}
   .sec{margin-top:64px}
   .dg-in{grid-template-columns:1fr 1fr 1.1fr}
   .dg-start{grid-column:auto;margin-top:0;flex-direction:column;justify-content:center;align-items:flex-start}

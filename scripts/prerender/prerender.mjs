@@ -21,13 +21,13 @@ const RENDER_TIMEOUT = 15000; // hard per-selector timeout; expiry => a renderer
 /* ---- manifest: one entry per target page --------------------------------- */
 // waitFor : selectors that must be present + non-empty before capture.
 // mounts  : mount selectors ("#id") whose innerHTML is baked into the shell.
-// type    : "mechanism" (hash-loop all 15 codes) or "mindmap" (semantic fallback)
+// type    : "mechanism" (hash-loop all mechanism codes) or "mindmap" (semantic fallback)
 //           or undefined (plain innerHTML bake).
 const MANIFEST = [
   {
     file: "index.html",
-    waitFor: ["#stat-grid .stat", "#door-a-mech"],
-    mounts: ["#stat-grid", "#door-a-mech"],
+    waitFor: ["#sys-list .sys-item"],
+    mounts: ["#sys-list"],
   },
   {
     file: "derivation.html",
@@ -36,8 +36,8 @@ const MANIFEST = [
   },
   {
     file: "the-gap.html",
-    waitFor: ["#gap-body .gap-domain", "#gap-body .gap-card", "#gap-honesty .gap-banner-txt"],
-    mounts: ["#gap-honesty", "#gap-asof", "#gap-body"],
+    waitFor: ["#gap-body .gap-domain", "#gap-body .gap-card"],
+    mounts: ["#gap-body"],
   },
   {
     file: "reference.html",
@@ -63,13 +63,8 @@ const MANIFEST = [
     waitFor: ["#switcher .mech-btn", "#view .ident-code"],
   },
   {
-    // Paper pages (3 Dec 2026): bake the live snapshot strip and the mechanism
-    // table, so a no-JS reader (crawler, AI) never sees "Loading ...".
-    file: "bridge-paper.html",
-    waitFor: ["#bp-mech-tbody .lr-mech-name", "#bp-live-counts b"],
-    mounts: ["#bp-snapshot-date", "#bp-live-counts", "#bp-mech-tbody"],
-  },
-  {
+    // Paper pages (3 Dec 2026): bake the live snapshot strip, so a no-JS reader (crawler, AI) never sees
+    // "Loading ...". The bridge paper is off the site (15 Dec 2026, Open Brain 7940 item 11).
     file: "programme.html",
     waitFor: ["#pg-live-counts b"],
     mounts: ["#pg-snapshot-date", "#pg-live-counts"],
@@ -83,6 +78,11 @@ const MANIFEST = [
     file: "mindmap.html",
     type: "mindmap",
     waitFor: [], // the SVG stays client-side; we only need window.COR_MINDMAP_MD.
+  },
+  {
+    file: "corpus.html",
+    type: "corpus",
+    waitFor: ["#cx-stats .cx-stat", "#cx-grid .cx-card"],
   },
 ];
 
@@ -130,14 +130,14 @@ async function captureMounts(page, mounts, file) {
 }
 
 // Mechanism pages: capture the switcher once, then loop all codes via location.hash,
-// asserting the #view ident marker flips to each code, and assemble 15 sibling wrappers.
-async function processMechanism(page, entry, base, shellHtml) {
+// asserting the #view ident marker flips to each code, and assemble one sibling wrapper per mechanism.
+async function processMechanism(page, entry, base, shellHtml, expectedMechs) {
   const url = `${base}/${entry.file}`;
   await page.goto(url, { waitUntil: "load", timeout: RENDER_TIMEOUT });
   await waitForAll(page, entry.waitFor, entry.file);
 
   const nBtn = await page.$$eval("#switcher .mech-btn", (els) => els.length);
-  if (nBtn !== 15) throw new Error(`[${entry.file}] expected 15 switcher buttons, got ${nBtn}`);
+  if (nBtn !== expectedMechs) throw new Error(`[${entry.file}] expected ${expectedMechs} switcher buttons, got ${nBtn}`);
   const switcherHtml = await page.$eval("#switcher", (el) => el.innerHTML);
   const codes = await page.$$eval("#switcher .mech-btn", (els) => els.map((e) => e.getAttribute("data-code")));
 
@@ -165,7 +165,7 @@ async function processMechanism(page, entry, base, shellHtml) {
     views.push({ code, html: vh });
   }
 
-  // Assemble all 15 mechanisms as sibling wrappers so a no-JS fetch exposes them
+  // Assemble all mechanisms as sibling wrappers so a no-JS fetch exposes them
   // all (hash fragments aren't separate URLs to a crawler). Default visible; rest hidden.
   const assembled = "\n" + views.map((v) => {
     const hidden = v.code === entry.defaultCode ? "" : " hidden";
@@ -212,12 +212,35 @@ async function processMindmap(page, entry, base, shellHtml) {
   return { html, note: `mindmap fallback baked (${linkCount} deep-links)` };
 }
 
+// Corpus: bake #cx-stats and the top 40 pillar works into #cx-grid so crawlers
+// never see an empty grid while client JS hydrates cleanly to its 60-card batch.
+async function processCorpus(page, entry, base, shellHtml) {
+  const url = `${base}/${entry.file}`;
+  await page.goto(url, { waitUntil: "load", timeout: RENDER_TIMEOUT });
+  await waitForAll(page, entry.waitFor, entry.file);
+  const statsHtml = await page.$eval("#cx-stats", (el) => el.innerHTML);
+  const topCardsHtml = await page.$$eval("#cx-grid .cx-card", (els) =>
+    els.slice(0, 40).map((el) => el.outerHTML).join("")
+  );
+  const count = (topCardsHtml.match(/class="cx-card"/g) || []).length;
+  if (count < 20) throw new Error(`[${entry.file}] expected >=20 baked corpus cards, got ${count}`);
+  let html = shellHtml;
+  html = injectMount(html, "cx-stats", statsHtml);
+  html = injectMount(html, "cx-grid", topCardsHtml);
+  return { html, note: `#cx-stats + top ${count} pillar works baked` };
+}
+
 async function main() {
   const args = process.argv.slice(2);
   const di = args.indexOf("--dist");
   const distArg = di >= 0 ? args[di + 1] : "dist";
   const dist = resolve(process.cwd(), distArg);
-  console.log(`Pre-render (SESSION 1, local) -> dist: ${dist}\n`);
+  const snap = JSON.parse(await readFile(join(dist, "data", "snapshot.json"), "utf8"));
+  const expectedMechs = snap && snap.counts && typeof snap.counts.mechanisms === "number"
+    ? snap.counts.mechanisms
+    : ((snap && snap.tables && snap.tables.mechanisms) ? snap.tables.mechanisms.length : 0);
+  if (!expectedMechs) throw new Error(`Could not read mechanism count from ${join(dist, "data", "snapshot.json")}`);
+  console.log(`Pre-render (SESSION 1, local) -> dist: ${dist} (snapshot mechanisms: ${expectedMechs})\n`);
 
   const { server, base } = await startServer(dist);
   const browser = await launchBrowser();
@@ -232,8 +255,9 @@ async function main() {
       const origSize = Buffer.byteLength(shellHtml, "utf8");
 
       let res;
-      if (entry.type === "mechanism") res = await processMechanism(page, entry, base, shellHtml);
+      if (entry.type === "mechanism") res = await processMechanism(page, entry, base, shellHtml, expectedMechs);
       else if (entry.type === "mindmap") res = await processMindmap(page, entry, base, shellHtml);
+      else if (entry.type === "corpus") res = await processCorpus(page, entry, base, shellHtml);
       else res = await processPlain(page, entry, base, shellHtml);
 
       const bakedSize = Buffer.byteLength(res.html, "utf8");

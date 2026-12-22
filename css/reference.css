@@ -9,20 +9,20 @@
 /* ---------- intro / thesis (stated once) ---------- */
 .ref-intro { max-width: 70ch; margin-top: 4px; }
 .ref-eyebrow {
-  font-family: var(--mono); font-size: .62rem; letter-spacing: .2em;
+  font-family: var(--mono); font-size: var(--t-label); letter-spacing: .2em;
   text-transform: uppercase; color: var(--teal); margin-bottom: 12px;
 }
 .ref-title {
-  font-size: clamp(1.7rem, 4.4vw, 2.7rem); font-weight: 600; line-height: 1.07;
+  font-size: var(--t-h2); font-weight: 600; line-height: 1.07;
   color: var(--oxblood); letter-spacing: -.01em; margin-bottom: 14px;
 }
 .ref-lead {
-  font-size: clamp(1rem, 1.7vw, 1.16rem); font-weight: 300; line-height: 1.62;
+  font-size: var(--t-body); font-weight: 400; line-height: 1.62;
   color: var(--oxblood-ink); max-width: 64ch;
 }
 .ref-lead b { font-weight: 500; color: var(--oxblood); }
 .ref-asof {
-  margin-top: 14px; font-family: var(--mono); font-size: .68rem; letter-spacing: .04em;
+  margin-top: 14px; font-family: var(--mono); font-size: var(--t-label); letter-spacing: .04em;
   color: var(--muted-warm);
 }
 
@@ -34,8 +34,8 @@
   border: 1px solid rgba(196, 150, 44, .3); border-radius: var(--radius-lg);
 }
 .ref-paths-label {
-  display: block; font-family: var(--mono); font-size: .6rem; letter-spacing: .16em;
-  text-transform: uppercase; color: var(--gold-dim); margin-bottom: 11px;
+  display: block; font-family: var(--mono); font-size: var(--t-label); letter-spacing: .16em;
+  text-transform: uppercase; color: var(--dim); margin-bottom: 11px;
 }
 .ref-paths-list {
   list-style: none; margin: 0; padding: 0;
@@ -51,10 +51,10 @@
   transition: transform var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease),
               border-color var(--dur-fast) var(--ease);
 }
-.ref-path:hover { transform: translate(-2px, -2px); box-shadow: var(--shadow-card); border-color: var(--border); }
+.ref-path:hover { transform: none; box-shadow: var(--shadow-card); border-color: var(--border); }
 .ref-path:focus-visible { outline: 2.5px solid var(--teal); outline-offset: 2px; }
-.ref-path-name { font-family: var(--serif); font-weight: 500; font-size: 1rem; color: var(--oxblood); }
-.ref-path-route { font-family: var(--mono); font-size: .64rem; letter-spacing: .02em; color: var(--muted-warm); line-height: 1.4; }
+.ref-path-name { font-family: var(--serif); font-weight: 500; font-size: var(--t-small); color: var(--oxblood); }
+.ref-path-route { font-family: var(--mono); font-size: var(--t-label); letter-spacing: .02em; color: var(--muted-warm); line-height: 1.4; }
 @media (prefers-reduced-motion: reduce) { .ref-path:hover { transform: none; } }
 
 /* ---------- two-column layout: sticky rail + content ---------- */
@@ -74,14 +74,14 @@
 }
 .ref-rail-nav { display: flex; flex-direction: column; gap: 1px; }
 .ref-rail-group {
-  font-family: var(--mono); font-size: .56rem; letter-spacing: .16em; text-transform: uppercase;
-  color: var(--gold-dim); margin: 14px 0 5px;
+  font-family: var(--mono); font-size: var(--t-label); letter-spacing: .16em; text-transform: uppercase;
+  color: var(--dim); margin: 14px 0 5px;
 }
 .ref-rail-group:first-child { margin-top: 0; }
 .ref-rail-nav a {
-  font-family: var(--mono); font-size: .76rem; letter-spacing: .01em;
+  font-family: var(--mono); font-size: var(--t-meta); letter-spacing: .01em;
   color: var(--oxblood-ink); text-decoration: none;
-  padding: 5px 10px; border-left: 2px solid transparent; border-radius: 0 3px 3px 0;
+  padding: 5px 10px; border-left: 2px solid transparent; border-radius: 0 var(--radius) var(--radius) 0;
   transition: color var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease),
               border-color var(--dur-fast) var(--ease);
 }
@@ -102,15 +102,15 @@
 
 .ref-sec-head { position: relative; margin-bottom: clamp(16px, 2.4vw, 22px); max-width: 70ch; }
 .ref-sec-kicker {
-  font-family: var(--mono); font-size: .58rem; letter-spacing: .18em; text-transform: uppercase;
-  color: var(--gold-dim); margin-bottom: 7px;
+  font-family: var(--mono); font-size: var(--t-label); letter-spacing: .18em; text-transform: uppercase;
+  color: var(--dim); margin-bottom: 7px;
 }
 .ref-sec-title {
-  font-family: var(--serif); font-weight: 600; font-size: clamp(1.4rem, 3vw, 2rem);
+  font-family: var(--serif); font-weight: 600; font-size: var(--t-card);
   color: var(--oxblood); line-height: 1.1; letter-spacing: -.01em; margin-bottom: 10px;
 }
 .ref-sec-blurb {
-  font-size: .98rem; font-weight: 300; line-height: 1.55; color: var(--oxblood-ink); max-width: 62ch;
+  font-size: var(--t-small); font-weight: 400; line-height: 1.55; color: var(--oxblood-ink); max-width: 62ch;
 }
 /* Live count badge on a section title (e.g. Gaps). Filled from CorData, never
    a literal - reconciles the legacy hero's hardcoded "14 gaps". */
@@ -126,9 +126,9 @@
 .ref-collapse {
   position: absolute; top: 0; right: 0;
   display: inline-flex; align-items: center; gap: 6px; cursor: pointer;
-  font-family: var(--mono); font-size: .6rem; letter-spacing: .1em; text-transform: uppercase;
+  font-family: var(--mono); font-size: var(--t-label); letter-spacing: .1em; text-transform: uppercase;
   color: var(--teal); background: transparent; border: 1px solid rgba(45, 107, 107, .4);
-  border-radius: 3px; padding: 4px 9px;
+  border-radius: var(--radius); padding: 4px 9px;
 }
 .ref-collapse:hover { background: rgba(45, 107, 107, .1); }
 .ref-collapse:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
@@ -145,7 +145,7 @@
 
 .ref-card {
   display: flex; flex-direction: column; min-width: 0;
-  background: var(--parchment-soft); border: 1px solid rgba(58, 18, 24, .16);
+  background: var(--parchment-soft); border: 1px solid var(--line);
   border-radius: var(--radius); padding: clamp(14px, 1.8vw, 18px);
 }
 .ref-card-wide { width: 100%; }
@@ -153,11 +153,11 @@
 
 .ref-card-top { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; margin-bottom: 10px; }
 .ref-card-name {
-  font-family: var(--serif); font-weight: 600; font-size: clamp(1.06rem, 1.7vw, 1.24rem);
+  font-family: var(--serif); font-weight: 600; font-size: var(--t-body);
   color: var(--oxblood); line-height: 1.16; letter-spacing: -.005em; margin-bottom: 8px;
 }
 .ref-card-body {
-  font-size: .92rem; font-weight: 300; line-height: 1.55; color: var(--oxblood-ink);
+  font-size: var(--t-small); font-weight: 400; line-height: 1.55; color: var(--oxblood-ink);
   margin-bottom: 9px;
 }
 .ref-card-body:last-child { margin-bottom: 0; }
@@ -166,9 +166,9 @@
 
 /* meta tags */
 .ref-tag {
-  font-family: var(--mono); font-size: .56rem; letter-spacing: .12em; text-transform: uppercase;
+  font-family: var(--mono); font-size: var(--t-label); letter-spacing: .12em; text-transform: uppercase;
   color: var(--muted-warm); border: 1px solid var(--border-soft);
-  padding: 3px 7px; border-radius: 3px; white-space: nowrap;
+  padding: 3px 7px; border-radius: var(--radius); white-space: nowrap;
 }
 .ref-tag-grade { color: var(--teal); border-color: rgba(45, 107, 107, .5); }
 .ref-tag-cross { color: var(--gold-dim); border-color: rgba(165, 128, 31, .5); background: rgba(196, 150, 44, .08); }
@@ -182,12 +182,12 @@
 /* independent-literatures / sublists */
 .ref-sub { margin: 4px 0 9px; }
 .ref-sub-lbl, .ref-chiprow-lbl {
-  display: inline-block; font-family: var(--mono); font-size: .56rem; letter-spacing: .12em;
+  display: inline-block; font-family: var(--mono); font-size: var(--t-label); letter-spacing: .12em;
   text-transform: uppercase; color: var(--muted-warm); margin-bottom: 5px;
 }
 .ref-lit { margin: 0; padding-left: 16px; }
 .ref-lit li {
-  font-size: .85rem; font-weight: 300; line-height: 1.45; color: var(--oxblood-ink); margin-bottom: 3px;
+  font-size: var(--t-small); font-weight: 400; line-height: 1.45; color: var(--oxblood-ink); margin-bottom: 3px;
 }
 
 /* chip rows */
@@ -197,18 +197,18 @@
 
 /* demonstration metric + citation */
 .ref-metric {
-  font-family: var(--serif); font-weight: 500; font-size: 1.02rem; color: var(--teal-deep);
+  font-family: var(--serif); font-weight: 500; font-size: var(--t-body); color: var(--teal-deep);
   line-height: 1.3; margin-bottom: 10px;
 }
 .ref-cite {
-  margin-top: 10px; padding-top: 9px; border-top: 1px dashed rgba(58, 18, 24, .18);
-  font-size: .82rem; font-weight: 300; line-height: 1.45; color: var(--oxblood-warm); font-style: italic;
+  margin-top: 10px; padding-top: 9px; border-top: 1px dashed var(--line);
+  font-size: var(--t-small); font-weight: 400; line-height: 1.45; color: var(--oxblood-warm); font-style: italic;
 }
-.ref-cite-meta { color: var(--muted-warm); font-style: normal; font-family: var(--mono); font-size: .72rem; }
+.ref-cite-meta { color: var(--muted-warm); font-style: normal; font-family: var(--mono); font-size: var(--t-label); }
 
 /* ---------- cases ---------- */
 .ref-cases-intro {
-  font-size: .96rem; font-weight: 300; line-height: 1.55; color: var(--oxblood-ink);
+  font-size: var(--t-small); font-weight: 400; line-height: 1.55; color: var(--oxblood-ink);
   max-width: 64ch; margin-bottom: 16px;
 }
 .ref-table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius); }
@@ -218,11 +218,11 @@
   border-bottom: 1px solid var(--border-soft);
 }
 .ref-table thead th {
-  font-family: var(--mono); font-size: .58rem; letter-spacing: .12em; text-transform: uppercase;
+  font-family: var(--mono); font-size: var(--t-label); letter-spacing: .12em; text-transform: uppercase;
   color: var(--teal); background: var(--bg-card-soft); border-bottom: 1px solid var(--border);
 }
 .ref-table td {
-  font-size: .86rem; font-weight: 300; line-height: 1.45; color: var(--oxblood-ink);
+  font-size: var(--t-small); font-weight: 400; line-height: 1.45; color: var(--oxblood-ink);
 }
 .ref-table td:first-child { font-weight: 400; color: var(--oxblood); white-space: nowrap; }
 .ref-table tbody tr:last-child td { border-bottom: 0; }
@@ -235,12 +235,12 @@
 @media (min-width: 700px) { .ref-case-grid { grid-template-columns: repeat(3, 1fr); } }
 .ref-case-card {
   display: flex; flex-direction: column; min-width: 0;
-  background: var(--parchment-soft); border: 1px solid rgba(58, 18, 24, .16);
+  background: var(--parchment-soft); border: 1px solid var(--line);
   border-radius: var(--radius); padding: clamp(14px, 1.8vw, 18px);
 }
 .ref-case-link {
   margin-top: auto; padding-top: 12px;
-  font-family: var(--serif); font-weight: 500; font-size: .96rem; color: var(--teal-deep);
+  font-family: var(--serif); font-weight: 500; font-size: var(--t-small); color: var(--teal-deep);
   text-decoration: none;
 }
 .ref-case-link:hover { color: var(--teal); text-decoration: underline; text-underline-offset: 3px; }
@@ -256,18 +256,18 @@
 }
 .ref-worked .dia {
   flex: 0 0 auto; width: 11px; height: 11px; align-self: flex-start; margin-top: 5px;
-  background: var(--gold); transform: rotate(45deg); box-shadow: 0 0 0 4px rgba(196, 150, 44, .16);
+  background: var(--gold); transform: rotate(45deg); box-shadow: none;
 }
 .ref-worked-body { flex: 1 1 260px; min-width: 0; }
 .ref-worked-title { font-family: var(--serif); font-weight: 500; font-size: var(--t-h3); color: var(--oxblood); margin: 0 0 4px; }
-.ref-worked-sub { font-size: var(--t-meta); font-weight: 300; line-height: 1.55; color: var(--fg-dim); margin: 0; }
+.ref-worked-sub { font-size: var(--t-meta); font-weight: 400; line-height: 1.55; color: var(--fg-dim); margin: 0; }
 .ref-worked-link {
-  flex: 0 0 auto; font-family: var(--serif); font-weight: 500; font-size: 1rem;
+  flex: 0 0 auto; font-family: var(--serif); font-weight: 500; font-size: var(--t-small);
   color: var(--oxblood); text-decoration: none; padding: 10px 18px; border-radius: var(--radius-sm);
   border: 1px solid var(--border-strong); background: var(--parchment-soft); box-shadow: var(--shadow-card);
   transition: transform var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease);
 }
-.ref-worked-link:hover { transform: translate(-1px, -1px); box-shadow: var(--shadow-card-hover); }
+.ref-worked-link:hover { transform: none; box-shadow: var(--shadow-card-hover); }
 .ref-worked-link:focus-visible { outline: 2.5px solid var(--teal); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { .ref-worked-link:hover { transform: none; } }
 
@@ -279,11 +279,11 @@
 }
 .ref-prose-head:first-child { margin-top: 0; }
 .ref-prose p {
-  font-size: .98rem; font-weight: 300; line-height: 1.62; color: var(--oxblood-ink); margin-bottom: 4px;
+  font-size: var(--t-small); font-weight: 400; line-height: 1.62; color: var(--oxblood-ink); margin-bottom: 4px;
 }
-.ref-prose-note {
-  margin-top: 20px; padding-left: 13px; border-left: 2px solid var(--gold);
-  font-family: var(--mono); font-size: .74rem; line-height: 1.6; color: var(--muted-warm);
+.ref-prose-note.ref-prose-note {
+  margin-top: 20px; padding-left: 13px; border-left: 3px solid var(--link);
+  font-family: var(--mono); font-size: var(--t-label); line-height: 1.6; color: var(--muted-warm);
 }
 
 /* ---------- thinkers + works ---------- */
@@ -291,19 +291,19 @@
 @media (min-width: 560px) { .ref-thinkers-grid { grid-template-columns: repeat(2, 1fr); } }
 @media (min-width: 980px) { .ref-thinkers-grid { grid-template-columns: repeat(4, 1fr); } }
 .ref-tier-head {
-  font-family: var(--mono); font-size: .62rem; letter-spacing: .12em; text-transform: uppercase;
+  font-family: var(--mono); font-size: var(--t-label); letter-spacing: .12em; text-transform: uppercase;
   color: var(--oxblood-warm); margin-bottom: 8px; padding-bottom: 6px;
   border-bottom: 1px solid var(--border-soft); display: flex; align-items: baseline; gap: 8px;
 }
 .ref-tier-n {
-  font-family: var(--serif); font-size: .9rem; font-weight: 500; color: var(--teal-deep);
+  font-family: var(--serif); font-size: var(--t-small); font-weight: 500; color: var(--teal-deep);
 }
 .ref-tier-list, .ref-work-list { list-style: none; margin: 0; padding: 0; }
 .ref-tier-list li {
-  font-size: .86rem; font-weight: 300; line-height: 1.5; color: var(--oxblood-ink);
-  padding: 3px 0; border-bottom: 1px dotted rgba(58, 18, 24, .1);
+  font-size: var(--t-small); font-weight: 400; line-height: 1.5; color: var(--oxblood-ink);
+  padding: 3px 0; border-bottom: 1px dotted var(--line);
 }
-.ref-inst { display: block; font-family: var(--mono); font-size: .62rem; color: var(--muted-warm); }
+.ref-inst { display: block; font-family: var(--mono); font-size: var(--t-label); color: var(--muted-warm); }
 
 .ref-biblio { margin-top: clamp(20px, 3vw, 30px); }
 .ref-biblio-summary {
@@ -313,19 +313,19 @@
 .ref-biblio-summary:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; }
 .ref-workbucket { margin-top: 16px; }
 .ref-work-list li {
-  font-size: .82rem; font-weight: 300; line-height: 1.5; color: var(--oxblood-ink);
-  padding: 5px 0; border-bottom: 1px dotted rgba(58, 18, 24, .1);
+  font-size: var(--t-small); font-weight: 400; line-height: 1.5; color: var(--oxblood-ink);
+  padding: 5px 0; border-bottom: 1px dotted var(--line);
 }
 .ref-work-title { color: var(--oxblood); font-weight: 400; }
 .ref-work-meta { color: var(--oxblood-warm); }
 .ref-work-type {
-  font-family: var(--mono); font-size: .58rem; letter-spacing: .08em; text-transform: uppercase;
+  font-family: var(--mono); font-size: var(--t-label); letter-spacing: .08em; text-transform: uppercase;
   color: var(--muted-warm); margin-left: 4px;
 }
 
 /* ---------- empty-states ---------- */
 .ref-empty {
-  font-family: var(--mono); font-size: .78rem; color: var(--muted-warm); font-style: italic;
+  font-family: var(--mono); font-size: var(--t-meta); color: var(--muted-warm); font-style: italic;
 }
 .ref-emptystate {
   border: 1px dashed var(--border); border-radius: var(--radius); background: var(--bg-card-soft);
@@ -336,7 +336,7 @@
   line-height: 1.45; margin-bottom: 10px;
 }
 .ref-emptystate-sub {
-  font-size: .9rem; font-weight: 300; line-height: 1.55; color: var(--oxblood-ink);
+  font-size: .9rem; font-weight: 400; line-height: 1.55; color: var(--oxblood-ink);
 }
 
 /* bridge-thesis resolution gets generous reading width */
@@ -353,26 +353,26 @@
   box-shadow: var(--shadow-card);
   transition: transform var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease);
 }
-.ref-paper:hover { transform: translate(-2px, -2px); box-shadow: var(--shadow-card-hover); }
+.ref-paper:hover { transform: none; box-shadow: var(--shadow-card-hover); }
 .ref-paper:focus-visible { outline: 2.5px solid var(--teal); outline-offset: 3px; }
 .ref-paper-title { font-family: var(--serif); font-weight: 600; font-size: var(--t-h3); color: var(--oxblood); margin-bottom: 8px; line-height: 1.15; }
-.ref-paper-abstract { font-size: .9rem; font-weight: 300; line-height: 1.55; color: var(--oxblood-ink); margin-bottom: 12px; }
+.ref-paper-abstract { font-size: var(--t-small); font-weight: 400; line-height: 1.55; color: var(--oxblood-ink); margin-bottom: 12px; }
 .ref-paper-asof {
-  margin-top: auto; font-family: var(--mono); font-size: .58rem; letter-spacing: .08em;
+  margin-top: auto; font-family: var(--mono); font-size: var(--t-label); letter-spacing: .08em;
   text-transform: uppercase; color: var(--muted-warm);
 }
 @media (prefers-reduced-motion: reduce) { .ref-paper:hover { transform: none; } }
 
 /* What went against Cor (22 Nov 2026): changed sentences, knocked-down findings, set-aside groups */
-.ref-ch-lead { font-size: .95rem; line-height: 1.5; margin: 0 0 14px; }
+.ref-ch-lead { font-size: var(--t-small); line-height: 1.5; margin: 0 0 14px; }
 .ref-ch-block { margin-top: 26px; }
-.ref-ch-h { font-size: 1.05rem; margin: 0 0 10px; }
-.ref-ch-h4 { font-size: .95rem; margin: 18px 0 8px; }
+.ref-ch-h { font-size: var(--t-body); margin: 0 0 10px; }
+.ref-ch-h4 { font-size: var(--t-small); margin: 18px 0 8px; }
 .ref-ch-list { margin: 0; padding-left: 20px; }
 .ref-ch-item { margin-bottom: 16px; }
-.ref-ch-item p { margin: 0 0 4px; font-size: .88rem; line-height: 1.5; }
+.ref-ch-item p { margin: 0 0 4px; font-size: var(--t-small); line-height: 1.5; }
 .ref-ch-k { font-weight: 600; margin-right: 4px; }
 .ref-ch-old { opacity: .8; }
-.ref-ch-rule, .ref-ch-sum { font-size: .88rem; line-height: 1.5; margin: 0 0 10px; }
+.ref-ch-rule, .ref-ch-sum { font-size: var(--t-small); line-height: 1.5; margin: 0 0 10px; }
 .ref-ch-group { margin: 0 0 10px; }
-.ref-ch-group summary { cursor: pointer; font-size: .92rem; padding: 4px 0; }
+.ref-ch-group summary { cursor: pointer; font-size: var(--t-small); padding: 4px 0; }

@@ -6,15 +6,19 @@ and this script fills it from Cor's snapshot (data/snapshot.json, the file the C
     findings      core extractions (counts.extractions, as get_dashboard "extractions" and the strip under the bar)
     works         studies and books (counts.works)
     foundations, mechanisms, convergences, researchers, gaps   (counts.<key>)
+    people        the people the full list on reference.html#ref-thinkers prints: the researcher records spelled out by
+                  js/people-data.js, frameworks left out, a person in two records counted once (19 Dec 2026)
     baseline      records of how humans lived (counts.eea_parameters)
     challenges    records Cor counts against itself (counts.challenges)
     changed, knocked_down, weaker, set_aside   criticism.counts.<key>: Cor's sentences changed, findings that did not
                   hold, findings a larger test found weaker, records set aside with their reason (OB 6408, 6424)
     objections    entries on the objections page (article.obj-item in objections.html)
+    forced        systems a convergence forces (distinct convergences.forces_mechanism)
+    associated    the other systems (mechanisms - forced)
 Formats (data-cor-fmt): "comma" (default, 6,797), "plain" (6797), "thousands" (rounded down: 6,000, for "over 6,000"),
-"words" (fifteen; up to 99, else digits).
-An attribute cannot hold a span: a tag with data-cor-in="findings works" gets the numbers in its content="..." filled
-in that order (a meta description).
+"words" (fifteen; up to 99, else digits), "Words" (the same, capitalised: Fifteen).
+An attribute cannot hold a span: a tag with data-cor-in="findings works" gets the numbers in its content="..." or
+placeholder="..." filled in that order (a meta description, the search box on Cor's home page).
 
 Runs: scripts/build-public.sh on dist/ (cor.demismatch.com), .github/workflows/mirror-10truths.yml on 10truths/
 (demismatch.com). whatreally.is fills the same markers in whatreally/builders/corstats.py at its deploy. A count inside
@@ -58,6 +62,13 @@ def counts(snapshot=None, objections_html=None):
         if n:
             out['objections'] = n
     tables = snap.get('tables') or {}
+    if tables.get('researchers') is not None:
+        out['people'] = len(people(tables['researchers']))
+    # Systems a convergence forces, and the rest (associated), counted from the rows (step 5, 15 Dec 2026).
+    if tables.get('convergences') is not None:
+        forced = {(r.get('forces_mechanism') or '').strip() for r in tables['convergences']} - {''}
+        out['forced'] = len(forced)
+        out['associated'] = out['mechanisms'] - len(forced)
     if 'extractions' in tables and 'mechanism_evidence' in tables:
         ext = {e['id'] for e in tables['extractions']}
         per = collections.defaultdict(set)
@@ -68,11 +79,28 @@ def counts(snapshot=None, objections_html=None):
     return out
 
 
+def people(records):
+    """The names js/reference.js prints in the list of thinkers, from the same table (js/people-data.js)."""
+    s = open(os.path.join(ROOT, 'js', 'people-data.js'), encoding='utf-8').read()
+    table = json.loads(s[s.index('window.COR_PEOPLE = ') + len('window.COR_PEOPLE = '):].rstrip().rstrip(';'))
+    names = set()
+    for r in records:
+        raw = r.get('name') or ''
+        if raw in table['frameworks']:
+            continue
+        for p in table['people'].get(raw, [['', raw]]):
+            names.add((p[0] + ' ' + p[1]).strip())
+    return names
+
+
 def fmt(n, f):
     if f == 'plain':
         return str(n)
     if f == 'thousands':
         return '{:,}'.format(n // 1000 * 1000)
+    if f == 'Words':  # the same, capitalised, for the start of a sentence
+        w = fmt(n, 'words')
+        return w[:1].upper() + w[1:]
     if f == 'words':
         if n < 20:
             return ONES[n]
@@ -94,7 +122,7 @@ def fill(s, c):
 
     def attr(m):
         tag, keys = m.group(0), m.group(1).split()
-        a = re.search(r'\bcontent="([^"]*)"', tag)
+        a = re.search(r'\b(?:content|placeholder)="([^"]*)"', tag)
         if not a:
             return tag
         vals = iter(keys)
@@ -111,9 +139,9 @@ def fill(s, c):
     # Decode-page counts (moved from whatthisreallyis deploy / corstats.py on 5 Dec 2026)
     F, W = c['findings'], c['works']
     for pat, new in (
-        (r'<dt>\d+</dt><dd>graded findings in Cor</dd>', f'<dt>{F}</dt><dd>graded findings in Cor</dd>'),
-        (r'<dt>\d+</dt><dd>studies and books</dd>', f'<dt>{W}</dt><dd>studies and books</dd>'),
-        (r'All \d+ works</a>', f'All {W} works</a>'),
+        (r'<dt>[\d,]+</dt><dd>graded findings in Cor</dd>', f'<dt>{F:,}</dt><dd>graded findings in Cor</dd>'),
+        (r'<dt>[\d,]+</dt><dd>studies and books</dd>', f'<dt>{W:,}</dt><dd>studies and books</dd>'),
+        (r'All [\d,]+ works</a>', f'All {W:,} works</a>'),
         (r'[\d,]+ findings, [\d,]+ studies and books', f'{F:,} findings, {W:,} studies and books'),
         (r'<b>[\d,]+</b><span>findings, each tied to its source', f'<b>{F:,}</b><span>findings, each tied to its source'),
         (r'<b>[\d,]+</b><span>studies and books', f'<b>{W:,}</b><span>studies and books'),
@@ -124,8 +152,8 @@ def fill(s, c):
     if systems and 'graded findings)' in s or (systems and 'graded findings' in s):
         def sysn(m):
             k = m.group(2)
-            return f'{m.group(1)}{systems[k]}{m.group(3)}' if k in systems else m.group(0)
-        s = re.sub(r'(Cor (M\d+), [^<:]{1,80}: )\d+( graded findings)', sysn, s)
+            return f'{m.group(1)}{systems[k]:,}{m.group(3)}' if k in systems else m.group(0)
+        s = re.sub(r'(Cor (M\d+), [^<:]{1,80}: )[\d,]+( graded findings)', sysn, s)
     return s
 
 

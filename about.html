@@ -29,6 +29,9 @@
   <link rel="stylesheet" href="css/portal.css">
   <link rel="stylesheet" href="css/eli5.css">
   <style>
+    /* The text sits in the same centred column as the other Cor reading pages (19 Dec 2026). */
+    .eli-hero, .eli-sec { max-width: var(--reading-maxw); margin-left: auto; margin-right: auto; }
+
     /* About-only additions. Namespaced .abt-*; reuses the eli5 identity, adds no
        new look. Scoped here rather than in the shared stylesheet to keep the
        shared eli5.css to its original job. */
@@ -47,15 +50,15 @@
       padding: clamp(16px, 2.2vw, 22px);
     }
     .abt-card h3 {
-      font-size: clamp(1.02rem, 1.9vw, 1.16rem);
+      font-size: var(--t-body);
       font-weight: 500;
       color: var(--oxblood);
       margin: 0 0 10px;
       line-height: 1.2;
     }
     .abt-card p {
-      font-size: .95rem;
-      font-weight: 300;
+      font-size: var(--t-body);
+      font-weight: 400;
       line-height: 1.58;
       color: var(--oxblood-ink);
       margin: 0 0 10px;
@@ -65,8 +68,8 @@
     .abt-card ul {
       margin: 8px 0 10px;
       padding-left: 1.15rem;
-      font-size: .95rem;
-      font-weight: 300;
+      font-size: var(--t-body);
+      font-weight: 400;
       line-height: 1.5;
       color: var(--oxblood-ink);
     }
@@ -93,13 +96,13 @@
     .abt-count-term {
       font-family: var(--serif);
       font-weight: 500;
-      font-size: 1.02rem;
+      font-size: var(--t-body);
       color: var(--oxblood);
       line-height: 1.3;
     }
     .abt-count-def {
-      font-size: .95rem;
-      font-weight: 300;
+      font-size: var(--t-body);
+      font-weight: 400;
       line-height: 1.55;
       color: var(--oxblood-ink);
     }
@@ -114,8 +117,8 @@
     /* the contact line */
     .abt-contact {
       margin: clamp(20px, 3vw, 30px) 0 clamp(8px, 1.4vw, 12px);
-      font-size: clamp(.98rem, 1.6vw, 1.1rem);
-      font-weight: 300;
+      font-size: var(--t-body);
+      font-weight: 400;
       line-height: 1.62;
       color: var(--oxblood-ink);
     }
@@ -127,7 +130,7 @@
     }
     .abt-contact a:hover, .abt-contact a:focus-visible { text-decoration-color: var(--teal); }
   </style>
-<link rel="stylesheet" href="css/doors.css?v=4"><!-- doors-css -->
+<link rel="stylesheet" href="css/doors.css?v=11"><!-- doors-css -->
 
 <style data-dm-sym-css>
 /* Demismatch shared symbol grammar (look/symbols.py) */
@@ -143,16 +146,19 @@
 .dm-sym .gdf{fill:var(--gold,#c4962c);stroke:none}
 
 .eli-steps li{position:relative}
-.eli-steps li>div .dm-sym.q-sym{float:right;width:44px;height:44px;margin:-2px 0 8px 14px}
-.abt-card .dm-sym.abt-sym{width:44px;height:44px;margin:0 0 10px}
-.eli-tier .dm-sym.tier-sym{width:42px;height:42px;margin:0 0 10px}
+.eli-steps li>div .dm-sym.q-sym{float:right;width:58px;height:58px;margin:-2px 0 8px 14px}
+.abt-card .dm-sym.abt-sym{width:58px;height:58px;margin:0 0 10px}
+.abt-cards>*{min-width:0}
+.abt-card pre{max-width:100%;overflow-x:auto}
+.abt-card li{overflow-wrap:anywhere}
+.eli-tier .dm-sym.tier-sym{width:56px;height:56px;margin:0 0 10px}
 
 </style>
 </head>
 <body data-page="about">
   <a class="skip" href="#main">Skip to content</a>
-<nav class="doors" aria-label="Demismatch"><div class="d-bar"><a class="dm" href="https://demismatch.com/"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><circle cx="13.2" cy="13.2" r="7.2"/><circle cx="14.3" cy="14.3" r="4.1"/><circle class="dot" cx="15.3" cy="15.3" r="2.1"/></svg><span>Demismatch</span></a><div class="d-links"><a href="https://demismatch.com/mismatch/">Mismatch</a><a href="https://demismatch.com/so-now-what/">What to do</a><a href="https://demismatch.com/decodes/">Decodes</a><a class="cor" href="https://cor.demismatch.com/" aria-current="page"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><circle cx="13.2" cy="13.2" r="7.2"/><circle cx="14.3" cy="14.3" r="4.1"/><circle class="dot" cx="15.3" cy="15.3" r="2.1"/></svg>Cor</a></div><div class="d-act"><a class="dt" href="https://demismatch.com/decode-talk/"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.3 7.6L3 21l1.4-5.2A8.5 8.5 0 1 1 21 12Z"/></svg>Decode Talk</a><details class="dmore"><summary><span class="dm-mc">More <span class="dm-ico" aria-hidden="true">&#9776;</span></span><span class="dm-mo">Close <span class="dm-ico" aria-hidden="true">&times;</span></span></summary><div class="dmore-p"><div class="dmore-g"><div class="dmore-h">Explore</div><a href="https://demismatch.com/">Home</a><a href="https://demismatch.com/forces/">8 mismatch forces</a><a href="https://demismatch.com/manifesto/">Key findings</a><a href="https://demismatch.com/premises/">Premises</a></div><div class="dmore-g"><div class="dmore-h">Project &amp; AI</div><a href="https://demismatch.com/for-ai/">For AI</a><a href="https://demismatch.com/evolutionary-psychology/">Evolutionary psychology</a><a href="https://demismatch.com/faq.html">FAQ</a><a href="https://demismatch.com/about.html">About</a></div></div></details></div></div></nav>
-<details class="dstrip"><summary><span class="ds-t"><span class="ds-full">Human science. <span data-cor="findings">6,938</span> findings from published studies, checked and graded.</span><span class="ds-short"><strong>Cor</strong> &middot; <span data-cor="findings">6,938</span> graded study findings</span></span><span class="ds-b"><span class="ds-c">Details +</span><span class="ds-o">Hide</span></span></summary><div class="ds-in"><p style="margin:0 0 10px">Published studies go in. Frontier models from several companies selected the studies, wrote each finding, set each grade and checked each other against the source texts. No human chose a study, wrote a finding or set a grade.</p><p style="margin:0 0 10px">The three checks, for every finding in Cor:</p><ol style="margin:0 0 10px"><li>Every finding is checked against the study's full text or abstract. Summaries, search snippets and Wikipedia don't count.</li><li>The finding says no more than the study does.</li><li>Every grade names the strongest study behind it and that study's main weakness.</li></ol><p style="margin:0 0 10px">Every page and every Decode Talk conversation is made from Cor. None of it comes from a model's training data.</p><ul class="ds-go"><li><a href="https://demismatch.com/decodes/how-a-decode-is-made/">How a decode is made</a></li><li><a href="https://cor.demismatch.com/about.html">About Cor</a></li><li><a href="https://demismatch.com/manifesto/">Key findings</a></li></ul></div></details>
+<nav class="doors" aria-label="Demismatch"><div class="d-bar"><a class="dm" href="https://demismatch.com/"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><circle cx="13.2" cy="13.2" r="7.2"/><circle cx="14.3" cy="14.3" r="4.1"/><circle class="dot" cx="15.3" cy="15.3" r="2.1"/></svg><span>Demismatch</span></a><div class="d-links"><a href="https://demismatch.com/mismatch/"><span class="dl-t">Mismatch</span><span class="dl-s"><span class="dl-b">why modern</span> <span class="dl-b">life feels bad</span></span></a><a href="https://demismatch.com/decodes/"><span class="dl-t">Decodes</span><span class="dl-s"><span class="dl-b">what things</span> <span class="dl-b">really are</span></span></a><a href="https://demismatch.com/so-now-what/"><span class="dl-t">What to do</span><span class="dl-s"><span class="dl-b">steps from</span> <span class="dl-b">here</span></span></a><a href="https://demismatch.com/manifesto/"><span class="dl-t">Findings</span><span class="dl-s"><span class="dl-b">the fourteen</span> <span class="dl-b">points</span></span></a><a href="https://cor.demismatch.com/" aria-current="page"><span class="dl-t">Cor</span><span class="dl-s"><span class="dl-b">the evidence</span> <span class="dl-b">atlas</span></span></a><a href="https://demismatch.com/for-ai/"><span class="dl-t">For AI</span><span class="dl-s dl-m"><span class="dl-b">what to</span> <span class="dl-b">align it to</span></span></a></div><div class="d-act"><a class="dt" href="https://demismatch.com/decode-talk/"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.3 7.6L3 21l1.4-5.2A8.5 8.5 0 1 1 21 12Z"/></svg>Decode Talk</a><details class="dmore"><summary><span class="dm-mc"><span class="dm-w">More</span><span class="dm-p">Menu</span> <span class="dm-ico" aria-hidden="true">&#9776;</span></span><span class="dm-mo">Close <span class="dm-ico" aria-hidden="true">&times;</span></span></summary><div class="dmore-p"><a href="https://demismatch.com/forces/"><span class="dl-t">8 mismatch forces</span><span class="dl-s dl-m">eight ways modern life stopped fitting humans</span></a><a href="https://demismatch.com/premises/"><span class="dl-t">The premises</span><span class="dl-s dl-m">what all of this rests on, with the evidence</span></a><a href="https://demismatch.com/evolutionary-psychology/"><span class="dl-t">Objections answered</span><span class="dl-s dl-m">the usual arguments against evolutionary psychology</span></a><a href="https://demismatch.com/future/"><span class="dl-t">The future</span><span class="dl-s dl-m">demismatch first, then augment</span></a><a href="https://demismatch.com/change/"><span class="dl-t">What must change</span><span class="dl-s dl-m">twenty-two changes for those in power</span></a><a href="https://demismatch.com/faq.html"><span class="dl-t">FAQ</span><span class="dl-s dl-m">short answers to common questions</span></a><a href="https://demismatch.com/about.html"><span class="dl-t">About</span><span class="dl-s dl-m">what this project is and who is behind it</span></a></div></details></div></div><script>(function(){var n=document.currentScript.parentNode,d=n.querySelector(".dmore"),r=document.documentElement,q=matchMedia("(max-width:1159px)"),y=Math.max(0,scrollY);function f(){var s=Math.max(0,scrollY),a;n.classList.toggle("mini",s>110);if(Math.abs(s-y)>7){n.classList.toggle("away",s>y&&s>140&&!d.open);y=s}a=n.classList.contains("away")||!q.matches||s<=110;r.style.setProperty("--bar",a?"0px":"80px")}addEventListener("scroll",f,{passive:true});addEventListener("keydown",function(e){if(e.key==="Escape")d.open=false});n.addEventListener("click",function(e){if(e.target.closest("a"))d.open=false});f()})()</script></nav>
+<div class="dstrip is-cor"><div class="ds-bar"><a class="ds-cor" href="https://cor.demismatch.com/" aria-current="page"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><circle cx="13.2" cy="13.2" r="7.2"/><circle cx="14.3" cy="14.3" r="4.1"/><circle class="dot" cx="15.3" cy="15.3" r="2.1"/></svg><span class="ds-txt"><span class="ds-title">Cor<span class="ds-here">You are here</span></span><span class="ds-sep" aria-hidden="true">&middot;</span><span class="ds-sub"><span data-cor="findings">17,964</span> <span class="ds-w2">graded </span><span class="ds-w">study </span>findings</span></span></a><details class="ds-det"><summary><span class="ds-c">Details +</span><span class="ds-o">Hide</span></summary><div class="ds-in"><div class="ds-h">Everything on this site is written from Cor.</div><div class="ds-lead">Cor is an open atlas of <span data-cor="findings">17,964</span> findings from <span data-cor="works">15,560</span> published studies and books, drawn from evolutionary biology, anthropology, neuroscience, physiology, medicine, epidemiology, the social sciences, psychology and psychiatry.</div><div class="ds-lbl">The bar for every finding</div><ol class="ds-ol"><li>It is checked against the study's full text or abstract.</li><li>It says no more than the study does.</li><li>Its grade never goes up to help a page.</li><li>If it fails to replicate, it is marked down, however widely it is cited.</li></ol><ul class="ds-boxes"><li><a href="https://cor.demismatch.com/mechanisms.html"><span class="ds-bt">The <span data-cor="mechanisms">24</span> systems <span aria-hidden="true">&rarr;</span></span><span class="ds-bd">What humans feel, and what each feeling needs.</span></a></li><li><a href="https://cor.demismatch.com/corpus.html"><span class="ds-bt">The studies <span aria-hidden="true">&rarr;</span></span><span class="ds-bd">Search all <span data-cor="works">15,560</span> works by title, author or DOI.</span></a></li><li><a href="https://cor.demismatch.com/about.html#how-built"><span class="ds-bt">How Cor is checked <span aria-hidden="true">&rarr;</span></span><span class="ds-bd">Where each finding comes from and how it is graded.</span></a></li><li><a href="https://cor.demismatch.com/objections.html"><span class="ds-bt">The attacks on Cor <span aria-hidden="true">&rarr;</span></span><span class="ds-bd">The strongest ones, and where Cor stands on each.</span></a></li></ul><a class="ds-open" href="https://cor.demismatch.com/">Open Cor <span aria-hidden="true">&rarr;</span></a></div></details></div></div><!-- /dstrip -->
 
   <div class="shell">
 
@@ -173,7 +179,7 @@
           Brain and body systems signal when the conditions they need are missing, and modern environments withhold those conditions. The atlas maps where that fit breaks and shows how strong the evidence is at each point.
         </p>
         <p class="eli-lede">
-          Frontier models from several companies selected the published studies and books, wrote each finding, set each grade and checked one another against the source texts. No person chose a work, wrote a finding or set a grade. The rest of this page explains the one idea the atlas rests on.
+          AI models inside Cor's build pipeline selected the published studies and books, wrote each finding, set each grade and cross-checked every claim against the source texts, with outside models reviewing drafts. No person chose a work, wrote a finding or set a grade. The rest of this page explains the one idea the atlas rests on.
         </p>
         <nav class="eli-jump" aria-label="On this page">
           <a href="#one-idea">The one idea</a>
@@ -182,6 +188,7 @@
           <a href="#how-built">How it was built</a>
           <a href="#trust">What to trust</a>
           <a href="#counts">What the counts mean</a>
+          <a href="#open-data">Open data &amp; citing Cor</a>
           <a href="#not-claiming">What Cor is not saying</a>
           <a href="#next">Where to go next</a>
         </nav>
@@ -210,51 +217,9 @@
           <b>proxy</b>: it fires the cue without supplying the function.
         </p>
 
-        <!-- Static teaching diagram. NOT the interactive gradient (that lives,
-             inviolable, on mechanism.html). This is a frozen, captioned picture
-             of the same idea, drawn in the same visual language. -->
-        <figure class="eli-fig" role="group" aria-labelledby="eli-fig-cap">
-          <div class="eli-fig-stage">
-
-            <!-- Left: the cue lamp - stays fully lit in every column -->
-            <div class="eli-cue" aria-hidden="true">
-              <span class="eli-cue-lamp">
-                <svg viewBox="0 0 100 100" role="img">
-                  <g fill="none" stroke="var(--oxblood)" stroke-width="1.3">
-                    <circle cx="46" cy="50" r="44"/>
-                    <circle cx="52" cy="50" r="32"/>
-                    <circle cx="58" cy="50" r="20"/>
-                  </g>
-                  <circle cx="58" cy="50" r="9" fill="var(--teal)"/>
-                </svg>
-              </span>
-              <span class="eli-cue-cap">The cue<br>stays lit</span>
-            </div>
-
-            <!-- Right: the function staircase - drains left to right -->
-            <div class="eli-stair">
-              <p class="eli-stair-cap">The function that resolves it - draining</p>
-              <div class="eli-stair-row">
-                <div class="eli-step"><span class="eli-bar" style="--h:100%"></span><span class="eli-step-lbl">the real thing</span></div>
-                <div class="eli-step"><span class="eli-bar" style="--h:72%"></span><span class="eli-step-lbl">good enough</span></div>
-                <div class="eli-step"><span class="eli-bar" style="--h:48%"></span><span class="eli-step-lbl">thinning</span></div>
-                <div class="eli-step"><span class="eli-bar" style="--h:24%"></span><span class="eli-step-lbl">almost gone</span></div>
-                <div class="eli-step"><span class="eli-bar" style="--h:6%"></span><span class="eli-step-lbl">a pure cue</span></div>
-              </div>
-              <div class="eli-axis" aria-hidden="true">
-                <span>real input</span>
-                <span class="eli-axis-arrow">&rarr;</span>
-                <span>pure proxy</span>
-              </div>
-            </div>
-
-          </div>
-          <figcaption class="eli-fig-cap" id="eli-fig-cap">Read left to right. The lamp on the left never dims; the cue keeps firing the whole way across. Only the staircase changes: how much real function sits behind the cue. On the far left the cue and the real thing arrive together. On the far right the cue is just as bright with almost nothing behind it. That right-hand column is the trap: it feels like the problem is handled when nothing has been.</figcaption>
-        </figure>
-
         <p class="eli-pull">A proxy fires the cue without supplying the function that would resolve it. Everything else here follows from that.</p>
 
-        <p class="eli-body">Two warnings about this picture. Where a behaviour sits is a matter of degree, not an on-off switch: a video call with a close friend sits high, an endless feed of strangers sits low, a chatbot that says it loves you sits lower still. And the staircase only ranks. It will tell you one rung is below another. It will never give you a number for how lonely you are.</p>
+        <p class="eli-body">How much of the function comes with the cue is a matter of degree: much of it in a video call with a close friend, little in an endless feed of strangers, less still in a chatbot that says it loves you. Cor can say which of two things gives more. It will never give you a number for how lonely you are.</p>
       </section>
 
       <div class="diamond-rule"><span class="dia"></span></div>
@@ -302,31 +267,31 @@
           <li>
             <span class="eli-step-n" aria-hidden="true">1</span>
             <div>
-              <svg class="dm-sym q-sym" data-dm-sym="cor-q1" viewBox="0 0 64 64" aria-hidden="true"><circle class="f" cx="26" cy="32" r="6"/><circle class="x" cx="26" cy="32" r="13"/><path class="k" d="M41 26l11-8M41 32h13M41 38l11 8"/></svg><h3>Which system is firing?</h3>
-              <p>Is this mainly about closeness, safety, status, grief, rest,
-              movement, play, or something else? Name the system before judging
-              the feeling.</p>
+              <svg class="dm-sym q-sym" data-dm-sym="cor-q1" viewBox="0 0 64 64" aria-hidden="true"><g stroke="none"><circle cx="14" cy="35.1" r="15.96" fill="var(--bad,#8a2f2a)" opacity=".17"/><circle cx="14" cy="35.1" r="10.53" fill="var(--bad,#8a2f2a)" opacity=".22"/><path d="M37 29.1V37H49.6A11.2 11.2 0 0 1 60.8 48.2V95H50.4V153H35.2V102H28.8V153H13.6V95H3.2V48.2A11.2 11.2 0 0 1 14.4 37H27V29.1A14 14 0 1 1 37 29.1Z" transform="translate(6.05 18) scale(0.25)" fill="var(--ink,#3a1218)"/><circle cx="40" cy="16" r="6" fill="none" stroke="var(--ink,#3a1218)" stroke-width="2"/><circle cx="40" cy="34" r="6.5" fill="var(--bad,#8a2f2a)"/><circle cx="40" cy="52" r="6" fill="none" stroke="var(--ink,#3a1218)" stroke-width="2"/><path d="M51.8 29a3.4 3.4 0 1 1 5 2.6c-1.6 1 -1.9 1.8 -1.9 3.4" fill="none" stroke="var(--ink,#3a1218)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="54.9" cy="38.6" r="1.5" fill="var(--ink,#3a1218)"/></g></svg><h3>Which system is firing?</h3>
+              <p>Is this mainly about closeness, safety, standing, being needed, anger,
+              rest, food, home, wanting to know, or something else? Name the system
+              before judging the feeling.</p>
             </div>
           </li>
           <li>
             <span class="eli-step-n" aria-hidden="true">2</span>
             <div>
-              <svg class="dm-sym q-sym" data-dm-sym="cor-q2" viewBox="0 0 64 64" aria-hidden="true"><circle class="f" cx="14" cy="32" r="5.5"/><path class="k" d="M22 32H40M40 32l-4-3.5M40 32l-4 3.5"/><circle class="kf" cx="49" cy="32" r="6.5"/></svg><h3>What does that system actually need?</h3>
-              <p>What would actually settle it? The real function, not something that imitates it.</p>
+              <svg class="dm-sym q-sym" data-dm-sym="cor-q2" viewBox="0 0 64 64" aria-hidden="true"><g stroke="none"><circle cx="14" cy="35.1" r="15.96" fill="var(--bad,#8a2f2a)" opacity=".17"/><circle cx="14" cy="35.1" r="10.53" fill="var(--bad,#8a2f2a)" opacity=".22"/><path d="M37 29.1V37H49.6A11.2 11.2 0 0 1 60.8 48.2V95H50.4V153H35.2V102H28.8V153H13.6V95H3.2V48.2A11.2 11.2 0 0 1 14.4 37H27V29.1A14 14 0 1 1 37 29.1Z" transform="translate(6.05 18) scale(0.25)" fill="var(--ink,#3a1218)"/><path d="M25 34L31.4 34" fill="none" stroke="var(--good,#2d6b6b)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M36 34L31.4 36.85L31.4 31.15Z" fill="var(--good,#2d6b6b)"/><circle cx="50" cy="34" r="11" fill="none" stroke="var(--good,#2d6b6b)" stroke-width="2" stroke-dasharray="3.4 3"/><path d="M46.8 29a3.4 3.4 0 1 1 5 2.6c-1.6 1 -1.9 1.8 -1.9 3.4" fill="none" stroke="var(--good,#2d6b6b)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="49.9" cy="38.6" r="1.5" fill="var(--good,#2d6b6b)"/></g></svg><h3>What does that system actually need?</h3>
+              <p>What would actually settle it? The real function, and nothing that only imitates it. Every system also weighs what a thing brings against what it costs, so the cheapest route to the cue usually wins.</p>
             </div>
           </li>
           <li>
             <span class="eli-step-n" aria-hidden="true">3</span>
             <div>
-              <svg class="dm-sym q-sym" data-dm-sym="cor-q3" viewBox="0 0 64 64" aria-hidden="true"><circle class="kf" cx="18" cy="32" r="8"/><path d="M32 14V50"/><circle class="g" cx="46" cy="32" r="8"/><path class="x" d="M42 28L50 36M50 28L42 36"/></svg><h3>Need, or a proxy?</h3>
-              <p>Where on the staircase is this person living? Are they getting
-              the function, or just the cue that mimics it?</p>
+              <svg class="dm-sym q-sym" data-dm-sym="cor-q3" viewBox="0 0 64 64" aria-hidden="true"><g stroke="none"><path d="M37 29.1V37H49.6A11.2 11.2 0 0 1 60.8 48.2V95H50.4V153H35.2V102H28.8V153H13.6V95H3.2V48.2A11.2 11.2 0 0 1 14.4 37H27V29.1A14 14 0 1 1 37 29.1Z" transform="translate(4.89 22) scale(0.22)" fill="var(--ink,#3a1218)"/><path d="M7.5 12L10.65 15.42L16.95 7.95" fill="none" stroke="var(--good,#2d6b6b)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M37 29.1V37H49.6A11.2 11.2 0 0 1 60.8 48.2V95H50.4V153H35.2V102H28.8V153H13.6V95H3.2V48.2A11.2 11.2 0 0 1 14.4 37H27V29.1A14 14 0 1 1 37 29.1Z" transform="translate(24.05 18) scale(0.25)" fill="var(--ink,#3a1218)"/><path d="M37 29.1V37H49.6A11.2 11.2 0 0 1 60.8 48.2V95H50.4V153H35.2V102H28.8V153H13.6V95H3.2V48.2A11.2 11.2 0 0 1 14.4 37H27V29.1A14 14 0 1 1 37 29.1Z" transform="translate(44.89 22) scale(0.22)" fill="none" stroke="var(--ink,#3a1218)" stroke-width="8.1" stroke-linejoin="round"/><path d="M48.4 8.4L55.6 15.6M55.6 8.4L48.4 15.6" fill="none" stroke="var(--bad,#8a2f2a)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></g></svg><h3>Need, or a proxy?</h3>
+              <p>Is this person getting the function, or just the cue that mimics
+              it?</p>
             </div>
           </li>
           <li>
             <span class="eli-step-n" aria-hidden="true">4</span>
             <div>
-              <svg class="dm-sym q-sym" data-dm-sym="cor-q4" viewBox="0 0 64 64" aria-hidden="true"><rect x="10" y="16" width="16" height="32" rx="2.5"/><circle class="f" cx="18" cy="38" r="4"/><path class="k" d="M29 32H39M39 32l-3.5-3M39 32l-3.5 3"/><rect class="k" x="42" y="16" width="16" height="32" rx="2.5"/><circle class="kf" cx="50" cy="26" r="4"/></svg><h3>Can the inputs be changed?</h3>
+              <svg class="dm-sym q-sym" data-dm-sym="cor-q4" viewBox="0 0 64 64" aria-hidden="true"><g stroke="none"><path d="M37 29.1V37H49.6A11.2 11.2 0 0 1 60.8 48.2V95H50.4V153H35.2V102H28.8V153H13.6V95H3.2V48.2A11.2 11.2 0 0 1 14.4 37H27V29.1A14 14 0 1 1 37 29.1Z" transform="translate(4.05 18) scale(0.25)" fill="var(--ink,#3a1218)"/><circle cx="42" cy="32" r="13" fill="none" stroke="var(--ink,#3a1218)" stroke-width="2.6"/><path d="M42 32L50 24" fill="none" stroke="var(--ink,#3a1218)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M26 20A20 20 0 0 1 58 20" fill="none" stroke="var(--good,#2d6b6b)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M55.5 14.5L60.5 21.5L52.5 22Z" fill="var(--good,#2d6b6b)"/></g></svg><h3>Can the inputs be changed?</h3>
               <p>Instead of only asking the person to cope harder, ask how the
               environment, the tool, or the institution could stop manufacturing
               the mismatch in the first place.</p>
@@ -336,10 +301,10 @@
         <p class="eli-body">
           You can watch this run on a real life on the
           <a href="reference.html#ref-cases">cases</a>, and you can see all
-          <span class="eli-mech-count" data-cor="mechanisms" data-cor-fmt="plain">15</span> of
-          the systems Cor maps - each with its own working version of the
-          staircase you saw above - on the
-          <a href="mechanisms.html">mechanisms</a> page.
+          <span class="eli-mech-count" data-cor="mechanisms" data-cor-fmt="plain">24</span> of
+          the systems Cor maps, each with what settles it and what only imitates
+          it, on the
+          <a href="mechanisms.html">systems</a> page.
         </p>
       </section>
 
@@ -357,9 +322,9 @@
 
         <div class="abt-cards abt-three">
           <div class="abt-card">
-            <svg class="dm-sym abt-sym" data-dm-sym="cor-built" viewBox="0 0 64 64" aria-hidden="true"><rect x="10" y="10" width="26" height="44" rx="2.5"/><path d="M16 20H30M16 28H30M16 36H26"/><circle class="k" cx="46" cy="32" r="10"/><path class="k" d="M41.5 32l3 3 6.5-6.5"/></svg><h3>Four rules run the build</h3>
+            <svg class="dm-sym abt-sym" data-dm-sym="cor-built" viewBox="0 0 64 64" aria-hidden="true"><g stroke="none"><rect x="8" y="8" width="26" height="40" rx="2" fill="var(--card,#f2e8cf)" stroke="var(--ink,#3a1218)" stroke-width="2.2"/><path d="M11.5 13.5H30.5" fill="none" stroke="var(--ink,#3a1218)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M11.5 23.83H30.5" fill="none" stroke="var(--ink,#3a1218)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M11.5 34.17H30.5" fill="none" stroke="var(--ink,#3a1218)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M11.5 44.5H30.5" fill="none" stroke="var(--ink,#3a1218)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="40" cy="36" r="10" fill="none" stroke="var(--ink,#3a1218)" stroke-width="2.6"/><path d="M47.2 43.2L57 53" fill="none" stroke="var(--ink,#3a1218)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M36 36.5L38.8 39.54L44.4 32.9" fill="none" stroke="var(--good,#2d6b6b)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></g></svg><h3>Four rules run the build</h3>
             <ul>
-              <li>Every work carries a <b>DOI, PMID or ISBN</b>, or sits in the physical collection and is marked as such.</li>
+              <li>Every work has <b>a source anyone can find</b>: a DOI, PMID or ISBN, or a permanent web address for a survey report by a named organisation, a PhD thesis or another published work. A book in the physical collection is marked as such.</li>
               <li>Every finding is checked against <b>the source itself</b>, its full text or its abstract. Nothing taken from a search snippet, Wikipedia or a summary service gets in.</li>
               <li>The source has to <b>say what the finding says</b>, and the finding may <b>not say more</b> than the source.</li>
               <li>Every author quote is <b>verbatim</b>. A quote stitched from fragments counts as fabrication, not evidence.</li>
@@ -367,20 +332,22 @@
             <p>The snippet ban is strict because an internal audit found a complete failure rate on claims pulled from snippets: fabricated quotes, drifted paraphrases, invented findings.</p>
           </div>
           <div class="abt-card">
-            <svg class="dm-sym abt-sym" data-dm-sym="cor-grading" viewBox="0 0 64 64" aria-hidden="true"><path d="M10 50H54"/><rect x="12" y="38" width="10" height="12" rx="1.5"/><rect class="k" x="27" y="26" width="10" height="24" rx="1.5"/><rect class="kf" x="42" y="12" width="10" height="38" rx="1.5"/></svg><h3>Grading runs at three layers</h3>
-            <p><b>Works</b> are tiered by how load-bearing each one is. <b>Foundations</b> carry epistemic grades that separate convergent evidence from single-source claims. <b>Mechanisms</b> show how many of their findings carry each grade.</p>
-            <p>Each new or changed grade names the strongest study behind it and that study's main weakness. A grade never goes up because it would help a page, and a raise names the test that held. A finding that failed to replicate is marked down, however widely it is cited.</p>
-            <p>"Tested many times" means consistent results from independent groups or methods. A mismatch reading is graded by its modern prediction: whether it was tested, and whether it held.</p>
+            <svg class="dm-sym abt-sym" data-dm-sym="cor-grading" viewBox="0 0 64 64" aria-hidden="true"><g stroke="none"><rect x="26" y="40" width="12" height="16" rx="1.5" fill="var(--good,#2d6b6b)" stroke="none" stroke-width="0" opacity="0.4"/><rect x="8" y="48" width="12" height="8" rx="1.5" fill="var(--good,#2d6b6b)" stroke="none" stroke-width="0" opacity="0.25"/><rect x="44" y="26" width="12" height="30" rx="1.5" fill="var(--good,#2d6b6b)" stroke="none" stroke-width="0"/><path d="M4 58H60" fill="none" stroke="var(--ink,#3a1218)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M50 8L51.59 11.82L55.71 12.15L52.57 14.83L53.53 18.85L50 16.7L46.47 18.85L47.43 14.83L44.29 12.15L48.41 11.82Z" fill="var(--gold,#c4962c)"/></g></svg><h3>Grading runs at three layers</h3>
+            <p><b>Works</b> are tiered by how load-bearing each one is. <b>Foundations</b> carry epistemic grades that separate convergent evidence from single-source claims.</p>
+            <p>A grade never goes up because it would help a page, and a raise names the test that held. A finding that failed to replicate is marked down, however widely it is cited.</p>
+            <p>A mismatch claim is graded by its modern prediction: whether it was tested, and whether it held.</p>
             <p>The same bar holds both ways. A record counts against a claim in Cor only when it would be good enough to count for it: a test whose data could have come out either way, not outweighed by a larger or better study of the same question, at least as strong as the evidence it goes against, and measuring the same thing. An argument, a theory, a letter or a reviewer&#x27;s opinion is no evidence either way. Rival arguments sit on the <a href="objections.html">objections page</a> with Cor&#x27;s answer. A study nobody has run is a gap, listed among Cor&#x27;s <a href="reference.html#ref-gaps">open gaps</a>, and no evidence against the claim.</p>
           </div>
           <div class="abt-card">
-            <svg class="dm-sym abt-sym" data-dm-sym="exp-division" viewBox="0 0 64 64" aria-hidden="true"><circle class="f" cx="14" cy="20" r="4.5"/><circle class="f" cx="14" cy="44" r="4.5"/><path d="M21 20H30M21 44H30"/><rect x="33" y="13" width="12" height="14" rx="2"/><rect x="33" y="37" width="12" height="14" rx="2"/><path class="k" d="M39 27V37"/><path class="k" d="M45 20L54 32L45 44"/><circle class="kf" cx="56" cy="32" r="3.5"/></svg><h3>Compiled by AI</h3>
-            <p>People troubled by much of what they saw around them noticed one pattern under it: humans living in a world they were not built for. They did not want their own bias, or the mistakes every human makes, to shape the research. AI has biases of its own, picked up from its training data, so they did not simply hand the work over. They built a system around both problems. The system is built so the models check and attack each other&#x27;s work, keep each other off their training data and hold each other to the evidence. That is the only reason the atlas covers this much after one year.</p>
-            <p>The models of different companies learned from much of the same writing, so they can share a blind spot. Most of that writing treats distress as a fault in the person. A bias shared by every model therefore pulls against Cor&#x27;s conclusions.</p>
-            <p>Published research leans toward positive results, because studies that found nothing are published less often. That holds for every review of the literature, by humans or by models, and no method undoes it. Cor searches for the other side on purpose. Every new main claim gets a search of study databases for evidence against it, and the <a href="search-logs.html">search logs</a> list every paper found, the ruling on it and whether its title, abstract or full text was read. Models from other companies have started re-running Cor from the same sources, and the <a href="rerun.html">re-run page</a> lists each result as it comes in.</p>
+            <svg class="dm-sym abt-sym" data-dm-sym="exp-division" viewBox="0 0 64 64" aria-hidden="true"><g stroke="none"><path d="M37 29.1V37H49.6A11.2 11.2 0 0 1 60.8 48.2V95H50.4V153H35.2V102H28.8V153H13.6V95H3.2V48.2A11.2 11.2 0 0 1 14.4 37H27V29.1A14 14 0 1 1 37 29.1Z" transform="translate(1.89 22) scale(0.22)" fill="var(--ink,#3a1218)"/><path d="M18 36L22 36" fill="none" stroke="var(--ink,#3a1218)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M26 36L22 38.48L22 33.52Z" fill="var(--ink,#3a1218)"/><rect x="28" y="23" width="14" height="26" rx="2.5" fill="var(--card,var(--parchment-soft,#f2e8cf))" stroke="var(--ink,#3a1218)" stroke-width="2.4"/><path d="M33 29.5H37" fill="none" stroke="var(--ink,#3a1218)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M33 35.5H37" fill="none" stroke="var(--ink,#3a1218)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M33 41.5H37.1" fill="none" stroke="var(--ink,#3a1218)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M44 36L46 36" fill="none" stroke="var(--ink,#3a1218)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M50 36L46 38.48L46 33.52Z" fill="var(--ink,#3a1218)"/><rect x="50" y="44" width="12" height="12" rx="2.64" fill="var(--card,var(--parchment-soft,#f2e8cf))" stroke="var(--ink,#3a1218)" stroke-width="2.4"/><circle cx="56" cy="50" r="2.4" fill="var(--ink,#3a1218)"/><rect x="50" y="16" width="12" height="12" rx="2.64" fill="var(--card,var(--parchment-soft,#f2e8cf))" stroke="var(--ink,#3a1218)" stroke-width="2.4"/><circle cx="56" cy="22" r="2.4" fill="var(--ink,#3a1218)"/><path d="M52.25 35L54.88 37.85L60.12 31.62" fill="none" stroke="var(--good,#2d6b6b)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g></svg><h3>Compiled by AI</h3>
+            <p>People troubled by much of what they saw around them noticed one pattern under it: humans living in a world they were not built for. They did not want their own bias, or the mistakes every human makes, to shape the research. AI has biases of its own, picked up from its training data, so they did not simply hand the work over. They built a pipeline around both problems: AI models cross-checked every finding against its source text, attacked each other&#x27;s work and held each other off training data, with outside models reviewing drafts. That is the only reason the atlas covers this much after one year.</p>
+            <p>Because Cor was built inside one pipeline, and because models across companies learned from much of the same writing, they can share blind spots. Most of that writing treats distress as a fault in the person, so a shared bias pulls against Cor&#x27;s conclusions.</p>
+            <p>Published research leans toward positive results, because studies that found nothing are published less often. That holds for every review of the literature, by humans or by models, and no method undoes it. Cor searches for the other side on purpose. Every new main claim gets a search of study databases for evidence against it, and the <a href="search-logs.html">search logs</a> list every paper found, the ruling on it and whether its title, abstract or full text was read.</p>
             <p>Extractions found to be snippet-only are quarantined and held out of the evidence base. Every claim <a href="reference.html">opens onto its source</a>.</p>
           </div>
         </div>
+
+        <p class="eli-body">Cor keeps <a href="reference.html#ref-challenges"><span data-cor="challenges" data-cor-fmt="plain">2</span> studies</a> that count against it. The atlas shows <a href="reference.html#ref-ch-changed"><span data-cor="changed" data-cor-fmt="plain">17</span> of its own sentences</a> that it corrected for saying more than the evidence carried, each with the old wording, the new wording and the study behind the change. It marked down <a href="reference.html#ref-ch-knocked"><span data-cor="knocked_down" data-cor-fmt="plain">19</span> findings</a> that did not hold in a stronger test and <a href="reference.html#ref-ch-weaker"><span data-cor="weaker" data-cor-fmt="plain">4</span> that a larger test found weaker</a>, and lists <a href="reference.html#ref-ch-aside"><span data-cor="set_aside" data-cor-fmt="plain">382</span> objections it set aside</a>, each with its reason. It publishes <a href="objections.html">the strongest challenges to its own work</a> and names <a href="programme.html#falsification">six results that would disprove it</a>.</p>
 
         <p class="eli-body">
           The structure the evidence is fitted into is a pyramid, derived once and
@@ -405,18 +372,17 @@
 
         <div class="eli-tiers">
           <article class="eli-tier eli-tier-consensus">
-            <svg class="dm-sym tier-sym" data-dm-sym="cor-settled" viewBox="0 0 64 64" aria-hidden="true"><circle class="k w" cx="32" cy="32" r="18"/><path class="k w" d="M23 32l6 6 13-13"/></svg><p class="eli-tier-tag">Established consensus</p>
+            <svg class="dm-sym tier-sym" data-dm-sym="cor-settled" viewBox="0 0 64 64" aria-hidden="true"><g stroke="none"><rect x="10" y="22" width="44" height="34" rx="3" fill="var(--ink,#3a1218)" stroke="none" stroke-width="0" opacity="0.85"/><circle cx="32" cy="22" r="12" fill="var(--good,#2d6b6b)"/><path d="M26 22.5L30.2 27.06L38.6 17.1" fill="none" stroke="var(--card,var(--parchment-soft,#f2e8cf))" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></g></svg><p class="eli-tier-tag">Established consensus</p>
             <h3>Not seriously in dispute.</h3>
             <p>
               That the old emotional systems are shared across mammals; that
               attachment is a real, evolved system; that chronic mismatch wears
-              the body down; that wanting and liking can come apart; that there
-              are developmental windows. Each rests on several independent bodies
-              of research. Cor did not invent these - it builds on them.
+              the body down; that wanting and liking can come apart. Each rests on
+              several independent bodies of research. Cor did not invent these - it builds on them.
             </p>
           </article>
           <article class="eli-tier eli-tier-synthesis">
-            <svg class="dm-sym tier-sym" data-dm-sym="cor-arranged" viewBox="0 0 64 64" aria-hidden="true"><circle class="f" cx="16" cy="20" r="4.5"/><circle class="f" cx="48" cy="20" r="4.5"/><circle class="f" cx="32" cy="48" r="4.5"/><path class="gd w" d="M20 22L44 22M19 24L30 43M45 24L34 43"/></svg><p class="eli-tier-tag">Cor's synthesis</p>
+            <svg class="dm-sym tier-sym" data-dm-sym="cor-arranged" viewBox="0 0 64 64" aria-hidden="true"><g stroke="none"><rect x="4" y="6" width="10" height="13" rx="2" fill="var(--card,#f2e8cf)" stroke="var(--ink,#3a1218)" stroke-width="2.2"/><path d="M7.5 11.5H10.5" fill="none" stroke="var(--ink,#3a1218)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.5 15.5H10.5" fill="none" stroke="var(--ink,#3a1218)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="8" y="26" width="10" height="13" rx="2" fill="var(--card,#f2e8cf)" stroke="var(--ink,#3a1218)" stroke-width="2.2"/><path d="M11.5 31.5H14.5" fill="none" stroke="var(--ink,#3a1218)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M11.5 35.5H14.5" fill="none" stroke="var(--ink,#3a1218)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="2" y="46" width="10" height="13" rx="2" fill="var(--card,#f2e8cf)" stroke="var(--ink,#3a1218)" stroke-width="2.2"/><path d="M5.5 51.5H8.5" fill="none" stroke="var(--ink,#3a1218)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 55.5H8.5" fill="none" stroke="var(--ink,#3a1218)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 32L25.4 32" fill="none" stroke="var(--ink,#3a1218)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M30 32L25.4 34.85L25.4 29.15Z" fill="var(--ink,#3a1218)"/><circle cx="44" cy="30" r="14.95" fill="none" stroke="var(--ink,#3a1218)" stroke-width="2"/><circle cx="46.3" cy="32.3" r="10.35" fill="none" stroke="var(--ink,#3a1218)" stroke-width="2"/><circle cx="48.14" cy="34.14" r="5.98" fill="none" stroke="var(--gold,#c4962c)" stroke-width="2"/><circle cx="49.75" cy="35.75" r="2.88" fill="var(--good,#2d6b6b)"/></g></svg><p class="eli-tier-tag">Cor's synthesis</p>
             <h3>What is new here is the arrangement.</h3>
             <p>
               Established findings, fitted into one connected structure, and the
@@ -429,7 +395,7 @@
             </p>
           </article>
           <article class="eli-tier eli-tier-open">
-            <svg class="dm-sym tier-sym" data-dm-sym="ai-open" viewBox="0 0 64 64" aria-hidden="true"><rect class="g" x="12" y="12" width="40" height="40" rx="4"/><path class="x" d="M26 24a6 6 0 1 1 8 5.5c-2 1-2 2.5-2 4.5"/><circle class="xf" cx="32" cy="42" r="2.2"/></svg><p class="eli-tier-tag">Not yet proven</p>
+            <svg class="dm-sym tier-sym" data-dm-sym="ai-open" viewBox="0 0 64 64" aria-hidden="true"><g stroke="none"><circle cx="32" cy="32" r="20" fill="none" stroke="var(--ink,#3a1218)" stroke-width="2.2" stroke-dasharray="4 4"/><path d="M26.56 24.9a5.78 5.78 0 1 1 8.5 4.42c-2.72 1.7 -3.23 3.06 -3.23 5.78" fill="none" stroke="var(--ink,#3a1218)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="31.83" cy="41.22" r="2.55" fill="var(--ink,#3a1218)"/></g></svg><p class="eli-tier-tag">Not yet proven</p>
             <h3>Open questions we have not answered.</h3>
             <p>
               The questions the map cannot yet answer well - where the natural
@@ -470,12 +436,12 @@
             <div class="abt-count-def">Adds up four kinds, not only the primary ones: <b>primary</b> claims from load-bearing works, <b>propagation</b> claims forced downstream by an already-extracted primary, <b>challenge</b> claims that contest an extraction elsewhere, and <b>empirical</b> demonstrations whose evidential structure is itself an extraction. Earlier versions reported only the primary layer; the panel now reports all four so the primary layer does not look like the whole evidence base.</div>
           </div>
           <div class="abt-count-row">
-            <div class="abt-count-term">Mechanisms</div>
-            <div class="abt-count-def">The motivational-emotional systems Cor maps - currently <span class="eli-mech-count" data-cor="mechanisms" data-cor-fmt="plain">15</span>, M1 through M15. M15 is touch, an input to social bonding (C-tactile afferents); until 26 Nov 2026 it carried the code R1. Each mechanism shows how many of its findings carry each grade.</div>
+            <div class="abt-count-term">Systems</div>
+            <div class="abt-count-def">The motivational-emotional systems Cor maps - currently <span class="eli-mech-count" data-cor="mechanisms" data-cor-fmt="plain">24</span>, M1 through M<span data-cor="mechanisms" data-cor-fmt="plain">24</span>. M15 is touch, an input to social bonding (C-tactile afferents); until 26 Nov 2026 it carried the code R1.</div>
           </div>
           <div class="abt-count-row">
             <div class="abt-count-term">Foundations</div>
-            <div class="abt-count-def">The layers the mechanisms are derived from - currently <span class="abt-found-count" data-cor="foundations" data-cor-fmt="plain">19</span>, in four kinds: operating <b>frames</b>, <b>premises</b>, derived <b>properties</b>, and <b>consequences</b>. The full stack is on the <a href="derivation.html">derivation</a> page.</div>
+            <div class="abt-count-def">The layers the systems are derived from - currently <span class="abt-found-count" data-cor="foundations" data-cor-fmt="plain">26</span>, in four kinds: operating <b>frames</b>, <b>premises</b>, derived <b>properties</b>, and <b>consequences</b>. The full stack is on the <a href="derivation.html">derivation</a> page.</div>
           </div>
           <div class="abt-count-row">
             <div class="abt-count-term">Gaps</div>
@@ -486,8 +452,42 @@
             <div class="abt-count-def">The bibliography tiers works as <b>pillar</b> (load-bearing for a specific foundation or mechanism), <b>key</b>, and <b>supporting</b>. Researchers sort into <b>foundational</b>, <b>empirical</b>, and <b>adjacent</b>. Current values are on the home page.</div>
           </div>
           <div class="abt-count-row">
-            <div class="abt-count-term">Extraction to mechanism links</div>
+            <div class="abt-count-term">Extraction to system links</div>
             <div class="abt-count-def">A density figure, reported separately. Each linked extraction grounds one or more mechanisms, so the edge count runs well above the extraction count. It is kept apart from the headline extraction count so the two cannot be mistaken for inconsistent versions of the same number.</div>
+          </div>
+        </div>
+      </section>
+
+      <div class="diamond-rule"><span class="dia"></span></div>
+
+      <!-- ===================== OPEN DATA AND CITING COR ===================== -->
+      <section class="eli-sec" id="open-data" aria-labelledby="open-data-h">
+        <p class="eli-kicker">Open data &amp; citation</p>
+        <h2 class="eli-sec-h" id="open-data-h">Open data and citing Cor.</h2>
+        <p class="eli-body">
+          The full atlas is published as static, machine-readable JSON so researchers,
+          clinicians, and AI alignment teams can audit every record, reproduce every
+          count, or build downstream tools without an API key.
+        </p>
+
+        <div class="abt-cards abt-two">
+          <div class="abt-card">
+            <h3>JSON endpoints</h3>
+            <ul>
+              <li><a href="/data/snapshot.json"><code>/data/snapshot.json</code></a> - the complete relational snapshot: foundations, convergences, mechanisms, EEA baseline parameters, mechanism-evidence links, empirical demonstrations, works, researchers, gaps, and criticism counts.</li>
+              <li><a href="/data/corpus-findings.json"><code>/data/corpus-findings.json</code></a> - every graded finding grouped by work ID, with public grade labels and revision notes.</li>
+              <li><a href="/CITATION.cff"><code>/CITATION.cff</code></a> - machine-readable citation metadata (Citation File Format).</li>
+            </ul>
+          </div>
+          <div class="abt-card">
+            <h3>How to cite Cor (BibTeX)</h3>
+            <pre style="margin:0;padding:12px;background:var(--parchment);border:1px solid var(--border-soft);border-radius:6px;font-family:var(--mono);font-size:0.74rem;line-height:1.5;overflow-x:auto;color:var(--oxblood-ink)">@misc{demismatch_cor_2026,
+  author       = {{Demismatch Research Project}},
+  title        = {Cor: An Evidence-Graded Atlas of the Human Motivational-Emotional Architecture},
+  year         = {2026},
+  howpublished = {\url{https://cor.demismatch.com/}},
+  note         = {Open atlas and relational JSON snapshot}
+}</pre>
           </div>
         </div>
       </section>
@@ -514,9 +514,9 @@
         <h2 class="eli-sec-h" id="next-h">The rest of the site.</h2>
         <div class="eli-doors">
           <a class="eli-door" href="mechanisms.html">
-            <span class="eli-door-name">The mechanisms</span>
-            <span class="eli-door-desc">All <span class="eli-mech-count" data-cor="mechanisms" data-cor-fmt="plain">15</span> systems Cor maps, each with its own live version of the staircase you just saw.</span>
-            <span class="eli-door-go">Open the mechanisms <span aria-hidden="true">-&gt;</span></span>
+            <span class="eli-door-name">The systems</span>
+            <span class="eli-door-desc">All <span class="eli-mech-count" data-cor="mechanisms" data-cor-fmt="plain">24</span> systems Cor maps, each with what it needs and the findings behind it.</span>
+            <span class="eli-door-go">Open the systems <span aria-hidden="true">-&gt;</span></span>
           </a>
           <a class="eli-door" href="reference.html#ref-cases">
             <span class="eli-door-name">The cases</span>
@@ -532,11 +532,6 @@
             <span class="eli-door-name">The reference library</span>
             <span class="eli-door-desc">Foundations, convergences, demonstrations, applications, open questions, and the thinkers behind it all.</span>
             <span class="eli-door-go">Open the library <span aria-hidden="true">-&gt;</span></span>
-          </a>
-          <a class="eli-door eli-door-paper" href="bridge-paper.html">
-            <span class="eli-door-name">The Optimizer Without a Target</span>
-            <span class="eli-door-desc">The AI-facing argument: why a system optimizing human preferences without a model of the human is aiming at a moving proxy.</span>
-            <span class="eli-door-go">Read the paper <span aria-hidden="true">-&gt;</span></span>
           </a>
         </div>
 
@@ -558,7 +553,7 @@
 
   </div>
 
-  <script src="js/snapshot-data.js"></script>
+  <script src="js/counts-data.js"></script>
   <script src="js/data.js"></script>
   <script src="js/xref.js"></script>
   <script src="js/chrome.js"></script>

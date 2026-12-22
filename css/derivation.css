@@ -10,7 +10,7 @@
 /* ---------- intro ---------- */
 .deriv-intro { max-width: 70ch; margin-top: 4px; }
 .deriv-kicker {
-  font-family: var(--mono); font-size: .64rem; letter-spacing: .22em;
+  font-family: var(--mono); font-size: var(--t-label); letter-spacing: .22em;
   text-transform: uppercase; color: var(--muted-warm);
 }
 .deriv-title {
@@ -18,7 +18,7 @@
   color: var(--oxblood); letter-spacing: -.01em; margin: 10px 0 14px;
 }
 .deriv-lead {
-  font-weight: 300; font-size: clamp(.98rem, 1.7vw, 1.1rem); line-height: 1.62;
+  font-weight: 400; font-size: var(--t-body); line-height: 1.62;
   color: var(--oxblood-ink); max-width: 64ch;
 }
 /* second lede paragraph (how to read the stack) sits a touch lower, and reads
@@ -30,9 +30,9 @@
   display: flex; flex-wrap: wrap; gap: 6px 8px; margin-top: 22px;
 }
 .deriv-jump a {
-  font-family: var(--mono); font-size: .64rem; letter-spacing: .1em;
+  font-family: var(--mono); font-size: var(--t-label); letter-spacing: .1em;
   text-transform: uppercase; color: var(--oxblood-ink); text-decoration: none;
-  padding: 5px 10px; border: 1px solid var(--border-soft); border-radius: 3px;
+  padding: 5px 10px; border: 1px solid var(--border-soft); border-radius: var(--radius);
   background: var(--parchment-soft);
   transition: border-color var(--dur-fast) ease, color var(--dur-fast) ease, background var(--dur-fast) ease;
 }
@@ -42,10 +42,10 @@
 .deriv-note {
   max-width: 66ch; margin: 26px 0 4px; padding: 16px 18px;
   border: 1px solid var(--border-soft); border-left: 3px solid var(--teal);
-  border-radius: 3px; background: var(--parchment-soft);
+  border-radius: var(--radius); background: var(--parchment-soft);
 }
 .deriv-note p {
-  font-weight: 300; font-size: .92rem; line-height: 1.6;
+  font-weight: 400; font-size: var(--t-small); line-height: 1.6;
   color: var(--oxblood-ink); margin: 0;
 }
 .deriv-note p + p { margin-top: .7em; color: var(--muted-warm, var(--oxblood-ink)); }
@@ -65,15 +65,15 @@
 }
 .layer-block:first-child .layer-head { border-top: none; padding-top: 4px; }
 .layer-num {
-  font-family: var(--mono); font-size: .62rem; letter-spacing: .14em;
+  font-family: var(--mono); font-size: var(--t-label); letter-spacing: .14em;
   color: var(--muted-warm); flex: 0 0 auto;
 }
 .layer-name {
-  font-family: var(--mono); font-size: .74rem; letter-spacing: .22em;
+  font-family: var(--mono); font-size: var(--t-label); letter-spacing: .22em;
   text-transform: uppercase; color: var(--oxblood); font-weight: 500;
 }
 .layer-desc {
-  font-style: italic; font-weight: 300; font-size: .92rem; color: var(--oxblood-warm);
+  font-style: italic; font-weight: 400; font-size: var(--t-small); color: var(--oxblood-warm);
   flex: 1 1 220px; min-width: 0; line-height: 1.45;
 }
 
@@ -90,18 +90,21 @@
 /* downward-forcing connector between layers */
 .forcing {
   display: flex; align-items: center; gap: 9px;
-  font-family: var(--mono); font-size: .58rem; letter-spacing: .14em;
+  font-family: var(--mono); font-size: var(--t-label); letter-spacing: .14em;
   text-transform: uppercase; color: var(--muted-warm);
   padding: 14px 0 14px 4px;
 }
 .forcing .arr {
-  width: 1px; height: 16px; background: var(--border-strong); position: relative; flex: 0 0 auto;
+  width: 1px; height: 16px; background: rgba(58, 18, 24, 0.55); position: relative; flex: 0 0 auto;
 }
 .forcing .arr::after {
   content: ""; position: absolute; left: -3px; bottom: -1px;
   width: 7px; height: 7px; transform: rotate(45deg);
-  border-right: 1px solid var(--border-strong); border-bottom: 1px solid var(--border-strong);
+  border-right: 1px solid rgba(58, 18, 24, 0.55); border-bottom: 1px solid rgba(58, 18, 24, 0.55);
 }
+
+/* no arrow between the convergences and the systems (15 Dec 2026, Open Brain 7931) */
+.layer-gap { height: 30px; }
 
 /* ---------- a node (foundation) ---------- */
 .node {
@@ -114,28 +117,28 @@
 .node::before {
   content: ""; position: absolute; left: -22px; top: 19px;
   width: 7px; height: 7px; transform: translateX(-3px) rotate(45deg);
-  background: var(--oxblood-warm); box-shadow: 0 0 0 3px var(--parchment);
+  background: #73544f; box-shadow: none;
 }
 @media (min-width: 640px) { .node::before { left: -30px; } }
 
 .node-top { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px 12px; }
 .node-code {
-  font-family: var(--mono); font-size: .72rem; font-weight: 500; letter-spacing: .06em;
+  font-family: var(--mono); font-size: var(--t-label); font-weight: 500; letter-spacing: .06em;
   color: var(--parchment-soft); background: var(--oxblood); padding: 2px 8px;
-  border-radius: 3px; flex: 0 0 auto;
+  border-radius: var(--radius); flex: 0 0 auto;
 }
 .node-name {
-  font-size: clamp(1.05rem, 2vw, 1.22rem); font-weight: 500; color: var(--oxblood);
+  font-size: var(--t-body); font-weight: 500; color: var(--oxblood);
   line-height: 1.2; letter-spacing: -.005em;
 }
 .node-grade {
-  font-family: var(--mono); font-size: .56rem; letter-spacing: .12em;
+  font-family: var(--mono); font-size: var(--t-label); letter-spacing: .12em;
   text-transform: uppercase; color: var(--muted-warm);
-  border: 1px solid var(--border-soft); padding: 2px 7px; border-radius: 3px;
+  border: 1px solid var(--border-soft); padding: 2px 7px; border-radius: var(--radius);
   align-self: center; white-space: nowrap;
 }
 .node-statement {
-  margin-top: 9px; font-size: .98rem; font-weight: 300; line-height: 1.55;
+  margin-top: 9px; font-size: .98rem; font-weight: 400; line-height: 1.55;
   color: var(--oxblood-ink); max-width: 70ch; overflow-wrap: anywhere;
 }
 
@@ -145,12 +148,12 @@
   max-width: 72ch;
 }
 .node-forced .lbl {
-  font-family: var(--mono); font-size: .56rem; letter-spacing: .12em;
+  font-family: var(--mono); font-size: var(--t-label); letter-spacing: .12em;
   text-transform: uppercase; color: var(--teal); flex: 0 0 auto; padding-top: 2px;
 }
 .node-forced .txt {
-  font-size: .88rem; font-weight: 300; line-height: 1.55; color: var(--oxblood-warm);
-  overflow-wrap: anywhere;
+  font-size: var(--t-small); font-weight: 400; line-height: 1.55; color: var(--oxblood-warm);
+  overflow-wrap: anywhere; min-width: 0; flex: 1;
 }
 
 /* scope note: subordinate, only when present */
@@ -159,18 +162,20 @@
   max-width: 72ch;
 }
 .node-scope .lbl {
-  font-family: var(--mono); font-size: .56rem; letter-spacing: .12em;
+  font-family: var(--mono); font-size: var(--t-label); letter-spacing: .12em;
   text-transform: uppercase; color: var(--muted-warm); flex: 0 0 auto; padding-top: 2px;
 }
 .node-scope .txt {
-  font-size: .84rem; font-weight: 300; line-height: 1.5; color: var(--muted-warm);
+  font-size: var(--t-small); font-weight: 400; line-height: 1.5; color: var(--muted-warm);
+  overflow-wrap: anywhere; min-width: 0; flex: 1;
 }
+.node-txt-p { margin: 0; }
 
 /* enrichment paragraphs (additional_paragraphs): dormant unless the source
    grows the field; rendered as body prose, never stubbed when absent */
 .node-more { margin-top: 11px; max-width: 72ch; }
 .node-more-para {
-  margin-top: 9px; font-size: .9rem; font-weight: 300; line-height: 1.6;
+  margin-top: 9px; font-size: var(--t-small); font-weight: 400; line-height: 1.6;
   color: var(--oxblood-ink); overflow-wrap: anywhere;
 }
 .node-more-para:first-child { margin-top: 0; }
@@ -192,14 +197,14 @@
   margin-top: 11px;
 }
 .lits-cap {
-  font-family: var(--mono); font-size: .56rem; letter-spacing: .1em;
+  font-family: var(--mono); font-size: var(--t-label); letter-spacing: .1em;
   text-transform: uppercase; color: var(--muted-warm); margin-bottom: 6px;
 }
 .lits-chips { display: flex; flex-wrap: wrap; gap: 5px; }
 .lit-chip {
-  font-family: var(--mono); font-size: .64rem; letter-spacing: .01em;
+  font-family: var(--mono); font-size: var(--t-label); letter-spacing: .01em;
   color: var(--oxblood-ink); background: var(--parchment); padding: 3px 8px;
-  border: 1px solid var(--border-soft); border-radius: 3px;
+  border: 1px solid var(--border-soft); border-radius: var(--radius);
   line-height: 1.3; max-width: 100%; overflow-wrap: anywhere;
 }
 
@@ -209,14 +214,14 @@
   flex-wrap: wrap;
 }
 .forces-mech .fm-lbl {
-  font-family: var(--mono); font-size: .56rem; letter-spacing: .12em;
+  font-family: var(--mono); font-size: var(--t-label); letter-spacing: .12em;
   text-transform: uppercase; color: var(--muted-warm);
 }
 .fm-link {
   display: inline-flex; align-items: center; gap: 8px; text-decoration: none;
-  font-family: var(--mono); font-size: .72rem; color: var(--oxblood-ink);
+  font-family: var(--mono); font-size: var(--t-label); color: var(--oxblood-ink);
   background: var(--parchment); border: 1px solid var(--border);
-  padding: 4px 10px; border-radius: 3px;
+  padding: 4px 10px; border-radius: var(--radius);
   transition: background var(--dur-fast) ease, border-color var(--dur-fast) ease, color var(--dur-fast) ease, transform var(--dur-fast) ease;
 }
 .fm-link .fm-code { color: var(--teal-deep); font-weight: 500; }
@@ -224,14 +229,14 @@
 .fm-link .fm-ar { opacity: .5; }
 .fm-link:hover {
   background: var(--oxblood); color: var(--parchment-soft); border-color: var(--oxblood);
-  transform: translateY(-1px);
+  transform: none;
 }
 .fm-link:hover .fm-code, .fm-link:hover .fm-name { color: var(--parchment-soft); }
 .fm-link:hover .fm-ar { opacity: .9; }
 
 /* convergences with no forced mechanism: calm, honest empty state */
 .fm-none {
-  margin-top: 13px; font-family: var(--mono); font-size: .6rem; letter-spacing: .08em;
+  margin-top: 13px; font-family: var(--mono); font-size: var(--t-label); letter-spacing: .08em;
   text-transform: uppercase; color: var(--muted-warm); font-style: normal;
   display: inline-flex; align-items: center; gap: 8px;
 }
@@ -243,7 +248,7 @@
    carry no edge and render the honest "open" empty-state below. */
 .grounded { margin-top: 12px; max-width: 74ch; }
 .grounded-cap {
-  font-family: var(--mono); font-size: .56rem; letter-spacing: .12em;
+  font-family: var(--mono); font-size: var(--t-label); letter-spacing: .12em;
   text-transform: uppercase; color: var(--teal); margin-bottom: 7px;
 }
 .grounded-list { display: flex; flex-direction: column; gap: 11px; }
@@ -254,9 +259,9 @@
    accent rather than the mechanism route's teal) */
 .gp-link {
   display: inline-flex; align-items: baseline; gap: 8px; text-decoration: none;
-  font-family: var(--mono); font-size: .7rem; color: var(--oxblood-ink);
+  font-family: var(--mono); font-size: var(--t-label); color: var(--oxblood-ink);
   background: var(--parchment); border: 1px solid var(--border);
-  padding: 4px 10px; border-radius: 3px;
+  padding: 4px 10px; border-radius: var(--radius);
   transition: background var(--dur-fast) ease, border-color var(--dur-fast) ease, color var(--dur-fast) ease, transform var(--dur-fast) ease;
 }
 .gp-link .gp-code { color: var(--oxblood); font-weight: 500; letter-spacing: .04em; }
@@ -264,7 +269,7 @@
 .gp-link .gp-ar { opacity: .5; transform: rotate(180deg); }
 a.gp-link:hover {
   background: var(--oxblood); color: var(--parchment-soft); border-color: var(--oxblood);
-  transform: translateY(-1px);
+  transform: none;
 }
 a.gp-link:hover .gp-code, a.gp-link:hover .gp-name { color: var(--parchment-soft); }
 a.gp-link:hover .gp-ar { opacity: .9; }
@@ -272,23 +277,23 @@ a.gp-link:hover .gp-ar { opacity: .9; }
 .gp-link-static { cursor: default; }
 
 .gp-meta {
-  font-family: var(--mono); font-size: .54rem; letter-spacing: .1em;
+  font-family: var(--mono); font-size: var(--t-label); letter-spacing: .1em;
   text-transform: uppercase; color: var(--muted-warm); white-space: nowrap;
 }
 .gp-note {
-  font-size: .84rem; font-weight: 300; line-height: 1.55; color: var(--oxblood-warm);
+  font-size: var(--t-small); font-weight: 400; line-height: 1.55; color: var(--oxblood-warm);
   max-width: 72ch; overflow-wrap: anywhere;
 }
 
 /* honest open-state for an ungrounded convergence (C11/C14): mirrors .fm-none */
 .grounded-open {
-  font-family: var(--mono); font-size: .6rem; letter-spacing: .08em;
+  font-family: var(--mono); font-size: var(--t-label); letter-spacing: .08em;
   text-transform: uppercase; color: var(--muted-warm); font-style: normal;
   display: inline-flex; align-items: center; gap: 8px;
 }
 .grounded-open .dia {
   width: 5px; height: 5px; transform: rotate(45deg);
-  background: var(--border-strong); flex: 0 0 auto;
+  background: rgba(58, 18, 24, 0.55); flex: 0 0 auto;
 }
 
 /* ---------- mechanisms row: terminal layer ---------- */
@@ -299,16 +304,16 @@ a.gp-link:hover .gp-ar { opacity: .9; }
 @media (min-width: 880px) { .mech-grid { grid-template-columns: 1fr 1fr 1fr; } }
 .mech-cell {
   display: flex; align-items: baseline; gap: 10px; text-decoration: none;
-  padding: 9px 11px; border: 1px solid var(--border-soft); border-radius: 4px;
+  padding: 9px 11px; border: 1px solid var(--border-soft); border-radius: var(--radius);
   background: var(--parchment-soft);
   transition: background var(--dur-fast) ease, border-color var(--dur-fast) ease, transform var(--dur-fast) ease;
 }
 .mech-cell .mc-code {
-  font-family: var(--mono); font-size: .68rem; font-weight: 500; letter-spacing: .04em;
+  font-family: var(--mono); font-size: var(--t-label); font-weight: 500; letter-spacing: .04em;
   color: var(--muted-warm); flex: 0 0 30px;
 }
 .mech-cell .mc-name {
-  font-size: .92rem; font-weight: 400; color: var(--oxblood-ink); line-height: 1.25; min-width: 0;
+  font-size: var(--t-small); font-weight: 400; color: var(--oxblood-ink); line-height: 1.25; min-width: 0;
 }
 .mech-cell .mc-ar { margin-left: auto; font-family: var(--mono); opacity: .35; flex: 0 0 auto; }
 .mech-cell:hover {
@@ -317,13 +322,13 @@ a.gp-link:hover .gp-ar { opacity: .9; }
 .mech-cell:hover .mc-code { color: var(--teal-deep); }
 .mech-cell:hover .mc-ar { opacity: .7; }
 .mech-note {
-  margin-top: 14px; font-size: .9rem; font-weight: 300; line-height: 1.55;
+  margin-top: 14px; font-size: var(--t-small); font-weight: 400; line-height: 1.55;
   color: var(--oxblood-warm); max-width: 68ch;
 }
 
 /* graceful empty state if a layer renders nothing */
 .layer-empty {
-  font-family: var(--mono); font-size: .72rem; color: var(--muted-warm);
+  font-family: var(--mono); font-size: var(--t-label); color: var(--muted-warm);
   font-style: italic; padding: 8px 0;
 }
 
