@@ -161,10 +161,11 @@ main.dt :focus-visible{outline:2px solid var(--teal);outline-offset:2px}
 .dt-held-list{height:46vh;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;border-top:1px solid var(--rule)}
 .dt-held-list::-webkit-scrollbar{display:none}
 .dt-hl{padding:9px 0;border-bottom:1px solid var(--rule);font-size:.94rem;line-height:1.4;overflow-wrap:anywhere}
-.dt-hl q,.dt-row q{display:block;font-style:italic}
+.dt-hl em,.dt-row q{display:block;font-style:italic}
+.dt-hl strong{display:block}
 .dt-heldbox q{font-style:italic;color:var(--dim)}
 .dt-hl strong{font-weight:600}
-.dt-hl small,.dt-row small{font:400 .7rem/1.4 var(--mono);color:var(--dim);margin-left:8px}
+.dt-hl small,.dt-row small{display:block;font:400 .7rem/1.4 var(--mono);color:var(--dim)}
 .dt-hl span{display:block;color:var(--dim);font-size:.88rem}
 .dt-hl.in{border-left:3px solid var(--teal);padding-left:10px}
 .dt-hl.out{color:var(--dim)}

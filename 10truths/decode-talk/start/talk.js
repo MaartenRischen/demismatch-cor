@@ -292,7 +292,7 @@
     const chips = form.list.map((f) => { const b = btn('dt-chip', f.text, () => { if (on.has(f.id)) on.delete(f.id); else on.add(f.id); b.setAttribute('aria-pressed', String(on.has(f.id))); keep({ tapped: [...on] }); tell(); }); b.setAttribute('aria-pressed', String(on.has(f.id))); return b; });
     tell();
     const none = (ids, text) => { keep({ tapped: null }); say('', { picked: true, facts: ids, list: [text] }); };
-    return el('div', 'dt-facts', el('div', 'dt-opts', chips), el('div', 'dt-under', go, btn('dt-chip quiet', T.facts.none, () => none([], T.facts.none)), btn('dt-chip quiet', T.chat.skip, () => none(['skip'], T.chat.skipped))));
+    return el('div', 'dt-facts', el('div', 'dt-opts', chips), el('div', 'dt-under', go, btn('dt-chip quiet', T.facts.none, () => none([], T.facts.none)), btn('dt-chip quiet', T.facts.skip, () => none(['skip'], T.chat.skipped))), el('div', 'dt-priv', T.facts.type_instead));
   }
 
   // The wait of the first read, one true line at a time: their words, the system they are held against, how much there is on it, each
@@ -302,24 +302,24 @@
     const sys = all.filter((i) => i.t === 'held'), st = all.filter((i) => i.t === 'open'), out = [], done = new Set();
     for (const h of [...sys].sort((a, b) => (b.in ? 1 : 0) - (a.in ? 1 : 0) || a.n - b.n)) {
       if (!h.in) continue;
-      out.push(['h' + h.s, () => el('div', 'dt-hl in', h.said ? el('q', '', h.said) : null, el('strong', '', h.name), el('small', '', fill(T.held.findings, { n: h.found })), h.why ? el('span', '', h.why) : null)]);
+      out.push(['h' + h.s, () => el('div', 'dt-hl in', h.said ? el('em', '', fill(T.held.you_said, { said: h.said })) : null, el('strong', '', fill(T.held.against, { system: h.name, does: h.does })), el('small', '', fill(T.held.findings, { n: h.found, system: h.name })), h.why ? el('span', '', h.why) : null)]);
       for (const s of st.filter((x) => x.sys === h.name)) { done.add(s.id); out.push(['s' + s.id, () => heldStudy(s)]); }
     }
     const rest = st.filter((s) => !done.has(s.id)), no = sys.filter((h) => !h.in).sort((a, b) => a.n - b.n);
     while (rest.length || no.length) {
       const h = no.shift(), s = rest.shift();
-      if (h) out.push(['h' + h.s, () => el('div', 'dt-hl out', el('strong', '', h.name), el('small', '', fill(T.held.findings, { n: h.found })), el('span', '', T.held.out + ' ' + h.why))]);
+      if (h) out.push(['h' + h.s, () => el('div', 'dt-hl out', el('small', '', T.held.out_head), el('span', '', fill(T.held.out, { system: h.name, why: h.why })))]);
       if (s) out.push(['s' + s.id, () => heldStudy(s)]);
     }
     return out;
   }
-  const heldStudy = (s) => el('div', 'dt-hl study' + (s.kept ? ' used' : ''), link(s.url, s.title), el('small', '', [names(s.authors) || s.short, s.year, s.kept ? T.held.kept : T.held.aside].filter(Boolean).join(' · ')));
+  const heldStudy = (s) => el('div', 'dt-hl study' + (s.kept ? ' used' : ''), link(s.url, s.year ? fill(T.held.opening, { title: s.title, year: s.year }) : s.title), el('small', '', s.kept ? T.held.kept : T.held.aside));
   function heldLive(all) {
     let node = drawn.get('heldlive');
     if (!node) {
       const list = el('div', 'dt-held-list');
       list.setAttribute('aria-live', 'off');
-      node = { sig: '""', node: el('div', 'dt-wait dt-held', el('h3', '', T.held.head), el('div', 'dt-count'), list) };
+      node = { sig: '""', node: el('div', 'dt-wait dt-held', el('h3', '', T.held.box_title), el('div', 'dt-count'), list, el('div', 'dt-next')) };
       drawn.set('heldlive', node);
       told = 0;
     }
@@ -332,7 +332,10 @@
       const next = lines.find(([k]) => !has.has(k));
       if (next) { const n = next[1](); n.dataset.line = next[0]; n.classList.add('dt-new'); list.append(n); told++; list.scrollTop = list.scrollHeight; }
       const s = list.querySelectorAll('.in,.out').length, n = list.querySelectorAll('.study').length;
-      node.node.querySelector('.dt-count').textContent = fill(T.held.count, { s, n });
+      node.node.querySelector('.dt-count').textContent = s + ' / 24 · ' + fill(T.wait.act2_count, { n });
+      // Everything that happened has been told, and the read is still being written: that is what it says.
+      const rest = node.node.querySelector('.dt-next');
+      if (Boolean(next) === Boolean(rest.firstChild)) rest.replaceChildren(...(next ? [] : [work(T.held.working)]));
       telling = setTimeout(step, next ? 420 : 900);
     };
     if (!telling || !node.node.isConnected) { clearTimeout(telling); telling = setTimeout(step, 30); }
@@ -343,7 +346,8 @@
     const sys = all.filter((i) => i.t === 'held');
     if (!sys.length) return null;
     const inn = sys.filter((h) => h.in), top = inn.filter((h) => h.said).slice(0, 5);
-    return ['heldbox', [sys, all.filter((i) => i.t === 'open').length], () => el('div', 'dt-b dt-heldbox', el('h3', '', T.held.box_title), el('p', '', fill(T.held.box_line, { in: inn.length, out: sys.length - inn.length })),
+    const st = all.filter((i) => i.t === 'open');
+    return ['heldbox', [sys, st.length], () => el('div', 'dt-b dt-heldbox', el('h3', '', T.held.box_title), el('p', '', fill(T.held.box_line, { in: inn.length, opened: st.length, kept: st.filter((s) => s.kept).length })),
       top.length ? el('ul', '', top.map((h) => el('li', '', el('strong', '', h.name), ' ', el('q', '', h.said)))) : null,
       el('details', 'dt-hide-print', el('summary', '', el('span', 'is-shut', T.held.box_all), el('span', 'is-open', T.read.close)), heldLines(all).map((l) => l[1]())))];
   }
@@ -357,7 +361,7 @@
     if (live) out.push(['w0', 1, () => el('div', '', el('div', 'dt-note', T.free.pay_done), el('p', '', T.wait.intro))]);
     if (sys.length || live) out.push(['w1' + live, sys, () => el('div', 'dt-wait', act(1, T.wait.act1_head, T.wait.act1_sub),
       sys.length === 24 ? el('div', 'dt-count', sys.filter((s) => s.in).length === 1 ? T.wait.act1_done_one : fill(T.wait.act1_done, { in: sys.filter((s) => s.in).length })) : null,
-      [true, false].map((yes) => { const l = sys.filter((s) => s.in === yes); return l.length ? el('div', 'dt-rows ' + (yes ? 'in' : 'out'), el('b', '', yes ? T.wait.act1_in : T.wait.act1_out), l.map((s) => el('div', 'dt-row', el('strong', '', s.name + (s.does ? ': ' + s.does : '') + '. '), s.why, s.said ? el('q', '', s.said) : null, s.found ? el('small', '', fill(T.held.findings, { n: s.found })) : null))) : null; }),
+      [true, false].map((yes) => { const l = sys.filter((s) => s.in === yes); return l.length ? el('div', 'dt-rows ' + (yes ? 'in' : 'out'), el('b', '', yes ? T.wait.act1_in : T.wait.act1_out), l.map((s) => el('div', 'dt-row', el('strong', '', s.name + (s.does ? ': ' + s.does : '') + '. '), s.why, s.said ? el('q', '', s.said) : null, s.found ? el('small', '', fill(T.held.findings, { n: s.found, system: s.name })) : null))) : null; }),
       live && sys.length < 24 ? work(T.wait.act1_checking) : null)]);
     if (st.length) out.push(['w2' + live, [st.length, used, live && view.work ? view.work.stage : ''], () => {
       const list = (l) => { const n = el('div', 'dt-studies', l.sort((a, b) => b.n - a.n).map(studyRow)); n.tabIndex = 0; return n; };
