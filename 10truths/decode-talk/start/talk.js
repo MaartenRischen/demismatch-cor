@@ -229,6 +229,7 @@
     };
     // The full read opens with what is at work, then the chain (F11).
     group('sys', T.read.part_system, of((i) => i.t === 'system'), (s) => el('div', 'dt-sys', el('b', '', s.name + (s.does ? ': ' + s.does : '')), s.age ? el('em', '', fill(T.read.system_age, { age: s.age })) : null, el('span', '', s.text), sources(s.studies)));
+    if (!top && full && list.length) out.push([at + 'prehead', 1, () => el('div', 'dt-map-head', el('small', '', at === 'wide' ? T.wide.result_head : T.read.head))]);
     let first = true;
     for (const b of of((i) => i.t === 'box' && i.part !== 'good' && i.part !== 'own')) {
       const head = b.head || (first && full ? T.read.part_chain : '');
