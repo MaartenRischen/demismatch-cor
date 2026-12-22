@@ -82,8 +82,8 @@ a:focus-visible{outline:2.5px solid var(--teal);outline-offset:3px;border-radius
 /* the bar at the top of every site: six links with a small second line each, the teal Decode Talk button, More
    (Maarten, 18 Dec 2026, nav option 2; the phone bar of 22 Dec 2026).
    >=1160px: one oxblood row: Demismatch left, the six links, Decode Talk, More (seven further pages).
-   <1160px: Demismatch + Decode Talk + Menu; under it the six links in two rows of three, Mismatch, Decodes and Cor (a.s)
-   with their second line, the others as names. The bar sticks: it hides on the way down (.away) and comes back on the way
+   <1160px: Demismatch + Decode Talk + Menu; under it the six links in one row, each with its second line very small
+   and broken in two (.dl-b). The bar sticks: it hides on the way down (.away) and comes back on the way
    up as one slim row of names (.mini); the nav box keeps its height, so nothing on the page jumps. Menu opens one
    full-screen list of all 13 pages, each with a line.
    Every link stands once in the DOM. look/bar.py writes the markup and the small scroll script.
@@ -120,36 +120,37 @@ nav.doors .dmore-p a{display:flex;flex-direction:column;justify-content:center;g
 nav.doors .dmore-p a:hover{background:rgba(239,229,207,.11);color:#fff6e3}
 nav.doors .dmore-p a[aria-current]{background:rgba(196,150,44,.22);color:#fff6e3}
 @media (max-width:1159px){
-  html{scroll-padding-top:86px}
-  nav.doors{position:sticky;top:0;z-index:60;height:122px;background:none;pointer-events:none;transition:transform .22s ease}
+  html{scroll-padding-top:84px}
+  nav.doors{position:sticky;top:0;z-index:60;height:96px;background:none;pointer-events:none;transition:transform .22s ease}
   nav.doors.away{transform:translateY(-100%)}
   nav.doors .d-bar{position:relative;background:#3b1418;pointer-events:auto}
-  nav.doors .d-links{grid-row:2;grid-column:1 / -1;display:grid;grid-template-columns:auto auto auto;grid-template-rows:42px 28px;justify-content:space-between;gap:0 8px;height:76px;padding:0 var(--dg) 6px}
-  nav.doors .d-links a{order:2;display:flex;flex-direction:column;justify-content:center;gap:2px;color:#f3ead8}
-  nav.doors .d-links a.s{order:1}
+  nav.doors .d-links{grid-row:2;grid-column:1 / -1;display:flex;justify-content:space-between;gap:6px;height:50px;padding:0 var(--dg) 6px}
+  nav.doors .d-links a{flex:0 0 auto;display:flex;flex-direction:column;justify-content:flex-start;gap:2px;padding:4px 0 0;color:#f3ead8}
   nav.doors .d-links a[aria-current]{color:#e9c46a}
-  nav.doors .d-links .dl-t{font-size:clamp(14px,3.9vw,17px)}
-  nav.doors .d-links .dl-s{display:none}
-  nav.doors .d-links a.s .dl-s{display:block;font-size:clamp(10.5px,2.95vw,13px);line-height:1.1}
+  nav.doors .d-links .dl-t{font-size:clamp(12.2px,3.42vw,16px)}
+  nav.doors .d-links .dl-s{display:block;font-size:clamp(7.6px,2.14vw,11px);line-height:1.12}
+  nav.doors .d-links .dl-b{display:block}
   nav.doors.mini .d-bar{box-shadow:0 6px 14px rgba(15,4,6,.25)}
-  nav.doors.mini .d-links{display:flex;height:36px;gap:10px;padding:0 var(--dg) 4px}
-  nav.doors.mini .d-links .dl-t{font-size:clamp(12.5px,3.5vw,15px)}
-  nav.doors.mini .d-links a.s .dl-s{display:none}
+  nav.doors.mini .d-links{height:34px;padding:0 var(--dg) 4px}
+  nav.doors.mini .d-links a{justify-content:center;padding:0}
+  nav.doors.mini .d-links .dl-s{display:none}
   nav.doors .dmore-p{left:0;right:0;top:46px;padding:8px calc(var(--dg) - 8px) 24px}
   nav.doors .dmore-p a{min-height:48px;padding:6px 8px}
   nav.doors .dmore-p .dl-t{font-weight:400;font-size:16px}
   nav.doors:has(.dmore[open]){transform:none}
   nav.doors:has(.dmore[open]) .d-bar{height:100vh;height:100dvh;align-content:start;overflow-y:auto;overscroll-behavior:contain;background:#2a0c11;box-shadow:none}
   nav.doors:has(.dmore[open]) .d-links{display:flex;flex-direction:column;justify-content:flex-start;gap:0;height:316px;padding:8px calc(var(--dg) - 8px);background:none;border-top:1px solid rgba(239,229,207,.16)}
-  nav.doors:has(.dmore[open]) .d-links a{order:0;flex:0 0 50px;gap:4px;padding:0 8px;border-radius:5px}
+  nav.doors:has(.dmore[open]) .d-links a{flex:0 0 50px;justify-content:center;gap:4px;padding:0 8px;border-radius:5px}
   nav.doors:has(.dmore[open]) .d-links a[aria-current]{background:rgba(196,150,44,.22);color:#fff6e3}
   nav.doors:has(.dmore[open]) .d-links .dl-t{font-size:18px;font-weight:600}
-  nav.doors:has(.dmore[open]) .d-links .dl-s,nav.doors:has(.dmore[open]) .d-links a.s .dl-s{display:block;font-size:14px;line-height:1.15}
+  nav.doors:has(.dmore[open]) .d-links .dl-s{display:block;font-size:14px;line-height:1.15}
+  nav.doors:has(.dmore[open]) .d-links .dl-b{display:inline}
   nav.doors:has(.dmore[open]) .dmore-p{top:362px;border-top:1px solid rgba(239,229,207,.18)}
 }
 @media (min-width:600px) and (max-width:1159px){
-  nav.doors .d-links{justify-content:flex-start;column-gap:48px}
-  nav.doors.mini .d-links{gap:24px}
+  nav.doors .d-links{justify-content:flex-start;gap:28px}
+  nav.doors .d-links .dl-t{font-size:15px}
+  nav.doors .d-links .dl-s{font-size:10px}
 }
 @media (prefers-reduced-motion:reduce){nav.doors{transition:none}}
 nav.doors a:focus-visible,nav.doors summary:focus-visible,.dstrip a:focus-visible,.dstrip summary:focus-visible{outline:2px solid #c4962c;outline-offset:2px}
