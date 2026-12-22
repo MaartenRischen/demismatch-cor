@@ -58,6 +58,7 @@ window.DT_STRINGS = {
   "menu_restart_yes": "Delete and start over",
   "menu_restart_no": "Keep it",
   "menu_privacy": "What happens to my words",
+  "menu_how": "How it works",
   "menu_help": "Help in a crisis",
   "open_situation": "What is going on? One sentence is enough.",
   "open_world": "What in the world do you want decoded? Describe it, or paste the article.",
@@ -170,7 +171,8 @@ window.DT_STRINGS = {
    "seen in animals": "Seen in animals: not tested in people yet.",
    "argued, not yet tested": "Argued, not yet tested: a reasoned case that nobody has tested directly.",
    "contested": "Contested: there are studies on both sides."
-  }
+  },
+  "source_system_short": "Cor's page on {{name}}"
  },
  "followup": {
   "head": "Ask a follow-up, or push back",

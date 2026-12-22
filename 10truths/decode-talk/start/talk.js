@@ -196,7 +196,13 @@
   const names = (a) => { const l = String(a || '').split(/[,;]\s*/).filter(Boolean); return l.length > 3 ? l.slice(0, 3).join(', ') + ', et al.' : l.join(', '); };
   const dot = (s) => (/[.?!]$/.test(s) ? s : s + '.');
   const cite = (s) => (s.cor ? s.title : (s.year ? (names(s.authors) || s.short) + ' (' + s.year + '). ' : dot(names(s.authors) || s.short) + ' ') + dot(s.title));
-  const sources = (list) => (list && list.length ? el('ul', 'dt-src', list.map((s) => el('li', '', link(s.url, cite(s)), s.word ? el('span', 'dt-grade', s.word) : null))) : null);
+  const sources = (list) => (list && list.length ? el('ul', 'dt-src', list.map((s) => {
+    const a = link(s.url, cite(s));
+    if (s.cor && s.short) { a.dataset.long = s.title; a.dataset.short = s.short; }
+    return el('li', '', a, s.word ? el('span', 'dt-grade', s.word) : null);
+  })) : null);
+  // What Cor is stands at the first of its pages on the screen, and the short name at every later one.
+  const nameCor = () => $('thread').querySelectorAll('a[data-long]').forEach((a, i) => { const t = i ? a.dataset.short : a.dataset.long; if (a.textContent !== t) a.textContent = t; });
   const part = (t) => el('div', 'dt-part', t);
   const inside = (kids) => {
     return el('details', '', el('summary', '', el('span', 'is-shut', T.read.open), el('span', 'is-open', T.read.close)), kids);
@@ -396,6 +402,7 @@
     if (showWide) return;
     steady(() => {
       place($('thread'), flow);
+      nameCor();
       // The free read moves into its fold when the full one starts, and out again never.
       const fold = drawn.get('oldfree'), fm = drawn.get('freemap');
       if (fold && fold.node.isConnected && fm && fm.node.parentNode !== fold.node) fold.node.append(fm.node);
@@ -522,7 +529,7 @@
       const miss = el('div', 'dt-err', T.chat.consent_missing);
       miss.id = 'consent-miss'; miss.hidden = true; miss.setAttribute('role', 'alert');
       c.addEventListener('change', () => { if (c.checked) miss.hidden = true; });
-      kids.push(el('label', 'dt-consent', c, el('span', '', T.chat.consent)), miss, el('div', 'dt-priv', T.chat.privacy_short + ' ', link('../privacy.html', T.chat.menu_privacy)), el('div', 'dt-priv', T.landing.legal));
+      kids.push(el('label', 'dt-consent', c, el('span', '', T.chat.consent)), miss, el('div', 'dt-priv', T.chat.privacy_short + ' ', link('../privacy.html', T.chat.menu_privacy), ' · ', link('../how-it-works/', T.chat.menu_how)), el('div', 'dt-priv', T.landing.legal));
     }
     if (ask) kids.push(el('div', 'dt-priv', T.followup.head + ' · ' + fill(T.followup.left, { n: view.followups })));
     dock.replaceChildren(...kids);
