@@ -123,6 +123,7 @@
     }
     misses = 0;
     if (!r.ok) {
+      if (m.wide) keep({ wide: false });
       keep({ unsent: null, draft: m.picked ? me.draft : m.text });
       if (r.code === 404 || r.code === 401) { forget(); notice = T.chat.expired; }
       else if (r.code === 429 || r.full) notice = r.resetsAt ? fill(T.error.full_today_at, { time: clock(Date.parse(r.resetsAt)) }) : T.error.full_today;
@@ -415,7 +416,9 @@
       }
     }
     if (misses >= 2) flow.push(['offline', 1, () => el('div', 'dt-err', T.error.offline)]);
-    if (wideq && st === 'asking' && !me.unsent) flow.push(['widemain', 1, () => el('div', '', el('div', 'dt-q', T.wide.main), el('div', 'dt-under', btn('dt-btn go', T.wide.main_button, openWide), btn('dt-chip quiet', T.wide.main_talk, () => say(T.wide.main_talk, { picked: true }))))]);
+    // From the button straight to the questions; "Back" is the chat with its first question, and a way to the questions again (DT-126).
+    if (wideq && wideq.first && st === 'asking' && !me.unsent) flow.push(['wideagain', 1, () => el('div', 'dt-under', btn('dt-chip quiet', T.wide.main_button, openWide))]);
+    else if (wideq && st === 'asking' && !me.unsent) flow.push(['widemain', 1, () => el('div', '', el('div', 'dt-q', T.wide.main), el('div', 'dt-under', btn('dt-btn go', T.wide.main_button, openWide), btn('dt-chip quiet', T.wide.main_talk, () => say(T.wide.main_talk, { picked: true }))))]);
     const err = all.find((i) => i.t === 'error');
     if (err && !(view && view.busy)) flow.push(['err', [err.text, reading, err.over], () => (err.over ? el('div', 'dt-err', T.error.read_failed_twice + ' ' + (err.refunded ? T.error.refund_sent : T.error.refund_not_sent)) : el('div', 'dt-err', reading ? T.error.read_failed : err.text, el('br'), btn('dt-btn go', T.error.again, again)))]);
     if (notice) flow.push(['notice', notice, () => el('div', 'dt-err', notice)]);
@@ -463,7 +466,7 @@
   function savePdf() { const was = document.title; document.title = 'Decode Talk - ' + T.read.paper_title.toLowerCase(); print(); setTimeout(() => { document.title = was; }, 1000); }
 
   // The whole-life look: one page of short questions. The answers are kept on this device until they are sent.
-  let wideFor = '';
+  let wideFor = '', toTop = false;
   function drawWide(form) {
     const box = $('wide');
     box.hidden = !form;
@@ -509,6 +512,7 @@
     const back = btn('dt-chip quiet', T.wide.back, () => { if (history.state && history.state.wide) history.back(); else { keep({ wide: false }); draw(); } });
     box.replaceChildren(el('div', 'dt-under', back), el('h1', '', T.wide.head), el('p', '', T.wide.sub), form.known ? el('p', 'dt-note', fill(T.wide.known, { n: form.known })) : null,
       ...sets.flat().filter(Boolean), ask(T.wide.note, el('div', 'dt-box', note)), miss, go);
+    if (toTop) { toTop = false; scrollTo(0, 0); }
   }
   addEventListener('popstate', () => { if (me.wide) { keep({ wide: false }); draw(); } });
 
@@ -556,7 +560,8 @@
     const first = !me.id;
     const asks = Boolean(st === 'asking' && q);
     const ask = Boolean(st === 'full_ready' && view.followups > 0);
-    const on = !me.unsent && !sending && (first || asks || ask);
+    const back_ = st === 'asking' && [...items.values()].some((i) => i.t === 'wideq' && i.first && !i.gone);
+    const on = !me.unsent && !sending && (first || asks || ask || back_);
     const opts = asks && (Boolean(q.unit) || (Array.isArray(q.options) && q.options.length > 0));
     const showOpts = opts && noOptions !== q.id && (q.open || wantOptions === q.id);
     const sig = JSON.stringify([on, first, me.door, asks && q.id, showOpts, ask, view && view.followups, Boolean(mic), micNote, st === 'full_ready']);
@@ -567,7 +572,7 @@
     if (!on) { dock.replaceChildren(); return; }
     const t = el('textarea');
     t.id = 'box'; t.rows = innerWidth < 560 ? 2 : 1; t.value = me.draft || ''; t.maxLength = 20000;
-    t.placeholder = first || (asks && q.aside) ? T.chat.box : asks ? T.chat.box_answer : T.followup.box;
+    t.placeholder = first || back_ || (asks && q.aside) ? T.chat.box : asks ? T.chat.box_answer : T.followup.box;
     t.setAttribute('aria-label', t.placeholder);
     t.addEventListener('input', () => { grow(t); keep({ draft: t.value }); });
     const go = () => { if (agreed()) say(t.value); };
@@ -598,7 +603,7 @@
     if (showOpts && q.open) kids.push(...kids.splice(0, micNote ? 2 : 1));   // who taps gets the answers first and the box to type under them
     if (asks && !q.aside) kids.push(el('div', 'dt-under', opts && !q.open ? btn('dt-chip', showOpts ? T.chat.options_hide : T.chat.options, () => { if (showOpts) hide(); else { noOptions = ''; wantOptions = q.id; drawDock(); } }) : null, btn('dt-chip quiet', T.chat.skip, () => say(T.chat.skipped, { picked: true }))));
     if (first) {
-      if (me.door === 'situation') kids.push(el('div', 'dt-under', btn('dt-chip quiet', T.chat.vague, () => { if (agreed()) say('', { hard: true, picked: true }); }), btn('dt-chip quiet', T.chat.wide, () => { if (agreed()) say('', { wide: true, picked: true }); })));
+      if (me.door === 'situation') kids.push(el('div', 'dt-under', btn('dt-chip quiet', T.chat.vague, () => { if (agreed()) say('', { hard: true, picked: true }); }), btn('dt-chip quiet', T.chat.wide, () => { if (agreed()) { keep({ wide: true }); history.pushState({ wide: 1 }, ''); toTop = true; say('', { wide: true, picked: true }); } })));
       const c = el('input');
       c.type = 'checkbox'; c.id = 'consent'; c.checked = Boolean(ticked);
       const miss = el('div', 'dt-err', T.chat.consent_missing);

@@ -10,6 +10,9 @@ window.DT_STRINGS = {
   ],
   "placeholder": "What you take"
  },
+ "ask_age": {
+  "question": "How old are you?"
+ },
  "ask_which": {
   "question": "What is it called? If you don't know the name, what is it for?",
   "options": [
@@ -57,7 +60,7 @@ window.DT_STRINGS = {
   "price": "First read free. Full read $12, once, with 3 follow-up questions. No subscription. Adults 18+.",
   "danger": "In danger right now, or thinking of ending your life? This cannot help with that. Find a helpline in your country at findahelpline.com.",
   "lead": "Everything on this site comes out of Cor, an atlas of graded research on what humans need. Decode Talk uses that same source on your own life. It asks a few questions about what you said, then tells you what the research says is going on, with a link under each point to the findings it rests on.",
-  "who": "People use it when something in their life feels wrong, when they're curious why one part of it goes the way it does, or when they want the studies on a question of their own.",
+  "who": "People use it when something in their life feels wrong, or when they're curious why one part of it goes the way it does.",
   "door_world_limit": "Decode Talk can't look anything up, and what it knows stops some months back. It knows nothing about this week's news. For anything recent, describe what happened or paste the article.",
   "legal": "General information, not medical advice."
  },
