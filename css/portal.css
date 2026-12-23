@@ -720,3 +720,43 @@ body:is([data-page="reference"], [data-page="derivation"]) #main :is(
 #main#main:has(.obj-list) :is(.lr-lede, .lr-live, .lr-actions, .lr-block-head, .obj-list, .obj-toc) { max-width: none; }
 /* the cards on Reference hold up to 800 words: one card per row, at the full width */
 #main .ref-grid { grid-template-columns: minmax(0, 1fr); }
+
+/* ============================================================================
+   ONE LAYOUT (Maarten, 24 Dec 2026: "make the website look great and consistent"). From 960px up the text pages use the
+   whole frame like the rest of Cor: openings run the full width, a section has its heading in a 340px column at the
+   left and its text at the right (the layout of the system pages and of demismatch.com/for-ai/), cards and tables take
+   the full width. The same layout for demismatch.com is look/wide.css in the workspace. Below 960px nothing changes.
+   ============================================================================ */
+@media (min-width: 960px) {
+  #main#main :is(.eli-hero, .eli-lede, .lr, .lr-meta, .lr-live, .lr-audience, .lr-subtitle, .lr-lede, .lr-actions, .lr-fals-closing,
+    .lr-surface, .lr-body, .cx-lede, .cx-lede-bg, .cor-faq, .cor-faq-list, .cor-faq-a, .case-head, .case-figure, .case-body),
+  .shell.case-shell > :not(.masthead), .shell .case-shell > * { max-width: none; }
+
+  /* heading left, text right. The left parts float, so a page needs no extra wrappers. */
+  #main#main :is(.eli-sec, .lr-block-head, .case-block, .lr-body) { display: flow-root; max-width: none; padding-left: 396px; }
+  #main#main :is(.eli-sec > :is(.eli-kicker, .eli-sec-h), .lr-block-head > :is(.lr-eyebrow, h2), .case-block > .case-block-h, .lr-body > h2) {
+    float: left; clear: left; width: 340px; margin-left: -396px; margin-right: 56px; margin-bottom: 0; }
+  #main#main :is(.eli-sec-h, .lr-block-head > h2, .case-block-h) { margin-top: 0; }
+  #main#main .eli-kicker + .eli-sec-h, #main#main .lr-block-head > .lr-eyebrow + h2 { margin-top: 8px; }
+  #main#main .lr-block-head > .lr-lede { margin-top: 0; }
+  #main#main .lr-body > h2 { clear: both; margin-top: 36px; }
+  #main#main .lr-body > h2 + * { margin-top: 52px; }
+  #main#main .eli-sec :is(.eli-steps, .eli-nots, .eli-pull, .eli-takeaway, li) { max-width: none; }
+  #main#main .eli-steps + .eli-body { margin-top: 18px; }
+  #main#main .lr-core-grid { grid-template-columns: 1fr 1fr; }
+
+  /* the questions stand in two columns, as on demismatch.com/faq.html */
+  #main#main .cor-faq-list { display: grid; grid-template-columns: 1fr 1fr; gap: 0 32px; align-items: start; }
+  #main#main .cor-faq-list > :not(.cor-faq-item) { grid-column: 1 / -1; }
+  #main#main .cor-faq-list > .cor-faq-item:last-child { border-bottom: 0; }
+
+  /* the search logs */
+  #main#main.sl-main .lr-hero > *, #main#main.ch :is(.ch-names, .ch-fields, .ch-sub, .ch-note) { max-width: none; }
+  #main#main.sl-main > *, #main#main.sl-main .sl-log > * { max-width: none; }
+  #main#main .sl-list { columns: 2; column-gap: 56px; padding-left: 1.1em; }
+  #main#main .sl-list > li { break-inside: avoid; }
+}
+/* the highlighted lines on the case pages follow rule 6 like every other note: a teal rule, no box */
+#main .case-figure figcaption, #main .case-pull { background: none; border: 0; border-left: 3px solid var(--link); border-radius: 0; box-shadow: none; padding: 0 0 0 16px; }
+#main :is(.case-resolution, .case-contrast-col, .case-nav-link) { box-shadow: none; }
+#main .lr-hero .lr-title + .sl-sum { margin-top: 16px; }
