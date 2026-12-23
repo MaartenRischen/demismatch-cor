@@ -24,7 +24,7 @@
   }).map(function (m) {
     var n = m.studies || 0;
     return '<li class="sys-item"><a class="sys-a" href="mechanism.html#' + encodeURIComponent(m.code) + '">' +
-      '<span class="sys-code">' + num(m.code) + '</span>' +
+      '<span class="sys-code">' + esc(m.code) + '</span>' +
       '<span class="sys-name">' + esc(m.name) + '</span>' +
       '<span class="sys-n">' + n.toLocaleString("en-US") + '</span>' +
       '<span class="sys-bar" aria-hidden="true"><i style="width:' + (100 * n / most).toFixed(1) + '%"></i></span></a></li>';

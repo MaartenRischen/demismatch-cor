@@ -44,6 +44,10 @@
 /* two columns */
 .ch-two { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; }
 .ch-two p { margin: 0 0 12px; font-size: 18px; line-height: 1.55; }
+.ch-bar { margin: 0 0 14px; padding: 0 0 0 26px; font-size: 18px; line-height: 1.45; }
+.ch-bar li { padding: 4px 0; }
+.ch-bar li::marker { font: 400 13px/1 var(--mono); color: var(--teal); }
+#main.ch .ch-fields { max-width: 46em; margin: 0 0 16px; font-size: 18px; line-height: 1.55; }
 .ch-read { margin: 0; padding: 0; list-style: none; }
 #main.ch .ch-read a { display: block; padding: 13px 0 14px; border-top: 1px solid var(--line); color: var(--ink); text-decoration: none; }
 .ch-read li:last-child a { border-bottom: 1px solid var(--line); }
@@ -64,7 +68,7 @@
   .ch-search button { padding: 0 16px; }
   .ch-systems, .ch-two { grid-template-columns: minmax(0, 1fr); }
   .ch-two { gap: 0; }
-  #main.ch .sys-item a { grid-template-columns: 28px minmax(0, 1fr) auto; padding: 10px 0 11px; }
+  #main.ch .sys-item a { grid-template-columns: 36px minmax(0, 1fr) auto; padding: 10px 0 11px; }
   .sys-name { font-size: 18px; }
   .sys-bar { margin-top: 7px; }
 }

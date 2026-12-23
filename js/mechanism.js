@@ -597,7 +597,7 @@
     wrap.innerHTML = mechs.map(function (m) {
       var hg = hasGradient(m);
       return "<button class='mech-btn " + (hg ? "has-gradient" : "") + "' id='tab-" + esc(m.code) + "' role='tab' aria-selected='false' aria-controls='view' data-code='" + esc(m.code) + "' title='" + esc(m.code) + " - " + esc(m.name) + "'>" +
-        "<span class='code'>" + esc(m.code.slice(1)) + "</span><span class='nm'>" + clean(m.name) + "</span></button>";
+        "<span class='code'>" + esc(m.code) + "</span><span class='nm'>" + clean(m.name) + "</span></button>";
     }).join("");
     wrap.querySelectorAll(".mech-btn").forEach(function (b) {
       b.addEventListener("click", function () { navigate(b.getAttribute("data-code"), { push: true, scroll: true }); });
@@ -625,7 +625,7 @@
 
   function setActive(code) {
     var cur = document.getElementById("rail-toggle-cur"), cm = D.mechanismByCode(code);
-    if (cur && cm) cur.textContent = "System " + cm.code.slice(1) + " of " + D.mechanismsOrdered().length;
+    if (cur && cm) cur.textContent = cm.code + ", system " + cm.code.slice(1) + " of " + D.mechanismsOrdered().length;
     document.querySelectorAll("#switcher .mech-btn").forEach(function (b) {
       var on = b.getAttribute("data-code") === code;
       b.setAttribute("aria-selected", on ? "true" : "false");
