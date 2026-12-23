@@ -711,3 +711,12 @@ a.xref:hover { background: transparent; color: var(--ink); border-color: var(--l
 .site-footer .foot-canonical { font-size: 14px; margin: 0 0 8px; }
 .site-footer .foot-canonical a { color: var(--link); }
 .site-footer .ft-dt { margin: 0 0 16px; }
+
+/* Reference, Objections and Derivation at the full width of the page, like the Gap (Maarten, 24 Dec 2026: "no reason to
+   make narrow websites"). Width only: nothing else on these pages changes. */
+body:is([data-page="reference"], [data-page="derivation"]) #main :is(
+  .ref-lead, .ref-sec-head, .ref-sec-blurb, .ref-cases-intro, .ref-prose, .ref-resolution, .cor-fold,
+  .deriv-lead, .deriv-lead-how, .deriv-note, .node-statement, .node-forced, .node-scope, .node-more, .grounded, .gp-note, .mech-note),
+#main#main:has(.obj-list) :is(.lr-lede, .lr-live, .lr-actions, .lr-block-head, .obj-list, .obj-toc) { max-width: none; }
+/* the cards on Reference hold up to 800 words: one card per row, at the full width */
+#main .ref-grid { grid-template-columns: minmax(0, 1fr); }
