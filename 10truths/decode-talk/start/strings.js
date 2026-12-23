@@ -129,16 +129,41 @@ window.DT_STRINGS = {
    "What humans evolved with, what people have now instead and why that is a problem."
   ],
   "science_get_mis": [
-   "The {{n}} mismatches",
+   "The other {{n}} mismatches",
    "Where the world we live in now differs from the one humans evolved with."
   ],
   "science_get_mis_one": [
-   "The mismatch",
+   "The other mismatch",
    "Where the world we live in now differs from the one humans evolved with."
   ],
+  "science_get_then": [
+   "What it was for",
+   "What it did for people in the life they lived for nearly all of human history."
+  ],
+  "world_get_whole": [
+   "The whole answer",
+   "{{about}}"
+  ],
+  "get_whole_plain": "What the short answer leaves open, step by step.",
   "science_get_now": [
    "What it does now",
    "What is still the same, and what the world has done with it."
+  ],
+  "get_deep": [
+   "More on the biggest one",
+   "What exactly settles this need, and what that means in your days."
+  ],
+  "world_get_deep": [
+   "More on the biggest one",
+   "What exactly settles this need, and where this stops short of it."
+  ],
+  "science_get_works": [
+   "How it works, step by step",
+   "What sets it off, what the brain does then and what makes it stop."
+  ],
+  "science_get_old": [
+   "How old it is",
+   "How far back it goes, by what is known about animals and people."
   ],
   "get_weigh": [
    "How your brain weighs it",
@@ -167,17 +192,17 @@ window.DT_STRINGS = {
   ],
   "get_small": [
    "What the small things show",
-   "{{list}}. A few lines on each."
+   "{{list}}. What there is to see in each of them."
   ],
   "world_get_small": [
    "What the small things show",
-   "{{list}}. A few lines on each."
+   "{{list}}. What there is to see in each of them."
   ],
   "get_small_more": "{{list}} and {{n}} more",
-  "get_small_plain": "The things you mentioned in passing, and a few lines on each.",
+  "get_small_plain": "The things you mentioned in passing, and what there is to see in them.",
   "get_part": [
-   "Your own part",
-   "What you do in it yourself, and what is already good."
+   "Your own part, and what already matches",
+   "What you do in it yourself, and what in your days is good for you as it is."
   ],
   "get_part_own": [
    "Your own part",
@@ -185,23 +210,23 @@ window.DT_STRINGS = {
   ],
   "get_part_fits": [
    "What already matches",
-   "What in your days is already what a human needs."
+   "What in your days is good for you as it is."
   ],
   "world_get_part": [
    "What they get right, and what they leave out",
-   "Where it gives people what they need, and where it doesn't."
+   "What is good in it for people, and what it leaves out or costs."
   ],
   "world_get_part_own": [
    "What they leave out",
-   "Where it doesn't give people what they need."
+   "What it leaves out or costs."
   ],
   "world_get_part_fits": [
    "What they get right",
-   "Where it gives people what they need."
+   "What is good in it for people."
   ],
   "science_get_against": [
-   "What speaks against it",
-   "What is still open about this answer."
+   "What is still open",
+   "What nobody knows yet, or where the answer holds less."
   ],
   "get_real": [
    "{{N}} more things you can do",
@@ -229,8 +254,8 @@ window.DT_STRINGS = {
    "A way to see it around you this week."
   ],
   "get_cor": [
-   "All 24 systems, one by one",
-   "Which ones are part of this, which ones are not, and why."
+   "All 24 systems, checked",
+   "Which ones are part of this, and what they have to do with it."
   ],
   "get_ask": [
    "Three questions, and a PDF to keep",
@@ -318,6 +343,7 @@ window.DT_STRINGS = {
   "takes": "What you take",
   "med_head": "About medication",
   "fits": "What already matches",
+  "whole": "The whole answer",
   "world_fits": "What they get right",
   "own": "Your part",
   "world_own": "What they leave out",
@@ -331,19 +357,25 @@ window.DT_STRINGS = {
   "science_answer": "The answer",
   "science_then": "What it was for",
   "science_now": "What it does now",
-  "against": "What speaks against it",
+  "against": "What is still open",
+  "deep": "What settles it",
+  "science_works": "How it works, step by step",
+  "science_old": "How old it is, and what other animals do",
+  "say": "Say",
+  "or": "Or",
   "more": "Read on",
   "know": "How we know",
   "rests": "This read rests on {{k}} of the 24 systems in Cor. Together they hold {{w}} studies. A system is in Cor because research from different fields keeps coming out at the same thing: experiments, brain research, other animals, life in hunter-gatherer camps, and large groups of people followed for years. Open a system to see everything Cor has on it, also what is contested.",
   "studies": "{{n}} studies",
-  "all24": "All 24 systems, checked against what {{what}}",
+  "all24": "We checked all 24 systems against what {{what}}. These have a part in it.",
   "told": "you told us",
   "world_told": "you asked about",
   "science_told": "you asked",
   "sys_missing": "Missing or strained",
   "sys_matched": "Matched",
   "sys_used": "Also used in this read",
-  "sys_out": "Not part of this",
+  "sys_out": "The other {{n}} systems have no part in this",
+  "sys_out_one": "One system has no part in this",
   "conversation": "The conversation this read is based on",
   "conversation_paper": "Your conversation",
   "keep_head": "Keep your read",

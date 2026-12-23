@@ -71,7 +71,7 @@ window.DT_READ = (() => {
     return s;
   }
   const way = (w, on) => el('section', on ? 'rd-on' : '', el('h3', '', w.name), el('b', '', T().brings), el('p', '', w.brings), el('b', '', T().costs), el('p', '', w.costs), on ? el('em', '', T().pick) : null);
-  const step = (p, i) => el('section', '', el('i', '', String(i + 1)), el('div', '', el('h3', '', p.do), paras(p.how)));
+  const step = (p, i) => el('section', '', el('i', '', String(i + 1)), el('div', '', el('h3', '', p.do), paras(p.how), p.say ? el('p', 'rd-say', el('b', '', T().say + ':'), ' "' + p.say + '"') : null, p.or ? el('p', 'rd-or', el('b', '', T().or + ':'), ' ' + p.or) : null));
   const GROUP = { Safety: 'body', Food: 'body', Health: 'body', Sex: 'kin', Partner: 'kin', Family: 'kin', Belonging: 'ppl', Standing: 'ppl', Reciprocity: 'ppl', Resources: 'have', Home: 'have', Information: 'know', Skills: 'know' };
   const chip = (t, on) => el('span', 'rd-g-' + (GROUP[t] || 'have') + (on ? ' rd-on' : ''), t);
 
@@ -97,22 +97,25 @@ window.DT_READ = (() => {
 
     if (all) add('msg', [v.count, get('answer')], () => el('p', 'rd-msg', message(door, v.count, get('answer'))));
     if (v.label && all && door !== 'situation') add('label', v.label, () => named(v.label));
-    if (science) for (const k of ['answer', 'then', 'now']) { const p = get(k); if (p && (all || p.dim)) { head(k); plain(k, p); } }
+    if (science) for (const k of ['answer', 'works', 'then', 'old', 'now']) { const p = get(k); if (p && (all || p.dim)) { head(k); plain(k, p); } }
     // A mismatch keeps the number it had in the free read, also where that one is not drawn again.
     const ms = v.m.map((s, i) => [get('m:' + s), i]).filter((x) => x[0]);
     if (ms.length && all) add('h-m', [v.count, door], () => part(many(label(door, 'm_one'), label(door, 'm_many'), ms.length)));
-    ms.forEach(([p, i]) => { if (!all && !p.dim) return; const l = first(p); add('m:' + p.s, [p, i, l], () => wrap(p, mismatch(p, i, { life: label(door, 'life'), alone: ms.length === 1, list: () => l }))); });
+    const more = () => { const p = get('deep'); if (!p || (!all && !p.dim)) return; const l = first(p); add('deep', [p, l], () => wrap(p, box('rd-pl', el('h3', '', T().deep), paras(p.text), record(p.card, l, p.dim)))); };
+    ms.forEach(([p, i], at) => { if (!all && !p.dim) { if (!at) more(); return; } const l = first(p); add('m:' + p.s, [p, i, l], () => wrap(p, mismatch(p, i, { life: label(door, 'life'), alone: ms.length === 1, list: () => l }))); if (!at) more(); });
     const sf = get('safe');
     if (sf && (all || sf.dim)) add('safe', sf, () => box('rd-pl rd-care', el('h3', '', T().safe), paras(sf.text)));
     const ask = get('ask');
     if (ask && (all || ask.dim)) { add('h-ask', ask.head, () => part(ask.head)); plain('ask', ask); }
+    const wh = get('whole');
+    if (wh) { head('whole'); plain('whole', wh); }
     if (v.label && all && door === 'situation') add('label', v.label, () => named(v.label));
     if (v.small.length) { head('small'); const ps = v.small.map(get).filter(Boolean); add('small', ps, () => { const n = box('rd-pl rd-sm', ps.map((p) => { const b = [el('h3', '', p.said), ...paras(p.means)]; if (p.dim) b.slice(1).forEach((x) => { x.classList.add('rd-blur'); x.setAttribute('aria-hidden', 'true'); }); return b; })); return n; }); }
     const tp = get('topics');
     if (tp) add('topics', tp, () => wrap(tp, el('section', 'rd-ab', el('b', '', T().about), el('p', 'rd-ch', tp.main.map((t) => chip(t, true)), tp.also.map((t) => chip(t))), el('p', '', tp.text))));
     const af = get('after');
     // A read about the world speaks of "their brains"; when the text says "your brain", the heading over it does too.
-    const whose = (p) => (door === 'world' && /\byou\b|\byour brain\b/i.test(p.text || '') ? 'situation' : door);
+    const whose = (p) => (door === 'world' && /\byour brain\b/i.test(p.text || '') ? 'situation' : door);
     const headOf = (p, k) => { const d = whose(p); add('h-' + k, [d, k], () => el('div', '', arrow(), part(label(d, k), k))); };
     if (af) { headOf(af, 'after'); plain('after', af); }
     const sc = get('scale');
@@ -123,7 +126,7 @@ window.DT_READ = (() => {
     }
     const tk = get('takes');
     if (tk || v.med) { head('takes'); add('takes', [tk, v.med], () => { const n = box('rd-pl', tk ? paras(tk.text) : null, v.med ? medicine(v.med) : null); return tk ? wrap(tk, n) : n; }); }
-    for (const [k, cls] of [['fits', 'rd-ok'], ['own', 'rd-own']]) { const p = get(k); if (p) { const d = whose(p); add('h-' + k, [d, k], () => part(label(d, k))); plain(k, p, cls); } }
+    for (const [k, cls] of [['fits', 'rd-ok'], ['own', 'rd-own']]) { const p = get(k); if (p) { add('h-' + k, [door, k], () => part(label(door, k))); plain(k, p, cls); } }
     const ag = get('against');
     if (ag) { head('against'); plain('against', ag); }
     const id = get('ideal');
@@ -168,7 +171,12 @@ window.DT_READ = (() => {
     const o = f.offer, d = f.door === 'situation' ? '' : f.door + '_', has = new Set(o.has), out = [];
     const row = (icon, key, v = {}, text) => { const l = lines(d + key) || lines(key); if (l) out.push([icon, fill(l[0], v), fill(text || l[1], v)]); };
     const n = (k) => ({ n: words(k), N: Words(k) });
+    if (has.has('whole')) row('know', 'get_whole', { about: o.whole }, o.whole ? '' : lines('get_whole_plain'));
+    if (has.has('works')) row('know', 'get_works');
+    if (has.has('then')) row('after', 'get_then');
+    if (has.has('old')) row('after', 'get_old');
     if (has.has('now')) row('ideal', 'get_now');
+    if (has.has('deep')) row('know', 'get_deep');
     if (o.others) row('get-mis', o.others === 1 ? 'get_mis_one' : 'get_mis', n(o.others));
     if (has.has('scale')) row('weigh', 'get_weigh', o.scale ? { a: o.scale[0], b: o.scale[1] } : {}, o.scale ? '' : lines('get_weigh_plain'));
     if (has.has('after')) row('after', 'get_after');
@@ -182,13 +190,15 @@ window.DT_READ = (() => {
   }
   const offer = (f, button, terms) => el('section', 'rd-gx', el('h2', '', lines('get_head')), el('ul', '', getRows(f).map(([i, t, d]) => el('li', '', el('span', 'rd-gi', svg(ICON[i])), el('div', '', el('b', '', t), el('p', '', d))))), button, el('p', 'rd-gs', terms));
 
-  // "How we know": the systems the read rests on, then all 24 with a reason, folded.
+  // "How we know": the systems the read rests on, then what each system in it has to do with this person, and the others by name, folded.
   function basis(b, door) {
-    const groups = [['missing', T().sys_missing], ['matched', T().sys_matched], ['used', T().sys_used], ['out', T().sys_out]];
+    const groups = [['missing', T().sys_missing], ['matched', T().sys_matched], ['used', T().sys_used]], out = b.all.filter((x) => x.state === 'out');
+    const name = (x, after) => go('https://cor.demismatch.com/mechanism.html#' + x.s, x.plain + after);
     return el('section', 'rd-refs', part(T().know, 'know'), el('p', 'rd-kn', fill(T().rests, { k: b.rests.systems.length, w: num(b.rests.works) })),
       el('ul', 'rd-knl', b.rests.systems.map((s) => el('li', '', go(s.url, s.plain), el('span', '', fill(T().studies, { n: num(s.n) }))))),
-      el('details', 'rd-why rd-sysl', el('summary', '', fill(T().all24, { what: label(door, 'told') })),
-        groups.map(([k, h]) => { const l = b.all.filter((x) => x.state === k); return l.length ? [el('h4', '', h), l.map((x) => el('p', '', go('https://cor.demismatch.com/mechanism.html#' + x.s, x.plain + '.'), x.why ? ' ' + x.why : ''))] : null; })));
+      el('div', 'rd-sysl', el('p', '', fill(T().all24, { what: label(door, 'told') })),
+        groups.map(([k, h]) => { const l = b.all.filter((x) => x.state === k); return l.length ? [el('h4', '', h), l.map((x) => el('p', '', name(x, '.'), x.why ? ' ' + x.why : ''))] : null; })),
+      out.length ? el('details', 'rd-why', el('summary', '', many(T().sys_out_one, T().sys_out, out.length)), el('p', '', out.map((x, i) => [name(x, ''), i < out.length - 1 ? ', ' : '.']))) : null);
   }
   // An answer to a follow-up question. listed: the systems whose studies stand in the read above already.
   const answer = (a, listed) => box('rd-pl rd-fq', paras(a.text), a.label ? [el('h3', '', a.label.head), ...paras(a.label.text)] : null, a.med ? medicine(a.med) : null, record(a.card, a.card && !listed.has(a.card.s)), page(a.link));
