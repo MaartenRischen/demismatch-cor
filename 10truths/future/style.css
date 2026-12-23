@@ -7,6 +7,13 @@ h1,h2,h3,p,ol,ul{margin:0}
 
 .hd{padding:0 0 clamp(34px,5vw,56px)}
 .hd .lead{margin:22px 0 0}
+.hd-g{margin-top:28px;max-width:520px}
+.hd-g svg{display:block;width:100%;height:auto}
+@media (min-width:900px){
+  .hd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);gap:0 56px}
+  .hd .pg-k,.hd .pg-t{grid-column:1/-1}
+  .hd-g{margin-top:22px}
+}
 
 .tx{font:400 var(--t-body)/1.55 var(--serif)}
 .num{flex:none;width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--bg);display:flex;align-items:center;justify-content:center;font:600 15px/1 var(--serif);margin-top:4px}
