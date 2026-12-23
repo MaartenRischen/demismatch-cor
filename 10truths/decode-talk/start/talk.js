@@ -46,8 +46,10 @@
   const keep = (o) => { me = { ...me, ...o }; store.set(me); };
 
   const DOORS = ['situation', 'world', 'science'];
+  let ways = ['situation'];   // the ways in that the server has open (/config, DT_DOORS). Only their own situation since DT-125.
   const asked = new URLSearchParams(location.search);
-  if (!me.id) me.door = DOORS.includes(asked.get('door')) ? asked.get('door') : me.door || 'situation';
+  const wanted = DOORS.includes(asked.get('door')) ? asked.get('door') : me.door || 'situation';
+  if (!me.id) me.door = 'situation';
 
   let v = 0, view = null, items = new Map(), wantOptions = '', noOptions = '', notice = '', restarting = false, paying = false, opened = null;
 
@@ -329,7 +331,10 @@
     const list = talkOf(all).filter((i) => i.n < upTo - 1 || upTo === Infinity);
     return ['talkfold', list.map((i) => i.id), () => el('details', 'dt-old', el('summary', '', T.read.conversation), list.map(turnNode))];
   }
-  const turnNode = (i) => (i.t === 'me' ? bubble(i.text, i.picked) : i.t === 'note' ? el('div', 'dt-line', i.text) : el('div', 'dt-q', i.k ? el('small', '', fill(T.chat.counter, { n: i.k, max: Math.max(i.k, (view && view.max) || 5) })) : null, i.text));
+  // A question about the world or about humans in general, while only the own situation is open (DT-125): one line, and the pages that fit.
+  const aside = (i) => el('div', 'dt-q dt-aside', el('p', '', T.chat.only_own + (i.news ? ' ' + T.chat.only_own_news : '')), i.care ? el('p', '', T.chat.only_own_care) : null,
+    el('p', '', i.links.length ? T.chat.only_own_pages : T.chat.only_own_none), el('ul', '', (i.links.length ? i.links : [{ url: 'https://demismatch.com/decodes/', title: T.chat.only_own_all }]).map((l) => el('li', '', link(l.url, l.title), l.line ? el('span', '', l.line) : null))), el('p', '', T.chat.only_own_go));
+  const turnNode = (i) => (i.t === 'me' ? bubble(i.text, i.picked) : i.t === 'note' ? el('div', 'dt-line', i.text) : i.aside ? aside(i) : el('div', 'dt-q', i.k ? el('small', '', fill(T.chat.counter, { n: i.k, max: Math.max(i.k, (view && view.max) || 5) })) : null, i.text));
 
   function draw() {
     const all = [...items.values()].filter((i) => !i.gone).sort((a, b) => a.n - b.n);
@@ -341,7 +346,7 @@
     $('restart').hidden = !talking;
     const doors = $('doors');
     doors.hidden = talking || Boolean(me.unsent);
-    if (!doors.hidden) doors.replaceChildren(...DOORS.map((d) => { const b = btn('dt-door', T.landing['door_' + d], () => { keep({ door: d }); draw(); }); b.setAttribute('aria-pressed', String(me.door === d)); return b; }),
+    if (!doors.hidden) doors.replaceChildren(...(ways.length > 1 ? ways : []).map((d) => { const b = btn('dt-door', T.landing['door_' + d], () => { keep({ door: d }); draw(); }); b.setAttribute('aria-pressed', String(me.door === d)); return b; }),
       el('div', 'dt-doorline', T.landing['door_' + me.door + '_line'], me.door === 'world' ? el('p', '', T.landing.door_world_limit) : null));
 
     const door = (view && view.door) || me.door;
@@ -550,7 +555,7 @@
     if (!on) { dock.replaceChildren(); return; }
     const t = el('textarea');
     t.id = 'box'; t.rows = innerWidth < 560 ? 2 : 1; t.value = me.draft || ''; t.maxLength = 20000;
-    t.placeholder = first ? T.chat.box : asks ? T.chat.box_answer : T.followup.box;
+    t.placeholder = first || (asks && q.aside) ? T.chat.box : asks ? T.chat.box_answer : T.followup.box;
     t.setAttribute('aria-label', t.placeholder);
     t.addEventListener('input', () => { grow(t); keep({ draft: t.value }); });
     const go = () => { if (agreed()) say(t.value); };
@@ -579,7 +584,7 @@
       kids.push(el('div', 'dt-priv', T.chat.many), el('div', 'dt-opts' + (short ? ' two' : ''), q.options.map((o) => { const b = btn('dt-chip', o, () => { if (on.has(o)) on.delete(o); else on.add(o); b.setAttribute('aria-pressed', String(on.has(o))); send_.disabled = !on.size; }); b.setAttribute('aria-pressed', 'false'); return b; })), el('div', 'dt-under', send_, btn('dt-chip quiet', T.chat.options_none, () => say(T.chat.options_none, { picked: true }))));
     } else if (showOpts) kids.push(el('div', 'dt-opts', q.options.map((o) => btn('dt-chip', o, () => say(o, { picked: true }))), btn('dt-chip quiet', T.chat.options_none, () => { if (q.open) return say(T.chat.options_none, { picked: true }); hide(); $('box').focus(); })));
     if (showOpts && q.open) kids.push(...kids.splice(0, micNote ? 2 : 1));   // who taps gets the answers first and the box to type under them
-    if (asks) kids.push(el('div', 'dt-under', opts && !q.open ? btn('dt-chip', showOpts ? T.chat.options_hide : T.chat.options, () => { if (showOpts) hide(); else { noOptions = ''; wantOptions = q.id; drawDock(); } }) : null, btn('dt-chip quiet', T.chat.skip, () => say(T.chat.skipped, { picked: true }))));
+    if (asks && !q.aside) kids.push(el('div', 'dt-under', opts && !q.open ? btn('dt-chip', showOpts ? T.chat.options_hide : T.chat.options, () => { if (showOpts) hide(); else { noOptions = ''; wantOptions = q.id; drawDock(); } }) : null, btn('dt-chip quiet', T.chat.skip, () => say(T.chat.skipped, { picked: true }))));
     if (first) {
       if (me.door === 'situation') kids.push(el('div', 'dt-under', btn('dt-chip quiet', T.chat.vague, () => { if (agreed()) say('', { hard: true, picked: true }); }), btn('dt-chip quiet', T.chat.wide, () => { if (agreed()) say('', { wide: true, picked: true }); })));
       const c = el('input');
@@ -615,4 +620,9 @@
   draw();
   if (me.id && cs) { paying = true; call('/talk/' + me.id + '/paid', { checkoutSessionId: cs }, 20000).catch(() => {}).finally(() => { paying = false; look(); }); }
   if (me.id) look(); else if (me.unsent) send(me.unsent);
+  // The two other ways in show only when the server has them open.
+  if (!me.id && !me.unsent) call('/config').then((r) => {
+    ways = DOORS.filter((d) => d === 'situation' || (r.doors && r.doors[d]));
+    if (ways.length > 1 && !me.id && !me.unsent) { me.door = ways.includes(wanted) ? wanted : 'situation'; draw(); }
+  }).catch(() => {});
 })();
