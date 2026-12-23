@@ -10,9 +10,12 @@ h1,h2,h3,p,ol,ul{margin:0}
 .hd-g{margin-top:28px;max-width:520px}
 .hd-g svg{display:block;width:100%;height:auto}
 @media (min-width:900px){
-  .hd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);gap:0 56px}
+  /* desktop: the opening text is set larger and stands level with the middle of the picture, so no empty
+     field is left under it (Maarten, 24 Dec 2026: "That looks really weird on desktop") */
+  .hd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:0 64px;align-items:center}
   .hd .pg-k,.hd .pg-t{grid-column:1/-1}
-  .hd-g{margin-top:22px}
+  .hd .lead{margin:0;font-size:clamp(1.3rem,1.75vw,1.5rem);line-height:1.5}
+  .hd-g{margin-top:14px}
 }
 
 .tx{font:400 var(--t-body)/1.55 var(--serif)}
