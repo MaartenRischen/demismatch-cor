@@ -36,9 +36,10 @@ jobs:
       - name: Fill Cor's counts from the snapshot (scripts/corcounts.py, OB 6383)
         run: python3 source/scripts/corcounts.py source/10truths
 
+      # --checksum: both checkouts can get the same second, so an edit that keeps a file's size was skipped (23 Dec 2026)
       - name: Sync 10truths/ to destination root
         run: |
-          rsync -av --delete --exclude '.git' source/10truths/ dest/
+          rsync -av --checksum --delete --exclude '.git' source/10truths/ dest/
 
       - name: Commit and push if changed
         working-directory: dest
