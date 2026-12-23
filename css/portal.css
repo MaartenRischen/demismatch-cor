@@ -503,9 +503,12 @@ a.xref:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
 .pv-paper .hero-paper-label, .pv-paper .hero-paper-meta { display: block; }
 
 /* ----------------------------------------------------------- the gap ---- */
-/* one column at reading width: a visitor who lands on a record reads one card */
-.pv-gap .gap-cards { grid-template-columns: 1fr; max-width: var(--reading-maxw); margin: 0; }
-.pv-gap .gap-domain-head { max-width: var(--reading-maxw); margin-left: 0; margin-right: 0; }
+/* one column at the full width of the page, like the menu block above it (Maarten, 24 Dec 2026) */
+.pv-gap .gap-cards { grid-template-columns: minmax(0, 1fr); max-width: none; margin: 0; }
+.pv-gap .gap-domain-head { max-width: none; margin-left: 0; margin-right: 0; }
+.pv-gap .gap-card .cor-fold { max-width: none; }
+.pv-gap #main .gap-intro .gap-lead { max-width: none; }
+.pv-gap .gap-body { max-width: none; padding-left: 0; padding-right: 0; }
 .pv-gap .gap-card { scroll-margin-top: 3.2rem; }
 .pv-gap .gap-card:target { border-color: var(--teal); box-shadow: var(--shadow-card); }
 
