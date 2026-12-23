@@ -8,6 +8,8 @@ and this script fills it from Cor's snapshot (data/snapshot.json, the file the C
     foundations, mechanisms, convergences, researchers, gaps   (counts.<key>)
     people        the people the full list on reference.html#ref-thinkers prints: the researcher records spelled out by
                   js/people-data.js, frameworks left out, a person in two records counted once (19 Dec 2026)
+    authors       the different people who wrote the studies and books in Cor: surname plus first initial over every
+                  work's author line, so two people who share both count once (23 Dec 2026). Print it as "thousands".
     baseline      records of how humans lived (counts.eea_parameters)
     challenges    records Cor counts against itself (counts.challenges)
     changed, knocked_down, weaker, set_aside   criticism.counts.<key>: Cor's sentences changed, findings that did not
@@ -33,6 +35,7 @@ import json
 import os
 import re
 import sys
+import unicodedata
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 IN = re.compile(r'<[^>]*\bdata-cor-in="([\w ]+)"[^>]*>')
@@ -64,6 +67,8 @@ def counts(snapshot=None, objections_html=None):
     tables = snap.get('tables') or {}
     if tables.get('researchers') is not None:
         out['people'] = len(people(tables['researchers']))
+    if tables.get('works'):
+        out['authors'] = len(authors(tables['works']))
     # Systems a convergence forces, and the rest (associated), counted from the rows (step 5, 15 Dec 2026).
     if tables.get('convergences') is not None:
         forced = {(r.get('forces_mechanism') or '').strip() for r in tables['convergences']} - {''}
@@ -91,6 +96,48 @@ def people(records):
         for p in table['people'].get(raw, [['', raw]]):
             names.add((p[0] + ' ' + p[1]).strip())
     return names
+
+
+INITIALS = re.compile(r'^(?:[A-Z]\.?[- ]?){1,5}$')
+NAMED = re.compile(r"^(.*?[a-z'].*?)\s+((?:[A-Z]\.?[- ]?){1,4})$")
+
+
+def authors(works):
+    """Every different author in the author lines of the works, as (surname, first initial). Two ways of writing are in
+    use: "Tooby J, Cosmides L" and "van Vugt, M., Colarelli, S. M.". A name without an initial (a consortium, a bare
+    surname) is left out."""
+    found = set()
+
+    def add(surname, initials):
+        k = re.sub('[^a-z]', '', surname.lower())
+        i = re.sub('[^A-Z]', '', initials)
+        if len(k) > 1 and i:
+            found.add((k, i[0]))
+    for w in works:
+        a = unicodedata.normalize('NFKD', w.get('authors') or '').replace('\u2019', "'")
+        a = ''.join(ch for ch in a if not unicodedata.combining(ch))
+        a = re.sub(r'\(.*?\)|\bet al\b\.?|\beds?\.|\b[JS]r\b\.?|\bIII?\b|\.\.\.|\u2026', '', a)
+        a = re.sub(r'\s+(?:&|and)\s+', ', ', a).replace('&', ',')
+        for chunk in a.split(';'):
+            parts = [x.strip() for x in chunk.split(',')]
+            parts = [x if INITIALS.match(x) else x.strip(' .') for x in parts]
+            parts = [x for x in parts if x]
+            i = 0
+            while i < len(parts):
+                x, nxt = parts[i], parts[i + 1] if i + 1 < len(parts) else ''
+                m = NAMED.match(x)
+                if INITIALS.match(nxt):                                  # van Vugt, M.
+                    add(x, nxt)
+                    i += 1
+                elif m:                                                  # Tooby J
+                    add(m.group(1), m.group(2))
+                elif ';' in a and i == 0 and nxt:                        # Hrdy, Sarah; ...
+                    add(x, nxt)
+                    i += 1
+                elif 2 <= len(x.split()) <= 5:                           # Sarah Hrdy
+                    add(x.split()[-1], x)
+                i += 1
+    return found
 
 
 def fmt(n, f):
