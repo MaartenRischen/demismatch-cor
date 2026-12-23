@@ -1,65 +1,36 @@
 /* ============================================================================
-   the-gap.js - renders the EEA-baseline records, with a plain layer:
-   - three records (EEA-SOC-01, EEA-CARE-01, EEA-DIET-02) open with one or two
-     everyday sentences, their public label with the reason for it, and a line on
-     how to read the card. Every plain sentence was checked against its record.
-     The sentences add no claim the record does not make.
-   - row names in plain words; raw data, the evidence list and the rubric-v1
-     notes folded into <details>, still in the HTML for crawlers and AIs.
-   - one "contested" badge where the grade and the contested flag both say it.
+   the-gap.js - the Gap page (design "numbers, then the list", Maarten, 24 Dec 2026).
+   Six charts, then one line per baseline record: a short name, then, now, and a
+   clear "Read more" button that opens the whole record. The short lines and the
+   charts stand in js/gap-lines.js; everything inside a record is Cor's own text.
+   All of it is in the HTML, folded in <details>, for crawlers and AIs.
    ============================================================================ */
 (function (global) {
   "use strict";
 
   var D = global.CorData || null;
-  var X = global.CorXref || null;
+  var PAGE = global.COR_GAP_PAGE || { lines: {}, charts: [] };
 
-  // Narrative domain order (social mismatch is primary) + display labels.
-  var DOMAIN_ORDER = [
-    "social_structure", "mating_reproduction", "care_development", "touch_contact", "circadian_sensory",
-    "subsistence_timeuse", "diet_metabolic", "threat_safety", "information_environment",
+  // Subject order (social mismatch is primary) + the words on the page.
+  var DOMAINS = [
+    ["social_structure", "Social structure"], ["mating_reproduction", "Mating and reproduction"],
+    ["care_development", "Care and development"], ["touch_contact", "Touch and contact"],
+    ["circadian_sensory", "Circadian and sensory"], ["subsistence_timeuse", "Subsistence and use of time"],
+    ["diet_metabolic", "Food and metabolism"], ["threat_safety", "Threat and safety"],
+    ["information_environment", "Information"]
   ];
-  var DOMAIN_LABELS = {
-    social_structure: "Social structure",
-    mating_reproduction: "Mating & reproduction",
-    care_development: "Care & development",
-    touch_contact: "Touch & contact",
-    circadian_sensory: "Circadian & sensory",
-    subsistence_timeuse: "Subsistence & time-use",
-    diet_metabolic: "Diet & metabolic",
-    threat_safety: "Threat & safety",
-    information_environment: "Information environment",
-  };
-  // Grade -> confidence tier (drives the badge colour class). Reuses Cor's own
-  // evidence_quality vocab; never invents a grade.
-  // Keyed by PUBLIC label (GRADING-RUBRIC-v2.md); the raw value maps through
-  // CorData.gradePublic first, so the badge text and its colour always agree.
-  var GRADE_TIER = {
-    "tested many times": "strong",
-    "tested once": "moderate", "seen in animals": "moderate",
-    "argued, not yet tested": "neutral",
-    "contested": "weak",
-  };
-  function label(g) { return D && D.gradePublic ? D.gradePublic(g) : String(g || ""); }
 
   function esc(s) { return D ? D.esc(s) : String(s == null ? "" : s); }
   function clean(s) { return D ? D.clean(s) : esc(s); }
-  function cleanML(s) { return D ? D.cleanMultiline(s) : esc(s); }
 
-  // Build extraction_id -> work lookup once from the snapshot so every ext#N
-  // shows author/year + clickable /corpus.html#e=N + DOI link when available.
+  // extraction id -> work, built once.
   var _extWork = null;
   function workForExt(eid) {
     if (!_extWork) {
       _extWork = {};
-      var exts = (D && D.table) ? D.table("extractions") : [];
-      for (var i = 0; i < exts.length; i++) {
-        var e = exts[i];
-        if (e && e.id != null && e.work_id != null && D.workById) {
-          var w = D.workById(e.work_id);
-          if (w) _extWork[e.id] = w;
-        }
-      }
+      (D.table("extractions") || []).forEach(function (e) {
+        if (e && e.id != null && e.work_id != null) { var w = D.workById(e.work_id); if (w) _extWork[e.id] = w; }
+      });
     }
     return _extWork[eid] || null;
   }
@@ -71,300 +42,154 @@
     if (parts.length === 2) return parts[0] + " & " + parts[1];
     return parts[0] + " et al.";
   }
+  function sourceCount(p) {
+    var seen = {};
+    (p.evidence || []).forEach(function (e) { var w = workForExt(e.extraction_id); if (w) seen[w.id] = 1; });
+    return Object.keys(seen).length;
+  }
 
-
-  // ---- the plain layer (three records so far) -------------------------------
-  var PLAIN = {
-    "EEA-SOC-01": {
-      says: [
-        "In the world humans evolved in, people were known in rings, each about three times the size of the one inside: about 5 to lean on, 15 whose loss would hurt deeply, about 50 friends, and about 150 kept up with at one time, the ceiling. A camp held about 30 of them.",
-        "Today a person can have hundreds or thousands of contacts, and the inner rings stay just as small."
-      ],
-      why: "The rings hold up in modern network data. The exact sizes are disputed, 150 most of all, so read them as rough."
-    },
-    "EEA-CARE-01": {
-      says: [
-        "In the world humans evolved in, a baby was cared for by many people: the father, grandmothers, aunts, older brothers and sisters, and trusted people outside the family.",
-        "The modern household leaves that work to one or two adults. That is a shortage of hands, and no failure of the parents."
-      ],
-      why: "Separate field teams saw many people caring for babies in forager groups from the Hadza to the Aka. How much of the care came from others varied a lot. The idea that humans are cooperative breeders, and the calorie argument behind it, are Sarah Hrdy's reading."
-    },
-    "EEA-DIET-02": {
-      says: [
-        "Ancestral food was full of fiber and bulk and slow to eat, so feeling full kept pace with the calories eaten.",
-        "Ultra-processed food is built to the levels of sugar, fat and salt that make people crave it most, with the fiber stripped out, so people keep eating after the body would have stopped them."
-      ],
-      why: "The modern half rests on Michael Moss's reporting from inside the food industry. The ancestral half rests on reconstructions, and the ancestral fiber figure (100 to 150 grams a day, against about 20 today) is disputed."
-    }
+  // ---- one record ------------------------------------------------------------
+  // A line on how firm the figures are, for three records. Checked against the record; adds no claim to it.
+  var FIRM = {
+    "EEA-SOC-01": "The rings hold up in modern network data. The exact sizes are disputed, 150 most of all, so read them as rough.",
+    "EEA-CARE-01": "Separate field teams saw many people caring for babies in forager groups from the Hadza to the Aka. How much of the care came from others varied a lot. The idea that humans are cooperative breeders, and the calorie argument behind it, are Sarah Hrdy's reading.",
+    "EEA-DIET-02": "The modern half rests on Michael Moss's reporting from inside the food industry. The ancestral half rests on reconstructions, and the ancestral fiber figure (100 to 150 grams a day, against about 20 today) is disputed."
   };
-  var HOW_TO_READ = "How to read this card: EEA means the world humans evolved in. Below are the ancestral picture, today's, the gap between them, and the findings behind it.";
 
-  function plainBlock(p) {
-    var pl = PLAIN[p.code];
-    if (!pl) return "";
-    // 15 Dec 2026 (Maarten, Open Brain 7932, 7940 items 8 and 12): no grade word on a baseline row.
-    var lab = "";
-    var says = pl.says.map(function (t) { return esc(t); }).join(" ");
-    return '<div class="pv-plain">' +
-      '<p class="pv-says">' + says + "</p>" +
-      '<p class="pv-why">' + lab + esc(pl.why) + "</p>" +
-      '<p class="pv-how">' + esc(HOW_TO_READ) + "</p>" +
-      "</div>" +
-      '<p class="pv-detail-h">The detail</p>';
+  // Three records open with one or two everyday sentences, checked against the record.
+  var SAYS = {
+    "EEA-SOC-01": "In the world humans evolved in, people were known in rings, each about three times the size of the one inside: about 5 to lean on, 15 whose loss would hurt deeply, about 50 friends, and about 150 kept up with at one time, the ceiling. A camp held about 30 of them. Today a person can have hundreds or thousands of contacts, and the inner rings stay just as small.",
+    "EEA-CARE-01": "In the world humans evolved in, a baby was cared for by many people: the father, grandmothers, aunts, older brothers and sisters, and trusted people outside the family. The modern household leaves that work to one or two adults. That is a shortage of hands, and no failure of the parents.",
+    "EEA-DIET-02": "Ancestral food was full of fiber and bulk and slow to eat, so feeling full kept pace with the calories eaten. Ultra-processed food is built to the levels of sugar, fat and salt that make people crave it most, with the fiber stripped out, so people keep eating after the body would have stopped them."
+  };
+
+  function systems(p, before) {
+    var links = (p.mechanism_codes || []).map(function (c) {
+      var mo = D.mechanismByCode ? D.mechanismByCode(c) : null;
+      return '<a href="mechanism.html#' + esc(c) + '">' + clean(mo && mo.name ? mo.name : c) + "</a>";
+    });
+    if (!links.length) return "";
+    return before + (links.length === 1 ? links[0] : links.slice(0, -1).join(", ") + " and " + links[links.length - 1]);
   }
-
-  function gradeBadge(grade) {
-    return "";  // 15 Dec 2026: no grade badge (Open Brain 7940 items 8 and 12); the stored grade stays in the data
-    var l = label(grade);
-    if (!l) return "";  // an empty grade shows nothing (blank labels, 1 Dec 2026)
-    var tier = GRADE_TIER[l] || "neutral";
-    return '<span class="gap-grade gap-grade--' + esc(tier) + '" title="how well tested (Cor evidence label)">' + clean(l) + "</span>";
+  // Every paragraph stands open: the reader already pressed a button to get here.
+  function part(title, v) {
+    if (v == null || !String(v).trim()) return "";
+    return "<h4>" + esc(title) + "</h4>" + String(v).split(/\n\s*\n/).map(function (x) { return D.renderField(x); }).join("");
   }
-
-  function mechChips(codes) {
-    if (!codes || !codes.length) return "";
-    var chips = codes.map(function (c) {
-      if (X && typeof X.chip === "function") return X.chip(c);
-      return '<span class="xref">' + esc(c) + "</span>";
+  function evidence(p) {
+    var ev = p.evidence || [];
+    if (!ev.length) return "";  // the record's own text names its studies
+    var items = ev.map(function (e) {
+      var w = workForExt(e.extraction_id), cite = w ? [shortAuth(w.authors), w.year].filter(Boolean).join(" ") : "";
+      var doi = w && (w.doi || (global.COR_DOIS && global.COR_DOIS[String(w.id)]));
+      var said = e.author_quote ? '<q>' + clean(e.author_quote) + "</q>" : (e.content ? "<span>" + clean(e.content) + "</span>" : "");
+      return '<li><span class="g-cite"><a href="/corpus.html#e=' + esc(e.extraction_id) + '">' +
+        (cite ? clean(cite) + " (ext#" + esc(e.extraction_id) + ")" : "ext#" + esc(e.extraction_id)) + "</a>" +
+        (doi ? ' &middot; <a href="https://doi.org/' + encodeURI(doi) + '" target="_blank" rel="noopener">DOI &#8599;</a>' : "") +
+        (e.evidence_role ? " &middot; " + clean(e.evidence_role) : "") + "</span>" + said + "</li>";
     }).join("");
-    return '<div class="gap-mechs"><span class="pv-mechs-k">Systems involved</span>' + chips + "</div>";
+    return '<details class="g-fold"><summary>' + (ev.length === 1 ? "The finding" : "The " + ev.length + " findings") +
+      " behind this record</summary><ul>" + items + "</ul></details>";
   }
-
-  // eea_value (object|null) -> a compact mono block (pretty JSON), or "".
-  function valueBlock(v) {
+  function raw(p) {
+    var v = p.eea_value;
     if (v == null || (typeof v === "object" && !Object.keys(v).length)) return "";
     var json;
     try { json = JSON.stringify(v, null, 2); } catch (e) { return ""; }
-    return '<details class="pv-fold"><summary>Raw data</summary>' +
-      '<pre class="gap-json">' + esc(json) + "</pre></details>";
+    return '<details class="g-fold"><summary>Raw data</summary><pre>' + esc(json) + "</pre></details>";
   }
 
-  function evidenceBlock(ev) {
-    // No linked findings prints nothing: the row's own text names its studies (step 5, A5, 15 Dec 2026).
-    if (!ev || !ev.length) return "";
-    var items = ev.map(function (e) {
-      var w = workForExt(e.extraction_id);
-      var citeText = "";
-      if (w) {
-        var sa = shortAuth(w.authors);
-        citeText = [sa, w.year].filter(Boolean).join(" ");
-      }
-      var linkLabel = citeText
-        ? (clean(citeText) + " (ext#" + esc(e.extraction_id) + ")")
-        : ("ext#" + esc(e.extraction_id));
-      var extLink = '<a class="gap-ev-link" href="/corpus.html#e=' + esc(e.extraction_id) + '">' + linkLabel + '</a>';
-      var doiVal = w && (w.doi || (global.COR_DOIS && global.COR_DOIS[String(w.id)]));
-      var doiLink = doiVal
-        ? ' &middot; <a class="gap-ev-doi" href="https://doi.org/' + encodeURI(doiVal) + '" target="_blank" rel="noopener">DOI &#8599;</a>'
-        : "";
-      var meta = extLink + doiLink +
-        // no grade word beside a study (Open Brain 7940 item 8)
-        (e.evidence_role ? " &middot; " + clean(e.evidence_role) : "");
-      var quote = e.author_quote
-        ? '<q class="gap-quote">' + clean(e.author_quote) + "</q>"
-        : (e.content ? '<span class="gap-snippet">' + clean(e.content) + "</span>" : "");
-      return '<li class="gap-ev"><span class="gap-ev-meta">' + meta + "</span>" + quote + "</li>";
-    }).join("");
-    return '<details class="pv-fold"><summary>The ' + ev.length + (ev.length === 1 ? " finding" : " findings") + ' behind this record</summary>' +
-      '<ul class="gap-ev-list">' + items + "</ul></details>";
+  function record(p) {
+    var l = PAGE.lines[p.code] || [p.name, "", ""], n = sourceCount(p), now = p.modern_default && String(p.modern_default).trim();
+    var nowLine = l[2] ? esc(l[2]) : systems(p, "See ").replace(/<\/?a[^>]*>/g, "");
+    return '<details class="gap-card" id="' + esc(p.code) + '" data-mechs="' + esc((p.mechanism_codes || []).join(" ")) + '">' +
+      "<summary><h3>" + esc(l[0]) + "</h3>" +
+        '<span class="g-then"><i>Then</i><em>' + esc(l[1]) + "</em></span>" +
+        '<span class="g-now' + (l[2] ? "" : " is-ref") + '"><i>Now</i><em>' + nowLine + "</em></span>" +
+        '<span class="g-go"><b><span class="g-o">Read more</span><span class="g-c">Close</span></b>' +
+        (n ? "<small>" + n + (n === 1 ? " source" : " sources") + "</small>" : "") + "</span></summary>" +
+      '<div class="g-full">' +
+        '<p class="g-meta">' + clean(p.name) + ", " + esc(p.code) + ". " + systems(p, "Systems: ") + ".</p>" +
+        (SAYS[p.code] ? "<p>" + esc(SAYS[p.code]) + "</p>" : "") +
+        part("How humans lived", p.eea_baseline) +
+        (now ? part("How humans live now", p.modern_default)
+          // 15 Dec 2026: an empty "now" is never shown as "no information"; it points to the systems.
+          : "<h4>How humans live now</h4><p>" + systems(p, "How this goes now is in: ") + ".</p>") +
+        part("The gap", p.gap_statement) +
+        part("What counts", p.resolution_unit) +
+        (FIRM[p.code] ? "<h4>How firm this is</h4><p>" + esc(FIRM[p.code]) + "</p>" : "") +
+        evidence(p) + raw(p) +
+        '<button type="button" class="g-shut">Close</button>' +
+      "</div></details>";
   }
 
-  function row(k, v) {
-    if (v == null || !String(v).trim()) return "";
-    var body = (D && D.renderField) ? D.renderField(v, { paraClass: "gap-p", foldClass: "cor-fold--ref" }) : cleanML(v);
-    return '<div class="gap-row"><div class="gap-k">' + esc(k) + '</div>' +
-      '<div class="gap-v">' + body + "</div></div>";
+  // ---- the charts ------------------------------------------------------------
+  function bar(v, max, cls, who) {
+    return '<div class="g-bar"><span>' + esc(who) + '</span><s><u class="' + cls + '" style="width:' + (100 * v[0] / max).toFixed(1) + '%"></u></s><b>' + esc(v[1]) + "</b></div>";
   }
-
-  // Maarten, 15 Dec 2026, 06:40: an empty "life now" line is never shown as "no information". The modern side of the
-  // row is in the entries it is tied to, so the card points there, by name, in one fixed line.
-  function nowPointer(p) {
-    var codes = p.mechanism_codes || [];
-    var links = codes.map(function (c) {
-      var mo = D.mechanismByCode ? D.mechanismByCode(c) : null;
-      var name = mo && mo.name ? mo.name : c;
-      return '<a href="mechanism.html#' + esc(c) + '">' + clean(name) + "</a>";
-    });
-    if (!links.length) return "";
-    var list = links.length === 1 ? links[0]
-      : links.slice(0, -1).join(", ") + " and " + links[links.length - 1];
-    return '<div class="gap-row gap-row--now"><div class="gap-k">How humans live now</div>' +
-      '<div class="gap-v"><p class="gap-p">How this goes now is in: ' + list + ".</p></div></div>";
-  }
-
-  // Confidence note: the rubric-v2 line stays in view; the v1 history folds.
-  function confidence(p) {
-    // 15 Dec 2026 (Open Brain 7940 items 8 and 12): the grading note is the reason for the stored grade ("Grade,
-    // rubric v2: tested once ..."). With the grade off the page it is not printed either. It stays in the data.
-    return "";
-    var note = p.confidence_note;
-    if (!note || !String(note).trim()) return "";
-    var parts = String(note).split(/\n\s*\n(?=Earlier grading notes)/);
-    var current = /^Grade, rubric v2/.test(parts[0]) ? parts[0] : "";
-    var older = current ? parts.slice(1).join("\n\n") : String(note);
-    var out = "";
-    if (current) out += '<div class="gap-row gap-row--conf"><div class="gap-k">Why this label</div><div class="gap-v">' + cleanML(current) + "</div></div>";
-    if (older) out += '<details class="pv-fold"><summary>' + (current ? "Earlier grading notes" : "Grading notes") + "</summary>" +
-      '<div class="pv-fold-txt">' + cleanML(older) + "</div></details>";
-    return out;
-  }
-
-  function card(p) {
-    // No "contested" chip and no grade attribute (Open Brain 7940 items 8 and 12).
-    var contested = "";
-    var isPlain = !!PLAIN[p.code];
-    var mAttr = (p.mechanism_codes || []).join(" ");
-    return '<article class="gap-card"' + (isPlain ? ' data-plain="1"' : "") +
-      ' data-mechs="' + esc(mAttr) + '" id="' + esc(p.code) + '">' +
-      '<header class="gap-card-head">' +
-        '<div class="gap-card-h">' +
-          '<h3 class="gap-card-title">' + clean(p.name) + "</h3>" +
-          '<p class="gap-card-code">' + esc(p.code) + " &middot; " + clean((DOMAIN_LABELS[p.domain] || p.domain)) + "</p>" +
-        "</div>" +
-        '<div class="gap-card-badges">' + gradeBadge(p.evidence_grade) + contested + "</div>" +
-      "</header>" +
-      plainBlock(p) +
-      mechChips(p.mechanism_codes) +
-      row("How humans lived", p.eea_baseline) +
-      (p.modern_default && String(p.modern_default).trim() ? row("How humans live now", p.modern_default) : nowPointer(p)) +
-      row("The gap", p.gap_statement) +
-      row("What counts", p.resolution_unit) +
-      confidence(p) +
-      valueBlock(p.eea_value) +
-      evidenceBlock(p.evidence) +
-      "</article>";
+  function charts() {
+    if (!PAGE.charts.length) return "";
+    return '<section class="g-num"><h2>The gap in numbers</h2><div class="g-charts">' + PAGE.charts.map(function (c) {
+      return '<figure><figcaption><a href="#' + esc(c.code) + '">' + esc(c.title) + "</a></figcaption>" +
+        bar(c.then, c.max, "is-then", c.then[2]) + bar(c.now, c.max, "is-now", c.now[2]) + "</figure>";
+    }).join("") + "</div></section>";
   }
 
   function render() {
-    if (!D) return;
     var body = document.getElementById("gap-body");
-    if (!body) return;
+    if (!D || !body) return;
     var params = D.eeaParameters ? D.eeaParameters() : [];
-    if (!params.length) {
-      body.innerHTML = '<p class="gap-empty">The EEA-baseline layer is not in this build yet. ' +
-        "Re-bake the snapshot to populate it.</p>";
-      return;
-    }
+    if (!params.length) { body.innerHTML = "<p>The records are not in this build yet.</p>"; return; }
 
-    // group by domain, in narrative order; unknown domains appended.
-    var byDom = {};
-    params.forEach(function (p) { (byDom[p.domain] = byDom[p.domain] || []).push(p); });
-    var domains = DOMAIN_ORDER.filter(function (d) { return byDom[d]; })
-      .concat(Object.keys(byDom).filter(function (d) { return DOMAIN_ORDER.indexOf(d) === -1; }));
+    var by = {};
+    params.forEach(function (p) { (by[p.domain] = by[p.domain] || []).push(p); });
+    var doms = DOMAINS.filter(function (d) { return by[d[0]]; })
+      .concat(Object.keys(by).filter(function (k) { return !DOMAINS.some(function (d) { return d[0] === k; }); }).map(function (k) { return [k, k]; }));
 
-    // Build 9-domain jump bar + grade & mechanism filter chips
-    var jumpLinks = domains.map(function (dom) {
-      return '<a class="gap-jump-link" href="#dom-' + esc(dom) + '">' +
-        clean(DOMAIN_LABELS[dom] || dom) + ' <span class="gap-jump-n">' + byDom[dom].length + '</span></a>';
-    }).join("");
-
-    var gradeOrder = D.PUBLIC_GRADE_ORDER || [];
-    var gradeCounts = {};
-    params.forEach(function (p) {
-      var gl = label(p.evidence_grade) || "ungraded";
-      gradeCounts[gl] = (gradeCounts[gl] || 0) + 1;
-    });
-    var gradeChips = '<button type="button" class="gap-chip is-on" data-fg="all" aria-pressed="true">All grades (' + params.length + ')</button>' +
-      gradeOrder.filter(function (gl) { return gradeCounts[gl]; }).map(function (gl) {
-        return '<button type="button" class="gap-chip" data-fg="' + esc(gl) + '" aria-pressed="false">' +
-          esc(gl) + ' (' + gradeCounts[gl] + ')</button>';
+    body.innerHTML = charts() +
+      '<nav class="g-sub" aria-label="Subjects">' + doms.map(function (d) {
+        return '<a href="#dom-' + esc(d[0]) + '">' + esc(d[1]) + "<i>" + by[d[0]].length + "</i></a>";
+      }).join("") + "</nav>" +
+      '<p class="g-pick"><label for="g-sys">Show</label> <select id="g-sys"><option value="">all systems</option>' +
+      D.mechanismsOrdered().map(function (m) { return '<option value="' + esc(m.code) + '">' + esc(m.name) + "</option>"; }).join("") +
+      '</select> <span id="g-status" aria-live="polite"></span></p>' +
+      doms.map(function (d) {
+        var recs = by[d[0]].slice().sort(function (a, b) { return String(a.code).localeCompare(String(b.code)); });
+        return '<section class="gap-domain" id="dom-' + esc(d[0]) + '"><h2>' + esc(d[1]) + "</h2>" +
+          '<div class="g-head" aria-hidden="true"><span></span><span>Then</span><span>Now</span><span></span></div>' +
+          recs.map(record).join("") + "</section>";
       }).join("");
 
-    // The row lists every system in Cor, from Cor's own list, so a new system gets its button without an edit here.
-    var mechCodes = (D.mechanismsOrdered() || []).map(function (m) { return m.code; }).sort(function (a, b) {
-      return (parseInt(a.replace(/\D+/g, ""), 10) || 0) - (parseInt(b.replace(/\D+/g, ""), 10) || 0);
+    body.addEventListener("click", function (e) {
+      var b = e.target.closest(".g-shut");
+      if (!b) return;
+      var r = b.closest(".gap-card"), s = r.querySelector("summary");
+      r.open = false;
+      s.focus({ preventScroll: true });
+      r.scrollIntoView({ block: "center" });
     });
-    var mechChips = '<button type="button" class="gap-chip is-on" data-fm="all" aria-pressed="true">All systems</button>' +
-      mechCodes.map(function (mc) {
-        var mo = D.mechanismByCode ? D.mechanismByCode(mc) : null;
-        var title = mo && mo.name ? (mc + " - " + mo.name) : mc;
-        return '<button type="button" class="gap-chip" data-fm="' + esc(mc) + '" aria-pressed="false" title="' + esc(title) + '">' +
-          esc(mc) + '</button>';
-      }).join("");
 
-    var navBar =
-      '<div class="gap-nav-wrap">' +
-        '<nav class="gap-jump" aria-label="Jump to domain">' +
-          '<span class="gap-nav-lbl">Domains</span>' +
-          '<div class="gap-jump-list">' + jumpLinks + '</div>' +
-        '</nav>' +
-        '<div class="gap-filters" aria-label="Filter baseline records">' +
-          '<div class="gap-frow"><span class="gap-nav-lbl">System</span><div class="gap-chips" id="gap-fmech">' + mechChips + '</div></div>' +
-          '<div class="gap-fstatus" id="gap-fstatus" aria-live="polite"></div>' +
-        '</div>' +
-      '</div>';
-
-    var html = navBar + domains.map(function (dom) {
-      var rows = byDom[dom].slice().sort(function (a, b) {
-        return String(a.code).localeCompare(String(b.code));
+    var sel = document.getElementById("g-sys"), status = document.getElementById("g-status");
+    function filter() {
+      var code = sel.value, shown = 0;
+      [].forEach.call(body.querySelectorAll(".gap-card"), function (r) {
+        r.hidden = !!code && (r.getAttribute("data-mechs") || "").split(/\s+/).indexOf(code) === -1;
+        if (!r.hidden) shown++;
       });
-      var cards = rows.map(card).join("");
-      return '<section class="gap-domain" id="dom-' + esc(dom) + '">' +
-        '<header class="gap-domain-head">' +
-          '<h2 class="gap-domain-title">' + clean(DOMAIN_LABELS[dom] || dom) + "</h2>" +
-          '<span class="gap-domain-count">' + rows.length + "</span>" +
-        "</header>" +
-        '<div class="gap-cards">' + cards + "</div>" +
-        "</section>";
-    }).join("");
-    body.innerHTML = html;
-
-    // Wire grade + mechanism filter chips (hides via [hidden], preserving all DOM nodes)
-    var selGrade = "all", selMech = "all";
-    var statusEl = document.getElementById("gap-fstatus");
-    function applyGapFilters() {
-      var cards = body.querySelectorAll(".gap-card");
-      var shown = 0;
-      for (var i = 0; i < cards.length; i++) {
-        var el = cards[i];
-        var g = el.getAttribute("data-grade") || "";
-        var ms = (el.getAttribute("data-mechs") || "").split(/\s+/);
-        var okG = selGrade === "all" || g === selGrade;
-        var okM = selMech === "all" || ms.indexOf(selMech) !== -1;
-        var vis = okG && okM;
-        el.hidden = !vis;
-        if (vis) shown++;
-      }
-      var secs = body.querySelectorAll(".gap-domain");
-      for (var s = 0; s < secs.length; s++) {
-        var visCards = secs[s].querySelectorAll(".gap-card:not([hidden])").length;
-        secs[s].hidden = visCards === 0;
-        var cnt = secs[s].querySelector(".gap-domain-count");
-        if (cnt) cnt.textContent = String(visCards);
-      }
-      if (statusEl) {
-        if (selGrade === "all" && selMech === "all") statusEl.textContent = "";
-        else if (!shown && selMech !== "all") {
-          var sm = D.mechanismByCode ? D.mechanismByCode(selMech) : null;
-          statusEl.innerHTML = "No record on this page is linked to this system. Read about it on its own page: " +
-            '<a href="mechanism.html#' + esc(selMech) + '">' + clean(sm && sm.name ? sm.name : selMech) + "</a>.";
-        }
-        else statusEl.textContent = "Showing " + shown + " of " + params.length + " baseline records.";
-      }
+      [].forEach.call(body.querySelectorAll(".gap-domain"), function (s) { s.hidden = !s.querySelector(".gap-card:not([hidden])"); });
+      status.textContent = code ? shown + " of " + params.length : "";
     }
-    var fgWrap = document.getElementById("gap-fgrade");
-    if (fgWrap) fgWrap.addEventListener("click", function (e) {
-      var b = e.target.closest("button[data-fg]"); if (!b) return;
-      selGrade = b.getAttribute("data-fg");
-      [].forEach.call(fgWrap.querySelectorAll("button"), function (x) {
-        var on = x === b; x.classList.toggle("is-on", on); x.setAttribute("aria-pressed", String(on));
-      });
-      applyGapFilters();
-    });
-    var fmWrap = document.getElementById("gap-fmech");
-    if (fmWrap) fmWrap.addEventListener("click", function (e) {
-      var b = e.target.closest("button[data-fm]"); if (!b) return;
-      selMech = b.getAttribute("data-fm");
-      [].forEach.call(fmWrap.querySelectorAll("button"), function (x) {
-        var on = x === b; x.classList.toggle("is-on", on); x.setAttribute("aria-pressed", String(on));
-      });
-      applyGapFilters();
-    });
-    // The cards render after load, so the browser cannot jump to #EEA-... by
-    // itself (the live page is pre-rendered and can). Jump once they exist.
-    var id = decodeURIComponent((global.location.hash || "").slice(1));
-    var target = id && document.getElementById(id);
-    if (target) target.scrollIntoView({ block: "start" });
+    sel.addEventListener("change", filter);
+
+    // A link to #EEA-... opens that record, on load and from the charts.
+    function go() {
+      var id = decodeURIComponent((global.location.hash || "").slice(1)), t = id && document.getElementById(id);
+      if (!t) return;
+      if (t.classList.contains("gap-card")) { if (t.hidden) { sel.value = ""; filter(); } t.open = true; }
+      t.scrollIntoView({ block: "start" });
+    }
+    global.addEventListener("hashchange", go);
+    go();
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", render);

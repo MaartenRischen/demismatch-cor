@@ -1,256 +1,100 @@
 /* ============================================================================
-   the-gap.css - "The Gap" (EEA-baseline layer). Uses tokens.css + portal.css.
-   The honesty surface (grade badge, contested flag, legend) is deliberately
-   prominent - per Cor #1557 these contested numbers must read as graded, not
-   as settled spec.
+   The Gap (design "numbers, then the list", Maarten, 24 Dec 2026). Uses tokens.css
+   and portal.css. One line per record; the button that opens it is the one filled
+   thing on the line, because the record is what the page is for.
    ============================================================================ */
+.pv-gap #main { padding-bottom: 20px; color: var(--ink); }
+.pv-gap #main h1 { margin: 0; font: 500 clamp(38px, 5vw, 62px)/1.04 var(--serif); letter-spacing: -.022em; text-wrap: balance; }
+.pv-gap #main .g-lead { max-width: 37em; margin: 16px 0 0; font: 400 clamp(20px, 2vw, 23px)/1.42 var(--serif); }
+.pv-gap #main h2 { margin: 0; padding: 0; border: 0; font: 500 clamp(26px, 2.6vw, 32px)/1.15 var(--serif); letter-spacing: -.01em; }
 
-.gap-intro {
-  max-width: var(--reading-maxw);
-  margin: 0 0;
-  padding: clamp(2rem, 5vw, 4rem) var(--pad-x) 0;
-}
-.gap-eyebrow {
-  font: 500 var(--t-eyebrow)/1 var(--mono);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--teal-deep);
-  margin: 0 0 0.9rem;
-}
-.gap-title {
-  font: 400 var(--t-h1)/1.04 var(--serif);
-  color: var(--fg);
-  margin: 0 0 1.1rem;
-  letter-spacing: -0.01em;
-}
-.gap-lead {
-  font: 400 var(--t-lead)/1.55 var(--serif);
-  color: var(--fg-dim);
-  margin: 0 0 1.6rem;
-}
-.gap-lead em { font-style: italic; color: var(--oxblood-warm); }
+/* the charts */
+.g-num { margin-top: 52px; }
+.g-charts { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 36px 44px; margin-top: 20px; }
+.g-charts figure { margin: 0; }
+.g-charts figcaption { display: flex; align-items: flex-end; min-height: 2.5em; padding-bottom: 9px; border-bottom: 1px solid var(--line); font: 600 19px/1.28 var(--serif); }
+#main .g-charts figcaption a:not([class]) { color: var(--ink); text-decoration: none; }
+#main .g-charts figcaption a:not([class]):hover { color: var(--link); }
+.g-bar { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 14px; align-items: end; margin-top: 14px; }
+.g-bar span { grid-column: 1 / 3; font: 400 16px/1.35 var(--serif); color: var(--dim); }
+.g-bar s, .g-bar u { display: block; height: 16px; text-decoration: none; }
+.g-bar u { background: var(--teal); }
+.g-bar u.is-now { background: var(--ink); }
+.g-bar b { min-width: 3.6em; font: 500 24px/16px var(--serif); text-align: right; white-space: nowrap; }
 
-/* honesty banner + legend ---------------------------------------------------*/
-.gap-honesty {
-  border: 1px solid var(--border);
-  border-left: 3px solid var(--gold);
-  background: var(--bg-warm);
-  border-radius: var(--radius);
-  padding: 1rem 1.15rem;
-  margin: 0 0 1rem;
-}
-.gap-banner-txt {
-  font: 400 var(--t-meta)/1.55 var(--serif);
-  color: var(--fg-dim);
-  margin: 0;
-}
-.gap-banner-txt b { color: var(--fg); font-weight: 600; }
-.gap-legend {
-  display: flex; flex-wrap: wrap; gap: 0.4rem;
-  margin-top: 0.8rem;
-}
-.gap-leg {
-  font: 500 var(--t-label)/1 var(--mono);
-  letter-spacing: 0.03em;
-  padding: 0.28rem 0.55rem;
-  border-radius: var(--radius);
-  border: 1px solid var(--border-soft);
-  color: var(--fg-dim);
-  background: var(--bg-card-soft);
-}
-.gap-asof {
-  font: 400 var(--t-meta)/1 var(--mono);
-  color: var(--fg-faint);
-  margin: 0.4rem 0 0;
-}
+/* the subjects */
+.g-sub { display: flex; flex-wrap: wrap; gap: 2px 22px; margin: 44px 0 0; padding: 14px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.g-sub a { padding: 5px 0; font: 400 18px/1.4 var(--serif); color: var(--link); text-decoration: none; white-space: nowrap; }
+.g-sub a:hover { color: var(--ink); }
+.g-sub i { margin-left: 6px; font: 400 13px/1 var(--mono); color: var(--dim); }
+#main .g-pick { max-width: none; margin: 12px 0 0; font: 400 16px/1.5 var(--serif); color: var(--dim); }
+.g-pick select { max-width: 100%; padding: 4px 6px; border: 1px solid var(--line); border-radius: 5px; background: var(--bg); font: 400 16px/1.3 var(--serif); color: var(--ink); }
+.g-pick span { margin-left: 6px; font: 400 13px/1 var(--mono); }
 
-/* domain sections -----------------------------------------------------------*/
-.gap-body {
-  max-width: var(--maxw);
-  margin: clamp(1.6rem, 4vw, 3rem) 0 0;
-  padding: 0 var(--pad-x) var(--pad-y);
-}
-.gap-domain { margin: 0 0 clamp(2rem, 4vw, 3.4rem); }
-.gap-domain-head {
-  display: flex; align-items: baseline; gap: 0.7rem;
-  border-bottom: 1px solid var(--border);
-  padding-bottom: 0.55rem;
-  margin: 0 0 1.2rem;
-  position: sticky; top: var(--bar, 0px); transition: top .22s ease;
-  background: linear-gradient(var(--bg) 70%, transparent);
-  z-index: 1;
-}
-.gap-domain-title {
-  font: 500 var(--t-h3)/1.1 var(--serif);
-  color: var(--fg);
-  margin: 0;
-}
-.gap-domain-count {
-  font: 500 var(--t-meta)/1 var(--mono);
-  color: var(--dim);
-  background: transparent;
-  border-radius: var(--radius);
-  padding: 0.18rem 0.5rem;
+/* the list */
+.gap-domain { margin-top: 44px; scroll-margin-top: calc(var(--bar, 0px) + 12px); }
+.gap-domain[hidden], .gap-card[hidden] { display: none; }
+.g-head, .gap-card > summary { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr) minmax(0, 1.2fr) 124px; gap: 0 30px; }
+.g-head { margin-top: 14px; padding-bottom: 9px; font: 500 13px/1.3 var(--mono); letter-spacing: .04em; color: var(--teal); }
+.g-head span:nth-child(3) { color: var(--ink); }
+.gap-card { border-top: 1px solid var(--line); scroll-margin-top: var(--bar, 0px); }
+.gap-card:last-of-type { border-bottom: 1px solid var(--line); }
+.gap-card > summary { padding: 16px 0 17px; list-style: none; cursor: pointer; font: 400 18px/1.42 var(--serif); }
+.gap-card summary::-webkit-details-marker { display: none; }
+.gap-card > summary:focus-visible { outline: 2px solid var(--teal); outline-offset: 4px; }
+.pv-gap #main .gap-card h3 { margin: 0; font: 600 19px/1.32 var(--serif); }
+.gap-card > summary i { display: none; }
+.gap-card > summary em { font-style: normal; }
+.g-then, .g-now.is-ref { color: var(--dim); }
+.g-now { color: var(--ink); }
+
+/* the button */
+.g-go { text-align: right; }
+.g-go b, .g-shut { display: inline-block; padding: 9px 13px 10px; border: 1px solid var(--teal); border-radius: 5px; background: var(--teal); font: 500 14px/1.1 var(--mono); color: var(--bg); white-space: nowrap; cursor: pointer; }
+.g-go b::after { content: " +"; }
+.g-go .g-c, .gap-card[open] .g-go .g-o { display: none; }
+.gap-card[open] .g-go .g-c { display: inline; }
+.gap-card[open] .g-go b, .g-shut { background: none; color: var(--teal); }
+.gap-card[open] .g-go b::after, .g-shut::after { content: " \2212"; }
+.g-go small { display: block; margin-top: 6px; font: 400 13px/1.2 var(--mono); color: var(--dim); }
+.g-shut { margin-top: 22px; }
+@media (hover: hover) {
+  .gap-card > summary:hover .g-go b, .g-shut:hover { border-color: var(--ink); background: var(--ink); color: var(--bg); }
 }
 
-/* cards ---------------------------------------------------------------------*/
-.gap-cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 30rem), 1fr));
-  gap: var(--gutter);
-}
-.gap-card {
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background: var(--bg-card-soft);
-  padding: 1.15rem 1.25rem 0.6rem;
-  scroll-margin-top: 4rem;
-}
-.gap-card-head {
-  display: flex; justify-content: space-between; align-items: flex-start;
-  gap: 0.8rem; margin-bottom: 0.5rem;
-}
-.gap-card-title {
-  font: 500 var(--t-body)/1.25 var(--serif);
-  color: var(--fg);
-  margin: 0 0 0.15rem;
-}
-.gap-card-code {
-  font: 400 var(--t-label)/1 var(--mono);
-  color: var(--fg-faint);
-  margin: 0;
-}
-.gap-card-badges { display: flex; flex-wrap: wrap; gap: 0.35rem; justify-content: flex-end; }
+/* the open record */
+.gap-card[open] { padding-left: 20px; background: linear-gradient(var(--teal), var(--teal)) left / 3px 100% no-repeat; }
+.g-full { max-width: 46em; padding: 2px 0 24px; font: 400 17.5px/1.55 var(--serif); overflow-wrap: break-word; }
+.g-full p { max-width: none; margin: 0 0 11px; }
+.pv-gap #main .g-full h4 { margin: 18px 0 5px; font: 500 13px/1.35 var(--mono); letter-spacing: .04em; text-transform: none; color: var(--teal); }
+.g-full .g-meta { font-size: 16.5px; color: var(--dim); }
+.g-fold { margin-top: 14px; }
+.g-fold > summary { display: inline-block; padding: 8px 12px 9px; border: 1px solid var(--teal); border-radius: 5px; list-style: none; font: 500 13px/1.2 var(--mono); color: var(--teal); cursor: pointer; }
+.g-fold > summary::after { content: " +"; }
+.g-fold[open] > summary::after { content: " \2212"; }
+.g-fold ul { margin: 12px 0 0; padding: 0; list-style: none; }
+.g-fold li { margin: 0 0 12px; }
+.g-fold li > * { display: block; }
+.g-cite { font: 400 13px/1.45 var(--mono); color: var(--dim); }
+.g-fold q { font-style: italic; }
+.g-fold pre { margin: 12px 0 0; font: 400 13px/1.5 var(--mono); white-space: pre-wrap; }
+.g-note { max-width: 46em; margin: 34px 0 0; font: 400 17px/1.5 var(--serif); color: var(--dim); }
 
-/* grade badge + contested ---------------------------------------------------*/
-.gap-grade {
-  font: 600 var(--t-label)/1 var(--mono);
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  padding: 0.3rem 0.55rem;
-  border-radius: var(--radius);
-  border: 1px solid;
-  white-space: nowrap;
+@media (max-width: 860px) {
+  .g-charts { grid-template-columns: minmax(0, 1fr); gap: 30px; }
+  .g-charts figcaption { min-height: 0; }
+  .g-sub { flex-wrap: nowrap; overflow-x: auto; margin-right: calc(-1 * var(--gut)); scrollbar-width: none; }
+  .g-sub::-webkit-scrollbar { display: none; }
+  .gap-domain { margin-top: 38px; }
+  .g-head { display: none; }
+  .gap-domain > h2 { padding-bottom: 10px !important; }
+  .gap-card > summary { grid-template-columns: minmax(0, 1fr) auto; gap: 0 12px; align-items: center; padding: 13px 0 15px; }
+  .g-go { grid-column: 2; grid-row: 1; }
+  .g-go b { padding: 8px 10px 9px; font-size: 13px; }
+  .g-go small { display: none; }
+  .g-then, .g-now { grid-column: 1 / 3; display: grid; grid-template-columns: 44px minmax(0, 1fr); margin-top: 5px; font-size: 17.5px; }
+  .gap-card > summary i { display: block; font: 500 12.5px/1.95 var(--mono); letter-spacing: .02em; color: var(--teal); }
+  .g-now i { color: var(--ink); }
+  .gap-card[open] { padding-left: 13px; }
 }
-.gap-grade--strong   { color: #1f4f4f; background: rgba(45,107,107,0.14); border-color: var(--teal); }
-.gap-grade--moderate { color: #7a5e12; background: rgba(196,150,44,0.16); border-color: var(--gold); }
-.gap-grade--neutral  { color: var(--fg-dim); background: var(--bg-card); border-color: var(--border); }
-.gap-grade--weak     { color: #5a2a32; background: rgba(90,42,50,0.10); border-color: var(--oxblood-warm); }
-.gap-contested {
-  font: 600 var(--t-label)/1 var(--mono);
-  letter-spacing: 0.05em; text-transform: uppercase;
-  padding: 0.3rem 0.55rem; border-radius: var(--radius);
-  color: #fff; background: var(--oxblood); border: 1px solid var(--oxblood-deep);
-}
-
-/* mechanism chips -----------------------------------------------------------*/
-.gap-mechs { display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0 0 0.7rem; }
-.gap-mechs .xref {
-  font: 400 var(--t-meta)/1.3 var(--mono);
-  padding: 3px 9px; border-radius: var(--radius);
-  background: transparent; color: var(--link);
-  border: 1px solid var(--line); text-decoration: none;
-}
-.gap-mechs .xref:hover { background: var(--bg-hover); }
-
-/* body rows -----------------------------------------------------------------*/
-.gap-row {
-  display: grid;
-  grid-template-columns: 7.5rem 1fr;
-  gap: 0.7rem;
-  padding: 0.5rem 0;
-  border-top: 1px solid var(--border-soft);
-}
-.gap-k {
-  font: 500 var(--t-label)/1.3 var(--mono);
-  letter-spacing: 0.06em; text-transform: uppercase;
-  color: var(--fg-faint); padding-top: 0.1rem;
-}
-.gap-v { font: 400 var(--t-small)/1.5 var(--serif); color: var(--fg-dim); }
-.gap-row--conf .gap-v { color: var(--fg-faint); font-style: italic; font-size: var(--t-small); }
-
-.gap-json {
-  font: 400 var(--t-label)/1.45 var(--mono);
-  background: var(--bg-card); border: 1px solid var(--border-soft);
-  border-radius: var(--radius); padding: 0.6rem 0.7rem; margin: 0;
-  white-space: pre-wrap; color: var(--oxblood-ink); overflow-x: auto;
-}
-
-/* evidence ------------------------------------------------------------------*/
-.gap-ev-list { list-style: none; margin: 0; padding: 0; }
-.gap-ev { margin: 0 0 0.55rem; }
-.gap-ev:last-child { margin-bottom: 0; }
-.gap-ev-meta { display: block; font: 400 var(--t-label)/1.35 var(--mono); color: var(--fg-faint); margin-bottom: 0.15rem; }
-.gap-ev-link { color: var(--teal-deep); text-decoration: underline; text-decoration-color: rgba(45,107,107,.38); text-underline-offset: 2px; font-weight: 500; }
-.gap-ev-link:hover, .gap-ev-link:focus-visible { color: var(--teal); text-decoration-color: var(--teal); }
-.gap-ev-doi { color: var(--oxblood-ink); text-decoration: underline; text-decoration-color: rgba(58,18,24,.32); text-underline-offset: 2px; }
-.gap-ev-doi:hover, .gap-ev-doi:focus-visible { color: var(--teal-deep); }
-.gap-quote { font: italic 400 var(--t-small)/1.5 var(--serif); color: var(--fg); display: block; }
-.gap-quote::before { content: "\201C"; } .gap-quote::after { content: "\201D"; }
-.gap-snippet { font: 400 var(--t-small)/1.45 var(--serif); color: var(--fg-dim); }
-.gap-none { font: italic 400 var(--t-small)/1.45 var(--serif); color: var(--fg-faint); margin: 0; }
-
-/* 9-domain jump bar + grade/mechanism filter chips ------------------------- */
-.gap-nav-wrap {
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background: var(--bg-card-soft);
-  padding: 0.9rem 1.1rem;
-  margin: 0 0 1.8rem;
-  display: grid;
-  gap: 0.75rem;
-}
-.gap-jump, .gap-frow {
-  display: grid;
-  grid-template-columns: 4.8rem 1fr;
-  gap: 0.5rem 0.8rem;
-  align-items: start;
-}
-.gap-filters { display: grid; gap: 0.55rem; padding-top: 0.65rem; border-top: 1px solid var(--border-soft); }
-.gap-nav-lbl {
-  font: 500 0.66rem/1.8 var(--mono);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--fg-faint);
-}
-.gap-jump-list, .gap-chips { display: flex; flex-wrap: wrap; gap: 0.35rem; }
-.gap-jump-link {
-  font: 400 var(--t-small)/1.2 var(--serif);
-  color: var(--ink);
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: 0.28rem 0.55rem;
-  text-decoration: none;
-}
-.gap-jump-link:hover, .gap-jump-link:focus-visible { border-color: var(--teal); color: var(--teal-deep); }
-.gap-jump-n { font: 500 var(--t-label)/1 var(--mono); color: var(--fg-faint); margin-left: 0.15rem; }
-.gap-chip {
-  font: 500 var(--t-label)/1 var(--mono);
-  letter-spacing: 0.03em;
-  padding: 0.3rem 0.55rem;
-  border-radius: var(--radius);
-  border: 1px solid var(--border);
-  background: var(--bg);
-  color: var(--oxblood-ink);
-  cursor: pointer;
-}
-.gap-chip:hover, .gap-chip:focus-visible { border-color: var(--teal); color: var(--teal-deep); }
-.gap-chip.is-on { background: var(--oxblood); border-color: var(--oxblood); color: var(--bg); }
-.gap-fstatus { font: 400 0.72rem/1.3 var(--mono); color: var(--teal-deep); }
-.gap-card[hidden], .gap-domain[hidden] { display: none; }
-
-.gap-empty { max-width: var(--reading-maxw); margin: 2rem 0; color: var(--fg-faint); font-family: var(--serif); }
-
-@media (max-width: 560px) {
-  .gap-row { grid-template-columns: 1fr; gap: 0.2rem; }
-  .gap-card-head { flex-direction: column; }
-  .gap-card-badges { justify-content: flex-start; }
-  .gap-jump, .gap-frow { grid-template-columns: 1fr; gap: 0.25rem; }
-}
-
-/* step 5 (15 Dec 2026): long baseline fields keep their paragraphs; the rest folds under "The studies and limits" */
-.gap-v .gap-p { margin: 0 0 .6em; }
-.gap-v .gap-p:last-child { margin-bottom: 0; }
-.gap-v .cor-fold { margin-top: 4px; }
-.gap-v a.cite-ext, .gap-row--now a { color: var(--teal, #2d6b6b); }
+@media print { .g-go, .g-shut, .g-sub, .g-pick { display: none; } }

@@ -97,6 +97,8 @@ async function main() {
     const doms = count(h, /class="gap-domain"/g);
     check("the-gap.html", `9 gap-domain groups`, doms === 9, `found ${doms}, expected 9`);
     const cards = count(h, /class="gap-card"/g);
+    const unnamed = count(h, /class="gap-card"[^>]*><summary><h3>[^<]*<\/h3><span class="g-then"><i>Then<\/i><em><\/em>/g);
+    check("the-gap.html", "every record has its short line (js/gap-lines.js)", unnamed === 0, `${unnamed} without`);
     check("the-gap.html", `gap-card == counts.eea_parameters`, cards === C.eea_parameters, `found ${cards}, expected ${C.eea_parameters}`);
   }
 

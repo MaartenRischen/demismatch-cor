@@ -502,39 +502,6 @@ a.xref:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
 .pv-paper { display: block; margin: 0; max-width: none; text-decoration: none; }
 .pv-paper .hero-paper-label, .pv-paper .hero-paper-meta { display: block; }
 
-/* ----------------------------------------------------------- the gap ---- */
-/* one column at reading width: a visitor who lands on a record reads one card */
-.pv-gap .gap-cards { grid-template-columns: 1fr; max-width: var(--reading-maxw); margin: 0; }
-.pv-gap .gap-domain-head { max-width: var(--reading-maxw); margin-left: 0; margin-right: 0; }
-.pv-gap .gap-card { scroll-margin-top: 3.2rem; }
-.pv-gap .gap-card:target { border-color: var(--teal); box-shadow: var(--shadow-card); }
-
-.pv-plain { margin: .3rem 0 .9rem; }
-.pv-says { font: 400 var(--t-body)/1.55 var(--serif); color: var(--fg); margin: 0 0 .75rem; }
-.pv-why {
-  font: 400 var(--t-small)/1.5 var(--serif); color: var(--oxblood-ink);
-  margin: 0 0 .6rem; padding-left: .8rem; border-left: 3px solid var(--border);
-}
-.pv-lab { font-weight: 600; }
-.pv-lab--strong { color: var(--teal-deep); }
-.pv-lab--moderate { color: #7a5e12; }
-.pv-lab--weak { color: var(--oxblood-warm); }
-.pv-how { font: 400 var(--t-meta)/1.5 var(--mono); color: var(--fg-faint); margin: 0; }
-.pv-detail-h {
-  font: 500 var(--t-label)/1 var(--mono); letter-spacing: .14em; text-transform: uppercase;
-  color: var(--fg-faint); margin: 0 0 .6rem; padding-top: .7rem; border-top: 1px solid var(--border);
-}
-
-.pv-mechs-k { font: 500 var(--t-label)/1.9 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--fg-faint); margin-right: .2rem; }
-
-.pv-fold { border-top: 1px solid var(--border-soft); padding: .5rem 0; }
-.pv-fold > summary {
-  cursor: pointer; list-style-position: inside;
-  font: 500 var(--t-label)/1.4 var(--mono); letter-spacing: .04em; color: var(--teal-deep);
-}
-.pv-fold[open] > summary { margin-bottom: .55rem; }
-.pv-fold-txt { font: italic 400 var(--t-small)/1.5 var(--serif); color: var(--fg-faint); }
-
 .pv-ai-claim {
   margin: 0 0 1rem;
   font: 500 var(--t-lead)/1.45 var(--serif);

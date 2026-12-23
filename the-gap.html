@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="canonical" href="https://cor.demismatch.com/the-gap.html">
   <title>Cor - How humans lived, against how they live now</title>
-  <meta name="description" content="The Gap - the EEA-baseline layer: what the ancestral environment delivered, what the modern environment delivers instead, and the delta, per mechanism. Measured numbers held next to the spec.">
+  <meta name="description" data-cor-in="baseline" content="How humans lived in the world they evolved in, and how they live now: 81 conditions of human life side by side, each with its sources.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Cor">
   <meta property="og:url" content="https://cor.demismatch.com/the-gap.html">
   <meta property="og:title" content="Cor - The Gap">
-  <meta property="og:description" content="The Gap - the EEA-baseline layer: what the ancestral environment delivered, what the modern environment delivers instead, and the delta, per mechanism. Measured numbers held next to the spec.">
+  <meta property="og:description" data-cor-in="baseline" content="How humans lived in the world they evolved in, and how they live now: 81 conditions of human life side by side, each with its sources.">
   <meta property="og:image" content="https://cor.demismatch.com/assets/og-cor.jpg?v=1">
   <meta property="og:image:secure_url" content="https://cor.demismatch.com/assets/og-cor.jpg?v=1">
   <meta property="og:image:type" content="image/jpeg">
@@ -43,19 +43,22 @@
     <main id="main" tabindex="-1">
 
       <section class="gap-intro">
-        <p class="gap-eyebrow">The Gap</p>
-        <h1 class="gap-title">How humans lived, against how they live now.</h1>
-        <p class="gap-lead">
-          Each record below takes one condition of human life, such as how many people a person
-          knows or who helps raise a baby. It says what that condition was in the world humans
-          evolved in, what it is today, and how far apart the two are. Researchers call the world
-          humans evolved in the EEA, the environment of evolutionary adaptedness.
+        <h1>How humans lived, against how they live now.</h1>
+        <p class="g-lead">
+          <span data-cor="baseline">81</span> conditions of human life, from how many people a person knows to who helps raise a baby.
+          Each one says what it was in the world humans evolved in and what it is now. Press Read more
+          on any line for the full account and its sources.
         </p>
       </section>
 
       <div class="gap-body" id="gap-body">
-        <!-- domain sections + parameter cards, rendered by js/the-gap.js -->
+        <!-- charts, subjects and one line per record, rendered by js/the-gap.js -->
       </div>
+
+      <p class="g-note">
+        Researchers call the world humans evolved in the EEA, the environment of evolutionary adaptedness.
+        That is why the code of every record starts with those letters.
+      </p>
 
     </main>
 
@@ -68,6 +71,7 @@
   <script src="js/data.js"></script>
   <script src="js/xref.js"></script>
   <script src="js/chrome.js"></script>
+  <script src="js/gap-lines.js"></script>
   <script src="js/the-gap.js"></script>
 </body>
 </html>
