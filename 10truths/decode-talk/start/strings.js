@@ -39,7 +39,7 @@ window.DT_STRINGS = {
   "how_1_title": "You say what is going on",
   "how_1": "One sentence is enough. Type it or say it out loud.",
   "how_2_title": "It asks at most five questions",
-  "how_2": "Each one comes from what you just said. Answer in your own words, or tap an answer.",
+  "how_2": "Each one comes from what you just said. Answer in your own words, or tap an answer. If you only tap, it asks up to eight.",
   "how_3_title": "You get your first read, free",
   "how_3": "Your biggest mismatch in full, the names of the others, and one thing you can do now.",
   "how_4_title": "The full read, if you want it",
