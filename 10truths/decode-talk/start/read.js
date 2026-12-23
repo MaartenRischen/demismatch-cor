@@ -175,7 +175,7 @@ window.DT_READ = (() => {
     // First the two sharpest things of the full read, each as its own line, with the part it stands in.
     const at = { others: o.others === 1 ? 'get_mis_one' : 'get_mis', part: has.has('own') && has.has('fits') ? 'get_part' : has.has('own') ? 'get_part_own' : 'get_part_fits', steps: o.steps === 1 ? 'get_real_one' : 'get_real', ...Object.fromEntries(['works', 'then', 'old', 'now', 'deep', 'after', 'against', 'whole', 'small'].map((k) => [k, 'get_' + k])), scale: 'get_weigh' };
     const icon = { others: 'get-mis', part: 'get-part', against: 'get-part', steps: 'real', then: 'after', old: 'after', now: 'ideal', after: 'after', small: 'get-small', scale: 'weigh' };
-    for (const x of o.top || []) { const l = lines(d + at[x.in]) || lines(at[x.in]); if (l) out.push([icon[x.in] || 'know', x.line, fill(lines('get_top'), { part: fill(l[0], { ...n('others' in o ? (x.in === 'steps' ? o.steps : o.others) : 0) }) }), 'top']); }
+    for (const x of o.top || []) { const l = lines(d + at[x.in]) || lines(at[x.in]); if (l) out.push([icon[x.in] || 'know', x.line, fill(lines('get_top'), { part: ['others', 'part', 'steps'].includes(x.in) ? fill(l[0], n(x.in === 'steps' ? o.steps : o.others)) : label(f.door, x.in === 'scale' ? 'weigh' : x.in) }), 'top']); }
     if (has.has('whole')) row('know', 'get_whole', { about: o.whole }, o.whole ? '' : lines('get_whole_plain'));
     const own = o.lines || {};   // one line for each part, in this person's own things
     if (has.has('works')) row('know', 'get_works', {}, own.works);
