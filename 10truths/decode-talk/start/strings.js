@@ -104,6 +104,13 @@ window.DT_STRINGS = {
   "number_none": "I don't know",
   "number_label": "A number",
   "number_bad": "Fill in a number, or tap \"I don't know\".",
+  "only_own": "For now, Decode Talk only decodes your own situation.",
+  "only_own_pages": "Closest to what you asked, on our site:",
+  "only_own_none": "What we have decoded so far stands on our site:",
+  "only_own_all": "All decodes",
+  "only_own_news": "It looks nothing up, and it knows nothing about this week's news.",
+  "only_own_care": "If this is about you, say so and you get the helplines, or find one now at findahelpline.com.",
+  "only_own_go": "Is there something in your own life that you want to understand? Say what is going on. One sentence is enough.",
   "sent_situation": "This is about your own life, so it goes on as a read of your own situation.",
   "minor": "Decode Talk is for adults only, so this conversation stops here. Nothing was charged. If something is wrong, tell an adult you trust, at home or at school. For a helpline in your country: findahelpline.com.",
   "vague_said": "Hard to say"
