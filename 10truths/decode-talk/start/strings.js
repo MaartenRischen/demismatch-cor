@@ -23,6 +23,7 @@ window.DT_STRINGS = {
  },
  "label": {
   "head": "The word {{name}}",
+  "head_long": "The name {{name}}",
   "head_more": "The words {{name}}",
   "one": "{{name}} is psychiatry's name for a set of symptoms often seen together.",
   "no_fault": "No fault in the body has been shown behind it.",
@@ -66,6 +67,8 @@ window.DT_STRINGS = {
   "menu_restart_ask": "Start over? This conversation is deleted.",
   "menu_restart_yes": "Delete and start over",
   "menu_restart_no": "Keep it",
+  "saved": "This is the read you made here before.",
+  "saved_new": "Start a new one",
   "menu_privacy": "What happens to my words",
   "menu_how": "How it works",
   "menu_help": "Help in a crisis",
@@ -107,11 +110,16 @@ window.DT_STRINGS = {
  },
  "free": {
   "offer_button": "Get the full read for $12",
+  "thin_head": "Tell us more, and you get a real decode",
+  "thin": "We don't have enough information yet for a full read. The fuller and the more honest your answer, the more of your life we can decode.",
+  "thin_what": "Write as much as you like: an ordinary day from getting up to going to sleep, who lives with you and who you saw this week, your work and your money, what hurts, and the thing you find hard to say.",
+  "thin_send": "Make my read with this",
   "box": "Something wrong? Say it",
   "box_hint": "What is wrong or missing? This read is made again with what you say.",
   "box_send": "Make it again",
   "pay_cancelled": "The payment was not completed and nothing was charged. Your free read is still here.",
   "get_head": "What you get in the full read",
+  "get_top": "In the part \"{{part}}\".",
   "get_mis": [
    "The other {{n}} mismatches",
    "What humans evolved with, what you have instead and why that is a problem."
@@ -192,14 +200,14 @@ window.DT_STRINGS = {
   ],
   "get_small": [
    "What the small things show",
-   "{{list}}. What there is to see in each of them."
+   "{{list}}. What each of them shows, in a line or two."
   ],
   "world_get_small": [
    "What the small things show",
-   "{{list}}. What there is to see in each of them."
+   "{{list}}. What each of them shows, in a line or two."
   ],
   "get_small_more": "{{list}} and {{n}} more",
-  "get_small_plain": "The things you mentioned in passing, and what there is to see in them.",
+  "get_small_plain": "The things you mentioned in passing, and what the research says about them.",
   "get_part": [
    "Your own part, and what already matches",
    "What you do in it yourself, and what in your days is good for you as it is."
@@ -287,6 +295,9 @@ window.DT_STRINGS = {
   "slow": "This is taking longer than usual. It is still working and nothing is lost."
  },
  "read": {
+  "english_only": "This text is in English. Ask somebody to read it with you.",
+  "ask_doctor": "That's a question for your doctor or pharmacist.",
+  "ask_doctor_too": "About the medicine: that's a question for your doctor or pharmacist.",
   "numbers": [
    "no",
    "one",
@@ -304,10 +315,13 @@ window.DT_STRINGS = {
   "msg_one": "You have one mismatch.",
   "msg_many": "You have {{n}} mismatches.",
   "msg_none": "We found no mismatch in what you told us.",
+  "msg_one_yet": "So far we see one mismatch.",
+  "msg_none_yet": "We don't know enough yet to name a mismatch.",
   "msg_world": "We compared what you asked about with what the research says humans need.",
   "msg_world_one": "One mismatch is behind it.",
   "msg_world_many": "{{N}} mismatches are behind it.",
   "m_one": "Your one mismatch",
+  "m_one_yet": "One mismatch so far",
   "m_many": "Your {{n}} mismatches",
   "world_m_one": "The mismatch",
   "world_m_many": "The {{n}} mismatches",
@@ -372,6 +386,8 @@ window.DT_STRINGS = {
   "world_told": "you asked about",
   "science_told": "you asked",
   "sys_missing": "Missing or strained",
+  "world_sys_missing": "A mismatch in this read",
+  "science_sys_missing": "A mismatch in this read",
   "sys_matched": "Matched",
   "sys_used": "Also used in this read",
   "sys_out": "The other {{n}} systems have no part in this",

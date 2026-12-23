@@ -49,7 +49,7 @@
   const asked = new URLSearchParams(location.search);
   if (!me.id) me.door = DOORS.includes(asked.get('door')) ? asked.get('door') : me.door || 'situation';
 
-  let v = 0, view = null, items = new Map(), wantOptions = '', noOptions = '', notice = '', restarting = false, paying = false, opened = null;
+  let v = 0, view = null, items = new Map(), wantOptions = '', noOptions = '', notice = '', restarting = false, paying = false, opened = null, kept = false;   // kept: this page opened with a conversation from before
 
   // -- the server ------------------------------------------------------------------------------------------------
   async function call(path, body, ms = 12000) {
@@ -298,6 +298,12 @@
 
   const payButton = (id) => { const b = btn('rd-buy', T.free.offer_button, pay); if (id) b.id = id; b.disabled = paying; return b; };
   const offer = (f) => R.offer(f, payButton('pay'), [T.free.pay_line + ' ', link('../refunds.html', T.free.pay_back), ' ' + T.free.pay_cant + ' ', link('mailto:help@demismatch.com?subject=Decode%20Talk%20for%20%245', T.free.pay_five)]);
+  // Too little told for a decode (DT-124): where the block would stand, a box to tell more. The read is made again with it.
+  function tellMore() {
+    const t = el('textarea'); t.rows = 6; t.maxLength = 20000; t.setAttribute('aria-label', T.free.thin_head); t.value = me.draft || '';
+    t.addEventListener('input', () => { grow(t); keep({ draft: t.value }); });
+    return el('section', 'dt-ask dt-more', el('h2', '', T.free.thin_head), el('p', '', T.free.thin), el('p', '', T.free.thin_what), el('div', 'dt-box', t), el('div', 'dt-under', btn('dt-btn go', T.free.thin_send, () => say(t.value))), el('p', 'dt-note', T.chat.privacy_short));
+  }
   // Under the free read: what is wrong with it, in their words. The read is made again with it (DT: "Something wrong? Say it").
   function wrongBox() {
     const open = btn('dt-chip quiet', T.free.box, () => { open.hidden = true; form.hidden = false; t.focus(); });
@@ -367,13 +373,18 @@
     if (!stop && (st === 'reading_free' || reading) && view && view.busy) flow.push(waiting(reading));
     else if (misses < 2 && (me.unsent || st === 'thinking' || (talking && !view)) && !finished) flow.push(['busy', 1, () => work(T.chat.reading)]);
 
+    // Somebody who comes back lands on the read from before, and sees there how to begin another one.
+    if (kept && !stop && !reading && (finished || (hasFree && st === 'free_ready'))) flow.push(['saved', 1, () => el('div', 'dt-ask dt-saved', el('p', '', T.chat.saved), btn('dt-btn', T.chat.saved_new, startOver))]);
     if (!stop && v.free && !finished && !reading) {
       flow.push(framed('freeread', 'rd', R.free({ ...v.free, med: v.med, label: v.label })));
       if (hasFree && st === 'free_ready') {
+        if (v.free.thin) { if (!me.unsent) flow.push(['tellmore', 1, tellMore]); }
+        else {
         if (v.free.offer) flow.push(['offer', [v.free.offer, paying], () => offer(v.free)]);
         if (view.redos > 0 && !me.unsent) flow.push(['wrong', view.redos, wrongBox]);
         // The button at the bottom of the window belongs to the blurred part and comes into view with it, after the block.
         flow.push(nested('rest', 'rd-rest', [framed('restread', 'rd', R.full({ ...v, part: 'rest', more: null, med: '' })), ['stick', [paying], () => el('div', 'rd-stick', payButton('pay2'))]]));
+        }
         flow.push(['until', view.dies, () => el('p', 'dt-note', fill(T.free.until, { time: clock(view.dies) }))]);
       }
     }
@@ -407,6 +418,7 @@
       const old = me;
       restarting = false; notice = '';
       call('/talk/' + old.id + '/delete', {}).catch(() => {});
+      kept = false;
       forget();
       draw();
     }), btn('dt-btn', T.chat.menu_restart_no, () => { restarting = false; draw(); })))]);
@@ -520,11 +532,11 @@
       : st === 'stopped' ? 'stop' : '';
     if (!target || followed === target) return;
     const first = followed === '';
-    const d = drawn.get(target);
+    const d = (first && drawn.get('saved')) || drawn.get(target);
     if (!d || !d.node.isConnected) return;
     followed = target;
     const calm = matchMedia('(prefers-reduced-motion: reduce)').matches || first;
-    const y = d.node.getBoundingClientRect().top + scrollY - (/read$|^wait/.test(target) ? 12 : Math.round(innerHeight * 0.25));
+    const y = d.node.getBoundingClientRect().top + scrollY - (/read$|^wait/.test(target) || d === drawn.get('saved') ? 12 : Math.round(innerHeight * 0.25));
     scrollTo({ top: Math.max(0, y), behavior: calm ? 'auto' : 'smooth' });
   }
 
@@ -606,12 +618,14 @@
     const text = (s < 60 ? fill(T.wait.seconds, { s }) : fill(T.wait.minutes, { m: Math.floor(s / 60), s: s % 60 })) + (s > 360 ? ' · ' + T.wait.slow : '');
     document.querySelectorAll('.clock').forEach((c) => { c.textContent = text; });
   }, 1000);
-  $('restart').addEventListener('click', () => { restarting = true; draw(); const n = drawn.get('restart'); if (n) n.node.scrollIntoView({ block: 'center' }); });
+  function startOver() { restarting = true; draw(); const n = drawn.get('restart'); if (n) n.node.scrollIntoView({ block: 'center' }); }
+  $('restart').addEventListener('click', startOver);
 
   // Back from the payment page.
   const cs = asked.get('paid');
   if (asked.has('cancelled')) notice = T.free.pay_cancelled;
   if (asked.has('paid') || asked.has('door') || asked.has('cancelled')) history.replaceState(null, '', location.pathname);
+  kept = Boolean(me.id && !cs);
   draw();
   if (me.id && cs) { paying = true; call('/talk/' + me.id + '/paid', { checkoutSessionId: cs }, 20000).catch(() => {}).finally(() => { paying = false; look(); }); }
   if (me.id) look(); else if (me.unsent) send(me.unsent);

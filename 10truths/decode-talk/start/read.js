@@ -55,7 +55,7 @@ window.DT_READ = (() => {
 
   function mismatch(p, i, o) {
     return el('section', 'rd-b' + (i ? '' : ' rd-big'), el('div', 'rd-n', String(i + 1)), el('div', 'rd-bd',
-      el('span', 'rd-tag', i ? T().tag : T().tag_first), el('h3', '', p.title),
+      el('span', 'rd-tag', i || o.thin ? T().tag : T().tag_first), el('h3', '', p.title),
       el('div', 'rd-vs', el('p', '', el('b', '', T().evolved), p.then), el('p', '', el('b', '', o.life), p.now)),
       el('div', 'rd-wy', paras(p.why), i || !p.first || o.alone ? null : paras(p.first)), p.card ? el('p', 'rd-sys', el('b', '', p.card.plain), ' ' + p.card.age) : null, record(p.card, o.list(p), p.dim), p.dim ? null : page(p.link)));
   }
@@ -76,8 +76,9 @@ window.DT_READ = (() => {
   const chip = (t, on) => el('span', 'rd-g-' + (GROUP[t] || 'have') + (on ? ' rd-on' : ''), t);
 
   const label = (door, k) => T()[door + '_' + k] || T()[k];
-  function message(door, n, answer) {
+  function message(door, n, answer, thin) {
     if (door === 'science') return answer ? String(answer.title).replace(/[.]*$/, '.') : '';
+    if (thin) return T().msg + ' ' + (n ? T().msg_one_yet : T().msg_none_yet);
     const w = door === 'world';
     return T()[w ? 'msg_world' : 'msg'] + ' ' + (n ? many(T()[w ? 'msg_world_one' : 'msg_one'], T()[w ? 'msg_world_many' : 'msg_many'], n) : T().msg_none);
   }
@@ -139,19 +140,19 @@ window.DT_READ = (() => {
   // What a label and a disease are: fixed text, whole and open.
   const named = (b) => box('rd-pl rd-care', el('h3', '', b.head), paras(b.text));
   // The fixed text, whole and folded (DT-094, DT-110).
-  const medicine = (t) => el('details', 'rd-fold', el('summary', '', T().med_head), el('p', 'rd-med', t));
+  const medicine = (t) => el('details', 'rd-fold', el('summary', '', T().med_head), ...paras(t, 'rd-med'));
 
   // The free read: the first mismatch whole, the names of the others, the answer to what they asked, one thing to do.
   function free(f) {
     const out = [], add = (key, src, make) => out.push([key, src, make]), science = f.door === 'science';
     const listed = new Set(), first = (p) => { const s = p && p.card && p.card.s; if (!s || listed.has(s)) return false; listed.add(s); return listed.size === 1 ? 2 : true; };
     const answer = f.head.find((p) => p.t === 'answer');
-    if (f.ready || science) add('f-msg', [f.m.length, answer], () => el('p', 'rd-msg', message(f.door, f.m.length, answer)));
+    if (f.ready || science) add('f-msg', [f.m.length, answer], () => el('p', 'rd-msg', message(f.door, f.m.length, answer, f.thin)));
     if (f.label && f.door !== 'situation') add('f-label', f.label, () => named(f.label));
     if (science) for (const p of f.head) { const l = first(p); add('f-h-' + p.t, p.t, () => part(label('science', p.t))); add('f-' + p.t, [p, l], () => box('rd-pl', paras(p.text), record(p.card, l), page(p.link))); }
-    if (f.m.length && f.ready) add('f-h', f.m.length, () => part(many(label(f.door, 'm_one'), label(f.door, 'm_many'), f.m.length)));
+    if (f.m.length && f.ready) add('f-h', [f.m.length, f.thin], () => part(many(f.thin ? T().m_one_yet : label(f.door, 'm_one'), label(f.door, 'm_many'), f.m.length)));
     const whole = f.m.filter((p) => p.why), rest = f.m.filter((p) => !p.why);
-    whole.forEach((p, i) => { const l = first(p); add('f-m:' + p.s, [p, l], () => mismatch(p, i, { life: label(f.door, 'life'), alone: f.m.length === 1, list: () => l })); });
+    whole.forEach((p, i) => { const l = first(p); add('f-m:' + p.s, [p, l], () => mismatch(p, i, { life: label(f.door, 'life'), alone: f.m.length === 1, thin: f.thin, list: () => l })); });
     if (rest.length && f.ready) add('f-rest', rest, () => el('ol', 'rd-lock', rest.map((p, i) => el('li', '', el('i', '', String(whole.length + i + 1)), el('b', '', p.title)))));
     if (f.safe) add('f-safe', f.safe, () => box('rd-pl rd-care', el('h3', '', T().safe), paras(f.safe.text)));
     if (f.ask) { const l = first(f.ask); add('f-ask', [f.ask, l], () => box('rd-pl rd-care', el('h3', '', f.ask.head), paras(f.ask.text), record(f.ask.card, l), page(f.ask.link))); }
@@ -171,28 +172,33 @@ window.DT_READ = (() => {
     const o = f.offer, d = f.door === 'situation' ? '' : f.door + '_', has = new Set(o.has), out = [];
     const row = (icon, key, v = {}, text) => { const l = lines(d + key) || lines(key); if (l) out.push([icon, fill(l[0], v), fill(text || l[1], v)]); };
     const n = (k) => ({ n: words(k), N: Words(k) });
+    // First the two sharpest things of the full read, each as its own line, with the part it stands in.
+    const at = { others: o.others === 1 ? 'get_mis_one' : 'get_mis', part: has.has('own') && has.has('fits') ? 'get_part' : has.has('own') ? 'get_part_own' : 'get_part_fits', steps: o.steps === 1 ? 'get_real_one' : 'get_real', ...Object.fromEntries(['works', 'then', 'old', 'now', 'deep', 'after', 'against', 'whole', 'small'].map((k) => [k, 'get_' + k])), scale: 'get_weigh' };
+    const icon = { others: 'get-mis', part: 'get-part', against: 'get-part', steps: 'real', then: 'after', old: 'after', now: 'ideal', after: 'after', small: 'get-small', scale: 'weigh' };
+    for (const x of o.top || []) { const l = lines(d + at[x.in]) || lines(at[x.in]); if (l) out.push([icon[x.in] || 'know', x.line, fill(lines('get_top'), { part: fill(l[0], { ...n('others' in o ? (x.in === 'steps' ? o.steps : o.others) : 0) }) }), 'top']); }
     if (has.has('whole')) row('know', 'get_whole', { about: o.whole }, o.whole ? '' : lines('get_whole_plain'));
-    if (has.has('works')) row('know', 'get_works');
-    if (has.has('then')) row('after', 'get_then');
-    if (has.has('old')) row('after', 'get_old');
-    if (has.has('now')) row('ideal', 'get_now');
-    if (has.has('deep')) row('know', 'get_deep');
-    if (o.others) row('get-mis', o.others === 1 ? 'get_mis_one' : 'get_mis', n(o.others));
-    if (has.has('scale')) row('weigh', 'get_weigh', o.scale ? { a: o.scale[0], b: o.scale[1] } : {}, o.scale ? '' : lines('get_weigh_plain'));
-    if (has.has('after')) row('after', 'get_after');
+    const own = o.lines || {};   // one line for each part, in this person's own things
+    if (has.has('works')) row('know', 'get_works', {}, own.works);
+    if (has.has('then')) row('after', 'get_then', {}, own.then);
+    if (has.has('old')) row('after', 'get_old', {}, own.old);
+    if (has.has('now')) row('ideal', 'get_now', {}, own.now);
+    if (has.has('deep')) row('know', 'get_deep', {}, own.deep);
+    if (o.others) row('get-mis', o.others === 1 ? 'get_mis_one' : 'get_mis', n(o.others), own.others);
+    if (has.has('scale')) row('weigh', 'get_weigh', o.scale ? { a: o.scale[0], b: o.scale[1] } : {}, own.scale || (o.scale ? '' : lines('get_weigh_plain')));
+    if (has.has('after')) row('after', 'get_after', {}, own.after);
     if (o.smalls) { const two = o.small.join(', '); row('get-small', 'get_small', { list: o.smalls > o.small.length ? fill(lines('get_small_more'), { list: two, n: words(o.smalls - o.small.length) }) : o.small.join(' and ') }, o.small.length ? '' : lines('get_small_plain')); }
-    if (f.door !== 'science' && (has.has('own') || has.has('fits'))) row('get-part', has.has('own') && has.has('fits') ? 'get_part' : has.has('own') ? 'get_part_own' : 'get_part_fits');
-    if (has.has('against')) row('get-part', 'get_against');
-    if (o.steps) row('real', o.steps === 1 ? 'get_real_one' : 'get_real', n(o.steps), f.door === 'situation' && has.has('ideal') ? lines('get_real_ideal') : '');
+    if (f.door !== 'science' && (has.has('own') || has.has('fits'))) row('get-part', has.has('own') && has.has('fits') ? 'get_part' : has.has('own') ? 'get_part_own' : 'get_part_fits', {}, own.part);
+    if (has.has('against')) row('get-part', 'get_against', {}, own.against);
+    if (o.steps) row('real', o.steps === 1 ? 'get_real_one' : 'get_real', n(o.steps), own.steps || (f.door === 'situation' && has.has('ideal') ? lines('get_real_ideal') : ''));
     row('get-cor', 'get_cor');
     row('get-ask', 'get_ask');
     return out;
   }
-  const offer = (f, button, terms) => el('section', 'rd-gx', el('h2', '', lines('get_head')), el('ul', '', getRows(f).map(([i, t, d]) => el('li', '', el('span', 'rd-gi', svg(ICON[i])), el('div', '', el('b', '', t), el('p', '', d))))), button, el('p', 'rd-gs', terms));
+  const offer = (f, button, terms) => el('section', 'rd-gx', el('h2', '', lines('get_head')), el('ul', '', getRows(f).map(([i, t, d, top]) => el('li', top ? 'rd-gtop' : '', el('span', 'rd-gi', svg(ICON[i])), el('div', '', el('b', '', t), el('p', '', d))))), button, el('p', 'rd-gs', terms));
 
   // "How we know": the systems the read rests on, then what each system in it has to do with this person, and the others by name, folded.
   function basis(b, door) {
-    const groups = [['missing', T().sys_missing], ['matched', T().sys_matched], ['used', T().sys_used]], out = b.all.filter((x) => x.state === 'out');
+    const groups = [['missing', label(door, 'sys_missing')], ['matched', T().sys_matched], ['used', T().sys_used]], out = b.all.filter((x) => x.state === 'out');
     const name = (x, after) => go('https://cor.demismatch.com/mechanism.html#' + x.s, x.plain + after);
     return el('section', 'rd-refs', part(T().know, 'know'), el('p', 'rd-kn', fill(T().rests, { k: b.rests.systems.length, w: num(b.rests.works) })),
       el('ul', 'rd-knl', b.rests.systems.map((s) => el('li', '', go(s.url, s.plain), el('span', '', fill(T().studies, { n: num(s.n) }))))),
