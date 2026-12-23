@@ -26,8 +26,8 @@ const RENDER_TIMEOUT = 15000; // hard per-selector timeout; expiry => a renderer
 const MANIFEST = [
   {
     file: "index.html",
-    waitFor: ["#sys-list .sys-item"],
-    mounts: ["#sys-list"],
+    waitFor: ["#sys-list .sys-item", "#dec-chart svg"],
+    mounts: ["#sys-list", "#dec-chart"],
   },
   {
     file: "derivation.html",

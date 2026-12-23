@@ -41,49 +41,37 @@ button { font-family: inherit; cursor: pointer; color: inherit; background: none
 }
 
 /* ---------- layout shell ---------- */
-.shell { position: relative; z-index: 1; max-width: var(--frame, 1240px); margin: 0 auto; padding: clamp(18px,3vw,40px) var(--gut, 16px) 0; }
+.shell { position: relative; z-index: 1; max-width: var(--frame, 1240px); margin: 0 auto; padding: 0 var(--gut, 16px) 0; }
 
-/* ---------- masthead ---------- */
-.masthead { display: flex; align-items: center; gap: 16px; border-bottom: 1px solid var(--line); padding-bottom: 16px; margin-bottom: var(--under-nav, 40px); }
-.mark { width: 46px; height: 46px; flex: 0 0 auto; display: block; color: var(--oxblood); }
+/* ---------- the Cor menu ---------- */
+/* One row under the Demismatch bar, on the page's own paper (Maarten, 23 Dec 2026). The hairline runs across the window. */
+.masthead { position: relative; display: flex; align-items: center; gap: 34px; min-height: 58px; margin-bottom: var(--under-nav, 40px); }
+.masthead::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--line); box-shadow: 0 0 0 100vmax var(--line); clip-path: inset(0 -100vmax); }
+.mast-brand { display: flex; align-items: center; gap: 11px; flex: none; color: var(--ink); text-decoration: none; }
+.mast-brand .mark { width: 26px; height: 26px; flex: none; display: block; color: var(--ink); }
 .mark svg { width: 100%; height: 100%; display: block; }
-.mark .dot { fill: var(--teal); }
-.masthead-txt { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
-.masthead-title { font-weight: 500; font-size: clamp(1.02rem,2.4vw,1.22rem); letter-spacing: .18em; text-transform: uppercase; color: var(--oxblood); }
-.masthead-title a { text-decoration: none; }
-.masthead-sub { font-family: var(--mono); font-size: .66rem; letter-spacing: .16em; text-transform: uppercase; color: var(--muted-warm); }
-.masthead-meta { margin-left: auto; text-align: right; display: none; }
-@media (min-width: 760px) { .masthead-meta { display: block; } }
-.masthead-meta .k { font-family: var(--mono); font-size: .62rem; letter-spacing: .18em; text-transform: uppercase; color: var(--muted-warm); }
-.masthead-meta .v { font-family: var(--mono); font-size: .78rem; color: var(--oxblood-ink); }
-
-/* shared brand + primary nav (all Phase B surfaces) */
-.mast-brand { display: flex; align-items: center; gap: 14px; text-decoration: none; min-width: 0; }
-
-/* Two-tier nav: PRIMARY destinations (the spec), then a hairline divider, then
-   SECONDARY utilities (reference + tools), set smaller and quieter. */
-.mast-nav { margin-left: auto; display: flex; align-items: baseline; gap: clamp(12px,1.8vw,20px); flex-wrap: wrap; justify-content: flex-end; row-gap: 8px; }
-.nav-group { display: flex; align-items: baseline; gap: clamp(10px,1.6vw,20px); flex-wrap: wrap; }
-.mast-nav a { font-family: var(--mono); text-transform: uppercase; text-decoration: none; padding: 4px 2px; border-bottom: 2px solid transparent; transition: color var(--dur-fast), border-color var(--dur-fast); white-space: nowrap; }
-.mast-nav a:hover { color: var(--oxblood); border-color: var(--gold); }
-.mast-nav a[aria-current="page"], .mast-nav a.is-current { color: var(--oxblood); border-color: var(--teal); }
-
-/* primary tier: the current weight, the loud links */
-.nav-primary { font-size: .72rem; letter-spacing: .14em; font-weight: 500; color: var(--oxblood); }
-
-/* divider between the tiers */
-.nav-sep { flex: 0 0 auto; width: 1px; align-self: stretch; min-height: 1.1em; background: var(--border); opacity: .6; }
-
-/* secondary tier: smaller, dimmer, recedes */
-.nav-secondary { font-size: .62rem; letter-spacing: .12em; font-weight: 400; color: var(--muted-warm); }
-.nav-secondary:hover { color: var(--oxblood); }
-
-/* narrow viewports: stack the two tiers, drop the vertical divider */
-@media (max-width: 640px) {
-  .mast-nav { gap: 6px 14px; }
-  .nav-sep { display: none; }
-  .nav-group { row-gap: 6px; }
+.mark circle { stroke-width: 24; }
+.mark .dot { fill: var(--teal); stroke: none; }
+.masthead-title { font: 500 19px/1 var(--serif); letter-spacing: .18em; text-transform: uppercase; color: var(--ink); }
+.mast-nav { display: flex; gap: 24px; min-width: 0; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.mast-nav::-webkit-scrollbar { display: none; }
+.mast-nav a { flex: none; padding: 19px 0 17px; border-bottom: 2px solid transparent; font: 400 17px/1.2 var(--serif); color: var(--dim); text-decoration: none; white-space: nowrap; }
+.mast-nav a:hover { color: var(--ink); }
+.mast-nav a[aria-current="page"], .mast-nav a.is-current { color: var(--ink); border-color: var(--teal); }
+.mast-nav a:focus-visible, .mast-brand:focus-visible { outline-offset: -3px; }
+@media (max-width: 860px) {
+  .masthead { gap: 20px; min-height: 52px; margin-right: calc(-1 * var(--gut)); }
+  .mast-nav { gap: 20px; padding-right: var(--gut); }
+  .mast-nav a { padding: 16px 0 14px; }
 }
+
+/* ---------- the bar chart by decade (js/cor-charts.js) ---------- */
+.cor-chart { margin: 0; min-width: 0; }
+.cor-chart figcaption { font: 500 13px/1.35 var(--mono); letter-spacing: .04em; color: var(--teal); }
+.cor-hist { display: block; width: 100%; height: auto; margin-top: 16px; }
+.cor-hist rect { fill: var(--teal); }
+.cor-hist text { font: 400 15px var(--mono); fill: var(--dim); text-anchor: middle; }
+@media (max-width: 860px) { .cor-hist text { font-size: 19px; } }
 
 /* ---------- shared footer (enriched: sitemap + cross-site triad) ---------- */
 .site-footer { margin-top: 64px; padding: 32px 0 48px; border-top: 1px solid var(--line); font-family: var(--serif); font-size: var(--t-small); line-height: 1.6; color: var(--dim); }
@@ -547,26 +535,11 @@ a.xref:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
 .pv-fold[open] > summary { margin-bottom: .55rem; }
 .pv-fold-txt { font: italic 400 var(--t-small)/1.5 var(--serif); color: var(--fg-faint); }
 
-/* ------------------------------------------------ top bar line (round 2) ---- */
-/* The masthead subtitle becomes the site's one-line title on every page. */
-.masthead-sub {
-  font: 500 clamp(.86rem, 1.5vw, 1rem)/1.3 var(--serif);
-  letter-spacing: 0; text-transform: none;
-  color: var(--oxblood-ink);
-  max-width: 34ch;
-}
 .pv-ai-claim {
   margin: 0 0 1rem;
   font: 500 var(--t-lead)/1.45 var(--serif);
   color: var(--oxblood);
   max-width: 60ch;
-}
-/* narrow screens: the line gets the full width, the menu moves to its own row */
-@media (max-width: 760px) {
-  .masthead { flex-wrap: wrap; row-gap: 12px; }
-  .mast-brand { flex: 1 1 100%; }
-  .masthead-sub { max-width: none; font-size: 1rem; }
-  .mast-nav { margin-left: 0; justify-content: flex-start; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
@@ -735,17 +708,3 @@ a.xref:hover { background: transparent; color: var(--ink); border-color: var(--l
 .site-footer .foot-canonical { font-size: 14px; margin: 0 0 8px; }
 .site-footer .foot-canonical a { color: var(--link); }
 .site-footer .ft-dt { margin: 0 0 16px; }
-
-/* Phones (Maarten, 19 Dec 2026, 13:54, launch polish): the Cor header takes one short row.
-   The tagline goes, the mark shrinks, and the two menu rows become one row that scrolls sideways. */
-@media (max-width: 720px) {
-  .masthead { padding-bottom: 6px; row-gap: 8px; }
-  .masthead .masthead-sub { display: none; }
-  .masthead .mark { width: 26px; height: 26px; }
-  .mast-brand { gap: 10px; }
-  .mast-nav { flex-wrap: nowrap; overflow-x: auto; gap: 0 16px; padding-bottom: 6px; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
-  .mast-nav::-webkit-scrollbar { display: none; }
-  .mast-nav .nav-group { display: contents; }
-  .mast-nav .nav-sep { display: none; }
-  .mast-nav a { flex: none; }
-}

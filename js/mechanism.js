@@ -41,96 +41,152 @@
     return !!(pg && ((pg.levels && pg.levels.length) || (pg.axes && pg.axes.length)));
   }
 
-  // ---- identity header -----------------------------------------------------
-  // 26 Nov 2026: no single grade and no tier per system. The header shows how
-  // many of the system's findings carry each public label (rubric order, zero
-  // labels left out). Nothing is rendered when the evidence tables are absent.
-  // 15 Dec 2026 (Maarten, "the tags out, claim counts in"; Open Brain 7932, 7940 item 8): the counts per grade word
-  // are off the page. The stored grades stay in the data, unshown.
-  function labelCountsLine(code) { return ""; }
-  // The "In plain language" box shows only where it says something the opening text does not (Maarten's go, 19 Dec
-  // 2026). Compared letter by letter, so a comma or a full stop alone makes no difference.
-  function repeatsOpening(m) {
-    var plain = function (t) { return String(t || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim(); };
-    return !!m.description && plain(m.description).indexOf(plain(m.eli5)) === 0;
+  // ---- the page of one system (design "1 with charts", Maarten, 23 Dec 2026) ----------------------------------
+  // Name, what it does, the numbers with the chart by decade, six short rows, the main studies; every word the entry
+  // holds stands folded under "Everything on ...". The rows are Cor's own sentences (see js/system-page-data.js).
+  var PAGE = window.COR_SYSTEM_PAGE || { studies: {}, facts: {} };
+  function low(m) { return clean(String(m.name).toLowerCase()); }
+  function sentences(p) {
+    var out = [], rx = /[.!?]["')]?\s+(?=[A-Z"0-9!])/g, at = 0, x;
+    while ((x = rx.exec(p)) !== null) { out.push(p.slice(at, rx.lastIndex).trim()); at = rx.lastIndex; }
+    out.push(p.slice(at).trim());
+    return out.filter(Boolean);
   }
-  function identHeader(m) {
-    return "<header class='ident'>" +
-      "<p class='pg-k'>Cor &middot; Systems</p>" +
-      "<div class='ident-top'>" +
-        "<span class='ident-code'>" + esc(m.code) + "</span>" +
-        labelCountsLine(m.code) +
-      "</div>" +
-      "<h1 class='ident-name'>" + clean(m.name) + "</h1>" +
-      (m.description ? D.renderField(m.description, { paraClass: "ident-desc", claim: { node: m.code, field: "description" } }) : "") +
-      (m.eli5 && !repeatsOpening(m) ? D.renderField(m.eli5, { paraClass: "eli5", prefixHtml: "<span class='tag'>In plain language</span>" }) : "") +
-    "</header>";
+  // The first sentence of a paragraph, and the next ones while the row is still shorter than a line and a half.
+  function opening(p) {
+    var s = sentences(p || ""), out = "";
+    for (var i = 0; i < s.length && i < 3 && out.length < 100; i++) out += (out ? " " : "") + s[i];
+    return out;
   }
-
-  // ---- resolution hero (generic nested-layer parse) ------------------------
-  // Extracts "~N phrase (note)" layers from the real string when present
-  // (e.g. M3 Dunbar layers). Nothing is invented; lead + trailing prose are
-  // rendered verbatim so no clause is ever dropped.
-  function parseLayers(text) {
-    // Only treat "~N phrase" items as layers inside the FIRST contiguous list
-    // (bounded by the first sentence break after it). This stops the parser
-    // from pulling ~N references out of the explanatory prose that follows
-    // (e.g. M3's "The innermost ~5 ..." / "The ~150 ceiling ...").
-    var ti = text.search(/~\d/);
-    if (ti === -1) return null;
-    var lead = text.slice(0, ti).trim().replace(/[:,\s]+$/, "");
-    var rest = text.slice(ti);
-    var pm = rest.search(/\.\s/);                 // first sentence boundary in the list region
-    var region = pm === -1 ? rest : rest.slice(0, pm);
-    var trailing = pm === -1 ? "" : rest.slice(pm + 1).replace(/^[\s.,;]+/, "").trim();
-
-    var rx = /~(\d+)\s+([^(,;~]+?)\s*(?:\(([^)]*)\))?\s*(?=[,;]|~\d|$)/g;
-    var layers = [], m;
-    while ((m = rx.exec(region)) !== null) {
-      layers.push({ n: m[1], phrase: m[2].trim(), note: (m[3] || "").trim() });
-      if (m.index === rx.lastIndex) rx.lastIndex++;
+  function factRow(m, key) {
+    var chosen = (PAGE.facts[m.code] || {})[key];
+    if (chosen) {
+      var all = [m.description, m.resolution_conditions, m.mismatch_prediction].join(" ");
+      if (chosen.every(function (q) { return all.indexOf(q) !== -1; })) return dash(chosen.join(" ")).replace(/([^.!?"])$/, "$1.");
     }
-    if (layers.length < 2) return null;           // need a real ladder, else plain prose
-    return { lead: lead, layers: layers, trailing: trailing };
+    var LIVED = "In the life humans lived.";
+    if (key === "settles") return opening(D.paragraphs(m.resolution_conditions)[0]);
+    if (key === "now") return opening(D.paragraphs(m.mismatch_prediction)[0]);
+    if (key === "lived") {
+      var p = D.paragraphs(m.description).filter(function (x) { return x.indexOf(LIVED) === 0; })[0];
+      return p ? opening(p.slice(LIVED.length).trim()) : "";
+    }
+    return "";
+  }
+  function factsBlock(m) {
+    var ages = ageRows(m).slice(0, 2).map(function (r) {
+      var own = /^[a-z][^:0-9]{3,60}: /.test(r.age_label);   // some labels name their part themselves
+      return own ? clean(cap(r.age_label)) + "." : clean(cap(r.part)) + ": " + clean(r.age_label) + ".";
+    }).join("<br>");
+    return "<dl class='sx-facts'>" + [
+      ["What going without it feels like", esc(factRow(m, "feels"))],
+      ["What settles it", esc(factRow(m, "settles"))],
+      ["In the life humans lived", esc(factRow(m, "lived"))],
+      ["What goes wrong now", esc(factRow(m, "now"))],
+      ["How old it is", ages]
+    ].map(function (r) { return r[1] ? "<div><dt>" + r[0] + "</dt><dd>" + r[1] + "</dd></div>" : ""; }).join("") + "</dl>";
   }
 
-  function resolutionHero(m) {
-    var ps = D.paragraphs(m.resolution_conditions || "");
-    var raw = ps.join("\n\n");
-    var parsed = ps.length ? parseLayers(ps[0]) : null;
-    var inner;
-    if (parsed) {
-      var ladder = parsed.layers.map(function (l, i) {
-        var cls = i === 0 ? "layer inner" : (i === parsed.layers.length - 1 ? "layer ceiling" : "layer");
-        return "<div class='" + cls + "'><div class='ring-n'>~" + esc(l.n) + "</div>" +
-          "<div class='ring-body'><b>" + esc(l.phrase) + "</b>" + (l.note ? " - " + esc(l.note) : "") + "</div></div>";
-      }).join("");
-      inner = (parsed.lead ? "<p class='res-text'>" + esc(parsed.lead) + ":</p>" : "") +
-        "<div class='layers'>" + ladder + "</div>" +
-        (parsed.trailing ? "<p class='res-trailing'>" + esc(parsed.trailing) + "</p>" : "");
-      if (ps.length > 1) {
-        var restHtml = ps.slice(1).map(function (p) {
-          return "<p>" + esc(p).replace(/\n/g, "<br>") + "</p>";
-        }).join("");
-        inner += "<details class='cor-fold cor-fold--hero'>" +
-          "<summary class='cor-fold-sum'><span class='cor-fold-txt'>The studies and limits</span><span class='cor-fold-tw' aria-hidden='true'>&rsaquo;</span></summary>" +
-          "<div class='cor-fold-body'>" + restHtml + "</div>" +
-        "</details>";
-      }
-    } else if (ps.length) {
-      inner = D.renderField(m.resolution_conditions, { paraClass: "res-text", foldClass: "cor-fold--hero", claim: { node: m.code, field: "resolution_conditions" } });
-      // 16 Dec 2026 (7978 item 3): the note for a short field ("... a proxy gradient have not yet been derived ...")
-      // pointed at a ladder; it is out.
-    } else {
-      return "";  // an empty field prints nothing (step 5, A5)
+  // Findings linked to the system, the works they come from, and those works by decade. One pass over the tables.
+  var _sys = null;
+  function systemData(code) {
+    if (!_sys) {
+      _sys = {};
+      var ext = {};
+      D.table("extractions").forEach(function (e) { ext[e.id] = e.work_id; });
+      D.table("mechanism_evidence").forEach(function (r) {
+        if (ext[r.extraction_id] == null) return;
+        var s = _sys[r.mechanism_code] || (_sys[r.mechanism_code] = { f: {}, w: {} });
+        s.f[r.extraction_id] = 1; s.w[ext[r.extraction_id]] = 1;
+      });
     }
-    var connector = hasGradient(m)
-      ? "<p class='res-connector'><span class='pip'></span><span>The gradient below reads this same condition as a spectrum: its top level <b>is</b> this condition, and each step down supplies less of it.</span></p>"
-      : "";
-    return "<section class='hero' aria-labelledby='res-head'>" +
-      "<div class='hero-head-row'><div class='hero-kicker hero-primary' id='res-head'><span class='pip'></span> Resolution Conditions - what actually satisfies this system</div></div>" +
-      "<div class='resolution'>" + inner + connector + "</div></section>";
+    var x = _sys[code] || { f: {}, w: {} }, by = {};
+    var works = Object.keys(x.w);
+    works.forEach(function (id) {
+      var w = D.workById(id) || D.workById(+id);
+      if (w && w.year) { var d = Math.max(1960, Math.floor(w.year / 10) * 10); by[d] = (by[d] || 0) + 1; }
+    });
+    return { findings: Object.keys(x.f).length, studies: works.length, decades: by };
   }
+  function recordsFor(code) {
+    return D.table("parameter_mechanism").filter(function (r) { return r.mechanism_code === code; })
+      .map(function (r) { return D.table("eea_parameters").filter(function (p) { return p.code === r.parameter_code; })[0]; }).filter(Boolean);
+  }
+  function numbersBlock(m, d, recs) {
+    var cell = function (n, one, many) {
+      return n ? "<div><dt>" + (n === 1 ? one : many) + "</dt><dd>" + n.toLocaleString("en-US") + "</dd></div>" : "";
+    };
+    var svg = window.CorDecades ? window.CorDecades(d.decades, "Studies on " + low(m) + " in Cor by decade") : "";
+    return "<div class='sx-data'><dl class='sx-nums'>" +
+        cell(d.findings, "finding", "findings") + cell(d.studies, "study", "studies") +
+        cell(recs.length, "record of life then and now", "records of life then and now") + "</dl>" +
+      (svg ? "<figure class='cor-chart'><figcaption>Studies on " + low(m) + ", by decade</figcaption>" + svg + "</figure>" : "") + "</div>";
+  }
+
+  // The main studies: the study's own title, who and when, and what it shows.
+  function studiesBlock(m, d) {
+    var li = (PAGE.studies[m.code] || []).map(function (x) {
+      var w = D.workById(x[0]);
+      if (!w) return "";
+      return "<li><a class='sx-a' href='/corpus.html#e=" + x[1] + "'><b>" + clean(String(w.title).replace(/\s+/g, " ")) + "</b><span>" +
+        clean([shortAuthors(w.authors), w.year].filter(Boolean).join(", ")) + "</span><p>" + esc(x[2]) + "</p></a></li>";
+    }).join("");
+    return (li ? "<section class='sx-sec'><h2>The main studies</h2><ol class='sx-studies'>" + li + "</ol>" : "<section class='sx-sec'>") +
+      "<p class='sx-note'>" + (li ? "This is a brief selection of the main ones. " : "") + "Cor holds " + d.studies.toLocaleString("en-US") +
+      " studies on " + low(m) + ". <a href='/corpus.html#m=" + esc(m.code) + "'>See the full list</a></p></section>";
+  }
+  function shortAuthors(a) {
+    var parts = String(a || "").replace(/\s+(&|and)\s+/g, ", ").split(/;\s*|,\s*/).map(function (x) { return x.trim(); })
+      .filter(function (x) { return x && !/^([A-Z]\.?[- ]?){1,4}$/.test(x); });
+    var last = parts.map(function (x) {
+      var cut = x.replace(/\s+([A-Z]\.?[- ]?){1,4}$/, "");
+      return cut !== x || !/\s/.test(x) ? cut : (/;/.test(a) || /\s[a-z]/.test(x) || /\s[A-Z]\.?\s/.test(x) ? x.replace(/^(?:[A-Z][^\s]*\s+)+(?=\S)/, "") : x);
+    });
+    if (!last.length) return "";
+    return last.length === 1 ? last[0] : last.length === 2 ? last[0] + " and " + last[1] : last[0] + " and others";
+  }
+
+  // A stored field in full: the plain paragraphs open, the ones that cite findings one by one behind a second tap.
+  function fieldBody(m, field) {
+    var open = [], more = [];
+    D.paragraphs(m[field]).forEach(function (p, i) { (i && /\bext\.? ?\d/.test(p) ? more : open).push(D.renderField(p, {})); });
+    return open.join("") + (more.length
+      ? "<details class='sx-in'><summary>The studies and limits</summary><div>" + more.join("") + "</div></details>" : "");
+  }
+  function fold(title, body, id) {
+    return body ? "<details class='sx-fold'" + (id ? " id='" + id + "'" : "") + "><summary><span>" + title + "</span></summary><div class='sx-body'>" + body + "</div></details>" : "";
+  }
+  function everything(m, recs) {
+    var ages = ageRows(m).map(function (r) {
+      return "<li><b>" + clean(cap(r.part)) + "</b>: " + clean(r.age_label) + ". " + clean(cap(r.dates_what)) +
+        (r.dates_what && !/[.!?]$/.test(String(r.dates_what).trim()) ? "." : "") + "</li>";
+    }).join("");
+    var people = (m.source_researchers || []).map(clean).join(", ");
+    var conv = (m.convergence_codes || []).map(function (c) {
+      var x = D.convergenceByCode(c);
+      return x ? "<li>" + xchip(c) + " " + clean(x.name) + "</li>" : "";
+    }).join("");
+    var seen = demosForMechanism(m.code).map(function (d) { return "<li>" + xchip(d.code) + " " + clean(d.name) + "</li>"; }).join("");
+    var used = appsForMechanism(m.code).map(function (a) { return "<li>" + xchip(a.code) + " " + clean(a.name) + "</li>"; }).join("");
+    var cases = casesForMechanism(m.code).map(function (c) { return "<li><a href='case/" + esc(c.slug) + ".html'>" + esc(c.title) + "</a></li>"; }).join("");
+    var ul = function (h, li) { return li ? "<h3>" + h + "</h3><ul class='sx-list'>" + li + "</ul>" : ""; };
+    return "<section class='sx-sec'><h2>Everything on " + low(m) + "</h2>" +
+      fold("The full entry", fieldBody(m, "description") + (people ? "<p class='sx-people'>Researchers behind this entry: " + people + ".</p>" : "")) +
+      fold("What settles it", fieldBody(m, "resolution_conditions")) +
+      fold("What goes wrong now", fieldBody(m, "mismatch_prediction")) +
+      fold("Men and women", fieldBody(m, "sex_diff_notes")) +
+      fold("How old it is", ages ? "<ul class='sx-list'>" + ages + "</ul>" : "") +
+      fold("How humans lived, next to now: " + recs.length + (recs.length === 1 ? " record" : " records"), recs.length
+        ? "<ul class='sx-recs'>" + recs.map(function (p) { return "<li><a href='the-gap.html#" + esc(p.code) + "'>" + clean(String(p.name).replace(/\s*\(.*$/, "")) + "</a></li>"; }).join("") + "</ul>" : "") +
+      fold("Where separate fields agree", conv ? "<ul class='sx-list'>" + conv + "</ul>" : "") +
+      fold("Cases and demonstrations", ul("Cases", cases) + ul("Demonstrations", seen) + ul("Applications", used)) +
+      fold("A worked example: testing this system in practice", operationalization(m)) +
+    "</section>";
+  }
+  function cap(t) { t = String(t || ""); return t.charAt(0).toUpperCase() + t.slice(1); }
+  // The sourced ages of the parts of a system (v2_mechanism_ages). Held: row 21 gives no age.
+  var AGES_HELD = { 21: 1 };
+  function ageRows(m) { return (D.mechanismAges ? D.mechanismAges(m.code) : []).filter(function (r) { return !AGES_HELD[r.id]; }); }
 
   // ---- gradient centerpiece (one compact unit) ----------------------------
   // A draining function staircase the reader scrubs across the named levels.
@@ -230,130 +286,6 @@
     "</section>";
   }
 
-  // ---- subordinate phylogenetic depth -------------------------------------
-  function phyloBlock(m) {
-    // 15 Dec 2026 (Maarten, Open Brain 7933 item 5): an age is printed where a finding states it. Since the ages write of
-    // 16 and 17 Dec 2026 every row has one, but for the rows in AGES_HELD.
-    // 15 Dec 2026 (step 5, A5): an entry with no age rows prints no card at all.
-    var parts = phyloParts(m);
-    if (!parts) return "";
-    // 25 Nov 2026: no bar and no label is derived from one age per system (the summary field
-    // phylogenetic_age). Most systems have two dated parts, and the order of systems flips with
-    // the part taken. The card shows the dated parts as the age table holds them, without the
-    // grade (grade words are off Cor's pages since 15 Dec 2026).
-    return "<div class='card'><div class='card-head'><span class='dia'></span> How old this system is</div>" +
-      parts + "</div>";
-  }
-
-  // Sourced age per part of the system (v2_mechanism_ages), each with what it
-  // dates. Nothing rendered when no rows exist.
-  // Held: row 21 gives no age.
-  var AGES_HELD = { 21: 1 };
-  function phyloParts(m) {
-    var rows = (D.mechanismAges ? D.mechanismAges(m.code) : []).filter(function (r) { return !AGES_HELD[r.id]; });
-    if (!rows.length) return "";
-    var cap = function (t) { t = String(t || ""); return t.charAt(0).toUpperCase() + t.slice(1); };
-    return "<ul class='phylo-parts'>" + rows.map(function (r) {
-      return "<li><span class='phylo-part'>" + clean(cap(r.part)) + "</span>: " +
-        "<span class='phylo-part-age'>" + clean(r.age_label) + "</span>. " + clean(cap(r.dates_what)) +
-        (r.dates_what && !/[.!?]$/.test(String(r.dates_what).trim()) ? "." : "") +
-        "</li>";
-    }).join("") + "</ul>";
-  }
-
-  // ---- cascade chips -------------------------------------------------------
-  function cascadeChip(code) {
-    var target = D.mechanismByCode(code);
-    var hg = hasGradient(target);
-    return "<button class='chip-link " + (hg ? "has-gradient" : "") + "' data-goto='" + esc(code) + "' title='" + esc(code) + " - " + esc(nameOf(code)) + "'>" +
-      esc(code) + " <span style='opacity:.7'>" + esc(nameOf(code)) + "</span> <span class='ar' aria-hidden='true'>&rsaquo;</span></button>";
-  }
-  function cascadeGroup(label, arr) {
-    if (!arr || !arr.length) return "";  // an empty list prints nothing (step 5, A5)
-    return "<div class='cascade-grp'><div class='cascade-grp-label'>" + esc(label) + "</div><div class='chips'>" + arr.map(cascadeChip).join("") + "</div></div>";
-  }
-
-  function secondaryGrid(m) {
-    var mismatch = m.mismatch_prediction
-      ? "<div class='card span-2'><div class='card-head'><span class='dia'></span> Mismatch Prediction</div>" +
-        "<div class='card-body'>" + D.renderField(m.mismatch_prediction, { paraClass: "card-p", claim: { node: m.code, field: "mismatch_prediction" } }) + "</div></div>"
-      : "";
-
-    // 15 Dec 2026 (Maarten, Open Brain 7933 item 4, 7940 item 12): the "holds down / held down by" lists are off the
-    // page; no finding stands behind any edge. The stored lists stay in the data.
-    var cascadeBody = "";
-    var cascade = cascadeBody
-      ? "<div class='card span-2'><div class='card-head'><span class='dia'></span> Cascade</div><div class='card-body'>" + cascadeBody + "</div></div>"
-      : "";
-
-    var researchers = (m.source_researchers || []).map(function (n) { return "<span class='nm'>" + clean(n) + "</span>"; }).join(", ");
-    // Live evidence list preview + direct link to filtered Corpus view (#m=<CODE>)
-    var evData = evidencePreviewFor(m.code);
-    var evCount = D.evidenceCount(m.code);
-    var studyTotal = evData.totalWorks || (typeof evCount === "number" ? evCount : 0);
-    var evListHtml = "";
-    if (evData.items.length) {
-      evListHtml = "<ul class='ev-preview'>" + evData.items.map(function (it) {
-        return "<li class='ev-preview-item'>" +
-          "<a class='ev-preview-link' href='/corpus.html#e=" + esc(it.eid) + "'>" + clean(it.title) + "</a>" +
-          "<span class='ev-preview-meta'>" +
-            (it.cite ? clean(it.cite) : "") +
-          "</span>" +
-        "</li>";
-      }).join("") + "</ul>";
-    }
-    var browseHref = "/corpus.html#m=" + esc(m.code);
-    var evBrowse = (typeof evCount === "number" && evCount > 0)
-      ? "<div class='ev-browse-row'>" +
-          "<span class='ev-browse-ct'>" + esc(evCount.toLocaleString("en-US")) + " finding link" + (evCount === 1 ? "" : "s") +
-            (studyTotal ? " across " + esc(studyTotal.toLocaleString("en-US")) + " stud" + (studyTotal === 1 ? "y" : "ies") : "") +
-          "</span>" +
-          "<a class='ev-browse-link' href='" + browseHref + "'>Browse all " + esc((studyTotal || evCount).toLocaleString("en-US")) + " studies in Corpus -&gt;</a>" +
-        "</div>"
-      : "<div class='ev-count'><span class='lbl'>evidence count unavailable</span></div>";
-    var evidence = "<div class='card span-2'><div class='card-head'><span class='dia'></span> Evidence</div><div class='card-body'>" +
-      (researchers ? "<div class='researchers' style='margin-bottom:12px'>" + researchers + "</div>" : "") +
-      evListHtml +
-      evBrowse +
-      "</div></div>";
-
-    // 25 Nov 2026 (labels are not findings): the yes-or-no field is no longer read. The card prints only what linked
-    // findings report, each id linked to its finding in the corpus. No notes, no card.
-    var sexdiff = "";
-    if (m.sex_diff_notes) {
-      sexdiff = "<div class='card span-2'><div class='card-head'><span class='dia'></span> Sex differences in the findings</div><div class='card-body'>" +
-        D.renderField(m.sex_diff_notes, { paraClass: "sd-p", claim: { node: m.code, field: "sex_diff_notes" } }) + "</div></div>";
-    }
-
-    return "<section class='secondary' aria-label='Supporting detail'>" + mismatch + phyloBlock(m) + cascade + evidence + sexdiff + "</section>";
-  }
-
-  // Which convergence, if any, FORCES this mechanism. Derived from the snapshot
-  // (convergences[].forces_mechanism), never a hand-kept list: the forced
-  // roster moves with the DB. Mechanisms no convergence forces are grounded in
-  // convergent evidence, not entailed by it - the label has to say which,
-  // because the derivation page and both FAQs already do.
-  function forcingConvergenceFor(code) {
-    var rows = D.convergences ? D.convergences() : [];
-    for (var i = 0; i < rows.length; i++) {
-      var fm = rows[i] && rows[i].forces_mechanism;
-      if (fm && String(fm).trim() === code) return rows[i].code;
-    }
-    return null;
-  }
-  function convChip(cc) {
-    var c = D.convergenceByCode(cc);
-    return "<span class='conv'><span class='cc'>" + esc(cc) + "</span>" + (c && c.name ? " <span class='cn'>" + clean(c.name) + "</span>" : "") + "</span>";
-  }
-  // 15 Dec 2026 (Maarten, 18:02 and 18:28; Open Brain 7931): no "forced", "associated" or "grounded in" label. The
-  // convergence records stay as content: where separate fields of research agree.
-  function forcedLine(m) {
-    var codes = m.convergence_codes || [];
-    if (!codes.length) return "";
-    return "<div class='forced'><span class='lbl'>Where separate fields agree</span> " +
-      codes.map(convChip).join(" ") + "</div>";
-  }
-
   // ---- cross-reference chips ----------------------------------------------
   // Thin wrapper over CorXref.chip so this file degrades safely if xref.js is
   // absent (everything becomes plain text). NEVER emits a dead link.
@@ -362,11 +294,6 @@
     if (X && typeof X.chip === "function") return X.chip(code, text);
     return "<span class='xref xref--plain'>" + esc(text != null ? text : code) + "</span>";
   }
-  function xchips(codes) {
-    if (!codes || !codes.length) return "";
-    return codes.map(function (c) { return xchip(c); }).join(" ");
-  }
-
   // ---- relational lookups for the context drawer --------------------------
   // All read CorData/CorXref only; no fabrication. A missing relation renders
   // an honest "none recorded" empty-state, never a fake count or filler.
@@ -398,152 +325,6 @@
   ];
   function casesForMechanism(code) {
     return CASES.filter(function (c) { return c.mechs.indexOf(code) !== -1; });
-  }
-
-  // ---- top evidence preview per mechanism (built lazily from snapshot) ----
-  var _evByMech = null;
-  var GRADE_RANK = {
-    "tested many times": 0,
-    "tested once": 1,
-    "seen in animals": 2,
-    "argued, not yet tested": 3,
-    "contested": 4
-  };
-  var IMP_RANK_EV = { pillar: 0, key: 1, supporting: 2 };
-  function shortAuthEv(authors) {
-    if (!authors) return "";
-    var parts = String(authors).split(/,\s*(?=[A-Z])|;\s*|\s+and\s+/i).map(function (x) { return x.trim(); }).filter(Boolean);
-    if (!parts.length) return "";
-    if (parts.length === 1) return parts[0];
-    if (parts.length === 2) return parts[0] + " & " + parts[1];
-    return parts[0] + " et al.";
-  }
-  function evidencePreviewFor(code) {
-    if (!_evByMech) {
-      _evByMech = {};
-      var extMap = {};
-      var exts = D.table ? D.table("extractions") : [];
-      for (var i = 0; i < exts.length; i++) extMap[exts[i].id] = exts[i];
-      var links = D.table ? D.table("mechanism_evidence") : [];
-      var byCode = {};
-      for (var j = 0; j < links.length; j++) {
-        var r = links[j];
-        var e = extMap[r.extraction_id];
-        if (!e) continue;
-        var arr = byCode[r.mechanism_code] || (byCode[r.mechanism_code] = []);
-        arr.push({ eid: e.id, ext: e, role: r.evidence_role });
-      }
-      Object.keys(byCode).forEach(function (mc) {
-        var rows = byCode[mc];
-        var bestByWork = {};
-        var workCount = 0;
-        for (var k = 0; k < rows.length; k++) {
-          var row = rows[k];
-          var w = D.workById ? D.workById(row.ext.work_id) : null;
-          if (!w) continue;
-          var gLabel = D.gradePublic ? D.gradePublic(row.ext.evidence_quality) : "";
-          var gRank = (gLabel in GRADE_RANK) ? GRADE_RANK[gLabel] : 9;
-          var iRank = (w.importance in IMP_RANK_EV) ? IMP_RANK_EV[w.importance] : 9;
-          var prev = bestByWork[w.id];
-          if (!prev) {
-            workCount++;
-            bestByWork[w.id] = {
-              eid: row.eid,
-              wid: w.id,
-              title: w.title || ("Work #" + w.id),
-              cite: [shortAuthEv(w.authors), w.year].filter(Boolean).join(", "),
-              grade: gLabel,
-              gRank: gRank,
-              iRank: iRank,
-              year: w.year || 0
-            };
-          } else if (gRank < prev.gRank) {
-            prev.eid = row.eid;
-            prev.grade = gLabel;
-            prev.gRank = gRank;
-          }
-        }
-        var items = Object.keys(bestByWork).map(function (id) { return bestByWork[id]; });
-        items.sort(function (a, b) {
-          return a.gRank - b.gRank || a.iRank - b.iRank || b.year - a.year;
-        });
-        _evByMech[mc] = { totalWorks: workCount, items: items.slice(0, 8) };
-      });
-    }
-    return _evByMech[code] || { totalWorks: 0, items: [] };
-  }
-
-  // ---- context drawer (collapsed; never auto-open) -------------------------
-  // Sits BELOW the gradient. A <details> the reader opens deliberately. Pulls
-  // the forcing convergence, evidence count, "seen in" demonstrations, "used
-  // in" applications, and operationalization status - every code a CorXref
-  // chip that degrades to plain text. Nothing here shares the gradient stage.
-  function drawerRow(label, bodyHtml) {
-    return "<div class='ctx-row'><div class='ctx-label'>" + esc(label) + "</div>" +
-      "<div class='ctx-val'>" + bodyHtml + "</div></div>";
-  }
-  function contextDrawer(m) {
-    var rows = "";
-
-    // Forcing convergence, or - for mechanisms no convergence forces -
-    // the convergences that ground it. Same derived rule as forcedLine().
-    // No forced or grounded label (Open Brain 7931); an empty list prints nothing (step 5, A5).
-    var convCodes = m.convergence_codes || [];
-    if (convCodes.length) rows += drawerRow("Where separate fields agree", xchips(convCodes));
-
-    // Evidence count - live only, linked to Corpus filtered by this mechanism.
-    var ev = D.evidenceCount(m.code);
-    var evHtml = (typeof ev === "number" && ev >= 0)
-      ? "<span class='ctx-n'>" + esc(ev.toLocaleString("en-US")) + "</span> <span class='ctx-n-lbl'>evidence link" + (ev === 1 ? "" : "s") + " indexed</span> " +
-        "<a class='ctx-jump' href='/corpus.html#m=" + esc(m.code) + "'>browse in Corpus &rsaquo;</a>"
-      : "<span class='ctx-empty'>evidence count unavailable</span>";
-    rows += drawerRow("Evidence", evHtml);
-
-    // Seen in (empirical demonstrations grounding this mechanism).
-    var demos = demosForMechanism(m.code);
-    if (demos.length) rows += drawerRow("Seen in (demonstrations)", xchips(demos.map(function (d) { return d.code; })));
-
-    // Cases (world-level narratives showing this mechanism).
-    var cases = casesForMechanism(m.code);
-    if (cases.length) rows += drawerRow("Cases", cases.map(function (c) {
-      return "<a class='xref' href='case/" + esc(c.slug) + ".html'>" + esc(c.title) + "</a>";
-    }).join(" "));
-
-    // Used in (applications - A1-A6 only, A7/A8 cut and degrade to plain text).
-    var apps = appsForMechanism(m.code);
-    if (apps.length) rows += drawerRow("Used in (applications)", xchips(apps.map(function (a) { return a.code; })));
-
-    // Operationalization status.
-    var isOps = m.code === "M3";
-    if (isOps) rows += drawerRow("Operationalization",
-      "<span class='ctx-ops on'>worked example below</span> <a class='ctx-jump' href='#" + esc(m.code) + "-operationalization'>jump to it &rsaquo;</a>");
-
-    return "<details class='ctx-drawer'>" +
-      "<summary class='ctx-summary'>" +
-        "<span class='ctx-sum-dia' aria-hidden='true'>&#9671;</span>" +
-        "<span class='ctx-sum-txt'>Where this system sits: convergence, evidence, cases, applications</span>" +
-        "<span class='ctx-sum-tw' aria-hidden='true'>&rsaquo;</span>" +
-      "</summary>" +
-      "<div class='ctx-body'>" + rows +
-        "<p class='ctx-note'>Codes link to their surface where one exists, and read as plain text where it has not been built yet.</p>" +
-      "</div>" +
-    "</details>";
-  }
-
-  // ---- "seen in the world" callout (M3: condensed ai-companion case) -------
-  // A SHORT condensed narrative - not the full case - linking to the full
-  // case page (built in Phase 4). Avoids duplicating the full case here.
-  function caseCallout(m) {
-    if (m.code !== "M3") return "";
-    return "<aside class='case-callout' aria-label='Seen in the world'>" +
-      "<div class='cc-kicker'><span class='dia' aria-hidden='true'></span> Seen in the world</div>" +
-      "<h3 class='cc-title'>The AI companion</h3>" +
-      "<p class='cc-body'>An AI companion delivers the surface cues of co-regulation - responsive attunement, " +
-      "constant availability, apparent memory and care - without the structural function those cues evolved to mean. " +
-      "M3 reads it as a co-regulator, the proxy captures the regulatory slot, and investment drifts away from real " +
-      "co-regulators who actually supply the function. The cue fires; the resolving function drains.</p>" +
-      "<a class='cc-link' href='case/ai-companion.html'>Read the full case &rsaquo;</a>" +
-    "</aside>";
   }
 
   // ---- operationalization section -----------------------------------------
@@ -634,6 +415,7 @@
 
     return "<section class='ops' id='" + esc(m.code) + "-operationalization' aria-labelledby='ops-head'>" +
       "<h2 class='sec-head' id='ops-head'><span class='idx'>Operationalization</span> <span>From reference to test</span></h2>" +
+      "<p class='ops-lede'>Operationalization is turning a system into a coding test: a mismatch hypothesis, observable indicators, hit/miss/ambiguous coding criteria, falsification conditions, and an inter-rater reliability target.</p>" +
       "<p class='ops-lede'>The first worked example of a Cor system crossing the line from reference to a coding test. " +
       "Drafted from the converged evidence base under " + convChip + "; <b>not yet calibrated against pilot data</b>. " +
       "Shown so the path from spec to specification is concrete, today.</p>" +
@@ -674,41 +456,16 @@
   function renderMechanism(code) {
     var m = D.mechanismByCode(code);
     if (!m) { renderMissing(code); return; }
-    var html = identHeader(m) +
-      "<div class='diamond-rule tight'><span class='dia'></span></div>" +
-      resolutionHero(m) +
-      (hasGradient(m) ? gradientHero(m) : proseGradient(m)) +
-      contextDrawer(m) +
-      caseCallout(m) +
-      operationalization(m) +
-      secondaryGrid(m) +
-      forcedLine(m);
-    document.getElementById("view").innerHTML = html;
-    // The note on what operationalization means belongs to the one system that has the worked example.
-    var note = document.getElementById("ops-note");
-    if (note) note.hidden = m.code !== "M3";
-    // 15 Dec 2026 (step 5, captain 7907): the "Proxy gradient" note above the entry shows only on an entry that
-    // has a gradient (rungs or stored prose); on the others it prints nothing (dispatch A5).
-    // 16 Dec 2026 (7978 item 3): the "Proxy gradient" note above the entry is out with the ladder.
-    if (hasGradient(m)) wireAllScales(m);
-    wireSecondary();
-  }
-
-  function renderWelcome() {
-    var mechN = (D.counts() || {}).mechanisms;
-    if (typeof mechN !== "number" || !isFinite(mechN)) mechN = (D.mechanismsOrdered() || []).length;
-    var word = D.countWord ? D.countWord(mechN) : "";
-    var heading = word ? ("The " + word + " systems") : "The systems";
+    var d = systemData(m.code), recs = recordsFor(m.code);
     document.getElementById("view").innerHTML =
-      "<div class='mech-welcome'>" +
-        "<div class='mech-welcome-mark' aria-hidden='true'>" + ringMark() + "</div>" +
-        "<div class='mech-welcome-eyebrow'>System explorer</div>" +
-        "<h1 class='mech-welcome-title'>" + esc(heading) + "</h1>" +
-        "<p class='mech-welcome-lead'>Each of the systems listed here produces wanting, distress, or relief in a human being. Select any one to see its resolution conditions and where modern proxies fire the cue without supplying what resolves it.</p>" +
-        "<div class='mech-welcome-cues'>" +
-          "<div class='mech-welcome-cue'><span class='pip'></span> Resolution conditions - what the system needs to settle</div>" +
-        "</div>" +
-      "</div>";
+      "<span class='ident-code' hidden>" + esc(m.code) + "</span>" +
+      "<h1 class='sx-name'>" + clean(m.name) + "</h1>" +
+      "<p class='sx-lead'>" + esc(D.paragraphs(m.eli5 || m.description).join(" ")) + "</p>" +
+      numbersBlock(m, d, recs) + factsBlock(m) +
+      (hasGradient(m) ? gradientHero(m) : proseGradient(m)) +
+      studiesBlock(m, d) + everything(m, recs);
+    if (hasGradient(m)) wireAllScales(m);
+    if (document.body.getAttribute("data-page") === "mechanism") document.title = dash(m.name) + " - Cor";
   }
 
   function renderMissing(code) {
@@ -833,18 +590,6 @@
     }
   }
 
-  function wireSecondary() {
-    var tg = document.querySelector("[data-sexdiff]");
-    if (tg) tg.addEventListener("click", function () {
-      var open = tg.getAttribute("aria-expanded") === "true";
-      tg.setAttribute("aria-expanded", String(!open));
-      document.getElementById("sexdiff-body").classList.toggle("open", !open);
-    });
-    document.querySelectorAll("[data-goto]").forEach(function (el) {
-      el.addEventListener("click", function () { navigate(el.getAttribute("data-goto"), { push: true, scroll: true }); });
-    });
-  }
-
   // ---- switcher + navigation ----------------------------------------------
   function buildSwitcher() {
     var wrap = document.getElementById("switcher");
@@ -852,18 +597,17 @@
     wrap.innerHTML = mechs.map(function (m) {
       var hg = hasGradient(m);
       return "<button class='mech-btn " + (hg ? "has-gradient" : "") + "' id='tab-" + esc(m.code) + "' role='tab' aria-selected='false' aria-controls='view' data-code='" + esc(m.code) + "' title='" + esc(m.code) + " - " + esc(m.name) + "'>" +
-        "<span class='code'>" + esc(m.code) + "</span><span class='nm'>" + clean(m.name) + "</span><span class='dot' aria-hidden='true'></span></button>";
+        "<span class='code'>" + esc(m.code.slice(1)) + "</span><span class='nm'>" + clean(m.name) + "</span></button>";
     }).join("");
     wrap.querySelectorAll(".mech-btn").forEach(function (b) {
       b.addEventListener("click", function () { navigate(b.getAttribute("data-code"), { push: true, scroll: true }); });
     });
-    var withGrad = mechs.filter(hasGradient).length;
-    document.getElementById("rail-ct").textContent = mechs.length + " indexed";
+    document.getElementById("rail-ct").textContent = mechs.length;
     // Phones (15 Dec 2026, Maarten "button", OB 7911): fold the list behind one control, count from the snapshot.
     var rail = wrap.closest ? wrap.closest(".rail") : null, tgl = document.getElementById("rail-toggle");
     var all = document.getElementById("rail-toggle-all");
     if (rail && tgl && all) {
-      all.innerHTML = "All " + mechs.length + " entries<span class='tw' aria-hidden='true'>&#9662;</span>";
+      all.innerHTML = "All " + mechs.length + " systems";
       rail.classList.add("is-foldable");
       tgl.addEventListener("click", function () { setRailOpen(!rail.classList.contains("is-open")); });
     }
@@ -881,7 +625,7 @@
 
   function setActive(code) {
     var cur = document.getElementById("rail-toggle-cur"), cm = D.mechanismByCode(code);
-    if (cur && cm) cur.innerHTML = "<span class='code'>" + esc(cm.code) + "</span>" + clean(cm.name);
+    if (cur && cm) cur.textContent = "System " + cm.code.slice(1) + " of " + D.mechanismsOrdered().length;
     document.querySelectorAll("#switcher .mech-btn").forEach(function (b) {
       var on = b.getAttribute("data-code") === code;
       b.setAttribute("aria-selected", on ? "true" : "false");
@@ -929,6 +673,7 @@
   function scrollToAnchor(anchor) {
     if (!anchor) return;
     var el = document.getElementById(anchor);
+    for (var up = el; up; up = up.parentElement) if (up.tagName === "DETAILS") up.open = true;  // the section may be folded
     if (el && el.scrollIntoView) el.scrollIntoView({ behavior: "auto", block: "start" });
   }
 
@@ -961,7 +706,7 @@
       if (v) {
         v.innerHTML = "<section class='null-grad'><div class='null-body'><div class='null-title'>Something failed to render.</div>" +
           "<p class='null-expl' style='font-family:var(--mono);font-size:.8rem'>" + esc(err && err.message ? err.message : String(err)) + "</p></div></section>";
-        try { var m = D.mechanismByCode("M14"); if (m) v.innerHTML = identHeader(m) + resolutionHero(m); } catch (e2) {}
+        try { var m = D.mechanismByCode("M14"); if (m) v.innerHTML = "<h1 class='sx-name'>" + clean(m.name) + "</h1>" + D.renderField(m.description, {}); } catch (e2) {}
       }
     }
   }

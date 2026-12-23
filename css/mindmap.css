@@ -15,6 +15,9 @@ body[data-page="mindmap"] {
   background: var(--bg, #ece0c4);
 }
 
+body[data-page="mindmap"] > .shell { width: 100%; }
+body[data-page="mindmap"] .masthead { margin-bottom: 0; }
+
 /* the masthead keeps its normal chrome; the map fills a full viewport canvas beneath it */
 .mm-main {
   flex: 1 1 auto;

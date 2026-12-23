@@ -1,106 +1,70 @@
 /* ============================================================================
-   Cor home page, layout C1: search first (Maarten, 18 Dec 2026).
-   Sizes come from the one text scale in tokens.css.
+   Cor's home page: search, the numbers with the chart by decade, the 24 systems
+   with a bar each (design "1 with charts", Maarten, 23 Dec 2026).
    ============================================================================ */
-.ch { color: var(--ink); }
-.ch a { color: var(--teal); text-underline-offset: 3px; }
-.ch a:hover { color: var(--teal-deep); }
-.ch-sec { margin-top: clamp(2.2rem, 4vw, 3rem); }
+#main.ch { padding-bottom: 8px; }
+#main.ch .ch-sec { margin-top: 56px; }
+#main.ch .ch-h1 { margin: 0; max-width: 17em; font: 500 clamp(38px, 5vw, 62px)/1.04 var(--serif); letter-spacing: -.022em; color: var(--ink); text-wrap: balance; }
+#main.ch .ch-lead { max-width: 36em; margin-top: 16px; font-size: clamp(20px, 2vw, 24px); line-height: 1.4; }
+#main.ch .ch-h2 { margin: 0 0 16px; font: 500 clamp(26px, 2.6vw, 32px)/1.15 var(--serif); letter-spacing: -.01em; }
+#main.ch .ch-note { margin: -6px 0 18px; max-width: 52em; font-size: 18px; line-height: 1.5; color: var(--dim); }
 
-.ch-top { padding-top: clamp(1.4rem, 3.4vw, 2.8rem); }
-.ch-h1 {
-  font-weight: 500; font-size: clamp(1.95rem, 3.9vw, 2.9rem); line-height: 1.12;
-  letter-spacing: -.01em; color: var(--oxblood); max-width: 21em;
-}
-.ch-lead { margin-top: 1rem; font-size: var(--t-body); line-height: 1.55; color: var(--oxblood-ink); }
-
-/* ---- search ---- */
-.ch-search { margin-top: 1.5rem; }
-/* the label says what the placeholder says: hidden where the placeholder fits, shown above the box on a phone */
-.ch-search label {
-  position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
-}
-.ch-box {
-  display: flex; border: 1px solid var(--ink); border-radius: var(--radius); background: var(--card); overflow: hidden;
-}
+/* search */
+.ch-search { margin-top: 28px; }
+.ch-search label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.ch-box { display: flex; overflow: hidden; border: 1.5px solid var(--ink); border-radius: var(--radius); background: var(--card); }
 .ch-box:focus-within { outline: 2.5px solid var(--teal); outline-offset: 3px; }
-.ch-search input {
-  flex: 1 1 0; min-width: 0; border: 0; background: transparent; color: var(--ink);
-  font-family: var(--serif); font-size: clamp(1.05rem, 1.6vw, 1.25rem); padding: .9em 1em;
-  -webkit-appearance: none; appearance: none; text-overflow: ellipsis;
-}
+.ch-search input { flex: 1; min-width: 0; padding: 17px 18px; border: 0; background: none; color: var(--ink); font: 400 20px/1.2 var(--serif); -webkit-appearance: none; appearance: none; }
 .ch-search input:focus { outline: none; }
-.ch-search input::placeholder { color: #746a58; opacity: 1; text-overflow: ellipsis; }
-.ch-search button {
-  flex: 0 0 auto; background: var(--ink); color: var(--bg); padding: 0 20px;
-  font-family: var(--mono); font-size: var(--t-meta); font-weight: 500; letter-spacing: .08em; text-transform: uppercase;
-}
+.ch-search input::placeholder { color: var(--dim); opacity: 1; }
+.ch-search button { flex: none; padding: 0 26px; background: var(--ink); color: var(--bg); font: 500 14px/1 var(--mono); }
 .ch-search button:hover { background: var(--teal); }
 .ch-search button:focus-visible { outline-color: var(--gold); outline-offset: -5px; }
+.ch-try ul { display: flex; flex-wrap: wrap; gap: 0 20px; margin-top: 8px; list-style: none; }
+#main.ch .ch-try a { display: block; padding: 5px 0; font-size: 17px; line-height: 1.4; color: var(--link); text-decoration: none; }
+#main.ch .ch-try a:hover { color: var(--ink); text-decoration: underline; }
 
-.ch-try { display: flex; align-items: baseline; gap: 10px; margin-top: .9rem; }
-.ch-try ul { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; }
-.ch-try-l, .ch-nums dt {
-  font-family: var(--mono); font-size: var(--t-eyebrow); letter-spacing: .12em; text-transform: uppercase; color: var(--oxblood-warm);
-}
-.ch-try li a {
-  display: block; padding: 3px 9px; border: 1px solid var(--line); border-radius: var(--radius);
-  background: transparent; font: 400 var(--t-meta)/1.3 var(--mono); color: var(--link); text-decoration: none; white-space: nowrap;
-}
-.ch-try li a:hover { border-color: var(--link); color: var(--ink); background: transparent; }
+/* the numbers and the chart */
+.ch-data { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 64px; align-items: center; margin-top: 40px; }
+.ch-nums { display: grid; grid-template-columns: 1fr 1fr; gap: 26px 24px; }
+.ch-nums > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
+.ch-nums dd { font: 500 32px/1 var(--serif); color: var(--ink); }
+.ch-nums dt { margin-top: 7px; font: 500 13px/1.35 var(--mono); letter-spacing: .04em; color: var(--dim); }
 
-/* ---- the four numbers ---- */
-.ch-nums { display: flex; flex-wrap: wrap; gap: 1.1rem clamp(1.8rem, 4.6vw, 3.6rem); margin-top: 1.9rem; }
-.ch-nums > div { display: flex; flex-direction: column-reverse; }
-.ch-nums dd { font-size: clamp(1.6rem, 2.6vw, 1.95rem); line-height: 1.25; color: var(--oxblood); }
+/* the systems */
+.ch-systems { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 36px; margin: 0; padding: 0; list-style: none; }
+#main.ch .sys-item a { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; align-items: baseline; padding: 12px 0 15px; color: var(--ink); text-decoration: none; }
+.sys-code { font: 400 13px/1 var(--mono); color: var(--teal); }
+.sys-name { font-size: clamp(17px, 1.4vw, 19px); font-weight: 500; line-height: 1.25; }
+.sys-n { padding-left: 10px; font: 400 14px/1 var(--mono); color: var(--dim); }
+.sys-bar { grid-column: 2 / 4; height: 4px; margin-top: 9px; background: rgba(58, 18, 24, .1); }
+.sys-bar i { display: block; height: 4px; background: var(--teal); }
+#main.ch .sys-item a:hover .sys-name { color: var(--link); }
 
-/* ---- headings ---- */
-.ch-label {
-  font-family: var(--mono); font-size: var(--t-meta); font-weight: 500; letter-spacing: .12em;
-  text-transform: uppercase; color: var(--teal-deep);
-}
-.ch-label-q { color: var(--oxblood-warm); }
-.ch-h2 { font-weight: 500; font-size: clamp(1.55rem, 2.6vw, 1.95rem); line-height: 1.2; color: var(--oxblood); }
-.ch-body { margin-top: .6rem; font-size: var(--t-body); line-height: 1.55; max-width: 62em; }
-.ch-sub { margin-top: .6rem; font-size: var(--t-small); line-height: 1.5; color: var(--oxblood-ink); max-width: 68em; }
+/* two columns */
+.ch-two { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; }
+.ch-two p { margin: 0 0 12px; font-size: 18px; line-height: 1.55; }
+.ch-read { margin: 0; padding: 0; list-style: none; }
+#main.ch .ch-read a { display: block; padding: 13px 0 14px; border-top: 1px solid var(--line); color: var(--ink); text-decoration: none; }
+.ch-read li:last-child a { border-bottom: 1px solid var(--line); }
+.ch-read b { display: block; font-size: 20px; font-weight: 600; line-height: 1.3; }
+.ch-read a > span { font-size: 17px; line-height: 1.5; color: var(--dim); }
+#main.ch .ch-read a:hover b { color: var(--link); }
 
-/* ---- read these first ---- */
-.ch-boxes { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 1rem; }
-.ch-boxes a {
-  display: flex; flex-direction: column; gap: 4px; height: 100%; padding: 15px 17px; text-decoration: none;
-  background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
-  transition: border-color var(--dur-fast) var(--ease);
-}
-.ch-boxes a:hover { border-color: var(--teal); }
-.ch-bt { font-size: var(--t-body); font-weight: 600; line-height: 1.3; color: var(--oxblood); }
-.ch-bd { font-size: var(--t-small); line-height: 1.4; color: var(--oxblood-ink); }
-
-/* ---- the systems ---- */
-.ch-systems { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 18px; margin-top: 1rem; }
-.sys-item { border-top: 1px solid var(--border); }
-.sys-item a { display: flex; align-items: baseline; gap: 8px; height: 100%; padding: 9px 8px; text-decoration: none; }
-.sys-item a:hover { background: var(--card); }
-.sys-item a:focus-visible { outline-offset: -2px; }
-.sys-code { flex: 0 0 2.4em; font-family: var(--mono); font-size: var(--t-eyebrow); color: var(--teal-deep); }
-.sys-name { min-width: 0; font-size: var(--t-small); line-height: 1.4; color: var(--ink); }
-
-/* ---- names ---- */
-.ch-names { margin-top: .6rem; font-size: var(--t-body); line-height: 1.7; max-width: 62em; }
+#main.ch .ch-names { max-width: 52em; margin: 0 0 14px; font-size: 19px; line-height: 1.6; }
 .ch-names span { white-space: nowrap; }
+#main.ch #attribution .ch-note { margin: 0; }
 
-@media (max-width: 940px) {
-  .ch-boxes, .ch-systems { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-@media (max-width: 560px) {
-  .ch-boxes { grid-template-columns: 1fr; gap: 10px; }
-  .ch-search label {
-    position: static; display: block; width: auto; height: auto; clip: auto; white-space: normal;
-    margin-bottom: .5rem; font-size: var(--t-small); line-height: 1.4; color: var(--oxblood-ink);
-  }
-  .ch-search input::placeholder { color: transparent; }
-  .ch-search button { padding: 0 1.1em; letter-spacing: .06em; }
-  .ch-systems { column-gap: 12px; }
-  .sys-item a { flex-direction: column; gap: 0; padding: 8px 2px; }
-  .sys-code { flex-basis: auto; }
-  .ch-nums { display: grid; grid-template-columns: 1fr 1fr; }
+@media (max-width: 860px) {
+  #main.ch .ch-sec { margin-top: 42px; }
+  .ch-data { grid-template-columns: minmax(0, 1fr); gap: 30px; margin-top: 28px; }
+  .ch-nums { gap: 16px 30px; }
+  .ch-nums dd { font-size: 28px; }
+  .ch-search input { padding: 14px; font-size: 18px; }
+  .ch-search button { padding: 0 16px; }
+  .ch-systems, .ch-two { grid-template-columns: minmax(0, 1fr); }
+  .ch-two { gap: 0; }
+  #main.ch .sys-item a { grid-template-columns: 28px minmax(0, 1fr) auto; padding: 10px 0 11px; }
+  .sys-name { font-size: 18px; }
+  .sys-bar { margin-top: 7px; }
 }

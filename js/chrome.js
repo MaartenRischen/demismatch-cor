@@ -23,24 +23,20 @@
 
   var D = window.CorData || null;
 
-  // Single source of nav order (contract sec.2). Two tiers: PRIMARY are the
-  // destinations (the spec itself); SECONDARY are utilities + reference. The
-  // logo is the home link, so "Home" is no longer a nav item.
-  var NAV_PRIMARY = Object.freeze([
-    Object.freeze({ key: "mechanisms",  label: "Systems", href: "mechanisms.html" }),
-    Object.freeze({ key: "the-gap",     label: "The Gap",    href: "the-gap.html" }),
-    Object.freeze({ key: "derivation",  label: "Derivation", href: "derivation.html" })
+  // One row, one size (Maarten, 23 Dec 2026, design "1 with charts"): it replaces the two tiers and Cor's green strip.
+  // The logo is the home link, so "Home" is no nav item.
+  var NAV = Object.freeze([
+    { key: "mechanisms",  label: "Systems",    href: "mechanisms.html" },
+    { key: "the-gap",     label: "The gap",    href: "the-gap.html" },
+    { key: "derivation",  label: "Derivation", href: "derivation.html" },
+    { key: "corpus",      label: "Corpus",     href: "corpus.html" },
+    { key: "objections",  label: "Objections", href: "objections.html" },
+    { key: "reference",   label: "Reference",  href: "reference.html" },
+    { key: "programme",   label: "Programme",  href: "programme.html" },
+    { key: "mindmap",     label: "Map",        href: "mindmap.html" },
+    { key: "about",       label: "About",      href: "about.html" },
+    { key: "faq",         label: "FAQ",        href: "faq.html" }
   ]);
-  var NAV_SECONDARY = Object.freeze([
-    Object.freeze({ key: "about",       label: "About",      href: "about.html" }),
-    Object.freeze({ key: "corpus",      label: "Corpus",     href: "corpus.html" }),
-    Object.freeze({ key: "reference",   label: "Reference",  href: "reference.html" }),
-    Object.freeze({ key: "programme",   label: "Programme",  href: "programme.html" }),
-    Object.freeze({ key: "mindmap",     label: "Map",        href: "mindmap.html" }),
-    Object.freeze({ key: "faq",         label: "FAQ",        href: "faq.html" })
-  ]);
-  // Combined list (matching/compat for setCurrent + window.CorChrome.NAV).
-  var NAV = Object.freeze(NAV_PRIMARY.concat(NAV_SECONDARY));
 
   // mechanism.html is a detail surface under Mechanisms; light Mechanisms for it.
   // Long-reads (bridge-paper / constitutional / programme / cases) use
@@ -82,49 +78,23 @@
       '</svg>' +
     '</span>';
 
-  // One line in the top bar of every Cor page, the detail page included, so a
-  // visitor reads it first wherever they land. The home page carries the same
-  // line as its headline, so its top bar shows only "Cor".
-  var MAST_LINE = "The science of why humans feel what they feel, and what they really need.";
-  function subtitleFor(pageKey) {
-    if (pageKey === "home") return "";
-    return MAST_LINE;
-  }
-
   function resolveHref(href, rootPrefix) {
     if (!rootPrefix || !href) return href;
     if (/^(?:[a-z]+:|\/\/|\/|#|\.\.\/)/i.test(href)) return href;
     return rootPrefix + href;
   }
 
-  function navLinks(list, navKey, cls, rootPrefix) {
-    return list.map(function (item) {
-      var current = item.key === navKey;
-      return '<a href="' + esc(resolveHref(item.href, rootPrefix)) + '"' +
-        ' class="' + cls + (current ? ' is-current' : '') + '"' +
-        (current ? ' aria-current="page"' : '') +
-        '>' + esc(item.label) + '</a>';
-    }).join("");
-  }
-
   function mastheadHTML(pageKey, rootPrefix) {
     var navKey = navKeyFor(pageKey);
-    var primary = navLinks(NAV_PRIMARY, navKey, "nav-primary", rootPrefix);
-    var secondary = navLinks(NAV_SECONDARY, navKey, "nav-secondary", rootPrefix);
-
-    return '' +
-      '<a class="mast-brand" href="' + esc(resolveHref("index.html", rootPrefix)) + '">' +
-        BRAND_MARK +
-        '<span class="masthead-txt">' +
-          '<span class="masthead-title">Cor</span>' +
-          '<span class="masthead-sub">' + esc(subtitleFor(pageKey)) + '</span>' +
-        '</span>' +
-      '</a>' +
-      '<nav class="mast-nav" aria-label="Primary">' +
-        '<span class="nav-group nav-group-primary">' + primary + '</span>' +
-        '<span class="nav-sep" aria-hidden="true"></span>' +
-        '<span class="nav-group nav-group-secondary">' + secondary + '</span>' +
-      '</nav>';
+    var links = NAV.map(function (item) {
+      var current = item.key === navKey;
+      return '<a href="' + esc(resolveHref(item.href, rootPrefix)) + '"' +
+        (current ? ' class="is-current" aria-current="page"' : '') + '>' + esc(item.label) + '</a>';
+    }).join("");
+    return '<a class="mast-brand" href="' + esc(resolveHref("index.html", rootPrefix)) + '"' +
+        (pageKey === "home" ? ' aria-current="page"' : '') + '>' + BRAND_MARK +
+        '<span class="masthead-title">Cor</span></a>' +
+      '<nav class="mast-nav" aria-label="Cor">' + links + '</nav>';
   }
 
   /* ---------- footer ---------- */
@@ -246,6 +216,9 @@
       var mRoot = masthead.getAttribute("data-root") || "";
       masthead.className = "masthead";
       masthead.innerHTML = mastheadHTML(pageKey, mRoot);
+      // On a phone the row scrolls sideways: start it with the page you are on in view.
+      var row = masthead.querySelector(".mast-nav"), cur = row && row.querySelector(".is-current");
+      if (cur && row.scrollWidth > row.clientWidth) row.scrollLeft = cur.offsetLeft - row.offsetLeft - (row.clientWidth - cur.offsetWidth) / 2;
     }
     if (footer) {
       var fRoot = footer.getAttribute("data-root") || (masthead && masthead.getAttribute("data-root")) || "";

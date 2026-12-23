@@ -163,6 +163,24 @@ for path in glob.glob(os.path.join(dist, "js", "*.js")):
         open(path, "w", encoding="utf-8").write(t)
         js_changed += 1
 
+# 3. Every other stylesheet and script gets a hash of its own content (23 Dec 2026), so a visitor never sees a new page
+#    with an old stylesheet. A link that already carries a ?v= keeps it.
+own_re = re.compile(r'(\b(?:href|src)=")((?:\.\./|/)?)((?:css|js)/[A-Za-z0-9_-]+\.(?:css|js))(")')
+own = {}
+for path in glob.glob(os.path.join(dist, "**", "*.html"), recursive=True):
+    s = open(path, encoding="utf-8").read()
+
+    def one(m):
+        f = os.path.join(dist, m.group(3))
+        if not os.path.exists(f):
+            return m.group(0)
+        if f not in own:
+            own[f] = hashlib.sha256(open(f, "rb").read()).hexdigest()[:8]
+        return m.group(1) + m.group(2) + m.group(3) + "?v=" + own[f] + m.group(4)
+    t = own_re.sub(one, s)
+    if t != s:
+        open(path, "w", encoding="utf-8").write(t)
+
 print(f"  cache-busted (?v={ver}): {html_changed} HTML file(s), {js_changed} JS file(s)")
 PYBUST
 

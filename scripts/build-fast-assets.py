@@ -63,9 +63,22 @@ def build_fast_assets(root):
         if (pg.get("levels") and len(pg["levels"]) > 0) or (pg.get("axes") and len(pg["axes"]) > 0):
             gradient_count += 1
 
+    # The two charts on Cor's home page (23 Dec 2026): works per decade, and works with a finding on each system.
+    decades = {}
+    for w in tables.get("works") or []:
+        if w.get("year"):
+            d = str(max(1960, int(w["year"]) // 10 * 10))
+            decades[d] = decades.get(d, 0) + 1
+    ext_work = {x.get("id"): x.get("work_id") for x in (tables.get("extractions") or [])}
+    sys_works = {}
+    for r in tables.get("mechanism_evidence") or []:
+        if ext_work.get(r.get("extraction_id")) is not None:
+            sys_works.setdefault(r.get("mechanism_code"), set()).add(ext_work[r["extraction_id"]])
+
     # Compact xref lookup so static pages using counts-data.js still render CorXref chips
     xref = {
-        "mechanisms": [{"code": m.get("code"), "name": m.get("name")} for m in mechs],
+        "mechanisms": [{"code": m.get("code"), "name": m.get("name"), "studies": len(sys_works.get(m.get("code"), ()))}
+                       for m in mechs],
         "foundations": [
             {"code": x.get("code"), "name": x.get("name"), "layer": x.get("layer")}
             for x in (tables.get("foundations") or [])
@@ -97,6 +110,7 @@ def build_fast_assets(root):
         "counts": snap.get("counts") or {},
         "criticism_counts": (snap.get("criticism") or {}).get("counts") or {},
         "gradient_count": gradient_count,
+        "decades": decades,
         "xref": xref,
     }
 
