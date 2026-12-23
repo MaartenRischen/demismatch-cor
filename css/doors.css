@@ -25,6 +25,9 @@
    Every link stands once in the DOM. look/bar.py writes the markup and the small scroll script.
    Under it (div.dstrip): the Cor row. Left "Made from Cor ->" goes to cor.demismatch.com ("Cor - You are here" on Cor),
    right the zero-JS <details class="ds-det"> ("Details +") opens the bar for every finding, four link boxes, Open Cor.
+   On its lower edge, right (details.ds-pro, 23 Dec 2026): the small "Pro-technology ->" tab. It hangs over the page's empty
+   margin and takes no height; it opens a card with the short text and the link to the future page. Not on Cor's own pages
+   and not on the future page itself.
    The same block sits in look.css and doors.css; workspace look/bar-11.css is its source. */
 nav.doors{--dg:14px;position:relative;z-index:50;display:block;margin:0;padding:0;border:0;background:#3b1418;font-size:16px;line-height:1;letter-spacing:0;text-transform:none}
 nav.doors *,nav.doors *::before,nav.doors *::after,.dstrip *,.dstrip *::before,.dstrip *::after{box-sizing:border-box}
@@ -106,6 +109,18 @@ nav.doors a:focus-visible,nav.doors summary:focus-visible,.dstrip a:focus-visibl
 .dstrip .ds-here{font:600 10px/1 "JetBrains Mono",ui-monospace,"SF Mono",Menlo,monospace;color:#2d6b6b;background:rgba(45,107,107,.14);padding:2px 6px;border-radius:999px;letter-spacing:.02em}
 .dstrip .ds-sep{display:none}
 .dstrip .ds-sub{font:400 11px/1.25 "JetBrains Mono",ui-monospace,"SF Mono",Menlo,monospace;color:#2f6b6b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dstrip:has(.ds-pro){position:relative;z-index:45}
+.dstrip:has(.ds-pro[open]){z-index:55}
+.dstrip .ds-pro{position:absolute;top:100%;right:max(var(--dg),calc(50% - 620px + var(--dg)));margin:0;padding:0;border:0;background:none;color:inherit}
+.dstrip .ds-pro>summary{position:relative;display:block;height:24px;margin:0;padding:0 11px;border:0;border-radius:0 0 5px 5px;background:#2d6b6b;color:#fbf3e0;font:500 11px/24px "JetBrains Mono",ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:.02em;text-transform:none;white-space:nowrap;list-style:none;cursor:pointer;user-select:none;transition:background-color .14s ease}
+.dstrip .ds-pro>summary:hover,.dstrip .ds-pro[open]>summary{background:#1e4d4d}
+.dstrip .ds-pro>summary::-webkit-details-marker{display:none}
+.dstrip .ds-pro>summary::marker{content:""}
+.dstrip .ds-pro>summary::before{content:none}
+.dstrip .ds-pro>summary::after{content:"";position:absolute;inset:-2px -8px -14px;border:0;background:none}
+.dstrip .ds-pc{position:absolute;right:0;top:32px;box-sizing:border-box;width:min(340px,calc(100vw - 28px));padding:18px 20px 20px;border-radius:8px;background:#3b1418;color:#f2e7d0;box-shadow:0 14px 34px rgba(30,8,12,.35);font:400 17px/1.5 Spectral,Georgia,"Times New Roman",serif;letter-spacing:0;text-align:left;text-transform:none}
+.dstrip .ds-pc b{display:block;margin:0 0 6px;font-weight:600;font-size:20px;line-height:1.25;color:#fbf3e0}
+.dstrip .ds-pc a{display:inline-block;margin-top:10px;padding:4px 0;border:0;color:#e9c46a;text-decoration:underline;text-underline-offset:3px}
 .dstrip details.ds-det{grid-column:1 / -1;grid-row:1;min-width:0}
 .dstrip details.ds-det>summary{width:max-content;margin-left:auto;min-height:48px;display:flex;align-items:center;justify-content:flex-end;list-style:none;cursor:pointer;position:relative;z-index:2;font:600 11px/1 "JetBrains Mono",ui-monospace,"SF Mono",Menlo,monospace;color:#2f6b6b;white-space:nowrap;user-select:none;padding:0}
 .dstrip details.ds-det>summary:hover{color:#1e4d4d}
