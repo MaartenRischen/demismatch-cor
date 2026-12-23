@@ -72,29 +72,8 @@ main.hp{max-width:none;margin:0;padding:0}
 
 /* the picture band */
 
-/* three boxes, also here */
-.hp-boxes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding-top:clamp(1.6rem,3.6vw,2.8rem)}
-.hp-box{display:flex;flex-direction:column;gap:.6rem;padding:clamp(1.15rem,2vw,1.5rem);background:var(--parchment-soft);border:1px solid rgba(58,18,24,.18);border-radius:6px}
-.hp-box h2{font:600 var(--t-h3)/1.2 var(--serif);letter-spacing:-.012em;color:var(--oxblood);margin:0}
-.hp-box p{font-size:var(--t-small);line-height:1.5;color:#5c4a40;margin:0}
-.hp-box ul{list-style:none;margin:.2rem 0 0;padding:0;display:grid;gap:.35rem}
-.hp-also{display:flex;flex-wrap:wrap;align-items:baseline;gap:.5rem 1.7rem;padding:1.5rem 0 0;font-size:var(--t-small)}
-.hp-also .hp-k{color:#5c4a40}
-
-/* what counts as a disease */
-.hp-disease{margin-top:clamp(1.8rem,3.6vw,2.8rem);padding:.3rem 0 .3rem 1.3rem;border-left:3px solid var(--teal)}
-.hp-disease p{margin:.5rem 0 0;max-width:62rem}
-
-/* the usual objections */
-.hp-obj{margin-top:clamp(1.8rem,3.6vw,2.8rem);padding-bottom:1.4rem}
-.hp-obj h2{color:#5c4a40}
-.hp-obj ul{list-style:none;margin:.6rem 0 1rem;padding:0;border-bottom:1px solid rgba(58,18,24,.18)}
-.hp-obj li{display:flex;justify-content:space-between;align-items:baseline;gap:1.5rem;padding:.6rem 0;border-top:1px solid rgba(58,18,24,.18);line-height:1.35}
-.hp-obj li a{flex:none;font-size:var(--t-small);white-space:nowrap}
 /* LAUNCH POLISH 4 (19 Dec 2026): below the hero, links and the footer follow the calm sheet (look/calm.css, STYLE.md rules 8 and 11).
    main.hp is no main.pg, so the footer rules are repeated here with the sheet's values */
-.hp-box a,.hp-also a,.hp-obj a{color:#2d6b6b;border-bottom:0;text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:rgba(45,107,107,.45);text-underline-offset:3px}
-.hp-box a:hover,.hp-also a:hover,.hp-obj a:hover{color:#3a1218;text-decoration-color:#3a1218}
 main.hp~footer.ft{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;box-sizing:border-box;width:calc(100% - 2*clamp(16px,3.2vw,46px));max-width:calc(1240px - 2*clamp(16px,3.2vw,46px));margin:0 auto;padding:22px 0 48px;border:0;border-top:1px solid rgba(58,18,24,.18);background:none;justify-content:flex-start;font:400 14px/1.6 var(--serif);letter-spacing:0;color:rgba(58,18,24,.68);text-align:left}
 main.hp~footer.ft>*{flex:0 0 100%;margin:0 0 4px;max-width:none}
 main.hp~footer.ft a{color:#2d6b6b;border:0;text-decoration:none}
@@ -103,16 +82,55 @@ main.hp~footer.ft>.ft-nav{display:contents}
 main.hp~footer.ft>.ft-nav>a,main.hp~footer.ft>.ft-dt{flex:0 0 auto;margin:0;font:400 .7rem/1.8 var(--mono,"JetBrains Mono",ui-monospace,Menlo,monospace);letter-spacing:.1em;text-transform:uppercase;color:#3a1218}
 main.hp~footer.ft>.ft-nav>a:first-child{margin-top:16px}
 main.hp~footer.ft>.ft-dt a{color:#3a1218}
-.hp-more{font-size:var(--t-small)}
 
 @media (max-width:900px){
-  .mo1-hero,.hp-boxes{grid-template-columns:minmax(0,1fr)}
+  .mo1-hero{grid-template-columns:minmax(0,1fr)}
 }
 @media (max-width:560px){
-  .hp-obj li{flex-direction:column;gap:.15rem}
   .bd-source-stats .l{font-size:.66rem;letter-spacing:0}
   .bd-source-stats{gap:.4rem}
 }
+  /* LOWER BEGIN */
+/* everything under the Cor card: the contents page (home-page/lower.css in demismatch-workspace; Maarten's pick of five, 23 Dec 2026) */
+.lo{--ln:rgba(58,18,24,.18);--dm:rgba(58,18,24,.68);--ik:#3a1218;--tl:#2d6b6b;padding-bottom:56px;color:var(--ik)}
+.lo-toc{display:grid;grid-template-columns:1fr 1fr;gap:44px 72px;padding-top:14px}
+.hp .lo-k{margin:0;font:500 13px/1.35 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--tl)}
+.lo ul{list-style:none;margin:12px 0 0;padding:0}
+.lo-toc ul{border-bottom:1px solid var(--ln)}
+.hp .lo-toc li a{display:grid;grid-template-columns:84px minmax(0,1fr);gap:22px;align-items:center;padding:12px 0;border:0;border-top:1px solid var(--ln);color:var(--ik);text-decoration:none}
+.lo-toc svg{display:block;width:84px;height:84px}
+.lo-toc b{display:block;font:500 clamp(24px,2.5vw,32px)/1.1 var(--serif);letter-spacing:-.015em;transition:color .14s ease}
+.lo-toc i{display:block;margin-top:5px;font:400 17px/1.35 var(--serif);color:var(--dm)}
+.hp .lo-toc li a:hover b,.hp .lo-obj li a:hover{color:var(--tl)}
+.lo-dis{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px 56px;align-items:center;margin:64px 0 0;padding:44px 0 0;border-top:1px solid var(--ln)}
+.lo-dis p{margin:0}
+.lo-dis svg{display:block;width:100%;height:auto}
+.lo-dis .lo-d1{font-size:18px;color:rgba(58,18,24,.74)}
+.lo-dis .lo-d2{margin:8px 0 14px;font:500 clamp(27px,3vw,37px)/1.14 var(--serif);letter-spacing:-.016em;text-wrap:balance}
+.lo-obj{margin:52px 0 0;border-block:1px solid var(--ln)}
+.lo-obj summary{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:20px 0;cursor:pointer;list-style:none}
+.lo-obj summary::-webkit-details-marker{display:none}
+.lo-obj summary::marker{content:""}
+.hp .lo-obj summary::before,.hp .lo-obj summary::after{content:none}
+.hp .lo-obj h2{margin:0;font:500 clamp(24px,2.3vw,28px)/1.15 var(--serif);letter-spacing:-.01em;color:var(--ik)}
+.lo-obj em{flex:none;font:500 13px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--tl)}
+.lo-obj em span:last-child,.lo-obj[open] em span:first-child{display:none}
+.lo-obj[open] em span:last-child{display:inline}
+.lo-obj summary:focus-visible{outline:2px solid #c4962c;outline-offset:3px}
+.lo-obj ul{margin:0 0 10px}
+.hp .lo-obj li a{display:block;padding:13px 0 14px;border:0;border-top:1px solid var(--ln);color:var(--ik);text-decoration:none;font:italic 400 21px/1.35 var(--serif)}
+.hp .lo-obj li a.lo-all{font:500 13px/1.5 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--tl)}
+@media (max-width:760px){
+  .lo{padding-bottom:40px}
+  .lo-toc{grid-template-columns:minmax(0,1fr);gap:34px;padding-top:4px}
+  .hp .lo-toc li a{grid-template-columns:68px minmax(0,1fr);gap:16px;padding:9px 0}
+  .lo-toc svg{width:68px;height:68px}
+  .lo-toc i{font-size:16px}
+  .lo-dis{grid-template-columns:minmax(0,1fr);margin-top:44px;padding-top:36px}
+  .lo-obj{margin-top:40px}
+  .hp .lo-obj li a{font-size:19px}
+}
+/* LOWER END */
   </style>
   <script type="application/ld+json">
   {
@@ -253,68 +271,18 @@ main.hp~footer.ft>.ft-dt a{color:#3a1218}
       </div>
     </section>
 
-    <div class="hp-in">
-      <div class="hp-boxes">
-        <section class="hp-box">
-          <span class="hp-k">1 - Understand</span>
-          <h2>What the research shows</h2>
-          <p>The project's fourteen main findings, and why modern life feels the way it does.</p>
-          <ul>
-            <li><a href="https://demismatch.com/manifesto/">Key findings <span aria-hidden="true">&rarr;</span></a></li>
-            <li><a href="https://demismatch.com/mismatch/">Mismatch <span aria-hidden="true">&rarr;</span></a></li>
-            <li><a href="https://demismatch.com/premises/">The premises <span aria-hidden="true">&rarr;</span></a></li>
-          </ul>
-        </section>
-        <section class="hp-box">
-          <span class="hp-k">2 - Look something up</span>
-          <h2>What things really are</h2>
-          <p>What depression, anxiety, status, insomnia, work and feeds really are, one page each.</p>
-          <ul>
-            <li><a href="https://demismatch.com/decodes/">Browse the decodes <span aria-hidden="true">&rarr;</span></a></li>
-          </ul>
-        </section>
-        <section class="hp-box">
-          <span class="hp-k">3 - Do something</span>
-          <h2>What to do about it</h2>
-          <p>Small steps from where you are, and where they lead. Decode Talk reads your own situation against Cor.</p>
-          <ul>
-            <li><a href="https://demismatch.com/so-now-what/">What to do <span aria-hidden="true">&rarr;</span></a></li>
-            <li><a href="https://demismatch.com/decode-talk/">Decode Talk (opens soon) <span aria-hidden="true">&rarr;</span></a></li>
-          </ul>
-        </section>
-      </div>
-
-      <nav class="hp-also" aria-label="Also here">
-        <span class="hp-k">Also here</span>
-        <a href="https://demismatch.com/for-ai/">For AI</a>
-        <a href="https://demismatch.com/evolutionary-psychology/">Objections answered</a>
-        <a href="https://demismatch.com/future/">The future</a>
-        <a href="https://demismatch.com/change/">What must change</a>
-        <a href="https://demismatch.com/forces/">8 mismatch forces</a>
-        <a href="https://demismatch.com/faq.html">FAQ</a>
-        <a href="https://demismatch.com/about.html">About Demismatch</a>
-      </nav>
-
-      <aside class="hp-disease" aria-label="What counts as a disease">
-        <span class="hp-k">What counts as a disease</span>
-        <p>Demismatch does not call this distress a disease. A disease is a fault in the body, and whoever claims one has to show it. Psychiatry diagnoses depression, anxiety, ADHD, bipolar and schizophrenia from symptom lists, and no blood test or brain scan a doctor can use shows a fault behind them. Until one is shown, biology reads distress as a working signal reporting on conditions humans were not built for.</p>
-      </aside>
-
-      <section class="hp-obj" id="objections" aria-labelledby="hp-obj-h">
-        <h2 class="hp-k" id="hp-obj-h">The usual objections, answered</h2>
-        <ul>
-          <li><span>&ldquo;Models chose the studies, so the atlas carries their bias.&rdquo;</span><a href="https://demismatch.com/premises/#a18">The answer <span aria-hidden="true">&rarr;</span></a></li>
-          <li><span>&ldquo;No test found is not the same as no disease.&rdquo;</span><a href="https://demismatch.com/premises/#a10">The answer <span aria-hidden="true">&rarr;</span></a></li>
-          <li><span>&ldquo;Depression and schizophrenia run in families.&rdquo;</span><a href="https://demismatch.com/premises/#a11">The answer <span aria-hidden="true">&rarr;</span></a></li>
-          <li><span>&ldquo;The drug prevents relapse and suicide, so the condition was a disease.&rdquo;</span><a href="https://demismatch.com/premises/#a12">The answer <span aria-hidden="true">&rarr;</span></a></li>
-          <li><span>&ldquo;This steers people off their medication.&rdquo;</span><a href="https://demismatch.com/premises/#a13">The answer <span aria-hidden="true">&rarr;</span></a></li>
-          <li><span>&ldquo;Evolutionary explanations are just-so stories.&rdquo;</span><a href="https://cor.demismatch.com/programme.html#falsification">The answer <span aria-hidden="true">&rarr;</span></a></li>
-        </ul>
-        <a class="hp-more" href="https://cor.demismatch.com/objections.html">More objections, with Cor&#x27;s answer to each &#8594;</a>
-      </section>
+    <!-- lower:begin -->
+    <div class="hp-in lo">
+      <nav class="lo-toc" aria-label="All pages"><section><h2 class="lo-k">Understand it</h2><ul><li><a href="https://demismatch.com/mismatch/"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="2" y="23" width="51" height="18" fill="#2d6b6b" opacity=".85"/><rect x="53" y="23" width="9" height="18" fill="#8a2f2a"/></svg><span><b>Why modern life feels bad</b><i>What this world does to you, step by step</i></span></a></li><li><a href="https://demismatch.com/manifesto/"><svg viewBox="0 0 64 64" aria-hidden="true"><g stroke="none"><circle cx="22" cy="34" r="18.48" fill="var(--bad,#8a2f2a)" opacity=".17"/><circle cx="22" cy="34" r="12.2" fill="var(--bad,#8a2f2a)" opacity=".22"/><circle cx="22" cy="34" r="18.48" fill="none" stroke="var(--bad,#8a2f2a)" stroke-width="1.6"/><path d="M37 29.1V37H49.6A11.2 11.2 0 0 1 60.8 48.2V95H50.4V153H35.2V102H28.8V153H13.6V95H3.2V48.2A11.2 11.2 0 0 1 14.4 37H27V29.1A14 14 0 1 1 37 29.1Z" transform="translate(13.63 16) scale(0.26)" fill="var(--ink,#3a1218)"/><circle cx="50" cy="34" r="10" fill="var(--good,#2d6b6b)"/><path d="M45 34.5L48.5 38.3L55.5 30" fill="none" stroke="var(--card,var(--parchment-soft,#f2e8cf))" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g></svg><span><b>Key findings</b><i>The fourteen points</i></span></a></li><li><a href="https://demismatch.com/forces/"><svg viewBox="0 0 64 64" aria-hidden="true"><g stroke="none"><circle cx="11" cy="36" r="12" fill="var(--bad,#8a2f2a)" opacity=".17"/><circle cx="11" cy="36" r="7.92" fill="var(--bad,#8a2f2a)" opacity=".22"/><path d="M37 29.1V37H49.6A11.2 11.2 0 0 1 60.8 48.2V95H50.4V153H35.2V102H28.8V153H13.6V95H3.2V48.2A11.2 11.2 0 0 1 14.4 37H27V29.1A14 14 0 1 1 37 29.1Z" transform="translate(3.47 20) scale(0.24)" fill="var(--ink,#3a1218)"/><rect x="31" y="16" width="19" height="34" rx="4.5" fill="var(--card,var(--parchment-soft,#f2e8cf))" stroke="var(--ink,#3a1218)" stroke-width="2.8"/><path d="M21 26Q26 12 40 12" fill="none" stroke="var(--bad,#8a2f2a)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M40 54Q26 58 20 48" fill="none" stroke="var(--bad,#8a2f2a)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M17.5 43.5L24 46L19 51.5Z" fill="var(--bad,#8a2f2a)"/><path d="M37 29.1V37H49.6A11.2 11.2 0 0 1 60.8 48.2V95H50.4V153H35.2V102H28.8V153H13.6V95H3.2V48.2A11.2 11.2 0 0 1 14.4 37H27V29.1A14 14 0 1 1 37 29.1Z" transform="translate(52.56 29) scale(0.17)" fill="var(--ink,#3a1218)" opacity="0.17"/></g></svg><span><b>8 mismatch forces</b><i>Eight ways modern life stopped fitting humans</i></span></a></li><li><a href="https://demismatch.com/premises/"><svg viewBox="0 0 64 64" aria-hidden="true"><g stroke="none"><circle cx="24" cy="26" r="13" fill="none" stroke="var(--good,#2d6b6b)" stroke-width="2.6"/><circle cx="40" cy="26" r="13" fill="none" stroke="var(--ink,#3a1218)" stroke-width="2.6"/><circle cx="32" cy="40" r="13" fill="none" stroke="var(--gold,#c4962c)" stroke-width="2.6"/></g></svg><span><b>The premises</b><i>What all of this rests on</i></span></a></li></ul></section><section><h2 class="lo-k">Look something up</h2><ul><li><a href="https://demismatch.com/decodes/"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="22" cy="34" r="16" fill="#8a2f2a" opacity=".2"/><path d="M37 29.1V37H49.6A11.2 11.2 0 0 1 60.8 48.2V95H50.4V153H35.2V102H28.8V153H13.6V95H3.2V48.2A11.2 11.2 0 0 1 14.4 37H27V29.1A14 14 0 1 1 37 29.1Z" transform="translate(14.66 16.92) scale(0.2293)" fill="#3a1218" /><path d="M40 14H60V31H48L42 38V31H40Z" fill="none" stroke="#3a1218" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M50 27.2v.1M47 20.5a3 3 0 1 1 3 3" fill="none" stroke="#3a1218" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Decodes</b><i>What 56 things really are</i></span></a></li><li><a href="https://demismatch.com/evolutionary-psychology/"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M6 10H58V44H30L18 56V44H6Z" fill="none" stroke="#3a1218" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 34V26q0-6 6-7M35 34V26q0-6 6-7" fill="none" stroke="#2d6b6b" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Objections answered</b><i>The usual arguments against evolutionary psychology</i></span></a></li><li><a href="https://demismatch.com/faq.html"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="22" fill="none" stroke="#3a1218" stroke-width="2.6"/><path d="M25 26a7 7 0 1 1 9 7q-2 1-2 4M32 43v.2" fill="none" stroke="#3a1218" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>FAQ</b><i>Short answers to common questions</i></span></a></li></ul></section><section><h2 class="lo-k">Change it</h2><ul><li><a href="https://demismatch.com/so-now-what/"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M37 29.1V37H49.6A11.2 11.2 0 0 1 60.8 48.2V95H50.4V153H35.2V102H28.8V153H13.6V95H3.2V48.2A11.2 11.2 0 0 1 14.4 37H27V29.1A14 14 0 1 1 37 29.1Z" transform="translate(6.07 16.87) scale(0.2166)" fill="#3a1218" /><path d="M37 29.1V37H49.6A11.2 11.2 0 0 1 60.8 48.2V95H50.4V153H35.2V102H28.8V153H13.6V95H3.2V48.2A11.2 11.2 0 0 1 14.4 37H27V29.1A14 14 0 1 1 37 29.1Z" transform="translate(39.89 20.76) scale(0.1911)" fill="#3a1218" /><path d="M37 29.1V37H49.6A11.2 11.2 0 0 1 60.8 48.2V95H50.4V153H35.2V102H28.8V153H13.6V95H3.2V48.2A11.2 11.2 0 0 1 14.4 37H27V29.1A14 14 0 1 1 37 29.1Z" transform="translate(50.89 20.76) scale(0.1911)" fill="#3a1218" /><path d="M20 18Q30 8 40 16" fill="none" stroke="#3a1218" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M44 20L36 18.6L40.4 12.6Z" fill="#3a1218"/><path d="M38 48Q30 57 22 50" fill="none" stroke="#2d6b6b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 46L26 47.2L21.6 53.4Z" fill="#2d6b6b"/></svg><span><b>What to do</b><i>Steps from where you are</i></span></a></li><li><a href="https://demismatch.com/decode-talk/"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M6 10H42V32H20L12 40V32H6Z" fill="#2d6b6b"/><path d="M26 36H58V54H54V61L46 54H26Z" fill="none" stroke="#3a1218" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 17H36M12 24H29" fill="none" stroke="#ece0c4" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Decode Talk</b><i>Your own situation, read against Cor. Opens soon</i></span></a></li><li><a href="https://demismatch.com/change/"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 25L32 9L56 25Z" fill="none" stroke="#3a1218" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><rect x="8" y="52" width="48" height="5" fill="#3a1218"/><rect x="12" y="28" width="4" height="22" fill="#3a1218"/><rect x="48" y="28" width="4" height="22" fill="#3a1218"/><path d="M37 29.1V37H49.6A11.2 11.2 0 0 1 60.8 48.2V95H50.4V153H35.2V102H28.8V153H13.6V95H3.2V48.2A11.2 11.2 0 0 1 14.4 37H27V29.1A14 14 0 1 1 37 29.1Z" transform="translate(27.52 28.56) scale(0.1401)" fill="#2d6b6b" /></svg><span><b>What must change</b><i>Twenty-two changes for those in power</i></span></a></li></ul></section><section><h2 class="lo-k">Build it</h2><ul><li><a href="https://demismatch.com/for-ai/"><svg viewBox="0 0 64 64" aria-hidden="true"><g stroke="none"><rect x="3" y="24" width="16" height="16" rx="3.52" fill="var(--card,var(--parchment-soft,#f2e8cf))" stroke="var(--ink,#3a1218)" stroke-width="2.4"/><circle cx="11" cy="32" r="3.2" fill="var(--ink,#3a1218)"/><path d="M21 32L25.4 32" fill="none" stroke="var(--good,#2d6b6b)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M30 32L25.4 34.85L25.4 29.15Z" fill="var(--good,#2d6b6b)"/><circle cx="46" cy="34" r="16" fill="none" stroke="var(--good,#2d6b6b)" stroke-width="2.2"/><path d="M37 29.1V37H49.6A11.2 11.2 0 0 1 60.8 48.2V95H50.4V153H35.2V102H28.8V153H13.6V95H3.2V48.2A11.2 11.2 0 0 1 14.4 37H27V29.1A14 14 0 1 1 37 29.1Z" transform="translate(34.98 22) scale(0.16)" fill="var(--ink,#3a1218)"/><path d="M37 29.1V37H49.6A11.2 11.2 0 0 1 60.8 48.2V95H50.4V153H35.2V102H28.8V153H13.6V95H3.2V48.2A11.2 11.2 0 0 1 14.4 37H27V29.1A14 14 0 1 1 37 29.1Z" transform="translate(46.98 22) scale(0.16)" fill="var(--ink,#3a1218)"/></g></svg><span><b>For AI</b><i>What to align it to</i></span></a></li><li><a href="https://demismatch.com/future/"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="2" y="27" width="20" height="11" fill="#2d6b6b" opacity=".85"/><path d="M22 27C34 27 34 14 46 14V8L60 18L46 28V22C38 22 36 32 22 33Z" fill="#8a2f2a"/><path d="M22 33C36 34 38 44 46 44V38L60 48L46 58V52C34 52 34 38 22 38Z" fill="#2d6b6b"/></svg><span><b>The future</b><i>Demismatch first, then augment</i></span></a></li><li><a href="https://demismatch.com/about.html"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M37 29.1V37H49.6A11.2 11.2 0 0 1 60.8 48.2V95H50.4V153H35.2V102H28.8V153H13.6V95H3.2V48.2A11.2 11.2 0 0 1 14.4 37H27V29.1A14 14 0 1 1 37 29.1Z" transform="translate(22.22 9.22) scale(0.3057)" fill="#3a1218" /></svg><span><b>About</b><i>What this project is and who is behind it</i></span></a></li></ul></section></nav>
+      <aside class="lo-dis" aria-label="What counts as a disease"><div>
+        <p class="lo-d1">Demismatch does not call this distress a disease.</p>
+        <p class="lo-d2">A disease is a fault in the body, and whoever claims one has to show it.</p>
+        <p>Psychiatry diagnoses depression, anxiety, ADHD, bipolar and schizophrenia from symptom lists, and no blood test or brain scan a doctor can use shows a fault behind them. Until one is shown, biology reads distress as a working signal reporting on conditions humans were not built for.</p>
+      </div><svg viewBox="0 0 614 218" role="img" aria-label="Five body scans, for depression, anxiety, ADHD, bipolar and schizophrenia. None of them shows a fault."><rect x="3" y="2" width="110" height="170" rx="6" fill="none" stroke="#2d6b6b" stroke-width="2.4"/><path d="M4 45H112M4 88H112M4 131H112" stroke="#2d6b6b" stroke-opacity=".22"/><path d="M37 29.1V37H49.6A11.2 11.2 0 0 1 60.8 48.2V95H50.4V153H35.2V102H28.8V153H13.6V95H3.2V48.2A11.2 11.2 0 0 1 14.4 37H27V29.1A14 14 0 1 1 37 29.1Z" transform="translate(29.46 21.57) scale(0.8917)" fill="none" stroke="#3a1218" stroke-width="4.4" stroke-linejoin="round"/><text x="58" y="196" text-anchor="middle" font-family="'JetBrains Mono',ui-monospace,Menlo,monospace" font-size="13.6" font-weight="600" letter-spacing=".3" fill="#3a1218">DEPRESSION</text><rect x="127" y="2" width="110" height="170" rx="6" fill="none" stroke="#2d6b6b" stroke-width="2.4"/><path d="M128 45H236M128 88H236M128 131H236" stroke="#2d6b6b" stroke-opacity=".22"/><path d="M37 29.1V37H49.6A11.2 11.2 0 0 1 60.8 48.2V95H50.4V153H35.2V102H28.8V153H13.6V95H3.2V48.2A11.2 11.2 0 0 1 14.4 37H27V29.1A14 14 0 1 1 37 29.1Z" transform="translate(153.46 21.57) scale(0.8917)" fill="none" stroke="#3a1218" stroke-width="4.4" stroke-linejoin="round"/><text x="182" y="196" text-anchor="middle" font-family="'JetBrains Mono',ui-monospace,Menlo,monospace" font-size="13.6" font-weight="600" letter-spacing=".3" fill="#3a1218">ANXIETY</text><rect x="251" y="2" width="110" height="170" rx="6" fill="none" stroke="#2d6b6b" stroke-width="2.4"/><path d="M252 45H360M252 88H360M252 131H360" stroke="#2d6b6b" stroke-opacity=".22"/><path d="M37 29.1V37H49.6A11.2 11.2 0 0 1 60.8 48.2V95H50.4V153H35.2V102H28.8V153H13.6V95H3.2V48.2A11.2 11.2 0 0 1 14.4 37H27V29.1A14 14 0 1 1 37 29.1Z" transform="translate(277.46 21.57) scale(0.8917)" fill="none" stroke="#3a1218" stroke-width="4.4" stroke-linejoin="round"/><text x="306" y="196" text-anchor="middle" font-family="'JetBrains Mono',ui-monospace,Menlo,monospace" font-size="13.6" font-weight="600" letter-spacing=".3" fill="#3a1218">ADHD</text><rect x="375" y="2" width="110" height="170" rx="6" fill="none" stroke="#2d6b6b" stroke-width="2.4"/><path d="M376 45H484M376 88H484M376 131H484" stroke="#2d6b6b" stroke-opacity=".22"/><path d="M37 29.1V37H49.6A11.2 11.2 0 0 1 60.8 48.2V95H50.4V153H35.2V102H28.8V153H13.6V95H3.2V48.2A11.2 11.2 0 0 1 14.4 37H27V29.1A14 14 0 1 1 37 29.1Z" transform="translate(401.46 21.57) scale(0.8917)" fill="none" stroke="#3a1218" stroke-width="4.4" stroke-linejoin="round"/><text x="430" y="196" text-anchor="middle" font-family="'JetBrains Mono',ui-monospace,Menlo,monospace" font-size="13.6" font-weight="600" letter-spacing=".3" fill="#3a1218">BIPOLAR</text><rect x="499" y="2" width="110" height="170" rx="6" fill="none" stroke="#2d6b6b" stroke-width="2.4"/><path d="M500 45H608M500 88H608M500 131H608" stroke="#2d6b6b" stroke-opacity=".22"/><path d="M37 29.1V37H49.6A11.2 11.2 0 0 1 60.8 48.2V95H50.4V153H35.2V102H28.8V153H13.6V95H3.2V48.2A11.2 11.2 0 0 1 14.4 37H27V29.1A14 14 0 1 1 37 29.1Z" transform="translate(525.46 21.57) scale(0.8917)" fill="none" stroke="#3a1218" stroke-width="4.4" stroke-linejoin="round"/><text x="554" y="196" text-anchor="middle" font-family="'JetBrains Mono',ui-monospace,Menlo,monospace" font-size="13.6" font-weight="600" letter-spacing=".3" fill="#3a1218">SCHIZO-</text><text x="554" y="213" text-anchor="middle" font-family="'JetBrains Mono',ui-monospace,Menlo,monospace" font-size="13.6" font-weight="600" letter-spacing=".3" fill="#3a1218">PHRENIA</text></svg></aside>
+      <details class="lo-obj" id="objections"><summary><h2>The usual objections to Demismatch, answered</h2><em><span>Open</span><span>Close</span></em></summary>
+        <ul><li><a href="https://demismatch.com/premises/#a18">&ldquo;Models chose the studies, so the atlas carries their bias.&rdquo;</a></li><li><a href="https://demismatch.com/premises/#a10">&ldquo;No test found is not the same as no disease.&rdquo;</a></li><li><a href="https://demismatch.com/premises/#a11">&ldquo;Depression and schizophrenia run in families.&rdquo;</a></li><li><a href="https://demismatch.com/premises/#a12">&ldquo;The drug prevents relapse and suicide, so the condition was a disease.&rdquo;</a></li><li><a href="https://demismatch.com/premises/#a13">&ldquo;This steers people off their medication.&rdquo;</a></li><li><a href="https://cor.demismatch.com/programme.html#falsification">&ldquo;Evolutionary explanations are just-so stories.&rdquo;</a></li><li><a class="lo-all" href="https://cor.demismatch.com/objections.html">All objections, with Cor&rsquo;s answer to each</a></li></ul></details>
     </div>
-
-  <!-- next:begin --><section class="nx-w nx-in" aria-label="Read this next"><style>.nx-w{box-sizing:border-box;width:100%;max-width:1240px;margin:56px auto 0}.nx-w.nx-in{padding:0 clamp(16px,3.2vw,46px)}.nx-w.nx-in{margin-bottom:40px}.nx-w a.nx{display:block;box-sizing:border-box;background:#3b1418;color:#f2e7d0;border-radius:8px;padding:26px 30px 28px;text-decoration:none!important}.nx-w a.nx *{text-decoration:none!important}.nx-w a.nx:hover{background:#4a1c21;color:#f2e7d0}.nx-w a.nx:focus-visible{outline:2px solid #c4962c;outline-offset:3px}.nx-w .nx-k{display:block;font:600 11px/1.4 "JetBrains Mono",ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:#d9ab45}.nx-w .nx-t{display:block;margin:8px 0 10px;font:500 clamp(30px,4vw,46px)/1.1 Spectral,Georgia,serif;color:#f2e7d0;text-wrap:balance}.nx-w .nx-s{display:block;max-width:640px;font:400 19px/1.5 Spectral,Georgia,serif;color:#f2e7d0}.nx-w .nx-m{display:flex;flex-wrap:wrap;gap:8px 26px;margin:16px 0 0;font:400 16px/1.4 Spectral,Georgia,serif}.nx-w .nx-m a{color:#2d6b6b;text-decoration:underline;text-underline-offset:3px}@media(max-width:700px){.nx-w{margin-top:44px}.nx-w a.nx{padding:22px 20px 24px}.nx-w .nx-s{font-size:18px}}</style><a class="nx" href="https://demismatch.com/mismatch/"><span class="nx-k">Read this next</span><span class="nx-t">Why modern life feels bad</span><span class="nx-s">You live in a world that isn&rsquo;t built for humans. This page shows what that does to you, step by step.</span></a></section><!-- next:end --></main>
+  <!-- lower:end --></main>
 
   <script src="scroll-fx.js?v=12" onerror="document.documentElement.classList.remove('sfx-armed')"></script>
 
