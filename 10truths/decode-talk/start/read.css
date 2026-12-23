@@ -33,10 +33,17 @@
 .rd-bd .rd-sys+.rd-cor{margin-top:6px}
 .rd-cor a{text-decoration:underline;text-decoration-color:rgba(45,107,107,.45);text-underline-offset:3px}
 .rd-cor u{text-decoration:none;color:var(--link)}
-.rd-pil{padding:0 0 9px}.rd-pil ul{list-style:none;margin:0;padding:0}
-.rd-pil li{padding:3px 0;font:400 .92rem/1.4 var(--serif);color:var(--dim)}
-.rd .rd-pil a,.rd-after .rd-pil a{color:inherit;text-decoration:underline;text-decoration-color:rgba(45,107,107,.35);text-underline-offset:2px}
-.rd-pil p,.rd .rd-pil p{margin:6px 0 0;font:500 .78rem/1.45 var(--mono);color:var(--dim)}
+/* the studies under a system: the form of the decode pages (.pld and .lt) */
+.rd-pld{border-top:1px solid var(--rule);margin:10px 0 0}
+.rd-pld summary,.rd-pld .rd-sum{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:46px;padding:8px 0;cursor:pointer;list-style:none;font:600 .95rem/1.35 var(--serif);color:var(--link)}
+.rd-pld summary::-webkit-details-marker{display:none}
+.rd-pld summary::after,.rd-pld .rd-sum::after{content:"";flex:none;width:8px;height:8px;margin-right:4px;border:solid currentColor;border-width:0 1.8px 1.8px 0;transform:translateY(-2px) rotate(45deg)}.rd-pld[open] summary::after{transform:translateY(2px) rotate(225deg)}
+.rd-pld>p:not(.rd-sum),.rd-bd .rd-pld>p:not(.rd-sum){margin:0 0 8px;font-size:.95rem;line-height:1.45}
+.rd-pld ul{list-style:none;margin:0;padding:0 0 10px}
+.rd-pld li{padding:4px 0;margin:0;font:400 .92rem/1.4 var(--serif);color:var(--dim)}
+.rd .rd-pld li a,.rd-after .rd-pld li a{color:inherit;text-decoration:underline;text-decoration-color:rgba(45,107,107,.35);text-underline-offset:2px}
+.rd-bd .rd-lt{margin:12px 0 0;padding:0 0 4px;font-size:.88rem;line-height:1.45;color:var(--dim)}
+.rd .rd-lt a,.rd-after .rd-lt a{color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--rule)}.rd-lt u{text-decoration:none}
 .rd-bd .rd-lk{font-size:.95rem;line-height:1.42;color:var(--dim);border-top:1px solid var(--rule);padding:10px 0 4px;margin:0}.rd-lk a{font-weight:600}
 .rd-sm h3{font-size:1.1rem;margin:14px 0 2px!important}.rd-sm h3:first-child{margin-top:0!important}
 .rd-ab{border-top:1px solid var(--rule);margin-top:20px;padding:16px 4px 0}.rd-ab>b{font-weight:600;font-size:1.12rem}
@@ -58,7 +65,6 @@
 .rd-lock li{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;margin:0}.rd-lock li+li{border-top:1px solid var(--rule)}
 .rd-lock i{flex:none;font:500 .86rem/28px var(--mono);width:28px;height:28px;border-radius:50%;background:var(--oxblood);color:var(--parchment-soft);text-align:center}
 .rd-lock b{font-weight:600;font-size:1.12rem;line-height:1.3;padding-top:1px}
-.rd .rd-moredo{margin:9px 0 0;padding:12px 14px;border:1.5px dashed var(--good);border-radius:9px;font-weight:600;line-height:1.35;color:var(--good)}
 .rd-ro{display:grid;gap:8px}.rd-ro a{display:block;text-decoration:none;color:var(--ink)!important;background:var(--parchment);border:1px solid var(--rule);border-radius:9px;padding:12px 14px}
 .rd-ro b{display:block;font-weight:600;font-size:1.1rem;color:var(--link);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}.rd-ro span{font-size:.97rem;line-height:1.4}
 .rd-fold{margin-top:8px;border-top:1px solid var(--rule)}
@@ -73,25 +79,31 @@
 .rd-sysl{border-bottom:1px solid var(--rule);margin-bottom:10px}.rd-sysl h4{margin:10px 0 4px;font:600 1rem/1.3 var(--serif)}.rd-refs .rd-sysl p{font-size:.95rem;line-height:1.42;margin-bottom:5px}.rd-refs .rd-sysl p:last-child{margin-bottom:14px}
 /* what comes with the full read, blurred: filler of the same length, never the real text */
 .rd-dim{user-select:none;-webkit-user-select:none;pointer-events:none}
-.rd-dim .rd-vs,.rd-dim .rd-wy,.rd-dim .rd-sys,.rd-dim .rd-cor,.rd-dim .rd-pil,.rd-dim.rd-pl .rd-bd>p,.rd-dim.rd-ok .rd-bd>p,.rd-dim.rd-own .rd-bd>p,.rd-dim .rd-ch,.rd-dim.rd-ab>p,.rd-dim .rd-in,.rd-dim .rd-scale,.rd-dim .rd-ways section>*,.rd-dim .rd-pl p,.rd-dim.rd-ideal>*,.rd-dim.rd-st div>*,.rd-blur{filter:blur(5px)}
-.rd-dim .rd-pil p{filter:none}
+.rd-dim .rd-vs,.rd-dim .rd-wy,.rd-dim .rd-sys,.rd-dim .rd-cor,.rd-dim .rd-pld,.rd-dim .rd-lt,.rd-dim.rd-pl .rd-bd>p,.rd-dim.rd-ok .rd-bd>p,.rd-dim.rd-own .rd-bd>p,.rd-dim .rd-ch,.rd-dim.rd-ab>p,.rd-dim .rd-in,.rd-dim .rd-scale,.rd-dim .rd-ways section>*,.rd-dim .rd-pl p,.rd-dim.rd-ideal>*,.rd-dim.rd-st div>*,.rd-blur{filter:blur(5px)}
+.rd-dim .rd-pl .rd-pld p,.rd-dim.rd-pl .rd-bd>.rd-lt{filter:none}
 .rd-blur{user-select:none;-webkit-user-select:none}
 .rd-land{animation:rd-in .6s ease-out}@keyframes rd-in{from{opacity:.25;filter:blur(4px)}}
 @media (prefers-reduced-motion:reduce){.rd-land{animation:none}}
-/* the offer between the free read and the blurred part */
-.rd-pay{margin:14px 0 12px;border:2px solid var(--gold);border-radius:12px;background:#f3e6bf;padding:14px 14px 12px;font:400 1.02rem/1.4 var(--serif)}
-.rd-pay p{margin:0}.rd-pay p+p{font-size:.9rem;line-height:1.45;color:var(--dim);margin-top:9px}.rd-pay b{font-weight:600}
-.rd-pay a{color:var(--link)}
+/* everything the full read adds, in one block under the one thing to do now (.gx) */
+.rd-gx{margin:18px 0 0;padding:22px 18px 18px;border-radius:14px;background:var(--oxblood);color:var(--parchment-soft);font:400 1.03rem/1.5 var(--serif)}
+.rd-gx *{box-sizing:border-box;min-width:0}
+.rd-gx h2{margin:0 0 14px;font:600 1.5rem/1.2 var(--serif);letter-spacing:0;text-transform:none;color:var(--parchment-soft)}
+.rd-gx ul{list-style:none;margin:0 0 18px;padding:0}
+.rd-gx li{display:flex;gap:14px;align-items:center;margin:0;padding:11px 0;border-top:1px solid rgba(242,232,207,.2)}.rd-gx li:last-child{border-bottom:1px solid rgba(242,232,207,.2)}
+.rd-gx li>div{flex:1;overflow-wrap:anywhere}
+.rd-gi{flex:none;display:grid;place-items:center;width:58px;height:58px;border-radius:12px;background:var(--parchment)}.rd-gi svg{display:block;width:46px;height:46px;margin:0}
+.rd-gx li b{display:block;font-weight:600;font-size:1.13rem;line-height:1.25;color:#f3cf74}.rd-gx li p{margin:3px 0 0;font-size:.96rem;line-height:1.38;color:var(--parchment-soft)}
+.rd-buy{display:block;width:100%;min-height:54px;border:0;border-radius:9px;background:#dca93a;color:var(--ink);font:600 1.14rem/1.2 var(--serif);cursor:pointer}.rd-buy:disabled{opacity:.6;cursor:default}
+.rd-gx .rd-gs{margin:12px 0 0;font-size:.9rem;line-height:1.45;color:rgba(242,232,207,.86)}.rd-gx a{color:var(--parchment-soft)}
 .rd-stick{position:sticky;bottom:0;z-index:3;padding:12px 0 calc(12px + env(safe-area-inset-bottom,0px));background:linear-gradient(rgba(236,224,196,0),var(--bg) 35%)}
-.rd-stick button{display:block;width:100%;font:600 1.12rem/1.2 var(--serif);min-height:52px;border:0;border-radius:9px;background:var(--oxblood);color:var(--parchment-soft);cursor:pointer}
-.rd-stick button:disabled{opacity:.6;cursor:default}
+.rd-stick .rd-buy{min-height:52px;background:var(--oxblood);color:var(--parchment-soft)}
 .rd-after{font:400 1.03rem/1.5 var(--serif)}
 .rd-after .rd-b{margin:0}.rd-fq .rd-bd>p{margin-top:11px}.rd-fq .rd-bd>p:first-child{margin-top:0}
 .rd-left{font-weight:600;font-size:1rem;margin:12px 4px 0!important}
 .rd-keep{margin:28px 0 0;border:1px solid var(--rule);border-radius:9px;background:var(--card);padding:16px;font:400 1.03rem/1.45 var(--serif)}
 .rd-keep h3{font:600 1.2rem/1.25 var(--serif);margin:0 0 4px}.rd-keep p{margin:0 0 12px}
 .rd-keep button{font:600 1.03rem/1.2 var(--serif);min-height:46px;padding:10px 20px;border:0;border-radius:8px;background:var(--oxblood);color:var(--parchment-soft);cursor:pointer}
-@media (min-width:620px){.rd-fl{padding:4px 24px 28px}.rd-msg{padding-top:20px}.rd-ro{grid-template-columns:1fr 1fr}.rd-pay{padding:18px 24px}}
+@media (min-width:620px){.rd-fl{padding:4px 24px 28px}.rd-msg{padding-top:20px}.rd-ro{grid-template-columns:1fr 1fr}.rd-gx{padding:28px 30px 24px}.rd-gx h2{font-size:1.75rem}.rd-gx ul{display:grid;grid-template-columns:1fr 1fr;column-gap:28px}.rd-gx li{align-items:flex-start}.rd-gx li:last-child{border-bottom:0}}
 @media (max-width:340px){.rd-ways{grid-template-columns:1fr}}
 
 /* on paper and in the saved PDF: the read, the follow-up questions, how we know, the conversation last */
@@ -103,9 +115,9 @@
   .rd-paper{display:block}
   .rd{border:0;background:none;padding:0;margin:0;overflow:visible;border-radius:0}.rd-fl{padding:0}.rd-msg{padding:6px 0 0}
   .rd-title{font-size:9pt;color:#6d4a44;margin:0 0 6px}.rd-title b{display:block;font:600 22pt/1.2 var(--serif);color:#3a1218}
-  .rd-stick,.rd-keep,.rd-pay,.rd-noprint{display:none!important}
+  .rd-stick,.rd-keep,.rd-gx,.rd-noprint{display:none!important}
   .rd-ways,.rd-scale,.rd-st section,.rd-ro a,.rd-vs,.rd-ideal,.rd-ab{break-inside:avoid}
-  .rd-b{break-inside:auto;-webkit-box-decoration-break:clone;box-decoration-break:clone}.rd-b p,.rd-vs,.rd-b li,.rd-src,.rd-cor{break-inside:avoid;orphans:3;widows:3}
+  .rd-b{break-inside:auto;-webkit-box-decoration-break:clone;box-decoration-break:clone}.rd-b p,.rd-vs,.rd-b li,.rd-src,.rd-cor,.rd-pld>p{break-inside:avoid;orphans:3;widows:3}.rd-pld summary{break-after:avoid;min-height:0}.rd-pld summary::after{display:none}
   .rd-pt,.rd-tag,.rd-b h3{break-after:avoid}
   .rd-b{display:block;position:relative}.rd-n{position:absolute;left:14px;top:14px}.rd-b:has(>.rd-n){padding-left:52px}
   .rd-ar{break-before:avoid;break-after:avoid}

@@ -102,11 +102,135 @@ window.DT_STRINGS = {
   "box_hint": "What is wrong or missing? This read is made again with what you say.",
   "box_send": "Make it again",
   "pay_cancelled": "The payment was not completed and nothing was charged. Your free read is still here.",
-  "pay_head": "The full read:",
-  "pay_get": "the other {{n}} mismatches, three follow-up questions and a PDF to keep.",
-  "pay_get_one": "the other mismatch, three follow-up questions and a PDF to keep.",
-  "pay_get_none": "everything blurred below, three follow-up questions and a PDF to keep.",
-  "pay_line": "We refine it after you pay, which takes a few minutes. Money back within 7 days. Can't afford it?",
+  "get_head": "What you get in the full read",
+  "get_mis": [
+   "The other {{n}} mismatches",
+   "What humans evolved with, what you have instead and why that is a problem."
+  ],
+  "get_mis_one": [
+   "The other mismatch",
+   "What humans evolved with, what you have instead and why that is a problem."
+  ],
+  "world_get_mis": [
+   "The other {{n}} mismatches",
+   "What humans evolved with, what people have now instead and why that is a problem."
+  ],
+  "world_get_mis_one": [
+   "The other mismatch",
+   "What humans evolved with, what people have now instead and why that is a problem."
+  ],
+  "science_get_mis": [
+   "The {{n}} mismatches",
+   "Where the world we live in now leaves this need unmet."
+  ],
+  "science_get_mis_one": [
+   "The mismatch",
+   "Where the world we live in now leaves this need unmet."
+  ],
+  "science_get_now": [
+   "What it does now",
+   "What is still the same, and what the world has done with it."
+  ],
+  "get_weigh": [
+   "How your brain weighs it",
+   "{{a}}, or {{b}}? What each brings, what each costs and which one the brain picks."
+  ],
+  "world_get_weigh": [
+   "How their brains weigh it",
+   "{{a}}, or {{b}}? What each brings, what each costs and which one the brain picks."
+  ],
+  "science_get_weigh": [
+   "How the brain weighs it",
+   "{{a}}, or {{b}}? What each brings, what each costs and which one the brain picks."
+  ],
+  "get_weigh_plain": "The two ways, what each brings, what each costs and which one the brain picks.",
+  "get_after": [
+   "What your brain is really after",
+   "The need under what you want, and what settles it."
+  ],
+  "get_after_standin": "The real thing, and what is standing in for it now.",
+  "world_get_after": [
+   "What their brains are really after",
+   "The need under it, and what settles it."
+  ],
+  "science_get_after": [
+   "What the brain is after",
+   "The need under it, and what settles it."
+  ],
+  "get_small": [
+   "What the small things show",
+   "{{list}}. What each one says about your life."
+  ],
+  "world_get_small": [
+   "What the small things show",
+   "{{list}}. What each one says about it."
+  ],
+  "get_small_more": "{{list}} and {{n}} more",
+  "get_small_plain": "The things you mentioned in passing, and what each one says.",
+  "get_part": [
+   "Your own part",
+   "What you do that keeps it going, and what is already good."
+  ],
+  "get_part_own": [
+   "Your own part",
+   "What you do that keeps it going."
+  ],
+  "get_part_fits": [
+   "What already matches",
+   "What in your days is already what a human needs."
+  ],
+  "world_get_part": [
+   "What they get right, and what they leave out",
+   "Where it gives people what they need, and what it costs them."
+  ],
+  "world_get_part_own": [
+   "What they leave out",
+   "What it costs the people in it."
+  ],
+  "world_get_part_fits": [
+   "What they get right",
+   "Where it gives people what they need."
+  ],
+  "science_get_against": [
+   "What speaks against it",
+   "What is still open about this answer."
+  ],
+  "get_real": [
+   "{{N}} more things you can do this week",
+   "Made for the life you told us about."
+  ],
+  "get_real_one": [
+   "One more thing you can do this week",
+   "Made for the life you told us about."
+  ],
+  "get_real_ideal": "Made for the life you told us about. Next to it, your life in an ideal world.",
+  "world_get_real": [
+   "{{N}} more things you can do",
+   "How to get what is good in it without the rest."
+  ],
+  "world_get_real_one": [
+   "One more thing you can do",
+   "How to get what is good in it without the rest."
+  ],
+  "science_get_real": [
+   "{{N}} more things to look at yourself",
+   "Ways to see it around you this week."
+  ],
+  "science_get_real_one": [
+   "One more thing to look at yourself",
+   "A way to see it around you this week."
+  ],
+  "get_cor": [
+   "All 24 systems, one by one",
+   "Which ones are part of this, which ones are not, and why."
+  ],
+  "get_ask": [
+   "Three questions, and a PDF to keep",
+   "Ask about any part of it, or tell us where it is wrong. Then save everything."
+  ],
+  "pay_line": "One payment, no subscription. We refine your read after you pay, which takes a few minutes.",
+  "pay_back": "Money back within 7 days.",
+  "pay_cant": "Can't afford it?",
   "pay_five": "Write to us and pay $5.",
   "until": "This conversation is deleted at {{time}}."
  },
@@ -123,7 +247,7 @@ window.DT_STRINGS = {
   "missing": "{{system}}: something is missing here",
   "matched": "{{system}}: what you have fits",
   "out": "{{system}}: not part of this",
-  "findings": "{{n}} graded findings in Cor",
+  "studies": "{{n}} studies in Cor",
   "job": "{{system}}. {{job}}",
   "count": "{{n}} of 24 systems",
   "count_job": "1 job shows in your words",
@@ -165,8 +289,10 @@ window.DT_STRINGS = {
   "life": "Your life",
   "world_life": "Life now",
   "science_life": "Life now",
-  "cor": "Cor {{code}}, {{name}}: {{n}} graded findings",
-  "pillars": "{{N}} of the studies behind this system. All {{n}} graded findings are in Cor.",
+  "cor": "Cor {{code}}, {{name}}: {{n}} studies",
+  "cor_again": "Cor:",
+  "pillars": "Cor holds {{n}} studies on {{about}}. This is a brief selection of the main ones.",
+  "pillars_link": "Click the link for the full list.",
   "safe": "For your safety",
   "small": "What the small things show",
   "about": "What it's about",
@@ -196,20 +322,14 @@ window.DT_STRINGS = {
   "science_steps": "Look for yourself",
   "one_step": "One thing you can do now",
   "science_one_step": "One thing you can look at yourself",
-  "more_steps": "{{N}} more things you can do this week are in the full read.",
-  "more_steps_one": "One more thing you can do this week is in the full read.",
-  "world_more_steps": "{{N}} more things you can do are in the full read.",
-  "world_more_steps_one": "One more thing you can do is in the full read.",
-  "science_more_steps": "{{N}} more things to look at are in the full read.",
-  "science_more_steps_one": "One more thing to look at is in the full read.",
   "science_answer": "The answer",
   "science_then": "What it was for",
   "science_now": "What it does now",
   "against": "What speaks against it",
   "more": "Read on",
   "know": "How we know",
-  "rests": "This read rests on {{k}} of the 24 systems in Cor. Together they hold {{n}} graded findings from {{w}} studies and books. A system is in Cor because research from different fields keeps coming out at the same thing: experiments, brain research, other animals, life in hunter-gatherer camps, and large groups of people followed for years. Open a system to see all of its findings, also the ones that are contested.",
-  "findings": "{{n}} findings",
+  "rests": "This read rests on {{k}} of the 24 systems in Cor. Together they hold {{w}} studies. A system is in Cor because research from different fields keeps coming out at the same thing: experiments, brain research, other animals, life in hunter-gatherer camps, and large groups of people followed for years. Open a system to see everything Cor has on it, also what is contested.",
+  "studies": "{{n}} studies",
   "all24": "All 24 systems, checked against what {{what}}",
   "told": "you told us",
   "world_told": "you asked about",
@@ -231,6 +351,7 @@ window.DT_STRINGS = {
   "head": "Your follow-up questions",
   "box": "Ask about any part, or say what doesn't fit",
   "start": "You have 3 follow-up questions.",
+  "asked": "You have your read. What do you want to ask about it?",
   "left": "You have {{n}} questions left.",
   "left_one": "You have 1 question left.",
   "left_none": "That was your last question, so the conversation ends here.",
@@ -359,7 +480,7 @@ window.DT_STRINGS = {
    ],
    [
     "Where it comes from",
-    "Everything comes out of Cor, an atlas of graded research on what humans need. Under each point stands the system it rests on, with the number of graded findings in Cor. Open it to see all of them, also the ones that are contested. What the read says about you is a conclusion from what you told."
+    "Everything comes out of Cor, an atlas of graded research on what humans need. Under each point stands the system it rests on, with the number of studies Cor holds on it. A tap shows the main ones, and a link opens all of them, also what is contested. What the read says about you is a conclusion from what you told."
    ],
    [
     "Who writes it",

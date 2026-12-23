@@ -205,13 +205,22 @@
     return [key, '', () => node];
   }
 
+  // A plain box around blocks, drawn in the same way.
+  function nested(key, cls, blocks) {
+    const old = drawn.get(key), node = old ? old.node : el('div', cls);
+    node.dataset.key = key;
+    if (!old) drawn.set(key, { sig: '""', node });
+    place(node, blocks);
+    return [key, '', () => node];
+  }
+
   // -- the wait: what the server is really doing, in the order it does it. One line at a time, slow enough to read.
   let telling = 0;
   function waitLines(all, full) {
     const out = [];
     const state = { missing: 0, matched: 1, out: 2 };
     if (!full) for (const h of all.filter((i) => i.t === 'held').sort((a, b) => (a.said ? 0 : 1) - (b.said ? 0 : 1) || state[a.state] - state[b.state] || a.n - b.n)) {
-      out.push(['h' + h.s, () => el('div', 'dt-hl' + (h.state === 'out' ? ' out' : ' in'), h.said && h.state !== 'out' ? el('em', '', fill(T.wait.you_said, { said: h.said })) : null, el('strong', '', fill(T.wait[h.state], { system: h.name })), h.why ? el('span', '', h.why) : null, el('small', '', fill(T.wait.findings, { n: R.num(h.n) })))]);
+      out.push(['h' + h.s, () => el('div', 'dt-hl' + (h.state === 'out' ? ' out' : ' in'), h.said && h.state !== 'out' ? el('em', '', fill(T.wait.you_said, { said: h.said })) : null, el('strong', '', fill(T.wait[h.state], { system: h.name })), h.why ? el('span', '', h.why) : null, el('small', '', fill(T.wait.studies, { n: R.num(h.n) })))]);
     }
     for (const j of all.filter((i) => i.t === 'job')) out.push([(full ? 'f' : 'j') + j.id, () => el('div', 'dt-hl in', el('em', '', fill(T.wait.you_said, { said: j.said })), el('span', '', fill(T.wait.job, { system: j.name, job: j.job })))]);
     return out;
@@ -259,13 +268,11 @@
     const more = get('more');
     return { door: (view && view.door) || me.door, get, m, count: free ? free.m.length : 0, small: count('small'), steps: count('step'), more: more ? more.links : null, med: med ? med.text : '', basis, free };
   }
-  // The systems whose fixed list stands in the read: further down they show only their Cor record.
+  // The systems whose studies stand in the read already: a follow-up answer shows one small link for them.
   const listedIn = (v) => new Set([...v.m.map((s) => v.get('m:' + s)), ...['answer', 'then', 'now', 'ask', 'after', 'scale', 'fits', 'own', 'against'].map(v.get)].filter((p) => p && p.card && !p.dim).map((p) => p.card.s));
 
-  function offer(n) {
-    const get = n > 1 ? fill(T.free.pay_get, { n: R.words(n) }) : n === 1 ? T.free.pay_get_one : T.free.pay_get_none;
-    return el('section', 'rd-pay', el('p', '', el('b', '', T.free.pay_head), ' ' + get), el('p', '', T.free.pay_line + ' ', link('mailto:help@demismatch.com?subject=Decode%20Talk%20for%20%245', T.free.pay_five), ' ', link('../refunds.html', T.error.refunds)));
-  }
+  const payButton = (id) => { const b = btn('rd-buy', T.free.offer_button, pay); if (id) b.id = id; b.disabled = paying; return b; };
+  const offer = (f) => R.offer(f, payButton('pay'), [T.free.pay_line + ' ', link('../refunds.html', T.free.pay_back), ' ' + T.free.pay_cant + ' ', link('mailto:help@demismatch.com?subject=Decode%20Talk%20for%20%245', T.free.pay_five)]);
   // Under the free read: what is wrong with it, in their words. The read is made again with it (DT: "Something wrong? Say it").
   function wrongBox() {
     const open = btn('dt-chip quiet', T.free.box, () => { open.hidden = true; form.hidden = false; t.focus(); });
@@ -338,11 +345,10 @@
     if (!stop && v.free && !finished && !reading) {
       flow.push(framed('freeread', 'rd', R.free(v.free)));
       if (hasFree && st === 'free_ready') {
+        if (v.free.offer) flow.push(['offer', [v.free.offer, paying], () => offer(v.free)]);
         if (view.redos > 0 && !me.unsent) flow.push(['wrong', view.redos, wrongBox]);
-        const n = v.free.m.filter((p) => !p.why).length;
-        flow.push(['offer', n, () => offer(n)]);
-        flow.push(framed('restread', 'rd', R.full({ ...v, part: 'rest', more: null })));
-        flow.push(['stick', [paying], () => { const b = btn('', T.free.offer_button, pay); b.id = 'pay'; b.disabled = paying; return el('div', 'rd-stick', b); }]);
+        // The button at the bottom of the window belongs to the blurred part and comes into view with it, after the block.
+        flow.push(nested('rest', 'rd-rest', [framed('restread', 'rd', R.full({ ...v, part: 'rest', more: null })), ['stick', [paying], () => el('div', 'rd-stick', payButton('pay2'))]]));
         flow.push(['until', view.dies, () => el('p', 'dt-note', fill(T.free.until, { time: clock(view.dies) }))]);
       }
     }

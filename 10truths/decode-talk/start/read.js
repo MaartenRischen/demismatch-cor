@@ -13,6 +13,11 @@ window.DT_READ = (() => {
   };
   const svg = (s) => { const t = document.createElement('template'); t.innerHTML = s; return t.content.firstElementChild; };
   const ICON = {
+   "get-mis": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\" fill=\"none\" stroke=\"#3a1218\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"18\" y=\"7\" width=\"38\" height=\"17\" rx=\"4\" fill=\"#f2e8cf\"/><rect x=\"13\" y=\"22\" width=\"38\" height=\"17\" rx=\"4\" fill=\"#f2e8cf\"/><rect x=\"8\" y=\"37\" width=\"38\" height=\"19\" rx=\"4\" fill=\"#dca93a\"/><path d=\"M24 46.5H39\"/><circle cx=\"16.5\" cy=\"46.5\" r=\"3\" fill=\"#3a1218\"/></svg>",
+   "get-small": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\" fill=\"none\" stroke=\"#3a1218\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M7 14H31M7 23H23M7 32H18\"/><circle cx=\"37\" cy=\"33\" r=\"15\" fill=\"#f2e8cf\"/><circle cx=\"37\" cy=\"33\" r=\"5\" fill=\"#dca93a\"/><path d=\"M48 44L58 55\" stroke-width=\"5\"/></svg>",
+   "get-part": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\" fill=\"none\" stroke=\"#3a1218\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"22\" cy=\"15\" r=\"7\" fill=\"#dca93a\"/><path d=\"M10 55V38Q10 27 22 27T34 38V55\"/><path d=\"M34 37L47 30\"/><rect x=\"45\" y=\"17\" width=\"12\" height=\"38\" rx=\"3\" fill=\"#f2e8cf\"/><circle cx=\"50\" cy=\"37\" r=\"1.6\" fill=\"#3a1218\"/></svg>",
+   "get-cor": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\" fill=\"none\" stroke=\"#3a1218\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"8\" y=\"8\" width=\"8.5\" height=\"13\" rx=\"2\" fill=\"#f2e8cf\" stroke-width=\"2\"/><rect x=\"20.5\" y=\"8\" width=\"8.5\" height=\"13\" rx=\"2\" fill=\"#dca93a\" stroke-width=\"2\"/><rect x=\"33\" y=\"8\" width=\"8.5\" height=\"13\" rx=\"2\" fill=\"#f2e8cf\" stroke-width=\"2\"/><rect x=\"45.5\" y=\"8\" width=\"8.5\" height=\"13\" rx=\"2\" fill=\"#f2e8cf\" stroke-width=\"2\"/><rect x=\"8\" y=\"25\" width=\"8.5\" height=\"13\" rx=\"2\" fill=\"#dca93a\" stroke-width=\"2\"/><rect x=\"20.5\" y=\"25\" width=\"8.5\" height=\"13\" rx=\"2\" fill=\"#f2e8cf\" stroke-width=\"2\"/><rect x=\"33\" y=\"25\" width=\"8.5\" height=\"13\" rx=\"2\" fill=\"#f2e8cf\" stroke-width=\"2\"/><rect x=\"45.5\" y=\"25\" width=\"8.5\" height=\"13\" rx=\"2\" fill=\"#dca93a\" stroke-width=\"2\"/><rect x=\"8\" y=\"42\" width=\"8.5\" height=\"13\" rx=\"2\" fill=\"#f2e8cf\" stroke-width=\"2\"/><rect x=\"20.5\" y=\"42\" width=\"8.5\" height=\"13\" rx=\"2\" fill=\"#f2e8cf\" stroke-width=\"2\"/><rect x=\"33\" y=\"42\" width=\"8.5\" height=\"13\" rx=\"2\" fill=\"#dca93a\" stroke-width=\"2\"/><rect x=\"45.5\" y=\"42\" width=\"8.5\" height=\"13\" rx=\"2\" fill=\"#f2e8cf\" stroke-width=\"2\"/></svg>",
+   "get-ask": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\" fill=\"none\" stroke=\"#3a1218\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8 12H56V44H30L18 55V44H8Z\" fill=\"#f2e8cf\"/><path d=\"M26 23Q26 18 32 18T38 23.5Q38 27 32 29.5V32\"/><circle cx=\"32\" cy=\"37.5\" r=\"1.2\" fill=\"#3a1218\"/></svg>",
    "after": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\"><g stroke=\"none\"><path d=\"M37 29.1V37H49.6A11.2 11.2 0 0 1 60.8 48.2V95H50.4V153H35.2V102H28.8V153H13.6V95H3.2V48.2A11.2 11.2 0 0 1 14.4 37H27V29.1A14 14 0 1 1 37 29.1Z\" transform=\"translate(4.05 18) scale(0.25)\" fill=\"var(--ink,#3a1218)\"/><path d=\"M22 34L28.5 34\" fill=\"none\" stroke=\"var(--good,#2d6b6b)\" stroke-width=\"2.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M34 34L28.5 37.41L28.5 30.59Z\" fill=\"var(--good,#2d6b6b)\"/><circle cx=\"48\" cy=\"34\" r=\"13\" fill=\"none\" stroke=\"var(--good,#2d6b6b)\" stroke-width=\"2.4\"/><path d=\"M10 20C2 20 2 10 7 5C8 9 10 8 10 1C17 6 19 20 10 20Z\" transform=\"translate(39.8 25.6) scale(0.82)\" fill=\"var(--gold,#c4962c)\"/></g></svg>",
    "weigh": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\"><g stroke=\"none\"><path d=\"M32 12V52M22 52H42\" fill=\"none\" stroke=\"var(--ink,#3a1218)\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M12 13L52 23\" fill=\"none\" stroke=\"var(--ink,#3a1218)\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"32\" cy=\"12\" r=\"2.6\" fill=\"var(--ink,#3a1218)\"/><path d=\"M12 13V25M52 23V35\" fill=\"none\" stroke=\"var(--ink,#3a1218)\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M4 25H20\" fill=\"none\" stroke=\"var(--ink,#3a1218)\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M44 35H60\" fill=\"none\" stroke=\"var(--ink,#3a1218)\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M37 29.1V37H49.6A11.2 11.2 0 0 1 60.8 48.2V95H50.4V153H35.2V102H28.8V153H13.6V95H3.2V48.2A11.2 11.2 0 0 1 14.4 37H27V29.1A14 14 0 1 1 37 29.1Z\" transform=\"translate(8.86 9) scale(0.1)\" fill=\"var(--ink,#3a1218)\"/><rect x=\"47\" y=\"22\" width=\"10\" height=\"12\" rx=\"2\" fill=\"var(--ink,#3a1218)\" stroke=\"none\" stroke-width=\"0\"/></g></svg>",
    "ideal": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\"><g stroke=\"none\"><circle cx=\"32\" cy=\"38\" r=\"26\" fill=\"var(--good,#2d6b6b)\" opacity=\".17\"/><circle cx=\"32\" cy=\"38\" r=\"17.16\" fill=\"var(--good,#2d6b6b)\" opacity=\".22\"/><path d=\"M37 29.1V37H49.6A11.2 11.2 0 0 1 60.8 48.2V95H50.4V153H35.2V102H28.8V153H13.6V95H3.2V48.2A11.2 11.2 0 0 1 14.4 37H27V29.1A14 14 0 1 1 37 29.1Z\" transform=\"translate(3.89 22) scale(0.22)\" fill=\"var(--ink,#3a1218)\"/><path d=\"M37 29.1V37H49.6A11.2 11.2 0 0 1 60.8 48.2V95H50.4V153H35.2V102H28.8V153H13.6V95H3.2V48.2A11.2 11.2 0 0 1 14.4 37H27V29.1A14 14 0 1 1 37 29.1Z\" transform=\"translate(16.89 22) scale(0.22)\" fill=\"var(--ink,#3a1218)\"/><path d=\"M10 20C2 20 2 10 7 5C8 9 10 8 10 1C17 6 19 20 10 20Z\" transform=\"translate(28 40) scale(0.8)\" fill=\"var(--gold,#c4962c)\"/><path d=\"M37 29.1V37H49.6A11.2 11.2 0 0 1 60.8 48.2V95H50.4V153H35.2V102H28.8V153H13.6V95H3.2V48.2A11.2 11.2 0 0 1 14.4 37H27V29.1A14 14 0 1 1 37 29.1Z\" transform=\"translate(40.89 22) scale(0.22)\" fill=\"var(--ink,#3a1218)\"/><path d=\"M37.5 35.1V41H48A10 10 0 0 1 58 51V92H49V147H35V100H29V147H15V92H6V51A10 10 0 0 1 16 41H26.5V35.1A17 17 0 1 1 37.5 35.1Z\" transform=\"translate(54.15 36) scale(0.14)\" fill=\"var(--ink,#3a1218)\"/></g></svg>",
@@ -33,13 +38,16 @@ window.DT_READ = (() => {
   const part = (title, icon) => el('h2', 'rd-pt', icon ? svg(ICON[icon]) : null, el('span', '', title));
   const arrow = () => { const a = el('div', 'rd-ar', svg('<svg width="18" height="20" viewBox="0 0 18 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2v14M4 11l5 6 5-6"/></svg>')); a.setAttribute('aria-hidden', 'true'); return a; };
 
-  // The Cor record of a system with its number of findings, and under it the fixed short list of studies (DT-107, DT-118).
-  // The list comes with the system from the server and is printed as it is. A system without a list shows only its record.
-  function record(c, list, dim) {
+  // The studies under a system, in the form of the decode pages (DT-119, DP-069 to DP-072). At the first mention the line with the number of
+  // studies stands in view and opens the fixed short list; every later mention is one small link. The list comes from the server as it is.
+  function record(c, first, dim) {
     if (!c) return null;
-    const out = [el('p', 'rd-cor', go(c.url, fill(T().cor, { code: c.s, name: c.name, n: num(c.n) }), dim))];
-    if (list && c.studies && c.studies.length) out.push(el('div', 'rd-pil', el('ul', '', c.studies.map((s) => el('li', '', go(s.url, s.by + ' ' + s.year + '. ' + s.title, dim), s.journal ? [' ', el('i', '', s.journal)] : null))), el('p', '', fill(T().pillars, { N: Words(c.studies.length), n: num(c.n) }))));
-    return out;
+    const line = fill(T().cor, { code: c.s, name: c.name, n: num(c.n) });
+    if (!first) return el('p', 'rd-lt', T().cor_again + ' ', go(c.url, c.name, dim));
+    if (dim) return el('div', 'rd-pld', el('p', 'rd-sum', line));
+    if (!c.studies || !c.studies.length) return el('p', 'rd-cor', go(c.url, line));
+    return el('details', 'rd-pld', el('summary', '', line), el('p', '', fill(T().pillars, { n: num(c.n), about: c.about }) + ' ', go(c.all, T().pillars_link)),
+      el('ul', '', c.studies.map((s) => el('li', '', go(s.url, s.by + ' ' + s.year + '. ' + s.title), s.journal ? [' ', el('i', '', s.journal)] : null))));
   }
   const page = (l) => (l ? el('p', 'rd-lk', go(l.url, l.title), ' ' + l.line) : null);
   const box = (cls, ...kids) => el('section', 'rd-b ' + cls, el('div', 'rd-bd', ...kids));
@@ -48,7 +56,7 @@ window.DT_READ = (() => {
     return el('section', 'rd-b' + (i ? '' : ' rd-big'), el('div', 'rd-n', String(i + 1)), el('div', 'rd-bd',
       el('span', 'rd-tag', i ? T().tag : T().tag_first), el('h3', '', p.title),
       el('div', 'rd-vs', el('p', '', el('b', '', T().evolved), p.then), el('p', '', el('b', '', o.life), p.now)),
-      el('div', 'rd-wy', paras(p.why)), p.card ? el('p', 'rd-sys', el('b', '', p.card.plain), ' ' + p.card.age) : null, record(p.card, o.list(p), p.dim), p.dim ? null : page(p.link)));
+      el('div', 'rd-wy', paras(p.why), i || !p.first ? null : paras(p.first)), p.card ? el('p', 'rd-sys', el('b', '', p.card.plain), ' ' + p.card.age) : null, record(p.card, o.list(p), p.dim), p.dim ? null : page(p.link)));
   }
   function scale(p) {
     const s = svg('<svg class="rd-scale" viewBox="0 -2 372 228" role="img"><path d="M186 46V214M156 218H216" stroke="#3a1218" stroke-width="7" stroke-linecap="round" fill="none"/><path d="M76 72L296 34" stroke="#3a1218" stroke-width="6" stroke-linecap="round"/><circle cx="186" cy="53" r="9" fill="#dca93a"/><path d="M76 72L30 146H122Z" stroke="#3a1218" stroke-width="2.4" fill="none" stroke-linejoin="round"/><path d="M22 146Q76 178 130 146Z" fill="#3a1218"/><path d="M296 34L250 108H342Z" stroke="#3a1218" stroke-width="2.4" fill="none" stroke-linejoin="round"/><path d="M242 108Q296 140 350 108Z" fill="#3a1218"/><rect x="50" y="111" width="52" height="34" rx="5" fill="#dca93a" stroke="#3a1218" stroke-width="2"/><rect x="281" y="87" width="30" height="20" rx="5" fill="#dca93a" stroke="#3a1218" stroke-width="2"/><text x="76" y="198" text-anchor="middle" font-size="16" font-weight="600" fill="#3a1218"></text><text x="76" y="217" text-anchor="middle" font-size="16" fill="#3a1218"></text><text x="296" y="162" text-anchor="middle" font-size="16" font-weight="600" fill="#3a1218"></text><text x="296" y="181" text-anchor="middle" font-size="16" fill="#3a1218"></text></svg>');
@@ -92,6 +100,8 @@ window.DT_READ = (() => {
     const ms = v.m.map((s, i) => [get('m:' + s), i]).filter((x) => x[0]);
     if (ms.length && all) add('h-m', [v.count, door], () => part(many(label(door, 'm_one'), label(door, 'm_many'), ms.length)));
     ms.forEach(([p, i]) => { if (!all && !p.dim) return; const l = first(p); add('m:' + p.s, [p, i, l], () => wrap(p, mismatch(p, i, { life: label(door, 'life'), list: () => l }))); });
+    const sf = get('safe');
+    if (sf && (all || sf.dim)) add('safe', sf, () => box('rd-pl rd-care', el('h3', '', T().safe), paras(sf.text)));
     const ask = get('ask');
     if (ask && (all || ask.dim)) { add('h-ask', ask.head, () => part(ask.head)); plain('ask', ask); }
     if (v.small.length) { head('small'); const ps = v.small.map(get).filter(Boolean); add('small', ps, () => { const n = box('rd-pl rd-sm', ps.map((p) => { const b = [el('h3', '', p.said), ...paras(p.means)]; if (p.dim) b.slice(1).forEach((x) => { x.classList.add('rd-blur'); x.setAttribute('aria-hidden', 'true'); }); return b; })); return n; }); }
@@ -120,7 +130,7 @@ window.DT_READ = (() => {
   // The fixed text, whole and folded (DT-094, DT-110).
   const medicine = (t) => el('details', 'rd-fold', el('summary', '', T().med_head), el('p', 'rd-med', t));
 
-  // The free read: the first mismatch whole, the names of the others, the answer to what they asked, one thing to do (DT-112).
+  // The free read: the first mismatch whole, the names of the others, the answer to what they asked, one thing to do.
   function free(f) {
     const out = [], add = (key, src, make) => out.push([key, src, make]), science = f.door === 'science';
     const listed = new Set(), first = (p) => { const s = p && p.card && p.card.s; if (!s || listed.has(s)) return false; listed.add(s); return true; };
@@ -136,20 +146,40 @@ window.DT_READ = (() => {
     if (f.step) {
       add('f-h-step', 1, () => part(label(f.door, 'one_step')));
       add('f-step', f.step, () => el('div', 'rd-st', step(f.step, 0)));
-      if (f.steps > 1) add('f-more', f.steps, () => el('p', 'rd-moredo', many(label(f.door, 'more_steps_one'), label(f.door, 'more_steps'), f.steps - 1)));
     }
     return out;
   }
 
+  // Everything the full read adds, in one block right under the one thing to do now (DT-120). The rows come from the rough version on the
+  // server: how many, the two sides of the scale, two of the small things by name. A part this read does not have has no row.
+  const lines = (k) => window.DT_STRINGS.free[k];
+  function getRows(f) {
+    const o = f.offer, d = f.door === 'situation' ? '' : f.door + '_', has = new Set(o.has), out = [];
+    const row = (icon, key, v = {}, text) => { const l = lines(d + key) || lines(key); if (l) out.push([icon, fill(l[0], v), fill(text || l[1], v)]); };
+    const n = (k) => ({ n: words(k), N: Words(k) });
+    if (has.has('now')) row('ideal', 'get_now');
+    if (o.others) row('get-mis', o.others === 1 ? 'get_mis_one' : 'get_mis', n(o.others));
+    if (has.has('scale')) row('weigh', 'get_weigh', o.scale ? { a: o.scale[0], b: o.scale[1] } : {}, o.scale ? '' : lines('get_weigh_plain'));
+    if (has.has('after')) row('after', 'get_after', {}, o.standin ? lines('get_after_standin') : '');
+    if (o.smalls) { const two = o.small.join(', '); row('get-small', 'get_small', { list: o.smalls > o.small.length ? fill(lines('get_small_more'), { list: two, n: words(o.smalls - o.small.length) }) : o.small.join(' and ') }, o.small.length ? '' : lines('get_small_plain')); }
+    if (f.door !== 'science' && (has.has('own') || has.has('fits'))) row('get-part', has.has('own') && has.has('fits') ? 'get_part' : has.has('own') ? 'get_part_own' : 'get_part_fits');
+    if (has.has('against')) row('get-part', 'get_against');
+    if (o.steps) row('real', o.steps === 1 ? 'get_real_one' : 'get_real', n(o.steps), f.door === 'situation' && has.has('ideal') ? lines('get_real_ideal') : '');
+    row('get-cor', 'get_cor');
+    row('get-ask', 'get_ask');
+    return out;
+  }
+  const offer = (f, button, terms) => el('section', 'rd-gx', el('h2', '', lines('get_head')), el('ul', '', getRows(f).map(([i, t, d]) => el('li', '', el('span', 'rd-gi', svg(ICON[i])), el('div', '', el('b', '', t), el('p', '', d))))), button, el('p', 'rd-gs', terms));
+
   // "How we know": the systems the read rests on, then all 24 with a reason, folded.
   function basis(b, door) {
     const groups = [['missing', T().sys_missing], ['matched', T().sys_matched], ['used', T().sys_used], ['out', T().sys_out]];
-    return el('section', 'rd-refs', part(T().know, 'know'), el('p', 'rd-kn', fill(T().rests, { k: b.rests.systems.length, n: num(b.rests.findings), w: num(b.rests.works) })),
-      el('ul', 'rd-knl', b.rests.systems.map((s) => el('li', '', go(s.url, s.plain), el('span', '', fill(T().findings, { n: num(s.n) }))))),
+    return el('section', 'rd-refs', part(T().know, 'know'), el('p', 'rd-kn', fill(T().rests, { k: b.rests.systems.length, w: num(b.rests.works) })),
+      el('ul', 'rd-knl', b.rests.systems.map((s) => el('li', '', go(s.url, s.plain), el('span', '', fill(T().studies, { n: num(s.n) }))))),
       el('details', 'rd-why rd-sysl', el('summary', '', fill(T().all24, { what: label(door, 'told') })),
         groups.map(([k, h]) => { const l = b.all.filter((x) => x.state === k); return l.length ? [el('h4', '', h), l.map((x) => el('p', '', go('https://cor.demismatch.com/mechanism.html#' + x.s, x.plain + '.'), x.why ? ' ' + x.why : ''))] : null; })));
   }
   // An answer to a follow-up question. listed: the systems whose studies stand in the read above already.
   const answer = (a, listed) => box('rd-pl rd-fq', paras(a.text), a.med ? medicine(a.med) : null, record(a.card, a.card && !listed.has(a.card.s)), page(a.link));
-  return { full, free, basis, answer, part, record, el, fill, num, words, Words, many };
+  return { full, free, offer, getRows, basis, answer, part, record, el, fill, num, words, Words, many };
 })();
