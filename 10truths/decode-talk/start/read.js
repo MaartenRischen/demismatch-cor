@@ -38,15 +38,15 @@ window.DT_READ = (() => {
   const part = (title, icon) => el('h2', 'rd-pt', icon ? svg(ICON[icon]) : null, el('span', '', title));
   const arrow = () => { const a = el('div', 'rd-ar', svg('<svg width="18" height="20" viewBox="0 0 18 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2v14M4 11l5 6 5-6"/></svg>')); a.setAttribute('aria-hidden', 'true'); return a; };
 
-  // The studies under a system, in the form of the decode pages (DT-119, DP-069 to DP-072). At the first mention the line with the number of
-  // studies stands in view and opens the fixed short list; every later mention is one small link. The list comes from the server as it is.
+  // The studies under a system, in the form of the decode pages (DT-122, DP-070 to DP-072 and DP-085). At every mention the line with the number of
+  // studies stands in view and opens the fixed short list (DT-122). On paper the list is printed the first time only (rd-ag). The list comes from the server as it is.
   function record(c, first, dim) {
     if (!c) return null;
     const line = fill(T().cor, { code: c.s, name: c.name, n: num(c.n) });
-    if (!first) return el('p', 'rd-lt', T().cor_again + ' ', go(c.url, c.name, dim));
-    if (dim) return el('div', 'rd-pld', el('p', 'rd-sum', line));
+    const cls = 'rd-pld' + (first ? '' : ' rd-ag');
+    if (dim) return el('div', cls, el('p', 'rd-sum', line));
     if (!c.studies || !c.studies.length) return el('p', 'rd-cor', go(c.url, line));
-    return el('details', 'rd-pld', el('summary', '', line), el('p', '', fill(T().pillars, { n: num(c.n), about: c.about }) + ' ', go(c.all, T().pillars_link)),
+    return el('details', cls, el('summary', '', line), el('p', '', fill(T().pillars, { n: num(c.n), about: c.about }) + ' ', go(c.all, T().pillars_link)),
       el('ul', '', c.studies.map((s) => el('li', '', go(s.url, s.by + ' ' + s.year + '. ' + s.title), s.journal ? [' ', el('i', '', s.journal)] : null))));
   }
   const page = (l) => (l ? el('p', 'rd-lk', go(l.url, l.title), ' ' + l.line) : null);
@@ -143,6 +143,7 @@ window.DT_READ = (() => {
     if (rest.length && f.ready) add('f-rest', rest, () => el('ol', 'rd-lock', rest.map((p, i) => el('li', '', el('i', '', String(whole.length + i + 1)), el('b', '', p.title)))));
     if (f.safe) add('f-safe', f.safe, () => box('rd-pl rd-care', el('h3', '', T().safe), paras(f.safe.text)));
     if (f.ask) { const l = first(f.ask); add('f-ask', [f.ask, l], () => box('rd-pl rd-care', el('h3', '', f.ask.head), paras(f.ask.text), record(f.ask.card, l), page(f.ask.link))); }
+    if (f.med) { add('f-h-takes', 1, () => part(T().takes)); add('f-takes', f.med, () => box('rd-pl', medicine(f.med))); }
     if (f.step) {
       add('f-h-step', 1, () => part(label(f.door, 'one_step')));
       add('f-step', f.step, () => el('div', 'rd-st', step(f.step, 0)));

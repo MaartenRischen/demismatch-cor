@@ -2,7 +2,28 @@
 // answer. A lost connection, a locked phone or a reload cost nothing, because everything stands on the server until 24 hours pass.
 (() => {
   'use strict';
-  const T = window.DT_STRINGS;
+  const T = window.DT_STRINGS, EN = JSON.stringify(T);
+  // The page's words in the visitor's language, when the server sends them (item "words"). at: the place in the text, such as read.know.
+  // back: a fixed answer that was tapped goes to the server as its English original.
+  const tr = new Map(), back = new Map();
+  const inWords = (w) => {
+    for (const [at, v] of Object.entries(w.words)) {
+      const path = at.split('.'), last = path.pop(), o = path.reduce((x, k) => (x[k] ??= {}), T);
+      if (typeof o[last] === 'string') { tr.set(o[last], v); back.set(v, o[last]); }
+      o[last] = v;
+    }
+    document.documentElement.lang = w.lang;
+  };
+  // What the server sends in fixed English inside an item: a fixed question and its answers, and the names of the systems.
+  const localize = (it) => {
+    if (!T.plain) return it;
+    const t = (s) => tr.get(s) || s;
+    if (it.t === 'q' || it.t === 'me' || it.t === 'note') { it.text = t(it.text); if (it.options) it.options = it.options.map(t); }
+    if ((it.t === 'held' || it.t === 'job') && T.plain[it.s]) it.name = T.plain[it.s];
+    (function walk(o) { if (!o || typeof o !== 'object') return; if (o.s && o.plain) for (const k of ['plain', 'age', 'about']) if (o[k] && T[k][o.s]) o[k] = T[k][o.s]; Object.values(o).forEach(walk); })(it);
+    return it;
+  };
+  const inEnglish = () => { for (const k of Object.keys(T)) delete T[k]; Object.assign(T, JSON.parse(EN)); tr.clear(); back.clear(); document.documentElement.lang = 'en'; };
   const API = String(window.DECODE_TALK_API || '/api/decode-talk').replace(/\/$/, '');
   const KEY = 'dt.talk.1';
   const $ = (id) => document.getElementById(id);
@@ -68,7 +89,7 @@
     const fresh = r.v !== v || !view || view.status !== r.status || view.busy !== r.busy;
     v = r.v;
     r.skew = r.now - Date.now();
-    for (const it of r.items) items.set(it.id, it);
+    for (const it of r.items) { if (it.t === 'words' && !items.has(it.id)) { inWords(it); items.forEach(localize); drawn.clear(); } items.set(it.id, localize(it)); }
     view = r;
     if (fresh || back) draw();
     if (me.unsent) return send(me.unsent);
@@ -118,12 +139,13 @@
     if (!words && !how.hard && !how.wide) return;
     if (words.length > 20000) { notice = T.error.too_long; draw(); return; }
     stopMic();
-    send({ text: words, picked: Boolean(how.picked), hard: Boolean(how.hard), ...(how.wide ? { wide: true } : {}), cid: Math.random().toString(36).slice(2) + Date.now().toString(36) });
+    send({ text: how.picked ? words.split(' / ').map((w) => back.get(w) || w).join(' / ') : words, picked: Boolean(how.picked), hard: Boolean(how.hard), ...(how.wide ? { wide: true } : {}), cid: Math.random().toString(36).slice(2) + Date.now().toString(36) });
   };
 
   function forget() {
     me = { door: me.door };
     store.set(me);
+    inEnglish();
     v = 0; view = null; items = new Map(); drawn.clear(); asking = null; followed = ''; clearTimeout(timer);
     $('thread').replaceChildren(); $('after').replaceChildren(); dockSig = '';
   }
@@ -216,13 +238,13 @@
 
   // -- the wait: what the server is really doing, in the order it does it. One line at a time, slow enough to read.
   let telling = 0;
+  // Only systems with words of theirs behind them: a visitor has to see why a line stands there. Weighing runs through everything, so it says nothing here.
   function waitLines(all, full) {
     const out = [];
-    const state = { missing: 0, matched: 1, out: 2 };
-    if (!full) for (const h of all.filter((i) => i.t === 'held').sort((a, b) => (a.said ? 0 : 1) - (b.said ? 0 : 1) || state[a.state] - state[b.state] || a.n - b.n)) {
-      out.push(['h' + h.s, () => el('div', 'dt-hl' + (h.state === 'out' ? ' out' : ' in'), h.said && h.state !== 'out' ? el('em', '', fill(T.wait.you_said, { said: h.said })) : null, el('strong', '', fill(T.wait[h.state], { system: h.name })), h.why ? el('span', '', h.why) : null, el('small', '', fill(T.wait.studies, { n: R.num(h.n) })))]);
+    const state = { missing: 0, matched: 1 };
+    if (!full) for (const h of all.filter((i) => i.t === 'held' && i.said && i.state in state && i.s !== 'M19').sort((a, b) => state[a.state] - state[b.state] || a.n - b.n)) {
+      out.push(['h' + h.s, () => el('div', 'dt-hl in', el('em', '', fill(T.wait.you_said, { said: h.said })), el('strong', '', fill(T.wait[h.state], { system: h.name })), h.why ? el('span', '', h.why) : null, el('small', '', fill(T.wait.studies, { n: R.num(h.n) })))]);
     }
-    for (const j of all.filter((i) => i.t === 'job')) out.push([(full ? 'f' : 'j') + j.id, () => el('div', 'dt-hl in', el('em', '', fill(T.wait.you_said, { said: j.said })), el('span', '', fill(T.wait.job, { system: j.name, job: j.job })))]);
     return out;
   }
   function waiting(full) {
@@ -232,7 +254,10 @@
       const list = el('div', 'dt-held-list');
       list.setAttribute('aria-live', 'off');
       const stage = el('p', 'dt-stage'); stage.setAttribute('role', 'status');
-      d = { sig: '""', node: el('section', 'dt-wait', el('h3', '', T.wait.title), stage, el('div', 'dt-count'), list, el('div', 'dt-work', el('i'), el('span', 'clock')), el('p', 'dt-priv', T.wait.leave)) };
+      // The first mismatch comes in under this card, below the screen: the card says so and goes there.
+      const ready = btn('dt-btn go dt-ready', T.wait.first_ready, () => { const r = document.querySelector('[data-key="freeread"]'); if (r) r.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+      ready.hidden = true;
+      d = { sig: '""', node: el('section', 'dt-wait', el('h3', '', T.wait.title), stage, ready, list, el('div', 'dt-work', el('i'), el('span', 'clock')), el('p', 'dt-priv', T.wait.leave)) };
       d.node.dataset.key = key;
       drawn.set(key, d);
     }
@@ -247,8 +272,8 @@
       const w = view.work || {};
       const say = w.stage === 'full' ? (w.parts > 3 ? fill(T.wait.parts, { n: w.parts }) : T.wait.full) : full ? T.wait.full : T.wait[w.stage] || T.wait.systems;
       if (stage.textContent !== say) stage.textContent = say;
-      const s = list.querySelectorAll('[data-line^=h]').length, n = list.querySelectorAll('[data-line^=j],[data-line^=f]').length;
-      d.node.querySelector('.dt-count').textContent = [s ? fill(T.wait.count, { n: s }) : '', n ? fill(n === 1 ? T.wait.count_job : T.wait.count_jobs, { n }) : ''].filter(Boolean).join(' · ');
+      const early = all.find((i) => i.t === 'free');
+      d.node.querySelector('.dt-ready').hidden = full || !early || Boolean(early.ready) || !early.m.length;
       list.hidden = !list.children.length;
       telling = setTimeout(step, next ? 1300 : 700);
     };
@@ -343,12 +368,12 @@
     else if (misses < 2 && (me.unsent || st === 'thinking' || (talking && !view)) && !finished) flow.push(['busy', 1, () => work(T.chat.reading)]);
 
     if (!stop && v.free && !finished && !reading) {
-      flow.push(framed('freeread', 'rd', R.free(v.free)));
+      flow.push(framed('freeread', 'rd', R.free({ ...v.free, med: v.med })));
       if (hasFree && st === 'free_ready') {
         if (v.free.offer) flow.push(['offer', [v.free.offer, paying], () => offer(v.free)]);
         if (view.redos > 0 && !me.unsent) flow.push(['wrong', view.redos, wrongBox]);
         // The button at the bottom of the window belongs to the blurred part and comes into view with it, after the block.
-        flow.push(nested('rest', 'rd-rest', [framed('restread', 'rd', R.full({ ...v, part: 'rest', more: null })), ['stick', [paying], () => el('div', 'rd-stick', payButton('pay2'))]]));
+        flow.push(nested('rest', 'rd-rest', [framed('restread', 'rd', R.full({ ...v, part: 'rest', more: null, med: '' })), ['stick', [paying], () => el('div', 'rd-stick', payButton('pay2'))]]));
         flow.push(['until', view.dies, () => el('p', 'dt-note', fill(T.free.until, { time: clock(view.dies) }))]);
       }
     }

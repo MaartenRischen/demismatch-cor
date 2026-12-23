@@ -42,8 +42,6 @@
 .rd-pld ul{list-style:none;margin:0;padding:0 0 10px}
 .rd-pld li{padding:4px 0;margin:0;font:400 .92rem/1.4 var(--serif);color:var(--dim)}
 .rd .rd-pld li a,.rd-after .rd-pld li a{color:inherit;text-decoration:underline;text-decoration-color:rgba(45,107,107,.35);text-underline-offset:2px}
-.rd-bd .rd-lt{margin:12px 0 0;padding:0 0 4px;font-size:.88rem;line-height:1.45;color:var(--dim)}
-.rd .rd-lt a,.rd-after .rd-lt a{color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--rule)}.rd-lt u{text-decoration:none}
 .rd-bd .rd-lk{font-size:.95rem;line-height:1.42;color:var(--dim);border-top:1px solid var(--rule);padding:10px 0 4px;margin:0}.rd-lk a{font-weight:600}
 .rd-sm h3{font-size:1.1rem;margin:14px 0 2px!important}.rd-sm h3:first-child{margin-top:0!important}
 .rd-ab{border-top:1px solid var(--rule);margin-top:20px;padding:16px 4px 0}.rd-ab>b{font-weight:600;font-size:1.12rem}
@@ -79,8 +77,8 @@
 .rd-sysl{border-bottom:1px solid var(--rule);margin-bottom:10px}.rd-sysl h4{margin:10px 0 4px;font:600 1rem/1.3 var(--serif)}.rd-refs .rd-sysl p{font-size:.95rem;line-height:1.42;margin-bottom:5px}.rd-refs .rd-sysl p:last-child{margin-bottom:14px}
 /* what comes with the full read, blurred: filler of the same length, never the real text */
 .rd-dim{user-select:none;-webkit-user-select:none;pointer-events:none}
-.rd-dim .rd-vs,.rd-dim .rd-wy,.rd-dim .rd-sys,.rd-dim .rd-cor,.rd-dim .rd-pld,.rd-dim .rd-lt,.rd-dim.rd-pl .rd-bd>p,.rd-dim.rd-ok .rd-bd>p,.rd-dim.rd-own .rd-bd>p,.rd-dim .rd-ch,.rd-dim.rd-ab>p,.rd-dim .rd-in,.rd-dim .rd-scale,.rd-dim .rd-ways section>*,.rd-dim .rd-pl p,.rd-dim.rd-ideal>*,.rd-dim.rd-st div>*,.rd-blur{filter:blur(5px)}
-.rd-dim .rd-pl .rd-pld p,.rd-dim.rd-pl .rd-bd>.rd-lt{filter:none}
+.rd-dim .rd-vs,.rd-dim .rd-wy,.rd-dim .rd-sys,.rd-dim .rd-cor,.rd-dim .rd-pld,.rd-dim.rd-pl .rd-bd>p,.rd-dim.rd-ok .rd-bd>p,.rd-dim.rd-own .rd-bd>p,.rd-dim .rd-ch,.rd-dim.rd-ab>p,.rd-dim .rd-in,.rd-dim .rd-scale,.rd-dim .rd-ways section>*,.rd-dim .rd-pl p,.rd-dim.rd-ideal>*,.rd-dim.rd-st div>*,.rd-blur{filter:blur(5px)}
+.rd-dim .rd-pl .rd-pld p{filter:none}
 .rd-blur{user-select:none;-webkit-user-select:none}
 .rd-land{animation:rd-in .6s ease-out}@keyframes rd-in{from{opacity:.25;filter:blur(4px)}}
 @media (prefers-reduced-motion:reduce){.rd-land{animation:none}}
@@ -123,6 +121,7 @@
   .rd-ar{break-before:avoid;break-after:avoid}
   .rd-fq{break-inside:auto}.rd-fq .rd-bd>p{break-inside:avoid;orphans:3;widows:3}
   .rd-ro{grid-template-columns:1fr 1fr;break-inside:avoid}.rd-scale{width:300px}
+  .rd-pld.rd-ag>p,.rd-pld.rd-ag>ul{display:none!important}
   .rd-fold>summary::before,.rd-why>summary::before{display:none}
   .rd-talk p{max-width:88%;padding:8px 12px;border-radius:12px;margin:0 0 8px;border:1px solid #bba;break-inside:avoid;white-space:pre-wrap}
   .rd-talk .rd-me{margin-left:auto}

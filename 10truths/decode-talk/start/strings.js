@@ -196,11 +196,11 @@ window.DT_STRINGS = {
    "What is still open about this answer."
   ],
   "get_real": [
-   "{{N}} more things you can do this week",
+   "{{N}} more things you can do",
    "Made for the life you told us about."
   ],
   "get_real_one": [
-   "One more thing you can do this week",
+   "One more thing you can do",
    "Made for the life you told us about."
   ],
   "get_real_ideal": "Made for the life you told us about. Next to it, your life in an ideal world.",
@@ -248,10 +248,7 @@ window.DT_STRINGS = {
   "matched": "{{system}}: what you have fits",
   "out": "{{system}}: not part of this",
   "studies": "{{n}} studies in Cor",
-  "job": "{{system}}. {{job}}",
-  "count": "{{n}} of 24 systems",
-  "count_job": "1 job shows in your words",
-  "count_jobs": "{{n}} jobs show in your words",
+  "first_ready": "Your biggest mismatch is ready. Read it while the rest is written.",
   "seconds": "{{s}} s",
   "minutes": "{{m}} min {{s}} s",
   "slow": "This is taking longer than usual. It is still working and nothing is lost."
@@ -290,7 +287,6 @@ window.DT_STRINGS = {
   "world_life": "Life now",
   "science_life": "Life now",
   "cor": "Cor {{code}}, {{name}}: {{n}} studies",
-  "cor_again": "Cor:",
   "pillars": "Cor holds {{n}} studies on {{about}}. This is a brief selection of the main ones.",
   "pillars_link": "Click the link for the full list.",
   "safe": "For your safety",
@@ -318,7 +314,7 @@ window.DT_STRINGS = {
   "ideal": "In an ideal world",
   "ideal_aside": "(That doesn't exist, we know.)",
   "steps": "Realistically, this week",
-  "world_steps": "If you want what they have",
+  "world_steps": "What you can do",
   "science_steps": "Look for yourself",
   "one_step": "One thing you can do now",
   "science_one_step": "One thing you can look at yourself",
