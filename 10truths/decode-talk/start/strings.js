@@ -4,50 +4,50 @@ window.DT_STRINGS = {
   "question": "One plain question every read needs: do you take any medication, or drink or use anything most days? If so, what?",
   "options": [
    "Nothing",
-   "Medicine from a doctor",
+   "Medicine or tablets",
    "Alcohol most days",
    "Rather not say"
   ],
   "placeholder": "What you take"
  },
+ "ask_which": {
+  "question": "What is it called? If you don't know the name, what is it for?",
+  "options": [
+   "For sleep",
+   "For my mood or nerves",
+   "For pain",
+   "For my heart or blood pressure",
+   "Something else",
+   "I don't know"
+  ]
+ },
  "med": {
   "head": "What you take",
-  "own": "You said you take: {{takes}}",
-  "full": "Where no fault in the body is the cause, the drug gets replaced by the real thing, such as people who need you and give back. The drug comes down while the real thing comes in, because the real thing is hard to build under the influence. The taper is not a rule for every medication. Where stopping suddenly is biologically dangerous, as with certain drugs and alcohol, never stop suddenly, and do it with a doctor. Where no fault is the cause, the imbalance is the drug itself, and \"relapse\" after stopping is the original signal returning plus withdrawal. Where a fault is the cause, the drug may be treating a disease.",
-  "raised": "About the medication you mentioned. Where no fault in the body is the cause, the drug gets replaced by the real thing, such as people who need you and give back. The drug comes down while the real thing comes in, because the real thing is hard to build under the influence. The taper is not a rule for every medication. Where stopping suddenly is biologically dangerous, as with certain drugs and alcohol, never stop suddenly, and do it with a doctor. Where no fault is the cause, the imbalance is the drug itself, and \"relapse\" after stopping is the original signal returning plus withdrawal. Where a fault is the cause, the drug may be treating a disease.",
-  "low": "What you take stands in for something your days do not give you. It gets replaced by the real thing, such as people who need you and give back. It comes down while the real thing comes in, because the real thing is hard to build under the influence.",
-  "body": "What you take treats a fault in the body, so it stays with the doctor who treats that. Stopping it suddenly can be dangerous: never stop it suddenly, and change nothing about it without a doctor."
- },
- "body_line": {
-  "fault": "\"{{what}}\" can come from a fault in the body. Only a doctor can find or rule out one, and that check comes first.",
-  "label": "\"{{label}}\" is psychiatry's name for symptoms often seen together. A disease is a fault in the body, and whoever claims one has to show it. Where no fault is the cause, what you feel is a normal human response to a life that does not give a human what a human needs."
+  "full": "Where no fault in the body is the cause, the drug gets replaced by the real thing, such as people who need you and give back. The drug comes down while the real thing comes in, because the real thing is hard to build under the influence. The taper is not a rule for every medication. Where stopping suddenly is biologically dangerous, as with certain drugs and alcohol, never stop suddenly, and do it with a doctor. Where no fault is the cause, the imbalance is the drug itself, and \"relapse\" after stopping is the original signal returning plus withdrawal. Where a fault is the cause, the drug may be treating a disease."
  },
  "landing": {
   "title": "Ask the research about your own life.",
   "start": "Get your free first read",
   "doors_head": "What do you want decoded?",
   "door_situation": "Decode my situation",
-  "door_situation_line": "For when you feel bad, stuck or worn out and want to know why. It asks a few questions about what you said, then shows what is driving it and what to change first, with the study behind each claim.",
+  "door_situation_line": "For when you feel bad, stuck or worn out and want to know why. It asks a few questions about what you said, then shows what is missing in your days and what to change first, with the research behind it.",
   "door_world": "Decode something in the world",
   "door_world_line": "A news story, a public figure, a trend. Read through the same research.",
   "door_science": "Explore the science",
-  "door_science_line": "No case of your own needed. Ask why humans gossip, fall in love or follow leaders, and get the answer with its studies.",
+  "door_science_line": "No case of your own needed. Ask why humans gossip, fall in love or follow leaders, and get the answer with the research behind it.",
   "how_head": "How it goes",
   "how_1_title": "You say what is going on",
   "how_1": "One sentence is enough. Type it or say it out loud.",
   "how_2_title": "It asks at most five questions",
-  "how_2": "Each one comes from what you just said. Answer in your own words, or tap one of the answers it offers.",
+  "how_2": "Each one comes from what you just said. Answer in your own words, or tap an answer.",
   "how_3_title": "You get your first read, free",
-  "how_3": "What is behind it, said plainly, with the studies linked.",
+  "how_3": "Your biggest mismatch in full, the names of the others, and one thing you can do now.",
   "how_4_title": "The full read, if you want it",
-  "how_4": "The whole map: how it came about, what each small thing you said stands for, your own part, and what to do first and with whom.",
+  "how_4": "Every mismatch worked out, what the small things you said show, how your brain weighs it, your own part, and what to do this week.",
   "price": "First read free. Full read $12, once, with 3 follow-up questions. No subscription. Adults 18+.",
   "danger": "In danger right now, or thinking of ending your life? This cannot help with that. Find a helpline in your country at findahelpline.com.",
-  "lead": "Everything on this site comes out of Cor, an atlas of graded research on what humans need. Decode Talk uses that same source on your own life. It asks a few questions about what you said, then tells you what the research says is going on, claim by claim, with the study next to each one.",
+  "lead": "Everything on this site comes out of Cor, an atlas of graded research on what humans need. Decode Talk uses that same source on your own life. It asks a few questions about what you said, then tells you what the research says is going on, with a link under each point to the findings it rests on.",
   "who": "People use it when something in their life feels wrong, when they're curious why one part of it goes the way it does, or when they want the studies on a question of their own.",
-  "examples_head": "A full example",
-  "examples_more": "More examples",
-  "examples_note": "The examples are written for this page from Cor's records, and the people in them are made up.",
   "door_world_limit": "Decode Talk can't look anything up, and what it knows stops some months back. It knows nothing about this week's news. For anything recent, describe what happened or paste the article.",
   "legal": "General information, not medical advice."
  },
@@ -70,14 +70,7 @@ window.DT_STRINGS = {
   "mic_on": "Listening. Tap again when you are done.",
   "mic_off": "The microphone is switched off for this page. Switch it on in your browser's settings, or type.",
   "mic_none": "This browser cannot turn speech into text. Typing works.",
-  "vague": "Hard to put into words",
-  "vague_first": "Then start with yesterday. What time did you get up, and what did the first hour look like?",
-  "vague_first_options": [
-   "Up early, straight into work or the children",
-   "Up slowly, phone first",
-   "Up late after a bad night",
-   "No fixed time, every day differs"
-  ],
+  "vague": "Hard to say? Tap answers instead",
   "consent": "I am 18 or older, and I agree that what I write here is sent to Anthropic's AI to make my read.",
   "consent_missing": "Tick the box first. It is needed once.",
   "privacy_short": "Private. Deleted from our server after 24 hours.",
@@ -93,105 +86,155 @@ window.DT_STRINGS = {
   "spoken_label": "Spoken",
   "reading": "Reading what you said",
   "back": "Your conversation is where you left it.",
-  "expired": "This conversation was older than 24 hours and has been deleted, as promised. Start a new one whenever you want."
+  "expired": "This conversation was older than 24 hours and has been deleted, as promised. Start a new one whenever you want.",
+  "open_tap": "How does it feel?",
+  "wide": "Look at my whole life",
+  "number_none": "I don't know",
+  "number_label": "A number",
+  "number_bad": "Fill in a number, or tap \"I don't know\".",
+  "sent_situation": "This is about your own life, so it goes on as a read of your own situation.",
+  "minor": "Decode Talk is for adults only, so this conversation stops here. Nothing was charged. If something is wrong, tell an adult you trust, at home or at school. For a helpline in your country: findahelpline.com.",
+  "vague_said": "Hard to say"
  },
  "free": {
-  "working": "Writing your first read. This takes about half a minute.",
-  "head": "Your first read",
-  "closed_head": "In the full read",
-  "closed_hint": "Opens with the full read",
-  "offer_title": "The full read",
-  "offer": "It opens the {{n}} closed parts above and adds what to do first and with whom. Every study is linked. After it you can ask 3 follow-up questions and have the rest of your life read the same way.",
-  "offer_button": "Get the full read - $12",
-  "offer_small": "One payment of $12. No subscription.",
-  "offer_refunds": "Refunds",
-  "pay_cancelled": "The payment was not completed and nothing was charged. Your first read is still here.",
-  "pay_done": "Paid. Your full read starts now.",
-  "more_questions_one": "One more question before the full read.",
-  "more_questions_two": "Two more questions before the full read.",
+  "offer_button": "Get the full read for $12",
   "box": "Something wrong? Say it",
-  "box_line": "Is something wrong or missing? Say it, and this first read is made again.",
-  "until": "Everything here is deleted at {{time}}. Save your read before then.",
-  "offer_science": "It opens the {{n}} closed parts above: what has changed since humans lived in camps, and what cuts against this answer. Every study is linked. After it you can ask 3 follow-up questions.",
-  "offer_world": "It opens the {{n}} closed parts above: how it came about, what the people in it get from it and why it lasts. Every study is linked. After it you can ask 3 follow-up questions."
+  "box_hint": "What is wrong or missing? This read is made again with what you say.",
+  "box_send": "Make it again",
+  "pay_cancelled": "The payment was not completed and nothing was charged. Your free read is still here.",
+  "pay_head": "The full read:",
+  "pay_get": "the other {{n}} mismatches, three follow-up questions and a PDF to keep.",
+  "pay_get_one": "the other mismatch, three follow-up questions and a PDF to keep.",
+  "pay_get_none": "everything blurred below, three follow-up questions and a PDF to keep.",
+  "pay_line": "We refine it after you pay, which takes a few minutes. Money back within 7 days. Can't afford it?",
+  "pay_five": "Write to us and pay $5.",
+  "until": "This conversation is deleted at {{time}}."
  },
  "wait": {
-  "intro": "This takes one to two minutes. You can lock your phone or leave this page. The work carries on, and the read will be here when you come back.",
-  "act1_head": "Which of the 24 systems are part of this",
-  "act1_sub": "Your brain and body run on 24 systems, such as hunger, fear and the need for company. Each one is held against what you said.",
-  "act1_checking": "Checking",
-  "act1_in": "Part of this",
-  "act1_out": "Not part of this",
-  "act1_done": "{{in}} of 24 are part of this.",
-  "act2_head": "Reading the studies",
-  "act2_sub": "Every study opened for your read is counted here. The ones that say something about your case are listed. Tap one to see its record in Cor.",
-  "act2_count": "{{n}} studies opened",
-  "act2_used": "{{n}} say something about your case",
-  "act2_link": "See it in Cor",
-  "act3_head": "Writing your read",
-  "act3_sub": "Each part is checked against the studies before it shows.",
-  "act3_checking": "Checking this part against its studies",
-  "slow": "This is taking longer than usual. It is still working and nothing is lost.",
-  "done": "Your full read is ready.",
+  "title": "What is happening now",
+  "leave": "You can lock your phone or leave this page. The read will be here when you come back.",
+  "systems": "Holding what you said against the 24 systems in Cor that every human runs on.",
+  "jobs": "Checking, one by one, the jobs of each system that is part of this.",
+  "write": "Writing your read from what was found. This is the longest part.",
+  "check": "Checking what is written against Cor and against your own words.",
+  "full": "Paid. Every part of your read is being worked out now. This takes a few minutes.",
+  "parts": "{{n}} parts are finished and checked. The rest is still being written.",
+  "you_said": "You said: \"{{said}}\"",
+  "missing": "{{system}}: something is missing here",
+  "matched": "{{system}}: what you have fits",
+  "out": "{{system}}: not part of this",
+  "findings": "{{n}} graded findings in Cor",
+  "job": "{{system}}. {{job}}",
+  "count": "{{n}} of 24 systems",
+  "count_job": "1 job shows in your words",
+  "count_jobs": "{{n}} jobs show in your words",
   "seconds": "{{s}} s",
   "minutes": "{{m}} min {{s}} s",
-  "act2_rest": "Show the {{n}} that were opened and set aside",
-  "act1_done_one": "1 of 24 is part of this."
+  "slow": "This is taking longer than usual. It is still working and nothing is lost."
  },
  "read": {
-  "head": "Your full read",
-  "part_top": "What this really is",
-  "part_chain": "How it got here",
-  "part_good": "What already fits",
-  "part_own": "Your part",
-  "part_detail": "What the small things mean",
-  "part_system": "What is at work in you",
-  "part_takes": "What you take",
-  "part_step": "Realistically, this week",
-  "part_sources": "How we know",
-  "detail_said": "You said",
-  "detail_means": "What it stands for",
-  "step_who": "With",
-  "system_age": "Age of this system: {{age}}",
-  "open": "Open",
-  "close": "Close",
-  "open_all": "Open everything",
-  "close_all": "Close everything",
-  "source": "Source",
-  "source_link": "See the study in Cor",
-  "tested": "tested",
-  "tested_many": "tested many times",
-  "sources_count": "{{what}}, each linked",
-  "sources_studies": "{{n}} studies",
-  "sources_study": "1 study",
-  "sources_pages": "{{n}} of Cor's own pages",
-  "sources_page": "1 of Cor's own pages",
-  "print_head": "Decode Talk, demismatch.com/decode-talk, {{date}}",
-  "changed": "The main cause is named differently here than in your first read. {{why}}",
-  "save": "Save as PDF",
-  "save_hint": "Your read is deleted from our server 24 hours after you started. Save it if you want to keep it.",
-  "made": "Written by AI from the studies in Cor. No medical advice.",
-  "source_system": "Cor's page on {{name}}: what it is for, how humans lived with it, and the studies behind it. Cor is the atlas of research this read is made from.",
-  "part_ideal": "In an ideal world",
+  "numbers": [
+   "no",
+   "one",
+   "two",
+   "three",
+   "four",
+   "five",
+   "six",
+   "seven",
+   "eight",
+   "nine",
+   "ten"
+  ],
+  "msg": "We compared what you told us with what the research says humans need.",
+  "msg_one": "You have one mismatch.",
+  "msg_many": "You have {{n}} mismatches.",
+  "msg_none": "We found no mismatch in what you told us.",
+  "msg_world": "We compared what you asked about with what the research says humans need.",
+  "msg_world_one": "One mismatch is behind it.",
+  "msg_world_many": "{{N}} mismatches are behind it.",
+  "m_one": "Your one mismatch",
+  "m_many": "Your {{n}} mismatches",
+  "world_m_one": "The mismatch",
+  "world_m_many": "The {{n}} mismatches",
+  "science_m_one": "The mismatch",
+  "science_m_many": "The {{n}} mismatches",
+  "tag_first": "The biggest mismatch",
+  "tag": "Mismatch",
+  "evolved": "What humans evolved with",
+  "life": "Your life",
+  "world_life": "Life now",
+  "science_life": "Life now",
+  "cor": "Cor {{code}}, {{name}}: {{n}} graded findings",
+  "pillars": "{{N}} of the studies behind this system. All {{n}} graded findings are in Cor.",
+  "safe": "For your safety",
+  "small": "What the small things show",
+  "about": "What it's about",
+  "after": "What your brain is after",
+  "world_after": "What their brains are after",
+  "science_after": "What the brain is after",
+  "weigh": "How your brain weighs it",
+  "world_weigh": "How their brains weigh it",
+  "science_weigh": "How the brain weighs it",
+  "weighs": "Your brain does a cost-benefit analysis:",
+  "world_weighs": "The brain does a cost-benefit analysis:",
+  "science_weighs": "The brain does a cost-benefit analysis:",
+  "brings": "Brings",
+  "costs": "Costs",
+  "pick": "The brain's pick",
+  "scale_label": "A scale: {{a}} weighs more than {{b}}",
+  "takes": "What you take",
+  "med_head": "About medication",
+  "fits": "What already matches",
+  "world_fits": "What they get right",
+  "own": "Your part",
+  "world_own": "What they leave out",
+  "ideal": "In an ideal world",
   "ideal_aside": "(That doesn't exist, we know.)",
-  "no_disease": "Nothing you describe is a disease. It is what a healthy human does in the days you have.",
-  "grades": {
-   "tested many times": "Tested many times: several groups found it.",
-   "tested once": "Tested once: one good study found it, and no other group has repeated it yet.",
-   "seen in animals": "Seen in animals: not tested in people yet.",
-   "argued, not yet tested": "Argued, not yet tested: a reasoned case that nobody has tested directly.",
-   "contested": "Contested: there are studies on both sides."
-  },
-  "source_system_short": "Cor's page on {{name}}"
+  "steps": "Realistically, this week",
+  "world_steps": "If you want what they have",
+  "science_steps": "Look for yourself",
+  "one_step": "One thing you can do now",
+  "science_one_step": "One thing you can look at yourself",
+  "more_steps": "{{N}} more things you can do this week are in the full read.",
+  "more_steps_one": "One more thing you can do this week is in the full read.",
+  "world_more_steps": "{{N}} more things you can do are in the full read.",
+  "world_more_steps_one": "One more thing you can do is in the full read.",
+  "science_more_steps": "{{N}} more things to look at are in the full read.",
+  "science_more_steps_one": "One more thing to look at is in the full read.",
+  "science_answer": "The answer",
+  "science_then": "What it was for",
+  "science_now": "What it does now",
+  "against": "What speaks against it",
+  "more": "Read on",
+  "know": "How we know",
+  "rests": "This read rests on {{k}} of the 24 systems in Cor. Together they hold {{n}} graded findings from {{w}} studies and books. A system is in Cor because research from different fields keeps coming out at the same thing: experiments, brain research, other animals, life in hunter-gatherer camps, and large groups of people followed for years. Open a system to see all of its findings, also the ones that are contested.",
+  "findings": "{{n}} findings",
+  "all24": "All 24 systems, checked against what {{what}}",
+  "told": "you told us",
+  "world_told": "you asked about",
+  "science_told": "you asked",
+  "sys_missing": "Missing or strained",
+  "sys_matched": "Matched",
+  "sys_used": "Also used in this read",
+  "sys_out": "Not part of this",
+  "conversation": "The conversation this read is based on",
+  "conversation_paper": "Your conversation",
+  "keep_head": "Keep your read",
+  "keep": "We delete this conversation from our server 24 hours after your first message. After that, nobody can get it back, and we can't either. The PDF has your read, your follow-up questions with the answers, the links to Cor and this conversation.",
+  "save": "Save as PDF",
+  "paper_title": "Your read",
+  "paper_line": "Decode Talk, demismatch.com/decode-talk. Made on {{date}}.",
+  "made": "Written by AI from Cor. General information, not medical advice."
  },
  "followup": {
-  "head": "Ask a follow-up, or push back",
-  "box": "Ask about any part",
-  "left": "{{n}} of 3 left",
-  "left_none": "You have used your 3 follow-up questions.",
-  "working": "Reading your question against your read and the studies",
-  "box_changed": "Changed after your question",
-  "box_changed_line": "Your answer changed one part of the read: {{title}}."
+  "head": "Your follow-up questions",
+  "box": "Ask about any part, or say what doesn't fit",
+  "start": "You have 3 follow-up questions.",
+  "left": "You have {{n}} questions left.",
+  "left_one": "You have 1 question left.",
+  "left_none": "That was your last question, so the conversation ends here.",
+  "working": "Reading your question next to your read and Cor"
  },
  "wide": {
   "main": "For a read of your whole life there is one page of short questions, most of them a tap. What you already told is left out.",
@@ -202,16 +245,10 @@ window.DT_STRINGS = {
   "note": "Anything else about your days, in your own words",
   "sent": "The whole-life look: {{n}} questions answered",
   "failed": "Your answers did not get through. They are still here. Try again.",
-  "offer_title": "The whole-life look",
-  "offer": "Your read is about what you brought. This reads the rest of your life the same way: sleep, daylight, food, movement, touch, people, work, home and money. One page of short questions, most of them a tap. It is part of what you paid for and uses none of your follow-ups.",
-  "offer_button": "Start the whole-life look",
   "head": "The whole-life look",
   "sub": "Answer what you want and skip the rest. The more you answer, the more it can say.",
-  "submit": "Read my whole life",
-  "submit_few": "Answer at least {{n}} questions first.",
-  "working": "Reading your whole life against the 24 systems",
-  "result_head": "Your whole life, read the same way",
-  "result_link": "Back to your read"
+  "submit": "Go on",
+  "submit_few": "Answer at least {{n}} questions first."
  },
  "error": {
   "offline": "No connection. What you wrote is kept on this device and is sent when the connection is back.",
@@ -222,32 +259,22 @@ window.DT_STRINGS = {
   "read_failed_twice": "Your full read failed a second time. The fault is on our side, and you get your money back.",
   "refund_sent": "Your payment was refunded in full. You do not have to do anything.",
   "refund_not_sent": "The refund did not go through by itself. Write to help@demismatch.com with the word REFUND and we send it by hand.",
-  "part_left_out": "One part could not be backed by a study and was left out.",
   "full_today": "Decode Talk is full for today. It opens again at midnight UTC. Your conversation is kept for 24 hours.",
   "too_long": "That is more than fits in one message. Send the first part, then the rest.",
   "safety_down": "The check that runs on every message is not answering, so nothing was sent on. Try again in a minute.",
   "pay_failed": "The payment did not go through and nothing was charged. Try again, or use another card.",
   "full_today_at": "Decode Talk is full for today. It opens again at {{time}}. What you wrote is kept for 24 hours."
  },
- "pdf": {
-  "title": "Decode Talk - your read",
-  "made": "Written by AI from the studies in Cor, cor.demismatch.com. No medical advice.",
-  "date": "Made on {{date}}",
-  "conversation": "What you said",
-  "sources": "How we know"
- },
  "email": {
   "ready_subject": "Your Decode Talk read is ready",
   "ready_body": "Your full read is finished. Open it here within 24 hours of starting it, and save it as a PDF if you want to keep it: {{link}}",
   "receipt_subject": "Decode Talk: your payment of $12",
-  "receipt_body": "You paid $12 once for one full read, 3 follow-up questions and the whole-life look. There is no subscription and nothing more will be charged."
+  "receipt_body": "You paid $12 once for one full read and 3 follow-up questions. There is no subscription and nothing more will be charged."
  },
  "privacy": {
   "more": "To write your read, your words are sent to Anthropic, the company whose AI does the writing. Anthropic deletes them within 30 days, unless it has to keep them longer to enforce its rules or by law. On our own server your conversation and your read are deleted 24 hours after you started."
  },
- "hard": "Hard to put into words",
- "med_title": "What you take",
- "doctor": "This read is made from what you said and from studies. It cannot see your body. If something in your body worries you, see a doctor.",
+ "hard": "Hard to say",
  "errors": {
   "busy": "Your last message is still being worked on.",
   "model": "That did not work, and the fault is on our side. What you wrote is still here. Tap to try again.",
@@ -306,181 +333,37 @@ window.DT_STRINGS = {
   "M23": "finding out what you need to know",
   "M24": "a safe place to come back to"
  },
- "facts": {
-  "question": "Which of these were true yesterday? Tap everything that fits.",
-  "none": "None of these",
-  "skip": "Skip",
-  "send": "Go on",
-  "type_instead": "Or say it in your own words",
-  "list": [
-   {
-    "id": "short_sleep",
-    "area": "body",
-    "good": false,
-    "text": "I slept less than six hours."
-   },
-   {
-    "id": "money_worry",
-    "area": "work",
-    "good": false,
-    "text": "I worried about money."
-   },
-   {
-    "id": "nobody_face",
-    "area": "people",
-    "good": false,
-    "text": "I spoke to nobody face to face."
-   },
-   {
-    "id": "fun",
-    "area": "input",
-    "good": true,
-    "text": "I did something just for fun."
-   },
-   {
-    "id": "partner_row",
-    "area": "family",
-    "good": false,
-    "text": "My partner and I argued."
-   },
-   {
-    "id": "no_daylight",
-    "area": "body",
-    "good": false,
-    "text": "I did not go outside while it was light."
-   },
-   {
-    "id": "made_thing",
-    "area": "work",
-    "good": true,
-    "text": "I finished something I can point at."
-   },
-   {
-    "id": "news_hour",
-    "area": "input",
-    "good": false,
-    "text": "I followed the news for more than an hour."
-   },
-   {
-    "id": "helped",
-    "area": "people",
-    "good": true,
-    "text": "Someone asked me for help and I gave it."
-   },
-   {
-    "id": "night_child",
-    "area": "family",
-    "good": false,
-    "text": "I was up in the night with a child."
-   },
-   {
-    "id": "pain",
-    "area": "body",
-    "good": false,
-    "text": "Something in my body hurt for most of the day."
-   },
-   {
-    "id": "no_say",
-    "area": "work",
-    "good": false,
-    "text": "At work, other people decided what I did."
-   },
-   {
-    "id": "talked_down",
-    "area": "people",
-    "good": false,
-    "text": "Someone talked down to me."
-   },
-   {
-    "id": "learned",
-    "area": "input",
-    "good": true,
-    "text": "I learned something that interested me."
-   },
-   {
-    "id": "cared_family",
-    "area": "family",
-    "good": false,
-    "text": "I looked after someone in my family for most of the day."
-   },
-   {
-    "id": "moved",
-    "area": "body",
-    "good": true,
-    "text": "I was on my feet and moving for more than an hour."
-   },
-   {
-    "id": "noisy_home",
-    "area": "work",
-    "good": false,
-    "text": "It was noisy where I live."
-   },
-   {
-    "id": "unfair",
-    "area": "people",
-    "good": false,
-    "text": "Someone was unfair to me."
-   },
-   {
-    "id": "unsafe",
-    "area": "input",
-    "good": false,
-    "text": "There was a moment when I did not feel safe."
-   },
-   {
-    "id": "family_laugh",
-    "area": "family",
-    "good": true,
-    "text": "I laughed with someone in my family."
-   }
-  ]
- },
- "held": {
-  "you_said": "You said: \"{{said}}\"",
-  "against": "Held against {{system}}: {{does}}",
-  "findings": "{{n}} findings in Cor on {{system}}",
-  "opening": "Opening: {{title}} ({{year}})",
-  "kept": "Kept. It says something about what you told.",
-  "aside": "Set aside. It does not fit what you told.",
-  "out": "{{system}}: {{why}}",
-  "out_head": "Looked at and ruled out",
-  "working": "Reading what was kept, next to what you said",
-  "box_all": "Show all 24 and the studies",
-  "count": "{{s}} of 24 systems · {{n}} studies",
-  "box_title": "What your words were held against",
-  "box_line": "{{in}} of the 24 systems are part of this. {{opened}} studies were opened and {{kept}} kept."
- },
  "how": {
   "title": "How Decode Talk works",
-  "lead": "You say what is going on. It asks a few questions about what you said. Then it writes your read from the studies in Cor, and every study is linked.",
+  "lead": "You say what is going on. It asks a few questions about what you said. Then it writes your read from Cor, and under each point it links the findings it rests on.",
   "parts": [
    [
     "You say it in your own words",
-    "One sentence is enough. Type it or say it out loud. If it is hard to put into words, tap \"Hard to put into words\" and it starts with what you did yesterday."
+    "One sentence is enough. Type it or say it out loud. If it is hard to say, tap \"Hard to say? Tap answers instead\" and you get answers to tap under every question. You can start typing at any moment."
    ],
    [
     "It asks at most five questions",
-    "Each question is made from what you just said. Nobody gets a fixed list. Under every question there is \"Give me options\": plain answers you can tap. One question is the same for everyone: whether you take or use anything on most days. The read needs to know, and it never tells you what to do about a medicine."
+    "Each question is made from what you just said. Nobody gets a fixed list. If you only tap, it can ask up to eight, because a tap costs you two seconds. One question is the same for everyone: whether you take or use anything on most days."
    ],
    [
     "Your first read is free",
-    "It says in one sentence what is behind the thing you came with, and shows the first part of the map: what you feel, what that feeling is for, and one thing you had not put together. The studies are linked."
+    "It names every place where your days differ from what humans evolved with. We call that a mismatch. The biggest one is explained in full, and you get one thing you can do now."
    ],
    [
     "The full read costs $12, once",
-    "It is the whole map on one page: what is at work in you and what it was for when humans lived in camps of a few dozen, how it came about, your own part, what the small things you said show, and what to do this week and with whom. You can ask 3 follow-up questions. The whole-life look is included: one page of short questions about the rest of your days, and a read of those. No subscription."
+    "Every mismatch is worked out. It also says what the small things you mentioned show, what your brain is after, how it weighs cost against gain, what already fits, your own part, and what to do this week. You can ask 3 follow-up questions and save everything as a PDF. No subscription."
    ],
    [
     "What happens while you wait",
-    "The full read takes one to two minutes, and the page shows the work as it is done. Your brain and body run on 24 systems, such as hunger, fear and the need for company. Each is held against what you said. Then the studies are opened, and you see each one that says something about your case. Then the read is written, and every part is checked against its studies before it shows. You can lock your phone. It carries on."
+    "Your brain and body run on 24 systems, such as hunger, danger and close bonds. Each one is held against what you said, and you see that happen. Then the jobs of the systems that are part of it are checked one by one. Then your read is written, and every part is checked against Cor and against your own words before you see it. You can lock your phone. It carries on."
    ],
    [
     "Where it comes from",
-    "Everything comes out of Cor, an atlas of graded research on what humans need. Each study in your read is linked to its record there, with its grade. Tested many times: several groups found it. Tested once: one good study found it, and no other group has repeated it yet. Seen in animals: not tested in people yet. Argued, not yet tested: a reasoned case that nobody has tested directly. Contested: there are studies on both sides. A sentence about you alone has no study under it. That is the read drawing a conclusion from what you said."
+    "Everything comes out of Cor, an atlas of graded research on what humans need. Under each point stands the system it rests on, with the number of graded findings in Cor. Open it to see all of them, also the ones that are contested. What the read says about you is a conclusion from what you told."
    ],
    [
     "Who writes it",
-    "An AI writes the questions and the read: Claude, made by Anthropic. A second pass checks each part against its studies, and a last one reads the whole text before you see it. No person reads your conversation."
+    "An AI writes the questions and the read: Claude, made by Anthropic. A second pass checks each part against Cor and against what you said. No person reads your conversation."
    ],
    [
     "What it is not",
@@ -492,5 +375,20 @@ window.DT_STRINGS = {
    ]
   ],
   "start": "Get your free first read"
+ },
+ "tap": {
+  "question": "How does it feel?",
+  "options": [
+   "Tired",
+   "Sad",
+   "Angry",
+   "Worried",
+   "Restless",
+   "Flat",
+   "Ashamed",
+   "Alone",
+   "Jealous",
+   "Bored"
+  ]
  }
 };

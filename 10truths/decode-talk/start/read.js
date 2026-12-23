@@ -1,0 +1,155 @@
+// Decode Talk, how a read is drawn: free, full, follow-up answers and on paper. The shape is the one of the five approved reads
+// (demismatch-workspace, cor-needs/decode-talk-overhaul/by-hand/five-2026-12-22/lib.py). Every class starts with "rd-".
+// It gets pieces of text from the server and prints around them what is the same in every read. It makes nothing up and picks nothing.
+window.DT_READ = (() => {
+  'use strict';
+  const T = () => window.DT_STRINGS.read;
+  const fill = (s, v) => String(s).replace(/\{\{(\w+)\}\}/g, (_, k) => (v[k] == null ? '' : v[k]));
+  const el = (tag, cls, ...kids) => {
+    const e = document.createElement(tag);
+    if (cls) e.className = cls;
+    for (const k of kids.flat(3)) if (k != null && k !== false && k !== '') e.append(k);
+    return e;
+  };
+  const svg = (s) => { const t = document.createElement('template'); t.innerHTML = s; return t.content.firstElementChild; };
+  const ICON = {
+   "after": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\"><g stroke=\"none\"><path d=\"M37 29.1V37H49.6A11.2 11.2 0 0 1 60.8 48.2V95H50.4V153H35.2V102H28.8V153H13.6V95H3.2V48.2A11.2 11.2 0 0 1 14.4 37H27V29.1A14 14 0 1 1 37 29.1Z\" transform=\"translate(4.05 18) scale(0.25)\" fill=\"var(--ink,#3a1218)\"/><path d=\"M22 34L28.5 34\" fill=\"none\" stroke=\"var(--good,#2d6b6b)\" stroke-width=\"2.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M34 34L28.5 37.41L28.5 30.59Z\" fill=\"var(--good,#2d6b6b)\"/><circle cx=\"48\" cy=\"34\" r=\"13\" fill=\"none\" stroke=\"var(--good,#2d6b6b)\" stroke-width=\"2.4\"/><path d=\"M10 20C2 20 2 10 7 5C8 9 10 8 10 1C17 6 19 20 10 20Z\" transform=\"translate(39.8 25.6) scale(0.82)\" fill=\"var(--gold,#c4962c)\"/></g></svg>",
+   "weigh": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\"><g stroke=\"none\"><path d=\"M32 12V52M22 52H42\" fill=\"none\" stroke=\"var(--ink,#3a1218)\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M12 13L52 23\" fill=\"none\" stroke=\"var(--ink,#3a1218)\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"32\" cy=\"12\" r=\"2.6\" fill=\"var(--ink,#3a1218)\"/><path d=\"M12 13V25M52 23V35\" fill=\"none\" stroke=\"var(--ink,#3a1218)\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M4 25H20\" fill=\"none\" stroke=\"var(--ink,#3a1218)\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M44 35H60\" fill=\"none\" stroke=\"var(--ink,#3a1218)\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M37 29.1V37H49.6A11.2 11.2 0 0 1 60.8 48.2V95H50.4V153H35.2V102H28.8V153H13.6V95H3.2V48.2A11.2 11.2 0 0 1 14.4 37H27V29.1A14 14 0 1 1 37 29.1Z\" transform=\"translate(8.86 9) scale(0.1)\" fill=\"var(--ink,#3a1218)\"/><rect x=\"47\" y=\"22\" width=\"10\" height=\"12\" rx=\"2\" fill=\"var(--ink,#3a1218)\" stroke=\"none\" stroke-width=\"0\"/></g></svg>",
+   "ideal": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\"><g stroke=\"none\"><circle cx=\"32\" cy=\"38\" r=\"26\" fill=\"var(--good,#2d6b6b)\" opacity=\".17\"/><circle cx=\"32\" cy=\"38\" r=\"17.16\" fill=\"var(--good,#2d6b6b)\" opacity=\".22\"/><path d=\"M37 29.1V37H49.6A11.2 11.2 0 0 1 60.8 48.2V95H50.4V153H35.2V102H28.8V153H13.6V95H3.2V48.2A11.2 11.2 0 0 1 14.4 37H27V29.1A14 14 0 1 1 37 29.1Z\" transform=\"translate(3.89 22) scale(0.22)\" fill=\"var(--ink,#3a1218)\"/><path d=\"M37 29.1V37H49.6A11.2 11.2 0 0 1 60.8 48.2V95H50.4V153H35.2V102H28.8V153H13.6V95H3.2V48.2A11.2 11.2 0 0 1 14.4 37H27V29.1A14 14 0 1 1 37 29.1Z\" transform=\"translate(16.89 22) scale(0.22)\" fill=\"var(--ink,#3a1218)\"/><path d=\"M10 20C2 20 2 10 7 5C8 9 10 8 10 1C17 6 19 20 10 20Z\" transform=\"translate(28 40) scale(0.8)\" fill=\"var(--gold,#c4962c)\"/><path d=\"M37 29.1V37H49.6A11.2 11.2 0 0 1 60.8 48.2V95H50.4V153H35.2V102H28.8V153H13.6V95H3.2V48.2A11.2 11.2 0 0 1 14.4 37H27V29.1A14 14 0 1 1 37 29.1Z\" transform=\"translate(40.89 22) scale(0.22)\" fill=\"var(--ink,#3a1218)\"/><path d=\"M37.5 35.1V41H48A10 10 0 0 1 58 51V92H49V147H35V100H29V147H15V92H6V51A10 10 0 0 1 16 41H26.5V35.1A17 17 0 1 1 37.5 35.1Z\" transform=\"translate(54.15 36) scale(0.14)\" fill=\"var(--ink,#3a1218)\"/></g></svg>",
+   "real": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\"><g stroke=\"none\"><path d=\"M3 61V51H24V41H45V31H61V61Z\" fill=\"var(--ink,#3a1218)\" opacity=\"0.24\"/><path d=\"M37 29.1V37H49.6A11.2 11.2 0 0 1 60.8 48.2V95H50.4V153H35.2V102H28.8V153H13.6V95H3.2V48.2A11.2 11.2 0 0 1 14.4 37H27V29.1A14 14 0 1 1 37 29.1Z\" transform=\"translate(6.73 21) scale(0.2)\" fill=\"var(--ink,#3a1218)\"/><path d=\"M24 28Q30 18 38 24\" fill=\"none\" stroke=\"var(--good,#2d6b6b)\" stroke-width=\"2.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M35 19L42 27L33.5 28Z\" fill=\"var(--good,#2d6b6b)\"/></g></svg>",
+   "know": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\"><g stroke=\"none\"><rect x=\"8\" y=\"6\" width=\"34\" height=\"46\" rx=\"2.5\" fill=\"var(--card,var(--parchment-soft,#f2e8cf))\" stroke=\"var(--ink,#3a1218)\" stroke-width=\"2.4\"/><path d=\"M13 12.5H37\" fill=\"none\" stroke=\"var(--ink,#3a1218)\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M13 22H37\" fill=\"none\" stroke=\"var(--ink,#3a1218)\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M13 31.5H37\" fill=\"none\" stroke=\"var(--ink,#3a1218)\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M13 41H30.1\" fill=\"none\" stroke=\"var(--ink,#3a1218)\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"46\" cy=\"46\" r=\"12\" fill=\"var(--good,#2d6b6b)\"/><path d=\"M40 46.5L44.2 51.06L52.6 41.1\" fill=\"none\" stroke=\"var(--card,var(--parchment-soft,#f2e8cf))\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g></svg>"
+  };
+  const num = (n) => Number(n || 0).toLocaleString('en-US');
+  const words = (n) => (T().numbers[n] || String(n));
+  const Words = (n) => { const w = words(n); return w[0].toUpperCase() + w.slice(1); };
+  const many = (one, more, n) => fill(n === 1 ? one : more, { n: words(n), N: Words(n) });
+
+  // Text of a read: paragraphs, and "This week:" in bold where an answer ends with it.
+  const paras = (t, cls = '') => String(t || '').split(/\n+/).filter(Boolean).map((x) => {
+    const m = x.match(/^(This week|Today|Tomorrow):/);
+    return el('p', cls, m ? el('b', '', m[0]) : null, m ? x.slice(m[0].length) : x);
+  });
+  const go = (url, text, dim) => { if (dim || !url) return el('u', '', text); const a = el('a', '', text); a.href = url; a.target = '_blank'; a.rel = 'noopener'; return a; };
+  const part = (title, icon) => el('h2', 'rd-pt', icon ? svg(ICON[icon]) : null, el('span', '', title));
+  const arrow = () => { const a = el('div', 'rd-ar', svg('<svg width="18" height="20" viewBox="0 0 18 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2v14M4 11l5 6 5-6"/></svg>')); a.setAttribute('aria-hidden', 'true'); return a; };
+
+  // The Cor record of a system with its number of findings, and under it the fixed short list of studies (DT-107, DT-118).
+  // The list comes with the system from the server and is printed as it is. A system without a list shows only its record.
+  function record(c, list, dim) {
+    if (!c) return null;
+    const out = [el('p', 'rd-cor', go(c.url, fill(T().cor, { code: c.s, name: c.name, n: num(c.n) }), dim))];
+    if (list && c.studies && c.studies.length) out.push(el('div', 'rd-pil', el('ul', '', c.studies.map((s) => el('li', '', go(s.url, s.by + ' ' + s.year + '. ' + s.title, dim), s.journal ? [' ', el('i', '', s.journal)] : null))), el('p', '', fill(T().pillars, { N: Words(c.studies.length), n: num(c.n) }))));
+    return out;
+  }
+  const page = (l) => (l ? el('p', 'rd-lk', go(l.url, l.title), ' ' + l.line) : null);
+  const box = (cls, ...kids) => el('section', 'rd-b ' + cls, el('div', 'rd-bd', ...kids));
+
+  function mismatch(p, i, o) {
+    return el('section', 'rd-b' + (i ? '' : ' rd-big'), el('div', 'rd-n', String(i + 1)), el('div', 'rd-bd',
+      el('span', 'rd-tag', i ? T().tag : T().tag_first), el('h3', '', p.title),
+      el('div', 'rd-vs', el('p', '', el('b', '', T().evolved), p.then), el('p', '', el('b', '', o.life), p.now)),
+      el('div', 'rd-wy', paras(p.why)), p.card ? el('p', 'rd-sys', el('b', '', p.card.plain), ' ' + p.card.age) : null, record(p.card, o.list(p), p.dim), p.dim ? null : page(p.link)));
+  }
+  function scale(p) {
+    const s = svg('<svg class="rd-scale" viewBox="0 -2 372 228" role="img"><path d="M186 46V214M136 218H236" stroke="#3a1218" stroke-width="7" stroke-linecap="round" fill="none"/><path d="M76 72L296 34" stroke="#3a1218" stroke-width="6" stroke-linecap="round"/><circle cx="186" cy="53" r="9" fill="#dca93a"/><path d="M76 72L30 146H122Z" stroke="#3a1218" stroke-width="2.4" fill="none" stroke-linejoin="round"/><path d="M22 146Q76 178 130 146Z" fill="#3a1218"/><path d="M296 34L250 108H342Z" stroke="#3a1218" stroke-width="2.4" fill="none" stroke-linejoin="round"/><path d="M242 108Q296 140 350 108Z" fill="#3a1218"/><rect x="50" y="111" width="52" height="34" rx="5" fill="#dca93a" stroke="#3a1218" stroke-width="2"/><rect x="281" y="87" width="30" height="20" rx="5" fill="#dca93a" stroke="#3a1218" stroke-width="2"/><text x="76" y="198" text-anchor="middle" font-size="16" font-weight="600" fill="#3a1218"></text><text x="76" y="217" text-anchor="middle" font-size="16" fill="#3a1218"></text><text x="296" y="162" text-anchor="middle" font-size="16" font-weight="600" fill="#3a1218"></text><text x="296" y="181" text-anchor="middle" font-size="16" fill="#3a1218"></text></svg>');
+    [p.a.name, p.a.under, p.b.name, p.b.under].forEach((t, i) => {
+      const n = s.querySelectorAll('text')[i];
+      n.textContent = t;
+      // A long label is set smaller instead of running out of the picture.
+      if (String(t).length > 20) { n.setAttribute('textLength', '146'); n.setAttribute('lengthAdjust', 'spacingAndGlyphs'); }
+    });
+    if (p.dim) { s.removeAttribute('role'); s.setAttribute('aria-hidden', 'true'); } else s.setAttribute('aria-label', fill(T().scale_label, { a: p.a.name, b: p.b.name }));
+    return s;
+  }
+  const way = (w, on) => el('section', on ? 'rd-on' : '', el('h3', '', w.name), el('b', '', T().brings), el('p', '', w.brings), el('b', '', T().costs), el('p', '', w.costs), on ? el('em', '', T().pick) : null);
+  const step = (p, i) => el('section', '', el('i', '', String(i + 1)), el('div', '', el('h3', '', p.do), paras(p.how)));
+  const GROUP = { Safety: 'body', Food: 'body', Health: 'body', Sex: 'kin', Partner: 'kin', Family: 'kin', Belonging: 'ppl', Standing: 'ppl', Reciprocity: 'ppl', Resources: 'have', Home: 'have', Information: 'know', Skills: 'know' };
+  const chip = (t, on) => el('span', 'rd-g-' + (GROUP[t] || 'have') + (on ? ' rd-on' : ''), t);
+
+  const label = (door, k) => T()[door + '_' + k] || T()[k];
+  function message(door, n, answer) {
+    if (door === 'science') return answer ? String(answer.title).replace(/[.]*$/, '.') : '';
+    const w = door === 'world';
+    return T()[w ? 'msg_world' : 'msg'] + ' ' + (n ? many(T()[w ? 'msg_world_one' : 'msg_one'], T()[w ? 'msg_world_many' : 'msg_many'], n) : T().msg_none);
+  }
+
+  // The whole read as a list of blocks: [key, what it was made from, how to make it]. The page draws a block again only when what it was made
+  // from has changed. get(key) gives a piece; one that is not ready yet is filler (dim) and stands blurred in its place.
+  // v: { door, count, get, small, steps, part: 'all' | 'rest', writing }
+  function full(v) {
+    const out = [], add = (key, src, make) => out.push([key, src, make]);
+    const { door, get } = v, science = door === 'science';
+    const listed = new Set();
+    const first = (p) => { const s = p && p.card && !p.dim && p.card.s; if (!s || listed.has(s)) return Boolean(p && p.dim); listed.add(s); return true; };
+    const wrap = (p, node) => { if (p.dim) { node.classList.add('rd-dim'); node.setAttribute('aria-hidden', 'true'); } return node; };
+    const head = (k, icon, ar) => add('h-' + k, [door, k], () => (ar ? el('div', '', arrow(), part(label(door, k), icon)) : part(label(door, k), icon)));
+    const plain = (k, p, cls, extra) => { const l = first(p); add(k, [p, l], () => wrap(p, box(cls || 'rd-pl', paras(p.text), extra ? extra(p) : null, record(p.card, l, p.dim), p.dim ? null : page(p.link)))); };
+    const all = v.part !== 'rest';
+
+    if (all) add('msg', [v.count, get('answer')], () => el('p', 'rd-msg', message(door, v.count, get('answer'))));
+    if (science) for (const k of ['answer', 'then', 'now']) { const p = get(k); if (p && (all || p.dim)) { head(k); plain(k, p); } }
+    // A mismatch keeps the number it had in the free read, also where that one is not drawn again.
+    const ms = v.m.map((s, i) => [get('m:' + s), i]).filter((x) => x[0]);
+    if (ms.length && all) add('h-m', [v.count, door], () => part(many(label(door, 'm_one'), label(door, 'm_many'), ms.length)));
+    ms.forEach(([p, i]) => { if (!all && !p.dim) return; const l = first(p); add('m:' + p.s, [p, i, l], () => wrap(p, mismatch(p, i, { life: label(door, 'life'), list: () => l }))); });
+    const ask = get('ask');
+    if (ask && (all || ask.dim)) { add('h-ask', ask.head, () => part(ask.head)); plain('ask', ask); }
+    if (v.small.length) { head('small'); const ps = v.small.map(get).filter(Boolean); add('small', ps, () => { const n = box('rd-pl rd-sm', ps.map((p) => { const b = [el('h3', '', p.said), ...paras(p.means)]; if (p.dim) b.slice(1).forEach((x) => { x.classList.add('rd-blur'); x.setAttribute('aria-hidden', 'true'); }); return b; })); return n; }); }
+    const tp = get('topics');
+    if (tp) add('topics', tp, () => wrap(tp, el('section', 'rd-ab', el('b', '', T().about), el('p', 'rd-ch', tp.main.map((t) => chip(t, true)), tp.also.map((t) => chip(t))), el('p', '', tp.text))));
+    const af = get('after');
+    if (af) { head('after', 'after', true); plain('after', af); }
+    const sc = get('scale');
+    if (sc) {
+      head('weigh', 'weigh', true);
+      const l = first(sc);
+      add('scale', [sc, l], () => wrap(sc, el('div', '', el('p', 'rd-in', label(door, 'weighs') + ' ' + sc.question), scale(sc), el('div', 'rd-ways', way(sc.a, true), way(sc.b)), box('rd-pl', paras(sc.text), record(sc.card, l, sc.dim)))));
+    }
+    const tk = get('takes');
+    if (tk || v.med) { head('takes'); add('takes', [tk, v.med], () => { const n = box('rd-pl', tk ? paras(tk.text) : null, v.med ? medicine(v.med) : null); return tk ? wrap(tk, n) : n; }); }
+    for (const [k, cls] of [['fits', 'rd-ok'], ['own', 'rd-own']]) { const p = get(k); if (p) { head(k); plain(k, p, cls); } }
+    const ag = get('against');
+    if (ag) { head('against'); plain('against', ag); }
+    const id = get('ideal');
+    if (id) { head('ideal', 'ideal', true); add('ideal', id, () => wrap(id, el('section', 'rd-ideal', el('small', '', T().ideal_aside), paras(id.text)))); }
+    const steps = v.steps.map((k) => [get(k), Number(k.split(':')[1])]).filter((x) => x[0]);
+    if (steps.length) { head('steps', 'real', true); steps.forEach(([p, i]) => { if (all || p.dim) add('step:' + i, [p, i], () => wrap(p, el('div', 'rd-st', step(p, i)))); }); }
+    if (v.more) add('more', v.more, () => el('div', '', part(T().more), el('div', 'rd-ro', v.more.map((l) => { const a = go(l.url, ''); a.append(el('b', '', l.title), el('span', '', l.line)); return a; }))));
+    return out;
+  }
+  // The fixed text, whole and folded (DT-094, DT-110).
+  const medicine = (t) => el('details', 'rd-fold', el('summary', '', T().med_head), el('p', 'rd-med', t));
+
+  // The free read: the first mismatch whole, the names of the others, the answer to what they asked, one thing to do (DT-112).
+  function free(f) {
+    const out = [], add = (key, src, make) => out.push([key, src, make]), science = f.door === 'science';
+    const listed = new Set(), first = (p) => { const s = p && p.card && p.card.s; if (!s || listed.has(s)) return false; listed.add(s); return true; };
+    const answer = f.head.find((p) => p.t === 'answer');
+    if (f.ready || science) add('f-msg', [f.m.length, answer], () => el('p', 'rd-msg', message(f.door, f.m.length, answer)));
+    if (science) for (const p of f.head) { const l = first(p); add('f-h-' + p.t, p.t, () => part(label('science', p.t))); add('f-' + p.t, [p, l], () => box('rd-pl', paras(p.text), record(p.card, l), page(p.link))); }
+    if (f.m.length && f.ready) add('f-h', f.m.length, () => part(many(label(f.door, 'm_one'), label(f.door, 'm_many'), f.m.length)));
+    const whole = f.m.filter((p) => p.why), rest = f.m.filter((p) => !p.why);
+    whole.forEach((p, i) => { const l = first(p); add('f-m:' + p.s, [p, l], () => mismatch(p, i, { life: label(f.door, 'life'), list: () => l })); });
+    if (rest.length && f.ready) add('f-rest', rest, () => el('ol', 'rd-lock', rest.map((p, i) => el('li', '', el('i', '', String(whole.length + i + 1)), el('b', '', p.title)))));
+    if (f.safe) add('f-safe', f.safe, () => box('rd-pl rd-care', el('h3', '', T().safe), paras(f.safe.text)));
+    if (f.ask) { const l = first(f.ask); add('f-ask', [f.ask, l], () => box('rd-pl rd-care', el('h3', '', f.ask.head), paras(f.ask.text), record(f.ask.card, l), page(f.ask.link))); }
+    if (f.step) {
+      add('f-h-step', 1, () => part(label(f.door, 'one_step')));
+      add('f-step', f.step, () => el('div', 'rd-st', step(f.step, 0)));
+      if (f.steps > 1) add('f-more', f.steps, () => el('p', 'rd-moredo', many(label(f.door, 'more_steps_one'), label(f.door, 'more_steps'), f.steps - 1)));
+    }
+    return out;
+  }
+
+  // "How we know": the systems the read rests on, then all 24 with a reason, folded.
+  function basis(b, door) {
+    const groups = [['missing', T().sys_missing], ['matched', T().sys_matched], ['used', T().sys_used], ['out', T().sys_out]];
+    return el('section', 'rd-refs', part(T().know, 'know'), el('p', 'rd-kn', fill(T().rests, { k: b.rests.systems.length, n: num(b.rests.findings), w: num(b.rests.works) })),
+      el('ul', 'rd-knl', b.rests.systems.map((s) => el('li', '', go(s.url, s.plain), el('span', '', fill(T().findings, { n: num(s.n) }))))),
+      el('details', 'rd-why rd-sysl', el('summary', '', fill(T().all24, { what: label(door, 'told') })),
+        groups.map(([k, h]) => { const l = b.all.filter((x) => x.state === k); return l.length ? [el('h4', '', h), l.map((x) => el('p', '', go('https://cor.demismatch.com/mechanism.html#' + x.s, x.plain + '.'), x.why ? ' ' + x.why : ''))] : null; })));
+  }
+  // An answer to a follow-up question. listed: the systems whose studies stand in the read above already.
+  const answer = (a, listed) => box('rd-pl rd-fq', paras(a.text), a.med ? medicine(a.med) : null, record(a.card, a.card && !listed.has(a.card.s)), page(a.link));
+  return { full, free, basis, answer, part, record, el, fill, num, words, Words, many };
+})();

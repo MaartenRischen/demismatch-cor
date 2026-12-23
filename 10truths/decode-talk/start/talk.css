@@ -32,74 +32,17 @@ main.dt{max-width:640px;margin:0 auto;padding:0 16px 150px;min-height:100vh;posi
 .dt-chip{min-height:40px;border:1px solid var(--oxblood-warm);background:transparent;border-radius:999px;padding:0 14px;font:500 .92rem/1 var(--serif);color:var(--ink);cursor:pointer}
 .dt-chip.quiet{border-style:dashed;color:var(--dim)}
 .dt-opts{display:grid;gap:6px;margin:10px 0 2px}
-.dt-grade{display:inline-block;margin-left:7px;font:500 .6rem/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--teal);color:var(--link);border-radius:3px;padding:2px 5px}
-.dt-aside{margin-top:8px}.dt-aside summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-size:.9rem;color:var(--dim)}
+.dt-opts.two{grid-template-columns:1fr 1fr}
 .dt-opts .dt-chip{border-radius:10px;text-align:left;padding:10px 14px;min-height:44px;line-height:1.3;background:var(--card)}
 .dt-consent{display:flex;gap:9px;align-items:flex-start;font-size:.88rem;line-height:1.4;margin:10px 0 0}
 .dt-consent input{width:20px;height:20px;accent-color:var(--oxblood);flex:none;margin-top:1px}
 .dt-priv{font:400 var(--t-meta)/1.4 var(--mono);color:var(--dim);margin-top:8px}
 .dt-priv a{color:var(--link)}
-/* the map: free read and full read are the same thing, one longer than the other */
-.dt-map{border:1.5px solid var(--oxblood);border-radius:10px;overflow:hidden;background:var(--card);margin:22px 0 14px}
-.dt-map-head{background:var(--oxblood);color:var(--parchment-soft);padding:14px 16px 16px;border-bottom:2.5px solid var(--gold)}
-.dt-map-head small{display:block;font:500 .64rem/1.2 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:7px}
-.dt-map-head h2{font:600 1.36rem/1.22 var(--serif);margin:0;letter-spacing:-.01em}
-.dt-map-head p{margin:10px 0 0;font-size:.97rem;line-height:1.46;color:#eadfc6}
-.dt-flow{padding:4px 12px 14px}
-.dt-part{font:500 .66rem/1.2 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--oxblood-warm);margin:18px 2px 8px;display:flex;align-items:center;gap:8px}
-.dt-part::after{content:"";flex:1;height:1px;background:var(--rule)}
-.dt-b{background:var(--parchment);border:1px solid var(--rule);border-left:4px solid var(--oxblood);border-radius:8px;padding:11px 12px}
-.dt-b h3{font:600 1.04rem/1.26 var(--serif);margin:0 0 4px;letter-spacing:0}
-.dt-b p{margin:0;font-size:.95rem;line-height:1.45}
-.dt-b details{margin-top:8px;border-top:1px solid var(--rule);padding-top:7px}
-.dt-b summary{font:500 .68rem/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--link);cursor:pointer;list-style:none;min-height:28px;display:flex;align-items:center;gap:6px}
-.dt-b summary::before{content:"+";font-size:1rem}
-.dt-b details[open] summary::before{content:"-"}
-.dt-b details p{margin-top:6px;font-size:.93rem}
-.dt-arrow{display:flex;justify-content:center;padding:4px 0;color:var(--teal);font:700 14px/1 var(--mono)}
-.dt-b.good{border-left-color:var(--good);background:var(--card);border-color:rgba(45,107,107,.4)}
-.dt-b.own{border-left-color:var(--gold);border-style:solid}
-.dt-b.new{border-left-color:var(--bad)}
-.dt-b.changed{outline:2px solid var(--gold);outline-offset:2px}
-.dt-tag{display:inline-block;font:500 .6rem/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;background:var(--gold);color:var(--oxblood-deep);border-radius:3px;padding:3px 6px;margin-bottom:6px}
-.dt-src{margin:8px 0 0;padding:0;list-style:none;display:grid;gap:5px}
-.dt-src li{font:400 .74rem/1.4 var(--mono);color:var(--dim);padding-left:10px;border-left:2px solid var(--teal)}
-.dt-src a{color:var(--link);text-decoration:none;border-bottom:1px solid rgba(45,107,107,.4)}
-.dt-closed{display:flex;align-items:center;gap:10px;background:var(--parchment-dark);border:1px dashed var(--oxblood-warm);border-radius:8px;padding:11px 12px;margin-top:6px;font:500 .98rem/1.3 var(--serif)}
-.dt-closed::before{content:"";width:13px;height:11px;border:2px solid var(--oxblood-warm);border-radius:2px;flex:none;box-shadow:0 -6px 0 -2px var(--parchment-dark),0 -6px 0 0 var(--oxblood-warm)}
-.dt-offer{background:var(--oxblood);color:var(--parchment-soft);border-radius:10px;padding:16px;margin:14px 0}
-.dt-offer h3{margin:0 0 6px;font:600 1.2rem/1.2 var(--serif)}
-.dt-offer p{margin:0 0 12px;font-size:.95rem;line-height:1.45;color:#eadfc6}
-.dt-offer .dt-note{margin:0 0 12px;font:400 var(--t-meta)/1.4 var(--mono);color:#d9cba8}
-.dt-offer .dt-btn{background:var(--gold);border-color:var(--gold);color:var(--oxblood-deep);font-weight:600}
-.dt-offer small{display:block;text-align:center;margin-top:9px;font:400 var(--t-meta)/1.4 var(--mono);color:#d9cba8}
-.dt-offer small a{color:inherit}
-.dt-det{display:grid;gap:3px;padding:9px 2px;border-bottom:1px solid var(--rule)}
-.dt-det q{font-style:italic;quotes:none;color:var(--oxblood-warm);font-size:.93rem}
-.dt-det>span{font-size:.95rem;line-height:1.45}
-.dt-sys{padding:9px 2px;border-bottom:1px solid var(--rule)}
-.dt-sys b{font:600 1rem/1.2 var(--serif)}
-.dt-sys em{display:block;font:400 .72rem/1.4 var(--mono);font-style:normal;color:var(--dim);margin:2px 0 4px}
-.dt-step{display:grid;grid-template-columns:30px 1fr;gap:10px;background:var(--card);border:1px solid rgba(45,107,107,.4);border-radius:8px;padding:11px 12px;margin-top:8px}
-.dt-step i{width:28px;height:28px;border-radius:50%;background:var(--teal);color:var(--parchment-soft);font:500 .86rem/28px var(--mono);font-style:normal;text-align:center}
-.dt-step h3{margin:0 0 3px;font:600 1.02rem/1.25 var(--serif)}
-.dt-step p{margin:0;font-size:.94rem;line-height:1.45}
-.dt-step u{display:block;text-decoration:none;font:400 .74rem/1.4 var(--mono);color:var(--teal-deep);margin-top:6px}
-.dt-end{font:600 1.18rem/1.34 var(--serif);text-align:center;padding:18px 10px 6px;text-wrap:balance}
-.dt-foot{font:400 .74rem/1.45 var(--mono);color:var(--dim);padding:10px 4px 0;border-top:1px solid var(--rule);margin-top:14px}
 /* waiting: the real work, in three acts */
 .dt-wait{border:1px solid var(--card-line);background:var(--card);border-radius:10px;padding:14px;margin:18px 0}
 .dt-wait h3{font:600 1.04rem/1.25 var(--serif);margin:0 0 3px;display:flex;gap:9px;align-items:baseline}
 .dt-wait h3 i{font:500 .7rem/1 var(--mono);font-style:normal;color:var(--gold-dim)}
 .dt-wait>p{margin:0 0 10px;font-size:.88rem;line-height:1.4;color:var(--dim)}
-.dt-rows>b{display:block;font:500 .66rem/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;margin:14px 0 8px}
-.dt-rows.in>b{color:var(--good)} .dt-rows.out>b,.dt-rows.out{color:var(--dim)}
-.dt-row{padding:6px 0;border-top:1px solid var(--rule);font-size:.9rem;line-height:1.35}
-.dt-row strong{font-weight:600}
-.dt-study{padding:7px 0;border-top:1px solid var(--rule);font-size:.86rem;line-height:1.36}
-.dt-study a{color:var(--link);text-decoration:none}
-.dt-study small{display:block;font:400 .7rem/1.4 var(--mono);color:var(--dim)}
-.dt-study.used{border-left:3px solid var(--teal);padding-left:8px}
 .dt-count{font:500 .72rem/1 var(--mono);color:var(--teal-deep);margin:0 0 8px}
 .dt-err{border:1px solid var(--bad);border-left:4px solid var(--bad);background:var(--card);border-radius:8px;padding:11px 12px;margin:14px 0;font-size:.95rem;line-height:1.42}
 .dt-err .dt-btn{margin-top:9px}
@@ -108,8 +51,6 @@ main.dt{max-width:640px;margin:0 auto;padding:0 16px 150px;min-height:100vh;posi
 .dt-wl .dt-k{margin:12px 0 8px;border-top:1px solid var(--rule);padding-top:16px}
 .dt-set .dt-box{margin-top:10px}.dt-wl>.dt-btn{margin:16px 0 40px}
 .dt-chip[aria-pressed=true]{background:var(--oxblood);color:var(--parchment-soft);border-color:var(--oxblood)}
-.dt-well{font-weight:600}
-.dt-ideal{border-left:3px solid var(--gold);padding:2px 0 2px 12px;margin:0 0 14px}.dt-ideal small{color:var(--dim)}.dt-ideal p{margin:4px 0 0;line-height:1.45}
 .dt-doors .dt-doorline{flex-basis:100%;grid-column:1/-1}.dt-doorline p{margin:6px 0 0}
 .dt-doorline{color:var(--dim);font-size:.95rem;line-height:1.42;margin:10px 0 0}
 .dt-legal{margin-top:14px;font-size:.8rem;color:var(--dim)}
@@ -125,7 +66,7 @@ main.dt [hidden]{display:none!important}
 .dt-bar button{font:400 var(--t-meta)/1 var(--mono);color:var(--dim);background:none;border:0;border-bottom:1px solid var(--rule);padding:8px 0;cursor:pointer}
 .dt-door{min-height:44px;cursor:pointer}
 .dt-a{white-space:pre-wrap;overflow-wrap:anywhere}
-.dt-q,.dt-b,.dt-map-head{overflow-wrap:anywhere}
+.dt-q{overflow-wrap:anywhere}
 .dt-box textarea{max-height:38vh;overflow-y:auto}
 .dt-box .dt-btn[aria-pressed=true]{background:var(--bad);color:var(--parchment-soft)}
 .dt-btn:disabled{opacity:.45;cursor:default}
@@ -136,60 +77,46 @@ main.dt :focus-visible{outline:2px solid var(--teal);outline-offset:2px}
 .dt-ask .dt-under{margin:0}
 .dt-old{margin:18px 0}
 .dt-old>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:8px;font:500 var(--t-label)/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim);list-style:none}
-.dt-old>summary::-webkit-details-marker,.dt-b summary::-webkit-details-marker{display:none}
+.dt-old>summary::-webkit-details-marker{display:none}
 .dt-old>summary::before{content:"+"}
 .dt-old[open]>summary::before{content:"-"}
-.dt-studies{max-height:46vh;overflow-y:auto;overscroll-behavior:contain}
-.dt-b summary{min-height:36px}
-.dt-b details[open] .is-shut,.dt-b details:not([open]) .is-open{display:none}
 .dt-line{border-left:3px solid var(--gold);padding:4px 0 4px 12px;margin:10px 0;font-size:.95rem;line-height:1.45}
 .dt-line.stop{white-space:pre-line}
-.dt-src li,.dt-study{overflow-wrap:anywhere}
 .dt-new{animation:dt-in .35s ease-out}
 @keyframes dt-in{from{opacity:0;transform:translateY(6px)}}
 @media (prefers-reduced-motion:reduce){.dt-new{animation:none}}
 @media (min-width:900px){.dt{max-width:720px}}
-/* the screen of facts, and the wait of the first read */
-.dt-facts .dt-opts{gap:7px}
-.dt-facts .dt-under{margin-top:14px}
+/* the wait of the first read */
 .dt-btn:disabled{opacity:.45;cursor:default}
 .dt-opts .dt-chip[aria-pressed=true]{background:var(--oxblood)}
 .dt-under+.dt-box,.dt-opts+.dt-box{margin-top:12px}
-.dt-tapped{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;margin:10px 0}
-.dt-tapped .dt-a{margin:0;border-radius:10px;font-size:.92rem;padding:6px 11px}
-.dt-tapped .dt-a.tapped::before{content:none}
 .dt-held .dt-count{margin:4px 0 10px}
 .dt-held-list{height:46vh;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;border-top:1px solid var(--rule)}
 .dt-held-list::-webkit-scrollbar{display:none}
 .dt-hl{padding:9px 0;border-bottom:1px solid var(--rule);font-size:.94rem;line-height:1.4;overflow-wrap:anywhere}
-.dt-hl em,.dt-row q{display:block;font-style:italic}
+.dt-hl em{display:block;font-style:italic}
 .dt-hl strong{display:block}
-.dt-heldbox q{font-style:italic;color:var(--dim)}
 .dt-hl strong{font-weight:600}
-.dt-hl small,.dt-row small{display:block;font:400 .7rem/1.4 var(--mono);color:var(--dim)}
+.dt-hl small{display:block;font:400 .7rem/1.4 var(--mono);color:var(--dim)}
 .dt-hl span{display:block;color:var(--dim);font-size:.88rem}
 .dt-hl.in{border-left:3px solid var(--teal);padding-left:10px}
 .dt-hl.out{color:var(--dim)}
-.dt-hl.study{padding-left:13px;font-size:.86rem}
-.dt-hl.study a{color:var(--dim);text-decoration:none}
-.dt-hl.study.used a{color:var(--link)}
-.dt-hl.study small{display:block;margin:0}
-.dt-heldbox ul{list-style:none;margin:8px 0 6px;padding:0}
-.dt-heldbox li{padding:5px 0;border-top:1px solid var(--rule);font-size:.94rem;line-height:1.35}
-@media (min-width:560px){.dt-facts .dt-opts{grid-template-columns:1fr 1fr}}
-.dt-sheet{display:none}
 @media print{
-  .dt-sheet{display:block;font:400 var(--t-meta)/1.4 var(--mono);color:#000;border-bottom:1px solid #000;padding:0 0 8px;margin:0 0 14px}
-  .dt-a,.dt-a.tapped{background:transparent!important;color:#000!important;border:1px solid #999!important}
-  .dt-q small{display:none}
-  .dt-part{break-after:avoid}
-  .dt-bar,.dt-doors,.dt-dock,.dt-offer,.dt-wait,.dt-old,.dt-under,.dt-hide-print{display:none!important}
-  body,main.dt,.dt-map,.dt-b,.dt-flow{background:#fff!important}
-  main.dt{max-width:none;padding:0}
-  .dt-b,.dt-step,.dt-det,.dt-sys{break-inside:avoid}
-  .dt-map-head{background:#fff!important;color:#000!important}.dt-map-head p{color:#000!important}
-  .dt-b summary{display:none}
+  .dt-bar,.dt-doors,.dt-dock,#wide,#thread,#after,.dt-wait,noscript{display:none!important}
+  body,main.dt{background:#fff!important}
 }
+
+/* the wait says what it is doing now; the list under it grows by itself */
+.dt-stage{font-weight:600;color:var(--ink)!important}
+.dt-held-list{height:auto;max-height:44vh}
+/* an amount: a plain field, the unit next to it */
+.dt-number{display:flex;align-items:center;gap:10px;margin:10px 0 2px}
+.dt-num{width:7.5rem;min-height:50px;border:1.5px solid var(--oxblood);border-radius:10px;background:var(--card);color:var(--ink);font:500 1.35rem/1 var(--serif);padding:0 12px;text-align:right}
+.dt-number span{font:500 1.05rem/1.2 var(--serif)}.dt-number .dt-btn{margin-left:auto;min-height:50px}
+.dt-wrong{margin:16px 0 0}
+/* under a read the box is an ordinary part of the page and never lies over the text */
+.dt-dock.still{position:static;background:none;padding-top:8px}
+@media (min-width:900px){main.dt:has(.rd){max-width:760px}}
 
 /* How it works */
 .dt-how{padding-top:18px;padding-bottom:60px}

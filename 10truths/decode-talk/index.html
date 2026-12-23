@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Decode Talk | Demismatch</title>
-<meta name="description" data-cor-in="findings" content="A private read connected directly to Cor, the atlas of 17,868 graded findings behind every Demismatch page. Start with a free first read; pay $12 once via Stripe only if you want the full week check, how your week connects, linked studies, and what to change first.">
+<meta name="description" data-cor-in="findings" content="A private read of your own life, made from Cor, the atlas of 17,868 graded findings behind every Demismatch page. The first read is free. The full read is $12, once: every mismatch, what to do this week, 3 follow-up questions and a PDF.">
 <link rel="canonical" href="https://demismatch.com/decode-talk/">
 <meta property="og:title" content="Decode Talk | Demismatch">
-<meta property="og:description" content="Ask the research about your own life. Decode Talk asks about your days, then tells you what the research says is going on, with the study next to each claim.">
+<meta property="og:description" content="Ask the research about your own life. Decode Talk asks about your days, then tells you what the research says is going on, with a link to the evidence under each point.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Demismatch">
 <meta property="og:url" content="https://demismatch.com/decode-talk/">
@@ -34,36 +34,6 @@
 .cta p{flex:1 1 320px;margin:0;font-size:.95rem;line-height:1.5;color:var(--dim)}
 .btn{display:inline-flex;align-items:center;justify-content:center;padding:16px 24px 15px;border-radius:5px;background:var(--oxblood);font:500 .84rem/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;text-decoration:none!important;color:var(--parchment-soft)!important}
 .btn:hover{background:var(--teal)}
-
-/* the example at the top, as a chat */
-.chat{display:flex;flex-direction:column;gap:14px;background:var(--band);border-radius:10px;padding:clamp(18px,2.4vw,28px) clamp(16px,2.6vw,32px)}
-.chat .ey{margin:0;color:var(--dim)}
-.chat h2{margin:0;font-size:var(--t-h3);line-height:1.25}
-.say{padding:12px 15px;line-height:1.5}
-.say p{margin:0}
-.say.person{align-self:flex-end;max-width:78%;border:1px solid var(--card-line);border-radius:14px 14px 4px 14px;background:var(--parchment)}
-.say.bot{align-self:flex-start;max-width:86%;border:1px solid var(--card-line);border-radius:14px 14px 14px 4px;background:var(--card)}
-.say .ey{margin:0 0 8px;color:var(--teal)}
-.say .n{display:block;margin-top:8px;font:400 var(--t-meta)/1.4 var(--mono);color:var(--teal)}
-.chat .more{font-size:1.06rem}
-
-/* more examples */
-.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:0;padding:0;list-style:none}
-.cards li{display:flex}
-.card{display:flex;flex-direction:column;gap:10px;width:100%;padding:18px;border:1px solid var(--card-line);border-radius:8px;background:var(--card);text-decoration:none!important}
-.card:hover{border-color:var(--teal)}
-.card .q{font-size:1.06rem;font-style:italic;line-height:1.4;color:var(--ink)}
-.card .a{font-size:.95rem;line-height:1.5;color:var(--dim)}
-.card .go{margin-top:auto;font:500 var(--t-label)/1.35 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--teal)}
-.swipe{display:none}
-.note{margin:14px 0 0;font:400 var(--t-meta)/1.5 var(--mono);color:var(--dim);max-width:var(--read)}
-
-/* the examples in full: one open at a time. Without script they all stand here as closed folds. */
-#full-examples{scroll-margin-top:12px}
-#full-examples.js>details:not([open]){display:none}
-#full-examples .fold{scroll-margin-top:12px}
-.exnav{display:flex;flex-wrap:wrap;gap:8px 24px;margin:16px 0 0}
-#full-examples.js:not(.on) .exnav{display:none}
 
 /* how it works */
 .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin:0;padding:0;list-style:none}
@@ -92,39 +62,14 @@
 .src li+li{margin-top:6px}
 .gr{display:inline-block;margin-right:4px;padding:2px 6px 1px;border:1px solid currentColor;border-radius:3px;font-size:.92em;letter-spacing:.06em;text-transform:uppercase;color:var(--teal)}
 
-/* a conversation inside a fold */
-.convo{display:flex;flex-direction:column;gap:12px}
-.turn{border-radius:10px;padding:12px 16px 14px}
-.turn .who{display:block;margin-bottom:5px;font:500 .62rem/1 var(--mono);letter-spacing:.14em;text-transform:uppercase}
-.fold .turn p{margin:0;line-height:1.55;max-width:none}
-.fold .turn p+p{margin-top:10px}
-.turn.person{align-self:flex-end;max-width:90%;background:var(--oxblood);color:var(--parchment-soft)}
-.turn.person .who{opacity:.75}
-.turn.bot{align-self:flex-start;max-width:90%;background:var(--card);border:1px solid var(--card-line)}
-.turn.bot .who{color:var(--teal)}
-.turn.decode{max-width:100%;padding:18px clamp(16px,3vw,28px) 20px}
-.turn.decode h4{margin:22px 0 8px;font:var(--w-head) var(--t-h3)/1.2 var(--serif)}
-.turn.decode h4:first-of-type{margin-top:4px}
-.turn.decode ol{padding-left:1.4rem;margin:8px 0 10px}
-.turn.decode ol li{line-height:1.55}
-.turn.decode ol li+li{margin-top:6px}
-.turn.decode ol.refs li{font-size:.92rem;overflow-wrap:anywhere}
-.turn a.ref{text-decoration:none;font:400 .82em var(--mono)}
-
 .ft{max-width:var(--max);margin:0 auto;padding:22px var(--gut) 40px;border-top:1px solid var(--rule);font:400 var(--t-meta)/1.6 var(--mono);color:var(--dim)}
 .ft p{margin:0;max-width:var(--read)}
 .ft a{color:inherit}
 
-@media (max-width:1040px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:700px){
   .cta{flex-direction:column;align-items:stretch}
   .cta p{flex:none}
   .btn{width:100%;padding-left:12px;padding-right:12px}
-  .say.person{max-width:92%}
-  .say.bot{max-width:100%}
-  .cards{display:flex;gap:12px;margin:0 calc(var(--gut) * -1);padding:0 var(--gut) 6px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:var(--gut);-webkit-overflow-scrolling:touch}
-  .cards li{flex:0 0 270px;scroll-snap-align:start}
-  .swipe{display:block;margin:8px 0 0;font:400 var(--t-meta)/1.5 var(--mono);color:var(--dim)}
   .steps{grid-template-columns:minmax(0,1fr);gap:20px}
 }
 </style>
@@ -133,210 +78,25 @@
 <body>
 <nav class="doors" aria-label="Demismatch"><div class="d-bar"><a class="dm" href="https://demismatch.com/"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><circle cx="13.2" cy="13.2" r="7.2"/><circle cx="14.3" cy="14.3" r="4.1"/><circle class="dot" cx="15.3" cy="15.3" r="2.1"/></svg><span>Demismatch</span></a><div class="d-links"><a href="https://demismatch.com/mismatch/"><span class="dl-t">Mismatch</span><span class="dl-s"><span class="dl-b">why modern</span> <span class="dl-b">life feels bad</span></span></a><a href="https://demismatch.com/decodes/"><span class="dl-t">Decodes</span><span class="dl-s"><span class="dl-b">what things</span> <span class="dl-b">really are</span></span></a><a href="https://demismatch.com/so-now-what/"><span class="dl-t">What to do</span><span class="dl-s"><span class="dl-b">steps from</span> <span class="dl-b">here</span></span></a><a href="https://demismatch.com/manifesto/"><span class="dl-t">Findings</span><span class="dl-s"><span class="dl-b">the fourteen</span> <span class="dl-b">points</span></span></a><a href="https://cor.demismatch.com/"><span class="dl-t">Cor</span><span class="dl-s"><span class="dl-b">the evidence</span> <span class="dl-b">atlas</span></span></a><a href="https://demismatch.com/for-ai/"><span class="dl-t">For AI</span><span class="dl-s dl-m"><span class="dl-b">what to</span> <span class="dl-b">align it to</span></span></a></div><div class="d-act"><a class="dt" href="https://demismatch.com/decode-talk/" aria-current="page"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.3 7.6L3 21l1.4-5.2A8.5 8.5 0 1 1 21 12Z"/></svg>Decode Talk</a><details class="dmore"><summary><span class="dm-mc"><span class="dm-w">More</span><span class="dm-p">Menu</span> <span class="dm-ico" aria-hidden="true">&#9776;</span></span><span class="dm-mo">Close <span class="dm-ico" aria-hidden="true">&times;</span></span></summary><div class="dmore-p"><a href="https://demismatch.com/forces/"><span class="dl-t">8 mismatch forces</span><span class="dl-s dl-m">eight ways modern life stopped fitting humans</span></a><a href="https://demismatch.com/premises/"><span class="dl-t">The premises</span><span class="dl-s dl-m">what all of this rests on, with the evidence</span></a><a href="https://demismatch.com/evolutionary-psychology/"><span class="dl-t">Objections answered</span><span class="dl-s dl-m">the usual arguments against evolutionary psychology</span></a><a href="https://demismatch.com/future/"><span class="dl-t">The future</span><span class="dl-s dl-m">demismatch first, then augment</span></a><a href="https://demismatch.com/change/"><span class="dl-t">What must change</span><span class="dl-s dl-m">twenty-two changes for those in power</span></a><a href="https://demismatch.com/faq.html"><span class="dl-t">FAQ</span><span class="dl-s dl-m">short answers to common questions</span></a><a href="https://demismatch.com/about.html"><span class="dl-t">About</span><span class="dl-s dl-m">what this project is and who is behind it</span></a></div></details></div></div><script>(function(){var n=document.currentScript.parentNode,d=n.querySelector(".dmore"),r=document.documentElement,q=matchMedia("(max-width:1159px)"),y=Math.max(0,scrollY);function f(){var s=Math.max(0,scrollY),a;n.classList.toggle("mini",s>110);if(Math.abs(s-y)>7){n.classList.toggle("away",s>y&&s>140&&!d.open);y=s}a=n.classList.contains("away")||!q.matches||s<=110;r.style.setProperty("--bar",a?"0px":"80px")}addEventListener("scroll",f,{passive:true});addEventListener("keydown",function(e){if(e.key==="Escape")d.open=false});n.addEventListener("click",function(e){if(e.target.closest("a"))d.open=false});f()})()</script></nav>
 <div class="dstrip"><div class="ds-bar"><a class="ds-cor" href="https://cor.demismatch.com/"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><circle cx="13.2" cy="13.2" r="7.2"/><circle cx="14.3" cy="14.3" r="4.1"/><circle class="dot" cx="15.3" cy="15.3" r="2.1"/></svg><span class="ds-txt"><span class="ds-title"><span class="ds-mf">Made from Cor</span> <span class="ds-ar" aria-hidden="true">&rarr;</span></span><span class="ds-sep" aria-hidden="true">&middot;</span><span class="ds-sub"><span data-cor="findings">17,964</span> <span class="ds-w2">graded </span><span class="ds-w">study </span>findings</span></span></a><details class="ds-det"><summary><span class="ds-c">Details +</span><span class="ds-o">Hide</span></summary><div class="ds-in"><div class="ds-h">Everything on this site is written from Cor.</div><div class="ds-lead">Cor is an open atlas of <span data-cor="findings">17,964</span> findings from <span data-cor="works">15,560</span> published studies and books, drawn from evolutionary biology, anthropology, neuroscience, physiology, medicine, epidemiology, the social sciences, psychology and psychiatry.</div><div class="ds-lbl">The bar for every finding</div><ol class="ds-ol"><li>It is checked against the study's full text or abstract.</li><li>It says no more than the study does.</li><li>Its grade never goes up to help a page.</li><li>If it fails to replicate, it is marked down, however widely it is cited.</li></ol><ul class="ds-boxes"><li><a href="https://cor.demismatch.com/mechanisms.html"><span class="ds-bt">The <span data-cor="mechanisms">24</span> systems <span aria-hidden="true">&rarr;</span></span><span class="ds-bd">What humans feel, and what each feeling needs.</span></a></li><li><a href="https://cor.demismatch.com/corpus.html"><span class="ds-bt">The studies <span aria-hidden="true">&rarr;</span></span><span class="ds-bd">Search all <span data-cor="works">15,560</span> works by title, author or DOI.</span></a></li><li><a href="https://cor.demismatch.com/about.html#how-built"><span class="ds-bt">How Cor is checked <span aria-hidden="true">&rarr;</span></span><span class="ds-bd">Where each finding comes from and how it is graded.</span></a></li><li><a href="https://cor.demismatch.com/objections.html"><span class="ds-bt">The attacks on Cor <span aria-hidden="true">&rarr;</span></span><span class="ds-bd">The strongest ones, and where Cor stands on each.</span></a></li></ul><a class="ds-open" href="https://cor.demismatch.com/">Open Cor <span aria-hidden="true">&rarr;</span></a></div></details></div></div><!-- /dstrip -->
+<!-- The examples were taken out on 23 Dec 2026 (cor-needs/decode-talk-build/BRIEF.md, section 5). After the big test real reads come here. -->
 
 <main class="dt">
 
 <header class="hero">
   <span class="ey">Decode Talk</span>
   <h1>Ask the research about your own life.</h1>
-  <p class="lead">Everything on this site comes out of <a href="https://cor.demismatch.com/">Cor</a>, an atlas of graded research on what humans need. Decode Talk uses that same source on your own life. It asks a few questions about what you said, then tells you what the research says is going on, claim by claim, with the study next to each one.</p>
+  <p class="lead">Everything on this site comes out of <a href="https://cor.demismatch.com/">Cor</a>, an atlas of graded research on what humans need. Decode Talk uses that same source on your own life. It asks a few questions about what you said, then tells you what the research says is going on, with a link under each point to the findings it rests on.</p>
   <p class="lead">People use it when something in their life feels wrong, when they're curious why one part of it goes the way it does, or when they want the studies on a question of their own.</p>
   <div class="cta"><a class="btn" href="./start/">Get your free first read &rarr;</a><p>First read free. Full read $12, once, with 3 follow-up questions. No subscription. Adults 18+.</p></div>
 </header>
-
-<section class="chat" aria-labelledby="ex1-h">
-  <span class="ey">A full example</span>
-  <h2 id="ex1-h">Shouting at the kids, then flat on the couch</h2>
-  <div class="say person"><p>On paper nothing is wrong: wife, two kids, steady office job. I snap at the kids over nothing and then I sit there flat. My manager blamed me in front of the whole group for a number somebody else got wrong, and I said nothing. He does that most weeks. My youngest knocked over the milk and I shouted. Phone on the couch until 23:00, going over the meeting. My brother Jeroen lives 15 minutes away. He asked me to dinner twice and I cancelled twice.</p></div>
-  <div class="say bot"><span class="ey">Decode Talk</span><p>You have a wife, two kids and a brother who keeps asking, and none of them is the problem. The anger you bring home is made at work. Your manager blames you in front of the group most weeks, you say nothing, and it comes out over spilled milk. Anger is a demand for better treatment: it makes the person who wronged you stop, because they stand to lose you. Yours never reaches him.</p><span class="n">10 studies linked in the full read</span></div>
-  <a class="more" href="#full-examples" data-ex="1">Read the whole conversation &rarr;</a>
-</section>
-
-<section id="examples" aria-labelledby="ex-h">
-  <h2 class="ey" id="ex-h">More examples</h2>
-  <ul class="cards">
-    <li><a class="card" href="#full-examples" data-ex="4"><span class="q">&ldquo;I have a baby and a good partner, and I am still exhausted all the time.&rdquo;</span><span class="a">Two adults were never the setup. Among the Efe, others give 60% of the care a baby gets at 18 weeks. Your exhaustion is an accurate reading of a job built for a camp and done by two.</span><span class="go">Read the conversation &rarr;</span></a></li>
-    <li><a class="card" href="#full-examples" data-ex="5"><span class="q">&ldquo;I live in a city of millions and I feel completely alone.&rdquo;</span><span class="a">Your brain counts the people who know you. Across 148 studies of 308,849 people, those with stronger ties were 50% more likely to survive. Strangers on the street add nothing to the count.</span><span class="go">Read the conversation &rarr;</span></a></li>
-    <li><a class="card" href="#full-examples" data-ex="6"><span class="q">&ldquo;I scroll for an hour every night and feel worse after.&rdquo;</span><span class="a">A break from the feed alone changes little: it takes the feed away and puts nothing in its place. So a decode asks what that hour of the evening stands in for.</span><span class="go">Read the conversation &rarr;</span></a></li>
-    <li><a class="card" href="#full-examples" data-ex="2"><span class="q">&ldquo;My husband died three weeks ago and people keep asking if I should get on antidepressants.&rdquo;</span><span class="a">Read the full example: what grief is for, who is around you day to day, and what the pill would and would not do.</span><span class="go">Read the conversation &rarr;</span></a></li>
-  </ul>
-  <p class="swipe">Swipe for more</p>
-  <p class="note">The examples are written for this page from Cor's records, and the people in them are made up.</p>
-
-<div id="full-examples">
-<!-- demos:start, written by decode-talk-worker/tools/build-demos.mjs from decode-talk/v3/demos -->
-  <details class="fold">
-    <summary><span class="fb">Read a full example (1): shouting at the kids, then flat on the couch</span><span class="fm">Office worker, partner and two kids, a brother who keeps asking &middot; 10 linked studies</span></summary>
-    <div class="fin convo">
-      <div class="turn person"><span class="who">What the person told it</span><p>On paper nothing is wrong: wife, two kids, steady office job. I snap at the kids over nothing and then I sit there flat. Yesterday I woke at 6:30. Email, two status meetings. My manager blamed me in front of the whole group for a number somebody else got wrong, and I said nothing. He does that most weeks. Sandwich at my desk. Home at six. My youngest knocked over the milk and I shouted. Phone on the couch until 23:00, going over the meeting. My brother Jeroen lives 15 minutes away. He asked me to dinner twice and I cancelled twice. Best day this year: building a shed with him and two of his neighbours.</p></div>
-      <div class="turn bot decode"><span class="who">Example read &middot; 10 studies in Cor</span>
-        <p><strong>Pattern:</strong> Blamed in Public With No Answer -&gt; The Meeting Replayed All Evening -&gt; Shouting at Home -&gt; Brother Cancelled</p>
-        <h4>The short read</h4>
-        <p>You have a wife, two kids and a brother who keeps asking, and none of them is the problem. The anger you bring home is made at work. Your manager blames you in front of the group most weeks, you say nothing, and it comes out over spilled milk. <strong>Anger is a demand for better treatment: it makes the person who wronged you stop, because they stand to lose you.</strong> Yours never reaches him. Next to it sits a job where nobody would miss what you made yesterday. Nothing you described points to a fault in the body; only a doctor can rule one out.</p>
-        <h4>What is driving this - and what is downstream</h4>
-        <p>Two wants are unmet here, and your details do not put one above the other. The first is fair treatment from the people you work with. For nearly all of human history, what your group thought of you decided who fed you, who backed you and who helped raise your children. Blame in front of everyone hits that directly, and it happens most weeks. In experiments, people who had been provoked and then met a small annoyance from somebody else turned on that somebody far harder. People who had been left in peace did not react to the same annoyance <a class="ref" href="https://cor.demismatch.com/corpus.html#e=10637" target="_blank" rel="noopener">[1]</a>. A pooled analysis of such experiments found the effect again and again: people take it out on someone who did nothing <a class="ref" href="https://cor.demismatch.com/corpus.html#e=10508" target="_blank" rel="noopener">[2]</a>. The spilled milk was the small annoyance.</p>
-        <p>Going over it keeps it alive. In one of these studies people brooded for eight hours between the insult and the annoyance, and they still took it out on the wrong person <a class="ref" href="https://cor.demismatch.com/corpus.html#e=10644" target="_blank" rel="noopener">[3]</a>. You replay your meeting until 23:00.</p>
-        <p>The second want is being needed. Yesterday was email and two status meetings. In an office where this was measured, stress rose with the time spent on email in an hour, and long email days were rated less productive <a class="ref" href="https://cor.demismatch.com/corpus.html#e=4649" target="_blank" rel="noopener">[4]</a>. Human work was done in small groups, by hand, with the result in plain sight <a class="ref" href="https://cor.demismatch.com/corpus.html#e=583" target="_blank" rel="noopener">[5]</a>. Yours leaves nothing you can point at. One account of low mood says it pulls your effort out of what does not pay <a class="ref" href="https://cor.demismatch.com/corpus.html#e=137" target="_blank" rel="noopener">[6]</a>, and that fits the evenings you sit there flat.</p>
-        <p>Work like this has a price over years. In a pooled set of studies, people with bad relations at work had more mental ill health later <a class="ref" href="https://cor.demismatch.com/corpus.html#e=4013" target="_blank" rel="noopener">[7]</a>. London civil servants who gave much and got little back were far more likely to be in poor mental shape years later <a class="ref" href="https://cor.demismatch.com/corpus.html#e=6176" target="_blank" rel="noopener">[8]</a>.</p>
-        <p>Your brother is downstream. Cancelling twice looks as if you have gone off people. The shed says otherwise: three people counted on your hands, and it was the best day of your year.</p>
-        <h4>What your habits are carrying</h4>
-        <p>Saying nothing in the meeting protects your job. The price is that he does it again, because it cost him nothing. The phone on the couch carries you past a quarrel you have not had. The price is the evening: your wife is on your list of things that are fine, and she is nowhere in yesterday. Cancelling on Jeroen saves the last of your energy. The price is that your own brother does not know there is a side to take.</p>
-        <h4>Why it locks in place</h4>
-        <p>He blames you, and you swallow it. You carry it home and go over it until bedtime. The kids get the part meant for him, and then you have nothing left for Jeroen. So nobody outside the house hears about it, and you walk into the next meeting alone. Promising yourself to be calmer with the kids works on the last step and leaves the first one running. Two things are fixed: you need this job, and he stays your manager. The plan stays inside both.</p>
-        <h4>Where to pull the thread first</h4>
-        <ol>
-          <li><strong>Keystone Lever:</strong> Take it back to him, once, in private, within two days. Ask for five minutes and say: "That number was not mine. When something looks wrong, come to me before the meeting." This goes first because anger ends when the person who caused it gives way. Across 175 studies, an apology was one of the strongest things that went with forgiving someone <a class="ref" href="https://cor.demismatch.com/corpus.html#e=10296" target="_blank" rel="noopener">[9]</a>. You may not get one. You will have stopped paying for his mistake at home.</li>
-          <li><strong>Supporting Guardrail:</strong> Go to dinner at Jeroen's this week, tired or not, and tell him about the meeting. Ask what he or the neighbours need built next. Help that somebody asked for brings more thanks than help they did not ask for, and the thanks carry into the next day's work <a class="ref" href="https://cor.demismatch.com/corpus.html#e=7950" target="_blank" rel="noopener">[10]</a>.</li>
-          <li><strong>What deliberately waits:</strong> Rules for the phone, parenting advice and looking for another job all wait. Once the meeting stops coming home with you, see what is left of the shouting.</li>
-          <li><strong>The 4-to-7-day test:</strong> If this is the engine, in the week after you have spoken to him small things at home stay small, and you stop replaying the meeting. If you said it, he heard it, and you are as flat as before, the second want is the stronger one. Then the next step is work that somebody you know is waiting for, starting with Jeroen's list.</li>
-        </ol>
-        <p>For the bigger picture of building a life that fits: <a href="/so-now-what/">https://demismatch.com/so-now-what/</a></p>
-        <h4>How we know</h4>
-        <ol class="refs">
-          <li>Pedersen WC, Gonzales C, Miller N (2000). The moderating effect of trivial triggering provocation on displaced aggression. Journal of Personality and Social Psychology 78(5):913-927. Tested many times. <a href="https://cor.demismatch.com/corpus.html#e=10637">Cor record 10637</a></li>
-          <li>Marcus-Newhall A, Pedersen WC, Carlson M, Miller N (2000). Displaced aggression is alive and well: a meta-analytic review. Journal of Personality and Social Psychology 78(4):670-689. Tested many times. <a href="https://cor.demismatch.com/corpus.html#e=10508">Cor record 10508</a></li>
-          <li>Bushman BJ, Bonacci AM, Pedersen WC, Vasquez EA, Miller N (2005). Chewing on it can chew you up: effects of rumination on triggered displaced aggression. Journal of Personality and Social Psychology 88(6):969-983. Tested many times. <a href="https://cor.demismatch.com/corpus.html#e=10644">Cor record 10644</a></li>
-          <li>Mark G, Iqbal ST, Czerwinski M, Johns P, Sano A (2016). Email duration, batching and self-interruption: patterns of email use on productivity and stress. Proceedings of the 2016 CHI Conference on Human Factors in Computing Systems. Tested. <a href="https://cor.demismatch.com/corpus.html#e=4649">Cor record 4649</a></li>
-          <li>van Vugt, M., Colarelli, S. M., &amp; Li, N. P. (2024). Digitally Connected, Evolutionarily Wired: An Evolutionary Mismatch Perspective on Digital Work. Organizational Psychology Review 14(3):403-424. <a href="https://cor.demismatch.com/corpus.html#e=583">Cor record 583</a></li>
-          <li>Nesse, Randolph M. (2000). Is Depression an Adaptation?. Archives of General Psychiatry 57(1):14. <a href="https://cor.demismatch.com/corpus.html#e=137">Cor record 137</a></li>
-          <li>Stansfeld S, Candy B (2006). Psychosocial work environment and mental health: a meta-analytic review. Scandinavian Journal of Work, Environment &amp; Health 32(6):443-462. Tested many times. <a href="https://cor.demismatch.com/corpus.html#e=4013">Cor record 4013</a></li>
-          <li>Kuper H, Singh-Manoux A, Siegrist J, Marmot M (2002). When reciprocity fails: effort-reward imbalance in relation to coronary heart disease and health functioning within the Whitehall II study. Occupational and Environmental Medicine 59(11):777-784. Tested. <a href="https://cor.demismatch.com/corpus.html#e=6176">Cor record 6176</a></li>
-          <li>Fehr R, Gelfand MJ, Nag M (2010). The road to forgiveness: a meta-analytic synthesis of its situational and dispositional correlates. Psychological Bulletin 136(5):894-914. Tested many times. <a href="https://cor.demismatch.com/corpus.html#e=10296">Cor record 10296</a></li>
-          <li>Lee HW, Bradburn J, Johnson RE, Lin SJ, Chang CD (2019). The benefits of receiving gratitude for helpers: A daily investigation of proactive and reactive helping at work. Journal of Applied Psychology 104(2):197-213. Tested. <a href="https://cor.demismatch.com/corpus.html#e=7950">Cor record 7950</a></li>
-        </ol>
-      </div>
-    </div>
-  </details>
-
-  <details class="fold">
-    <summary><span class="fb">Read a full example (2): three weeks after losing a husband</span><span class="fm">Recent loss, an empty house in the evening, a pill on offer &middot; 11 linked studies</span></summary>
-    <div class="fin convo">
-      <div class="turn person"><span class="who">What the person told it</span><p>My husband died suddenly three weeks ago, after 19 years together. I cannot eat properly. I wake at 4am reaching for him. I cry every evening and people keep asking if I should get on antidepressants. My sister Clara stays over two nights a week. Our neighbour Jan brings soup and walks the dog when I ask. The worst hours are 18:00 to 22:00 on the nights I am alone. The house is so quiet.</p></div>
-      <div class="turn bot decode"><span class="who">Example read &middot; 11 studies in Cor</span>
-        <p><strong>Pattern:</strong> Husband Gone -&gt; A House With Nobody Coming Home -&gt; 18:00 to 22:00 Alone -&gt; Broken Sleep and Half-Eaten Meals</p>
-        <h4>The short read</h4>
-        <p>Your husband died three weeks ago, and your body is doing what a human body does when its partner is gone. Clara and Jan are already doing the right thing. The evenings are worst because two losses meet there: he is gone, and the house you shared has nobody else in it. <strong>Missing someone this much is what kept people close to the few they could not live without, and crying is how a person calls others in.</strong> On the nights you are alone, nobody is there to hear it. Grief is not a disease <a class="ref" href="https://cor.demismatch.com/corpus.html#e=2358" target="_blank" rel="noopener">[1]</a>. Nothing you described points to a fault in the body; only a doctor can rule one out.</p>
-        <h4>What is driving this - and what is downstream</h4>
-        <p>The loss comes first, and nothing in this read tries to replace him. You slept, ate and worried together for 19 years, and your body runs on that. When couples were apart for only four to seven days, their sleep, stress hormone and mood all changed, more so in the one who stayed home <a class="ref" href="https://cor.demismatch.com/corpus.html#e=3683" target="_blank" rel="noopener">[2]</a>. Couples who slept side by side in a sleep lab had longer unbroken stretches of dream sleep than on their nights apart <a class="ref" href="https://cor.demismatch.com/corpus.html#e=3489" target="_blank" rel="noopener">[3]</a>. You wake at 4am and reach for him because his place in the bed was part of how you slept.</p>
-        <p>The second loss is the house. A home is a shelter and the place where your people come back to. Yours still has the roof and the bed. At 18:00, the hour he used to be there, nobody comes in. For nearly all of human history nobody went through this alone in a house. When an adult died in an Andaman camp, the whole camp wept over the body. The near relatives mourned for months, and friends wept with them again when it ended <a class="ref" href="https://cor.demismatch.com/corpus.html#e=1598" target="_blank" rel="noopener">[4]</a>. Among the Hadza of Tanzania, most people still share the place where they sleep <a class="ref" href="https://cor.demismatch.com/corpus.html#e=3520" target="_blank" rel="noopener">[5]</a>.</p>
-        <p>Eating follows from this. People eat more with friends than alone, and company of strangers does not do it <a class="ref" href="https://cor.demismatch.com/corpus.html#e=5984" target="_blank" rel="noopener">[6]</a>. Meals with family are larger than meals eaten alone <a class="ref" href="https://cor.demismatch.com/corpus.html#e=5985" target="_blank" rel="noopener">[7]</a>. On most evenings there is now no company at your table.</p>
-        <p>The crying is working as it should. After the loss of someone close, people report crying, sadness and a wish to be with others most of all <a class="ref" href="https://cor.demismatch.com/corpus.html#e=2587" target="_blank" rel="noopener">[8]</a>. In 41 countries, people who saw tears on a face wanted to help <a class="ref" href="https://cor.demismatch.com/corpus.html#e=3953" target="_blank" rel="noopener">[9]</a>. A tear needs somebody in the room.</p>
-        <p>Friends cannot fill his place. In a study of widowed people, the company of family and friends answered one kind of loneliness and left the missing partner as a loneliness of its own <a class="ref" href="https://cor.demismatch.com/corpus.html#e=4137" target="_blank" rel="noopener">[10]</a>. This week, only the first kind can be answered.</p>
-        <h4>What your habits are carrying</h4>
-        <p>You have no bad habits here. Clara, Jan and the dog are taking the strain, and so are you.</p>
-        <p>You were asked about antidepressants. A pill puts nobody in the house at 18:00. Where no fault in the body is the cause, the drug gets replaced by the real thing the signal asks for: people who need you and give back, in the house on the evenings you now spend alone. If you do start one, it comes down while those people come in, with a doctor, because closeness is hard to build under the influence. In a survey of 1,431 people taking them, 71 percent said they felt emotionally numb <a class="ref" href="https://cor.demismatch.com/corpus.html#e=4477" target="_blank" rel="noopener">[11]</a>. What gets called relapse after stopping is the original signal coming back, plus withdrawal. Stopping an antidepressant suddenly is dangerous, so never do that. Where a fault in the body is the cause, the drug may be treating a disease, and a doctor checks for one.</p>
-        <h4>Why it locks in place</h4>
-        <p>You are alone at 18:00, so you do not cook. You cry where nobody hears it, sleep badly, and wake at 4am to an empty bed. The next day you are too tired to call anyone, and people who love you think you want to be left in peace. So the next evening is empty too. Clara and Jan have homes of their own, and neither can be there every night. That is a real limit, and it means more than two people have to know which hours are the hard ones.</p>
-        <h4>Where to pull the thread first</h4>
-        <ol>
-          <li><strong>Keystone Lever:</strong> Fill 18:00 to 22:00 with a person, starting tomorrow. Tell Clara and Jan those exact hours. Ask Clara to arrive by 18:00 on her nights. Ask Jan to stay and eat the soup with you on one of the others. This goes first because those hours carry the crying, the skipped meal and the start of a bad night.</li>
-          <li><strong>Supporting Guardrail:</strong> Have one person, Clara if she is willing, keep the list of who comes when, so you do not have to ask each time. When one of his friends says "let me know if I can do anything", give that person an evening.</li>
-          <li><strong>What deliberately waits:</strong> His clothes, the paperwork, a decision about the house and any idea of being "over it" all wait. Grief has no deadline in this read.</li>
-          <li><strong>The 4-to-7-day test:</strong> On evenings with somebody in the house, you will eat more of your meal, and the hours until 22:00 will pass with someone who knew him. The grief will still be there. If you cannot keep food or water down, or the eating does not pick up in company, see a doctor this week.</li>
-        </ol>
-        <p>For the bigger picture of building a life that fits: <a href="/so-now-what/">https://demismatch.com/so-now-what/</a></p>
-        <h4>How we know</h4>
-        <ol class="refs">
-          <li>Stroebe M, Schut H, Stroebe W (2007). Health outcomes of bereavement. The Lancet 370(9603):1960-1973. Tested many times. <a href="https://cor.demismatch.com/corpus.html#e=2358">Cor record 2358</a></li>
-          <li>Diamond LM, Hicks AM, Otter-Henderson KD (2008). Every time you go away: changes in affect, behavior, and physiology associated with travel-related separations from romantic partners. Journal of Personality and Social Psychology 95(2):385-403. Tested. <a href="https://cor.demismatch.com/corpus.html#e=3683">Cor record 3683</a></li>
-          <li>Drews HJ, Wallot S, Brysch P, Berger-Johannsen H, Weinhold SL, Mitkidis P, Baier PC, Lechinger J, Roepstorff A, Göder R (2020). Bed-Sharing in Couples Is Associated With Increased and Stabilized REM Sleep and Sleep-Stage Synchronization. Frontiers in Psychiatry 11. Tested. <a href="https://cor.demismatch.com/corpus.html#e=3489">Cor record 3489</a></li>
-          <li>Radcliffe-Brown AR (1922). The Andaman Islanders: A Study in Social Anthropology. Tested. <a href="https://cor.demismatch.com/corpus.html#e=1598">Cor record 1598</a></li>
-          <li>Crittenden AN, Samson DR, Herlosky KN, Mabulla IA, Mabulla AZP, McKenna JJ (2018). Infant co-sleeping patterns and maternal sleep quality among Hadza hunter-gatherers. Sleep Health 4(6):527-534. Tested. <a href="https://cor.demismatch.com/corpus.html#e=3520">Cor record 3520</a></li>
-          <li>Ruddock HK, Brunstrom JM, Vartanian LR, Higgs S (2019). A systematic review and meta-analysis of the social facilitation of eating. The American Journal of Clinical Nutrition 110(4):842-861. Tested many times. <a href="https://cor.demismatch.com/corpus.html#e=5984">Cor record 5984</a></li>
-          <li>de Castro JM (1994). Family and friends produce greater social facilitation of food intake than other companions. Physiology &amp; Behavior 56(3):445-455. Tested. <a href="https://cor.demismatch.com/corpus.html#e=5985">Cor record 5985</a></li>
-          <li>Keller MC, Nesse RM (2006). The evolutionary significance of depressive symptoms: different adverse situations lead to different depressive symptom patterns. Journal of Personality and Social Psychology 91(2):316-330. Tested. <a href="https://cor.demismatch.com/corpus.html#e=2587">Cor record 2587</a></li>
-          <li>Zickfeld JH, van de Ven N, Pich O, Schubert TW, Berkessel JB, Pizarro JJ, et al. (2021). Tears evoke the intention to offer social support: a systematic investigation of the interpersonal effects of emotional crying across 41 countries. Journal of Experimental Social Psychology 95:104137. Tested many times. <a href="https://cor.demismatch.com/corpus.html#e=3953">Cor record 3953</a></li>
-          <li>Stroebe W, Stroebe M, Abakoumkin G, Schut H (1996). The role of loneliness and social support in adjustment to loss: A test of attachment versus stress theory. Journal of Personality and Social Psychology 70(6):1241-1249. Tested. <a href="https://cor.demismatch.com/corpus.html#e=4137">Cor record 4137</a></li>
-          <li>Read J, Williams J (2018). Adverse effects of antidepressants reported by a large international cohort: emotional blunting, suicidality, and withdrawal effects. Current Drug Safety 13(3):176-186. Tested. <a href="https://cor.demismatch.com/corpus.html#e=4477">Cor record 4477</a></li>
-        </ol>
-      </div>
-    </div>
-  </details>
-
-  <details class="fold">
-    <summary><span class="fb">Read a full example (3): a debt nobody knows about</span><span class="fm">Good job, three credit cards, a partner who has not been told &middot; 9 linked studies</span></summary>
-    <div class="fin convo">
-      <div class="turn person"><span class="who">What the person told it</span><p>I owe 9,400 on three credit cards and my partner does not know. I have a decent job and the rent gets paid. Yesterday I moved 60 from one card to another at lunch. In the evening a friend, Sam, asked me along to a birthday dinner and I said I was tired. In bed I checked the balances again, and then I bought a phone case I do not need. I lie awake over it most nights. My partner asked if something was wrong and I said work. When our boiler broke two years ago my brother lent us the money the same day and nobody made anything of it.</p></div>
-      <div class="turn bot decode"><span class="who">Example read &middot; 9 studies in Cor</span>
-        <p><strong>Pattern:</strong> A Debt Carried in Secret -&gt; Balances Checked in Bed -&gt; Small Buys for Relief -&gt; Sam, Your Partner and Your Brother Kept Out</p>
-        <h4>The short read</h4>
-        <p>Your job and your rent are fine, and your brother has already shown what he does when money runs short. What keeps you awake is a debt that you carry alone. The amount matters less than it feels at night. The secret does more, because it shuts out the people who could make it smaller. <strong>Worry about running short is what made people store, share and ask for help before the bad week came.</strong> Yours fires most nights, and nobody but you knows. Nothing you described points to a fault in the body; only a doctor can rule one out.</p>
-        <h4>What is driving this - and what is downstream</h4>
-        <p>The want that leads is having enough for what is ahead. It leads because of what was at stake: food in the bad weeks, for a person and for their children. It is also far from met. Three balances stand open, and no day ends with the matter closed. It explains the lunch transfer, the checking in bed, the lie to your partner and the dinner you turned down.</p>
-        <p>Debt goes with exactly this. In a Swedish survey of about 11,000 people, those who had fallen behind on payments were far more likely to say that anxiety bothered them <a class="ref" href="https://cor.demismatch.com/corpus.html#e=12156" target="_blank" rel="noopener">[1]</a>. In an American group followed to about age 40, pressure from debt collectors went with more distress, a bigger step than a year without work <a class="ref" href="https://cor.demismatch.com/corpus.html#e=12162" target="_blank" rel="noopener">[2]</a>. Running short also takes over your attention. People asked just before payday were more taken up with not having enough than people asked just after it <a class="ref" href="https://cor.demismatch.com/corpus.html#e=11773" target="_blank" rel="noopener">[3]</a>.</p>
-        <p>For nearly all of human history the store was the camp: people you knew, who could see what you had and who shared what they got. The Basarwa on the Nata River in Botswana put by less food than their neighbours and leaned more on giving and getting back <a class="ref" href="https://cor.demismatch.com/corpus.html#e=11758" target="_blank" rel="noopener">[4]</a>. In an experiment with strangers, sharing hardly happened while everyone had a steady income. It rose sharply once each person's luck went up and down on different days <a class="ref" href="https://cor.demismatch.com/corpus.html#e=11762" target="_blank" rel="noopener">[5]</a>. A bad month is the kind of trouble sharing was made for, and your brother's boiler money was exactly that.</p>
-        <p>The secret cuts you off from it. Shame makes people hide, and guilt makes them own up and repair <a class="ref" href="https://cor.demismatch.com/corpus.html#e=13444" target="_blank" rel="noopener">[6]</a>. You have been doing the first. Your partner already sees that something is wrong and has been told it is work.</p>
-        <p>Two things look like the cause here and are downstream. You are not bad with money in general: the rent is paid and you have a job. You also have not gone off your friends. You turned Sam down because dinner costs money and the true reason could not be said.</p>
-        <h4>What your habits are carrying</h4>
-        <p>Checking the balances at night does the job of keeping watch over a store that is too low. The price is sleep, and the number is the same in the morning. The phone case gives you a moment of getting something, at almost no effort, on a day that was all owing. The price is a few more on the card. In a study of 1,000 students, more time in short-video shops went with more compulsive buying four weeks later, most of all in those who shopped to feel better <a class="ref" href="https://cor.demismatch.com/corpus.html#e=11929" target="_blank" rel="noopener">[7]</a>. "Work" and "tired" keep the peace for an evening. The price is that your partner worries without knowing about what.</p>
-        <h4>Why it locks in place</h4>
-        <p>You owe, so you hide it. Because it is hidden, nobody can help, and you watch it alone at night. You sleep badly, buy something small, and the balance goes up. Then there is a little more to hide. A stricter budget, kept in secret, leaves the hiding in place, and the hiding is what keeps you alone with it. Two things are given: you owe 9,400, and your pay is what it is. The plan does not need more income.</p>
-        <h4>Where to pull the thread first</h4>
-        <ol>
-          <li><strong>Keystone Lever:</strong> Tell your partner this week, with the three balances on paper. Say the number first: "I owe 9,400 on three cards. I have been hiding it and I want us to look at it together." This goes first because every other step needs a second person. It will be a bad hour, and your partner has a right to be angry about the lie.</li>
-          <li><strong>Supporting Guardrail:</strong> Close the smallest account first, whole. In Singapore a charity paid off debts for 196 people on low incomes, and three months later fewer of them had symptoms of anxiety. Each account that was gone went with fewer symptoms. The amount paid made no difference by itself <a class="ref" href="https://cor.demismatch.com/corpus.html#e=1712" target="_blank" rel="noopener">[8]</a>.</li>
-          <li><strong>What deliberately waits:</strong> A five-year plan, a second job and a new app for budgets all wait. So does borrowing from your brother, until your partner knows. A far larger American trial bought up old medical debts for 83,401 people, and their mental health scores did not move <a class="ref" href="https://cor.demismatch.com/corpus.html#e=11788" target="_blank" rel="noopener">[9]</a>. Money arriving from a stranger is no promise of relief.</li>
-          <li><strong>The 4-to-7-day test:</strong> If the secret is the engine, in the week after you tell your partner you will check the balances by day, with someone next to you, and stop lying awake over them. If you have told and you still lie awake, the three open accounts are the stronger driver. Then the first one to close is this month's job, and a free debt advice service in your country is the next call.</li>
-        </ol>
-        <p>For the bigger picture of building a life that fits: <a href="/so-now-what/">https://demismatch.com/so-now-what/</a></p>
-        <h4>How we know</h4>
-        <ol class="refs">
-          <li>Dackehag M, Ellegard LM, Gerdtham UG, Nilsson T (2019). Debt and mental health: new insights about the relationship and the importance of the measure of mental health. European Journal of Public Health 29(3):488-493. Tested. <a href="https://cor.demismatch.com/corpus.html#e=12156">Cor record 12156</a></li>
-          <li>Rhodes AP, Dwyer RE, Houle JN (2025). Debt Collection Pressure and Mental Health: Evidence from a Cohort of U.S. Young Adults. Journal of Health and Social Behavior 66(1):38-56. Tested. <a href="https://cor.demismatch.com/corpus.html#e=12162">Cor record 12162</a></li>
-          <li>Carvalho LS, Meier S, Wang SW (2016). Poverty and economic decision-making: evidence from changes in financial resources at payday. American Economic Review 106(2):260-284. Tested. <a href="https://cor.demismatch.com/corpus.html#e=11773">Cor record 11773</a></li>
-          <li>Cashdan EA (1985). Coping with risk: reciprocity among the Basarwa of northern Botswana. Man (New Series) 20(3):454. Tested. <a href="https://cor.demismatch.com/corpus.html#e=11758">Cor record 11758</a></li>
-          <li>Kaplan HS, Schniter E, Smith VL, Wilson BJ (2012). Risk and the evolution of human exchange. Proceedings of the Royal Society B: Biological Sciences 279(1740):2930-2935. Tested. <a href="https://cor.demismatch.com/corpus.html#e=11762">Cor record 11762</a></li>
-          <li>Tangney JP, Stuewig J, Mashek DJ (2007). Moral emotions and moral behavior. Annual Review of Psychology 58(1):345-372. <a href="https://cor.demismatch.com/corpus.html#e=13444">Cor record 13444</a></li>
-          <li>Liu Y, Zheng D (2026). Short-video shopping as maladaptive emotion regulation: a three-wave longitudinal study of compulsive buying and psychological distress among university students. Frontiers in Psychiatry 17. Tested. <a href="https://cor.demismatch.com/corpus.html#e=11929">Cor record 11929</a></li>
-          <li>Ong Q, Theseira W, Ng IYH (2019). Reducing debt improves psychological functioning and changes decision-making in the poor. Proceedings of the National Academy of Sciences 116(15):7244-7249. Tested. <a href="https://cor.demismatch.com/corpus.html#e=1712">Cor record 1712</a></li>
-          <li>Kluender R, Mahoney N, Wong F, Yin W (2024). The effects of medical debt relief: evidence from two randomized experiments. Quarterly Journal of Economics 140(2):1187-1241. Tested. <a href="https://cor.demismatch.com/corpus.html#e=11788">Cor record 11788</a></li>
-        </ol>
-      </div>
-    </div>
-  </details>
-<!-- demos:end -->
-
-  <details class="fold">
-    <summary><span class="fb">A baby, a good partner, and still exhausted</span><span class="fm">The opening of a read &middot; 1 linked study</span></summary>
-    <div class="fin convo">
-      <div class="turn person"><span class="who">What the person told it</span><p>I have a baby and a good partner, and I am still exhausted all the time.</p></div>
-      <div class="turn bot"><span class="who">Decode Talk</span><p>Two adults were never the setup. In small-scale societies where researchers timed who holds and feeds infants, mothers give about half of the care and other people give the rest, often older siblings. Among the Efe, others give 60% of the care a baby gets at 18 weeks.</p><p>Your exhaustion is an accurate reading of a job built for a camp and done by two.</p>
-        <ol class="src"><li>Kramer KL (2024). Allocare. Human Behavioral Ecology, ch. 12. <a href="https://cor.demismatch.com/corpus.html#e=2324">Cor record 2324</a></li></ol>
-      </div>
-    </div>
-  </details>
-
-  <details class="fold">
-    <summary><span class="fb">Alone in a city of millions</span><span class="fm">The opening of a read &middot; 1 linked study</span></summary>
-    <div class="fin convo">
-      <div class="turn person"><span class="who">What the person told it</span><p>I live in a city of millions and I feel completely alone.</p></div>
-      <div class="turn bot"><span class="who">Decode Talk</span><p>Your brain counts the people who know you, and the numbers back it. Across 148 studies following 308,849 people for seven and a half years, people with stronger social ties were 50% more likely to survive, a gap the authors put in the range of quitting smoking.</p><p>Measures that took in many kinds of ties at once predicted survival best. Whether someone lived alone predicted least. Strangers on the street add nothing to the count.</p>
-        <ol class="src"><li><span class="gr ma">Tested many times</span> Holt-Lunstad J, Smith TB, Layton JB (2010). Social Relationships and Mortality Risk. PLoS Medicine. <a href="https://cor.demismatch.com/corpus.html#e=463">Cor record 463</a></li></ol>
-      </div>
-    </div>
-  </details>
-
-  <details class="fold">
-    <summary><span class="fb">An hour of scrolling every night</span><span class="fm">The opening of a read &middot; 3 linked studies</span></summary>
-    <div class="fin convo">
-      <div class="turn person"><span class="who">What the person told it</span><p>I scroll for an hour every night and feel worse after.</p></div>
-      <div class="turn bot"><span class="who">Decode Talk</span><p>When 143 students cut Facebook, Instagram and Snapchat to 10 minutes a day each for three weeks, their loneliness and depression scores fell compared with students who carried on. When 1,661 adults were paid to switch Facebook off for four weeks, they spent more time with friends and family and reported a small rise in well-being.</p><p>A review of ten experiments with 4,674 people found short breaks alone change nothing overall. A break takes the feed away and puts nothing in its place. That fits what Cor reads: the feed stands in for something, and what is missing does the harm. So a decode asks what that hour of the evening stands in for.</p>
-        <ol class="src"><li><span class="gr re">Tested</span> Hunt MG et al. (2018). No More FOMO. <a href="https://cor.demismatch.com/corpus.html#e=2024">Cor record 2024</a></li><li><span class="gr re">Tested</span> Allcott H et al. (2020). The Welfare Effects of Social Media. <a href="https://cor.demismatch.com/corpus.html#e=2006">Cor record 2006</a></li><li><span class="gr ma">Tested many times</span> Lemahieu L et al. (2025). Social media abstinence, a meta-analysis. Scientific Reports. <a href="https://cor.demismatch.com/corpus.html#e=2009">Cor record 2009</a></li></ol>
-      </div>
-    </div>
-  </details>
-
-  <p class="exnav"><a href="#full-examples" data-ex="3">Another full example: a debt nobody knows about &rarr;</a><a href="#examples" data-ex="0">Close and go back to the examples</a></p>
-</div>
-</section>
 
 <section aria-labelledby="how-h">
   <h2 class="ey" id="how-h">How it works</h2>
   <ol class="steps">
     <li><i>1</i><b>You say what is going on</b><span>One sentence is enough. Type it or say it out loud.</span></li>
     <li><i>2</i><b>It asks at most five questions</b><span>Each one comes from what you just said. Answer in your own words, or tap one of the answers it offers.</span></li>
-    <li><i>3</i><b>You get your first read, free</b><span>What is behind it, said plainly, with the studies linked.</span></li>
-    <li><i>4</i><b>The full read, if you want it</b><span>The whole map: how it came about, what each small thing you said stands for, your own part, and what to do first and with whom. Then 3 follow-up questions.</span></li>
+    <li><i>3</i><b>You get your first read, free</b><span>What is behind it, said plainly, with a link to the evidence in Cor, and one thing you can do now.</span></li>
+    <li><i>4</i><b>The full read, if you want it</b><span>Every mismatch, what the small things you said show, how your brain weighs it, your own part, and what to do this week. Then 3 follow-up questions and a PDF to keep.</span></li>
   </ol>
   <p class="small"><a href="./how-it-works/">How it works, step by step</a></p>
 </section>
@@ -351,7 +111,7 @@
     <div class="fin">
       <h3>What Decode Talk is</h3>
       <p>Decode Talk is not a therapy chatbot. A therapist is a stranger paid to listen, and a therapy chatbot is software that imitates one. Both stand in for someone who has known you for years, and neither can be that person.</p>
-      <p>Decode Talk works from the science. You describe what is going on in your life. It finds what the research says about a situation like yours, explains it with the studies attached, and turns it into what you can see and do differently. Then the conversation ends.</p>
+      <p>Decode Talk works from the science. You describe what is going on in your life. It finds what the research says about a situation like yours, explains it with a link to the evidence, and turns it into what you can see and do differently. Then the conversation ends.</p>
       <h3>What therapy does and where we differ</h3>
       <p>Therapy helps a modest amount. Part of the reason is simple: once a week a real person listens to you, and being heard by a real person makes anyone feel better. Therapists also give people things to work on. But the work is almost always aimed at the person: your thoughts, your "self-esteem" as therapy calls it, how you react. When it is aimed at your life, it rarely goes far enough, and it almost never starts from what a human being is built for. Since the 1980s far more people have been treated for depression, and depression is as common as it was.</p>
       <ol class="src"><li><span class="gr ma">Tested many times</span> Jorm AF, Patten SB, Brugha TS, Mojtabai R (2017). Has increased provision of treatment reduced the prevalence of common mental disorders? World Psychiatry. <a href="https://cor.demismatch.com/corpus.html#e=2945">Cor record 2945</a></li><li><span class="gr ma">Tested many times</span> Ormel J, Hollon SD, Kessler RC, Cuijpers P, Monroe SM (2022). More treatment but no less depression: the treatment-prevalence paradox. Clinical Psychology Review. <a href="https://cor.demismatch.com/corpus.html#e=3242">Cor record 3242</a></li></ol>
@@ -360,7 +120,7 @@
       <p>People say this work needs human intuition. Intuition is the weak point. Your gut feeling about another person is made for people you have known for years. A therapist has to use it on a stranger they see for an hour a week, and all they know is what that stranger tells them. The research backs this up. In studies that compare a clinician's judgment with a simple formula, the formula does better, and that is true for experienced clinicians too. Followed over years, therapists' results stay the same or slip a little. Only one clinic that made its therapists track every client and practise on purpose saw them improve, and barely.</p>
       <ol class="src"><li><span class="gr ma">Tested many times</span> Grove WM, Zald DH, Lebow BS, Snitz BE, Nelson C (2000). Clinical versus mechanical prediction: a meta-analysis. Psychological Assessment. <a href="https://cor.demismatch.com/corpus.html#e=6901">Cor record 6901</a></li><li><span class="gr ma">Tested many times</span> Ægisdóttir S and others (2006). The Meta-Analysis of Clinical Judgment Project: Fifty-Six Years of Accumulated Research on Clinical Versus Statistical Prediction. The Counseling Psychologist. <a href="https://cor.demismatch.com/corpus.html#e=6902">Cor record 6902</a></li><li><span class="gr re">Tested</span> Goldberg SB, Rousmaniere T and others (2016). Do psychotherapists improve with time and experience? A longitudinal analysis of outcomes in a clinical setting. Journal of Counseling Psychology. <a href="https://cor.demismatch.com/corpus.html#e=6904">Cor record 6904</a></li><li><span class="gr re">Tested</span> Germer S and others (2022). Does practice really make perfect? A longitudinal analysis of the relationship between therapist experience and therapy outcome: A replication of Goldberg, Rousmaniere, et al. (2016). Journal of Counseling Psychology. <a href="https://cor.demismatch.com/corpus.html#e=6905">Cor record 6905</a></li><li><span class="gr re">Tested</span> Goldberg SB, Babins-Wagner R and others (2016). Creating a climate for therapist improvement: A case study of an agency focused on outcomes and deliberate practice. Psychotherapy. <a href="https://cor.demismatch.com/corpus.html#e=6908">Cor record 6908</a></li></ol>
       <h3>Objectivity</h3>
-      <p>No reading of a person is fully objective. But one person's intuition and the scientific method are far apart. An AI on its own repeats what it picked up online, where pop psychology and bro science outnumber research. Decode Talk works from Cor, a collection of peer-reviewed studies graded by how strong the evidence is. Every claim it makes comes with the study behind it, so you can check it yourself.</p>
+      <p>No reading of a person is fully objective. But one person's intuition and the scientific method are far apart. An AI on its own repeats what it picked up online, where pop psychology and bro science outnumber research. Decode Talk works from Cor, a collection of peer-reviewed studies graded by how strong the evidence is. Every point it makes links to the system in Cor it rests on, with all the findings under it and how strong each one is, so you can check it yourself.</p>
       <h3>Danger</h3>
       <p>If a message reads as someone being at risk of harming themselves or someone else, Decode Talk stops, gives the helpline for their country, and does not charge for the conversation. Someone in danger needs a real person right away.</p>
       <h3>Ending</h3>
@@ -382,28 +142,5 @@
 </section>
 </main>
 <footer class="ft"><p>AI made this page from Cor. General information, not medical advice. Part of <a href="https://demismatch.com">Demismatch</a>.</p><p class="ft-dt"><a href="https://demismatch.com/decode-talk/">Decode Talk</a></p></footer>
-<script>
-// The examples in full: a card or link opens one under the cards, the others stay out of sight. #ex-1 to #ex-6 open one directly.
-(function(){
-  var box=document.getElementById('full-examples'),folds=box.querySelectorAll('details.fold');
-  box.classList.add('js');
-  function show(n){
-    var open=folds[n-1];
-    folds.forEach(function(f){f.open=f===open});
-    box.classList.toggle('on',!!open);
-    box.querySelector('.exnav [data-ex="3"]').hidden=n===3;
-    history.replaceState(null,'',open?'#ex-'+n:'#examples');
-    (open||document.getElementById('examples')).scrollIntoView();
-    if(open)open.querySelector('summary').focus({preventScroll:true});
-  }
-  folds.forEach(function(f){f.querySelector('summary').addEventListener('click',function(e){e.preventDefault();show(0)})});
-  document.addEventListener('click',function(e){
-    var a=e.target.closest('[data-ex]');
-    if(a){e.preventDefault();show(Number(a.dataset.ex))}
-  });
-  function fromHash(){var m=location.hash.match(/^#ex-([1-6])$/);if(m)show(Number(m[1]))}
-  addEventListener('hashchange',fromHash);fromHash();
-})();
-</script>
 </body>
 </html>
