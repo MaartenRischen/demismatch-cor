@@ -39,6 +39,7 @@
 .rd-pld summary::-webkit-details-marker{display:none}
 .rd-pld summary::after,.rd-pld .rd-sum::after{content:"";flex:none;width:8px;height:8px;margin-right:4px;border:solid currentColor;border-width:0 1.8px 1.8px 0;transform:translateY(-2px) rotate(45deg)}.rd-pld[open] summary::after{transform:translateY(2px) rotate(225deg)}
 .rd-pld>p:not(.rd-sum),.rd-bd .rd-pld>p:not(.rd-sum){margin:0 0 8px;font-size:.95rem;line-height:1.45}
+.rd-fl2,.rd-bd>.rd-fl2{border-top:1px solid var(--rule);margin:10px 0 0;padding:10px 0 0;font-size:.95rem;line-height:1.4}.rd-fl2+.rd-pld{border-top:0;margin-top:0}.rd-fl2+.rd-pld summary,.rd-fl2+.rd-pld .rd-sum{min-height:42px;padding-top:4px}.rd-fl2+.rd-cor{margin-top:4px}
 .rd-pld ul{list-style:none;margin:0;padding:0 0 10px}
 .rd-pld li{padding:4px 0;margin:0;font:400 .92rem/1.4 var(--serif);color:var(--dim)}
 .rd .rd-pld li a,.rd-after .rd-pld li a{color:inherit;text-decoration:underline;text-decoration-color:rgba(45,107,107,.35);text-underline-offset:2px}
@@ -77,7 +78,7 @@
 .rd-sysl{border-bottom:1px solid var(--rule);margin-bottom:10px}.rd-sysl h4{margin:10px 0 4px;font:600 1rem/1.3 var(--serif)}.rd-refs .rd-sysl p{font-size:.95rem;line-height:1.42;margin-bottom:5px}.rd-refs .rd-sysl p:last-child{margin-bottom:14px}
 /* what comes with the full read, blurred: filler of the same length, never the real text */
 .rd-dim{user-select:none;-webkit-user-select:none;pointer-events:none}
-.rd-dim .rd-vs,.rd-dim .rd-wy,.rd-dim .rd-sys,.rd-dim .rd-cor,.rd-dim .rd-pld,.rd-dim.rd-pl .rd-bd>p,.rd-dim.rd-ok .rd-bd>p,.rd-dim.rd-own .rd-bd>p,.rd-dim .rd-ch,.rd-dim.rd-ab>p,.rd-dim .rd-in,.rd-dim .rd-scale,.rd-dim .rd-ways section>*,.rd-dim .rd-pl p,.rd-dim.rd-ideal>*,.rd-dim.rd-st div>*,.rd-blur{filter:blur(5px)}
+.rd-dim .rd-vs,.rd-dim .rd-wy,.rd-dim .rd-sys,.rd-dim .rd-cor,.rd-dim .rd-pld,.rd-dim .rd-fl2,.rd-dim.rd-pl .rd-bd>p,.rd-dim.rd-ok .rd-bd>p,.rd-dim.rd-own .rd-bd>p,.rd-dim .rd-ch,.rd-dim.rd-ab>p,.rd-dim .rd-in,.rd-dim .rd-scale,.rd-dim .rd-ways section>*,.rd-dim .rd-pl p,.rd-dim.rd-ideal>*,.rd-dim.rd-st div>*,.rd-blur{filter:blur(5px)}
 .rd-dim .rd-pl .rd-pld p{filter:none}
 .rd-blur{user-select:none;-webkit-user-select:none}
 .rd-land{animation:rd-in .6s ease-out}@keyframes rd-in{from{opacity:.25;filter:blur(4px)}}
@@ -115,7 +116,7 @@
   .rd-title{font-size:9pt;color:#6d4a44;margin:0 0 6px}.rd-title b{display:block;font:600 22pt/1.2 var(--serif);color:#3a1218}
   .rd-stick,.rd-keep,.rd-gx,.rd-noprint{display:none!important}
   .rd-ways,.rd-scale,.rd-st section,.rd-ro a,.rd-vs,.rd-ideal,.rd-ab{break-inside:avoid}
-  .rd-b{break-inside:auto;-webkit-box-decoration-break:clone;box-decoration-break:clone}.rd-b p,.rd-vs,.rd-b li,.rd-src,.rd-cor,.rd-pld>p{break-inside:avoid;orphans:3;widows:3}.rd-pld summary{break-after:avoid;min-height:0}.rd-pld summary::after{display:none}
+  .rd-b{break-inside:auto;-webkit-box-decoration-break:clone;box-decoration-break:clone}.rd-b p,.rd-vs,.rd-b li,.rd-src,.rd-cor,.rd-pld>p{break-inside:avoid;orphans:3;widows:3}.rd-pld summary{break-after:avoid;min-height:0}.rd-fl2{break-after:avoid}.rd-pld summary::after{display:none}
   .rd-pt,.rd-tag,.rd-b h3{break-after:avoid}
   .rd-b{display:block;position:relative}.rd-n{position:absolute;left:14px;top:14px}.rd-b:has(>.rd-n){padding-left:52px}
   .rd-ar{break-before:avoid;break-after:avoid}

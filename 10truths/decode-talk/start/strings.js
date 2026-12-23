@@ -21,6 +21,15 @@ window.DT_STRINGS = {
    "I don't know"
   ]
  },
+ "label": {
+  "head": "The word {{name}}",
+  "head_more": "The words {{name}}",
+  "one": "{{name}} is psychiatry's name for a set of symptoms often seen together.",
+  "no_fault": "No fault in the body has been shown behind it.",
+  "no_faults": "No fault in the body has been shown behind them.",
+  "disease": "A disease is a fault in the body, found or not yet found, and whoever claims one has to show it.",
+  "psychosis": "Psychosis is psychiatry's name for a set of symptoms often seen together. Whoever calls it a disease has to show the fault. Where a fault is found, such as an infection, a tumour, a drug or antibodies attacking the brain, the person is sick. Every first episode goes to a search for a fault first."
+ },
  "med": {
   "head": "What you take",
   "full": "Where no fault in the body is the cause, the drug gets replaced by the real thing, such as people who need you and give back. The drug comes down while the real thing comes in, because the real thing is hard to build under the influence. The taper is not a rule for every medication. Where stopping suddenly is biologically dangerous, as with certain drugs and alcohol, never stop suddenly, and do it with a doctor. Where no fault is the cause, the imbalance is the drug itself, and \"relapse\" after stopping is the original signal returning plus withdrawal. Where a fault is the cause, the drug may be treating a disease."
@@ -121,11 +130,11 @@ window.DT_STRINGS = {
   ],
   "science_get_mis": [
    "The {{n}} mismatches",
-   "Where the world we live in now leaves this need unmet."
+   "Where the world we live in now differs from the one humans evolved with."
   ],
   "science_get_mis_one": [
    "The mismatch",
-   "Where the world we live in now leaves this need unmet."
+   "Where the world we live in now differs from the one humans evolved with."
   ],
   "science_get_now": [
    "What it does now",
@@ -148,7 +157,6 @@ window.DT_STRINGS = {
    "What your brain is really after",
    "The need under what you want, and what settles it."
   ],
-  "get_after_standin": "The real thing, and what is standing in for it now.",
   "world_get_after": [
    "What their brains are really after",
    "The need under it, and what settles it."
@@ -159,21 +167,21 @@ window.DT_STRINGS = {
   ],
   "get_small": [
    "What the small things show",
-   "{{list}}. What each one says about your life."
+   "{{list}}. A few lines on each."
   ],
   "world_get_small": [
    "What the small things show",
-   "{{list}}. What each one says about it."
+   "{{list}}. A few lines on each."
   ],
   "get_small_more": "{{list}} and {{n}} more",
-  "get_small_plain": "The things you mentioned in passing, and what each one says.",
+  "get_small_plain": "The things you mentioned in passing, and a few lines on each.",
   "get_part": [
    "Your own part",
-   "What you do that keeps it going, and what is already good."
+   "What you do in it yourself, and what is already good."
   ],
   "get_part_own": [
    "Your own part",
-   "What you do that keeps it going."
+   "What you do in it yourself."
   ],
   "get_part_fits": [
    "What already matches",
@@ -181,11 +189,11 @@ window.DT_STRINGS = {
   ],
   "world_get_part": [
    "What they get right, and what they leave out",
-   "Where it gives people what they need, and what it costs them."
+   "Where it gives people what they need, and where it doesn't."
   ],
   "world_get_part_own": [
    "What they leave out",
-   "What it costs the people in it."
+   "Where it doesn't give people what they need."
   ],
   "world_get_part_fits": [
    "What they get right",
@@ -206,11 +214,11 @@ window.DT_STRINGS = {
   "get_real_ideal": "Made for the life you told us about. Next to it, your life in an ideal world.",
   "world_get_real": [
    "{{N}} more things you can do",
-   "How to get what is good in it without the rest."
+   "What you can do with this yourself."
   ],
   "world_get_real_one": [
    "One more thing you can do",
-   "How to get what is good in it without the rest."
+   "What you can do with this yourself."
   ],
   "science_get_real": [
    "{{N}} more things to look at yourself",
@@ -286,7 +294,9 @@ window.DT_STRINGS = {
   "life": "Your life",
   "world_life": "Life now",
   "science_life": "Life now",
-  "cor": "Cor {{code}}, {{name}}: {{n}} studies",
+  "filed_first": "The evidence for this is filed in Cor, our atlas of more than 15,000 studies, under:",
+  "filed": "The evidence for this is filed in Cor under:",
+  "cor": "{{code}}, {{name}}: {{n}} studies",
   "pillars": "Cor holds {{n}} studies on {{about}}. This is a brief selection of the main ones.",
   "pillars_link": "Click the link for the full list.",
   "safe": "For your safety",

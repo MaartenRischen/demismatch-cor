@@ -4,7 +4,8 @@
 window.DT_READ = (() => {
   'use strict';
   const T = () => window.DT_STRINGS.read;
-  const fill = (s, v) => String(s).replace(/\{\{(\w+)\}\}/g, (_, k) => (v[k] == null ? '' : v[k]));
+  // {{N}} is a number with a capital: only where the line begins with it. In another language it can stand in the middle.
+  const fill = (s, v) => String(s).replace(/\{\{(\w+)\}\}/g, (_, k, at) => { const x = k === 'N' && at && v.n != null ? v.n : v[k]; return x == null ? '' : x; });
   const el = (tag, cls, ...kids) => {
     const e = document.createElement(tag);
     if (cls) e.className = cls;
@@ -31,23 +32,23 @@ window.DT_READ = (() => {
 
   // Text of a read: paragraphs, and "This week:" in bold where an answer ends with it.
   const paras = (t, cls = '') => String(t || '').split(/\n+/).filter(Boolean).map((x) => {
-    const m = x.match(/^(This week|Today|Tomorrow):/);
+    const m = x.match(/^(This week|Today|Tomorrow):/) || (document.documentElement.lang !== 'en' && x.match(/^\p{Lu}[\p{L}' ]{2,22}:/u));
     return el('p', cls, m ? el('b', '', m[0]) : null, m ? x.slice(m[0].length) : x);
   });
   const go = (url, text, dim) => { if (dim || !url) return el('u', '', text); const a = el('a', '', text); a.href = url; a.target = '_blank'; a.rel = 'noopener'; return a; };
   const part = (title, icon) => el('h2', 'rd-pt', icon ? svg(ICON[icon]) : null, el('span', '', title));
   const arrow = () => { const a = el('div', 'rd-ar', svg('<svg width="18" height="20" viewBox="0 0 18 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2v14M4 11l5 6 5-6"/></svg>')); a.setAttribute('aria-hidden', 'true'); return a; };
 
-  // The studies under a system, in the form of the decode pages (DT-122, DP-070 to DP-072 and DP-085). At every mention the line with the number of
-  // studies stands in view and opens the fixed short list (DT-122). On paper the list is printed the first time only (rd-ag). The list comes from the server as it is.
+  // The studies under a system, in the form of the decode pages (DT-123; DP-070 to DP-072, DP-084, DP-085 and DP-088). At every mention: where the
+  // evidence is filed (the first time in a read, first = 2, with what Cor is), and under it the line with the number of studies, which opens the fixed short list. On paper the list is printed the first time only (rd-ag). The list comes from the server as it is.
   function record(c, first, dim) {
     if (!c) return null;
     const line = fill(T().cor, { code: c.s, name: c.name, n: num(c.n) });
-    const cls = 'rd-pld' + (first ? '' : ' rd-ag');
-    if (dim) return el('div', cls, el('p', 'rd-sum', line));
-    if (!c.studies || !c.studies.length) return el('p', 'rd-cor', go(c.url, line));
-    return el('details', cls, el('summary', '', line), el('p', '', fill(T().pillars, { n: num(c.n), about: c.about }) + ' ', go(c.all, T().pillars_link)),
-      el('ul', '', c.studies.map((s) => el('li', '', go(s.url, s.by + ' ' + s.year + '. ' + s.title), s.journal ? [' ', el('i', '', s.journal)] : null))));
+    const cls = 'rd-pld' + (first ? '' : ' rd-ag'), lead = el('p', 'rd-fl2', first === 2 ? T().filed_first : T().filed);
+    if (dim) return [lead, el('div', cls, el('p', 'rd-sum', line))];
+    if (!c.studies || !c.studies.length) return [lead, el('p', 'rd-cor', go(c.url, line))];
+    return [lead, el('details', cls, el('summary', '', line), el('p', '', fill(T().pillars, { n: num(c.n), about: c.about }) + ' ', go(c.all, T().pillars_link)),
+      el('ul', '', c.studies.map((s) => el('li', '', go(s.url, s.by + ' ' + s.year + '. ' + s.title), s.journal ? [' ', el('i', '', s.journal)] : null))))];
   }
   const page = (l) => (l ? el('p', 'rd-lk', go(l.url, l.title), ' ' + l.line) : null);
   const box = (cls, ...kids) => el('section', 'rd-b ' + cls, el('div', 'rd-bd', ...kids));
@@ -56,7 +57,7 @@ window.DT_READ = (() => {
     return el('section', 'rd-b' + (i ? '' : ' rd-big'), el('div', 'rd-n', String(i + 1)), el('div', 'rd-bd',
       el('span', 'rd-tag', i ? T().tag : T().tag_first), el('h3', '', p.title),
       el('div', 'rd-vs', el('p', '', el('b', '', T().evolved), p.then), el('p', '', el('b', '', o.life), p.now)),
-      el('div', 'rd-wy', paras(p.why), i || !p.first ? null : paras(p.first)), p.card ? el('p', 'rd-sys', el('b', '', p.card.plain), ' ' + p.card.age) : null, record(p.card, o.list(p), p.dim), p.dim ? null : page(p.link)));
+      el('div', 'rd-wy', paras(p.why), i || !p.first || o.alone ? null : paras(p.first)), p.card ? el('p', 'rd-sys', el('b', '', p.card.plain), ' ' + p.card.age) : null, record(p.card, o.list(p), p.dim), p.dim ? null : page(p.link)));
   }
   function scale(p) {
     const s = svg('<svg class="rd-scale" viewBox="0 -2 372 228" role="img"><path d="M186 46V214M156 218H216" stroke="#3a1218" stroke-width="7" stroke-linecap="round" fill="none"/><path d="M76 72L296 34" stroke="#3a1218" stroke-width="6" stroke-linecap="round"/><circle cx="186" cy="53" r="9" fill="#dca93a"/><path d="M76 72L30 146H122Z" stroke="#3a1218" stroke-width="2.4" fill="none" stroke-linejoin="round"/><path d="M22 146Q76 178 130 146Z" fill="#3a1218"/><path d="M296 34L250 108H342Z" stroke="#3a1218" stroke-width="2.4" fill="none" stroke-linejoin="round"/><path d="M242 108Q296 140 350 108Z" fill="#3a1218"/><rect x="50" y="111" width="52" height="34" rx="5" fill="#dca93a" stroke="#3a1218" stroke-width="2"/><rect x="281" y="87" width="30" height="20" rx="5" fill="#dca93a" stroke="#3a1218" stroke-width="2"/><text x="76" y="198" text-anchor="middle" font-size="16" font-weight="600" fill="#3a1218"></text><text x="76" y="217" text-anchor="middle" font-size="16" fill="#3a1218"></text><text x="296" y="162" text-anchor="middle" font-size="16" font-weight="600" fill="#3a1218"></text><text x="296" y="181" text-anchor="middle" font-size="16" fill="#3a1218"></text></svg>');
@@ -88,36 +89,41 @@ window.DT_READ = (() => {
     const out = [], add = (key, src, make) => out.push([key, src, make]);
     const { door, get } = v, science = door === 'science';
     const listed = new Set();
-    const first = (p) => { const s = p && p.card && !p.dim && p.card.s; if (!s || listed.has(s)) return Boolean(p && p.dim); listed.add(s); return true; };
+    const first = (p) => { const s = p && p.card && !p.dim && p.card.s; if (!s || listed.has(s)) return Boolean(p && p.dim); listed.add(s); return listed.size === 1 ? 2 : true; };
     const wrap = (p, node) => { if (p.dim) { node.classList.add('rd-dim'); node.setAttribute('aria-hidden', 'true'); } return node; };
     const head = (k, icon, ar) => add('h-' + k, [door, k], () => (ar ? el('div', '', arrow(), part(label(door, k), icon)) : part(label(door, k), icon)));
     const plain = (k, p, cls, extra) => { const l = first(p); add(k, [p, l], () => wrap(p, box(cls || 'rd-pl', paras(p.text), extra ? extra(p) : null, record(p.card, l, p.dim), p.dim ? null : page(p.link)))); };
     const all = v.part !== 'rest';
 
     if (all) add('msg', [v.count, get('answer')], () => el('p', 'rd-msg', message(door, v.count, get('answer'))));
+    if (v.label && all && door !== 'situation') add('label', v.label, () => named(v.label));
     if (science) for (const k of ['answer', 'then', 'now']) { const p = get(k); if (p && (all || p.dim)) { head(k); plain(k, p); } }
     // A mismatch keeps the number it had in the free read, also where that one is not drawn again.
     const ms = v.m.map((s, i) => [get('m:' + s), i]).filter((x) => x[0]);
     if (ms.length && all) add('h-m', [v.count, door], () => part(many(label(door, 'm_one'), label(door, 'm_many'), ms.length)));
-    ms.forEach(([p, i]) => { if (!all && !p.dim) return; const l = first(p); add('m:' + p.s, [p, i, l], () => wrap(p, mismatch(p, i, { life: label(door, 'life'), list: () => l }))); });
+    ms.forEach(([p, i]) => { if (!all && !p.dim) return; const l = first(p); add('m:' + p.s, [p, i, l], () => wrap(p, mismatch(p, i, { life: label(door, 'life'), alone: ms.length === 1, list: () => l }))); });
     const sf = get('safe');
     if (sf && (all || sf.dim)) add('safe', sf, () => box('rd-pl rd-care', el('h3', '', T().safe), paras(sf.text)));
     const ask = get('ask');
     if (ask && (all || ask.dim)) { add('h-ask', ask.head, () => part(ask.head)); plain('ask', ask); }
+    if (v.label && all && door === 'situation') add('label', v.label, () => named(v.label));
     if (v.small.length) { head('small'); const ps = v.small.map(get).filter(Boolean); add('small', ps, () => { const n = box('rd-pl rd-sm', ps.map((p) => { const b = [el('h3', '', p.said), ...paras(p.means)]; if (p.dim) b.slice(1).forEach((x) => { x.classList.add('rd-blur'); x.setAttribute('aria-hidden', 'true'); }); return b; })); return n; }); }
     const tp = get('topics');
     if (tp) add('topics', tp, () => wrap(tp, el('section', 'rd-ab', el('b', '', T().about), el('p', 'rd-ch', tp.main.map((t) => chip(t, true)), tp.also.map((t) => chip(t))), el('p', '', tp.text))));
     const af = get('after');
-    if (af) { head('after', 'after', true); plain('after', af); }
+    // A read about the world speaks of "their brains"; when the text says "your brain", the heading over it does too.
+    const whose = (p) => (door === 'world' && /\byou\b|\byour brain\b/i.test(p.text || '') ? 'situation' : door);
+    const headOf = (p, k) => { const d = whose(p); add('h-' + k, [d, k], () => el('div', '', arrow(), part(label(d, k), k))); };
+    if (af) { headOf(af, 'after'); plain('after', af); }
     const sc = get('scale');
     if (sc) {
-      head('weigh', 'weigh', true);
+      headOf(sc, 'weigh');
       const l = first(sc);
       add('scale', [sc, l], () => wrap(sc, el('div', '', el('p', 'rd-in', label(door, 'weighs') + ' ' + sc.question), scale(sc), el('div', 'rd-ways', way(sc.a, true), way(sc.b)), box('rd-pl', paras(sc.text), record(sc.card, l, sc.dim)))));
     }
     const tk = get('takes');
     if (tk || v.med) { head('takes'); add('takes', [tk, v.med], () => { const n = box('rd-pl', tk ? paras(tk.text) : null, v.med ? medicine(v.med) : null); return tk ? wrap(tk, n) : n; }); }
-    for (const [k, cls] of [['fits', 'rd-ok'], ['own', 'rd-own']]) { const p = get(k); if (p) { head(k); plain(k, p, cls); } }
+    for (const [k, cls] of [['fits', 'rd-ok'], ['own', 'rd-own']]) { const p = get(k); if (p) { const d = whose(p); add('h-' + k, [d, k], () => part(label(d, k))); plain(k, p, cls); } }
     const ag = get('against');
     if (ag) { head('against'); plain('against', ag); }
     const id = get('ideal');
@@ -127,22 +133,26 @@ window.DT_READ = (() => {
     if (v.more) add('more', v.more, () => el('div', '', part(T().more), el('div', 'rd-ro', v.more.map((l) => { const a = go(l.url, ''); a.append(el('b', '', l.title), el('span', '', l.line)); return a; }))));
     return out;
   }
+  // What a label and a disease are: fixed text, whole and open.
+  const named = (b) => box('rd-pl rd-care', el('h3', '', b.head), paras(b.text));
   // The fixed text, whole and folded (DT-094, DT-110).
   const medicine = (t) => el('details', 'rd-fold', el('summary', '', T().med_head), el('p', 'rd-med', t));
 
   // The free read: the first mismatch whole, the names of the others, the answer to what they asked, one thing to do.
   function free(f) {
     const out = [], add = (key, src, make) => out.push([key, src, make]), science = f.door === 'science';
-    const listed = new Set(), first = (p) => { const s = p && p.card && p.card.s; if (!s || listed.has(s)) return false; listed.add(s); return true; };
+    const listed = new Set(), first = (p) => { const s = p && p.card && p.card.s; if (!s || listed.has(s)) return false; listed.add(s); return listed.size === 1 ? 2 : true; };
     const answer = f.head.find((p) => p.t === 'answer');
     if (f.ready || science) add('f-msg', [f.m.length, answer], () => el('p', 'rd-msg', message(f.door, f.m.length, answer)));
+    if (f.label && f.door !== 'situation') add('f-label', f.label, () => named(f.label));
     if (science) for (const p of f.head) { const l = first(p); add('f-h-' + p.t, p.t, () => part(label('science', p.t))); add('f-' + p.t, [p, l], () => box('rd-pl', paras(p.text), record(p.card, l), page(p.link))); }
     if (f.m.length && f.ready) add('f-h', f.m.length, () => part(many(label(f.door, 'm_one'), label(f.door, 'm_many'), f.m.length)));
     const whole = f.m.filter((p) => p.why), rest = f.m.filter((p) => !p.why);
-    whole.forEach((p, i) => { const l = first(p); add('f-m:' + p.s, [p, l], () => mismatch(p, i, { life: label(f.door, 'life'), list: () => l })); });
+    whole.forEach((p, i) => { const l = first(p); add('f-m:' + p.s, [p, l], () => mismatch(p, i, { life: label(f.door, 'life'), alone: f.m.length === 1, list: () => l })); });
     if (rest.length && f.ready) add('f-rest', rest, () => el('ol', 'rd-lock', rest.map((p, i) => el('li', '', el('i', '', String(whole.length + i + 1)), el('b', '', p.title)))));
     if (f.safe) add('f-safe', f.safe, () => box('rd-pl rd-care', el('h3', '', T().safe), paras(f.safe.text)));
     if (f.ask) { const l = first(f.ask); add('f-ask', [f.ask, l], () => box('rd-pl rd-care', el('h3', '', f.ask.head), paras(f.ask.text), record(f.ask.card, l), page(f.ask.link))); }
+    if (f.label && f.door === 'situation') add('f-label', f.label, () => named(f.label));
     if (f.med) { add('f-h-takes', 1, () => part(T().takes)); add('f-takes', f.med, () => box('rd-pl', medicine(f.med))); }
     if (f.step) {
       add('f-h-step', 1, () => part(label(f.door, 'one_step')));
@@ -161,7 +171,7 @@ window.DT_READ = (() => {
     if (has.has('now')) row('ideal', 'get_now');
     if (o.others) row('get-mis', o.others === 1 ? 'get_mis_one' : 'get_mis', n(o.others));
     if (has.has('scale')) row('weigh', 'get_weigh', o.scale ? { a: o.scale[0], b: o.scale[1] } : {}, o.scale ? '' : lines('get_weigh_plain'));
-    if (has.has('after')) row('after', 'get_after', {}, o.standin ? lines('get_after_standin') : '');
+    if (has.has('after')) row('after', 'get_after');
     if (o.smalls) { const two = o.small.join(', '); row('get-small', 'get_small', { list: o.smalls > o.small.length ? fill(lines('get_small_more'), { list: two, n: words(o.smalls - o.small.length) }) : o.small.join(' and ') }, o.small.length ? '' : lines('get_small_plain')); }
     if (f.door !== 'science' && (has.has('own') || has.has('fits'))) row('get-part', has.has('own') && has.has('fits') ? 'get_part' : has.has('own') ? 'get_part_own' : 'get_part_fits');
     if (has.has('against')) row('get-part', 'get_against');
@@ -181,6 +191,6 @@ window.DT_READ = (() => {
         groups.map(([k, h]) => { const l = b.all.filter((x) => x.state === k); return l.length ? [el('h4', '', h), l.map((x) => el('p', '', go('https://cor.demismatch.com/mechanism.html#' + x.s, x.plain + '.'), x.why ? ' ' + x.why : ''))] : null; })));
   }
   // An answer to a follow-up question. listed: the systems whose studies stand in the read above already.
-  const answer = (a, listed) => box('rd-pl rd-fq', paras(a.text), a.med ? medicine(a.med) : null, record(a.card, a.card && !listed.has(a.card.s)), page(a.link));
+  const answer = (a, listed) => box('rd-pl rd-fq', paras(a.text), a.label ? [el('h3', '', a.label.head), ...paras(a.label.text)] : null, a.med ? medicine(a.med) : null, record(a.card, a.card && !listed.has(a.card.s)), page(a.link));
   return { full, free, offer, getRows, basis, answer, part, record, el, fill, num, words, Words, many };
 })();

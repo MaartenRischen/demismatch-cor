@@ -284,14 +284,14 @@
 
   // -- the read --------------------------------------------------------------------------------------------------------
   function pieces(all) {
-    const free = all.find((i) => i.t === 'free'), basis = all.find((i) => i.t === 'basis'), med = all.find((i) => i.t === 'med');
+    const free = all.find((i) => i.t === 'free'), basis = all.find((i) => i.t === 'basis'), med = all.find((i) => i.t === 'med'), label = all.find((i) => i.t === 'label');
     const real = new Map(all.filter((i) => i.t === 'pc').map((i) => [i.key, i.p]));
     const fillers = new Map(((free && free.filler) || []).map((p) => [p.key, p]));
     const get = (k) => real.get(k) || fillers.get(k) || null;
     const count = (kind) => { const mine = [...real.keys()].filter((k) => k.startsWith(kind + ':')), theirs_ = [...fillers.keys()].filter((k) => k.startsWith(kind + ':')); const l = kind === 'small' && mine.length ? mine : [...new Set([...mine, ...theirs_])]; return l.sort((a, b) => a.split(':')[1] - b.split(':')[1]); };
     const m = free ? free.m.map((p) => p.s) : [];
     const more = get('more');
-    return { door: (view && view.door) || me.door, get, m, count: free ? free.m.length : 0, small: count('small'), steps: count('step'), more: more ? more.links : null, med: med ? med.text : '', basis, free };
+    return { door: (view && view.door) || me.door, get, m, count: free ? free.m.length : 0, small: count('small'), steps: count('step'), more: more ? more.links : null, med: med ? med.text : '', label: label ? { head: label.head, text: label.text } : null, basis, free };
   }
   // The systems whose studies stand in the read already: a follow-up answer shows one small link for them.
   const listedIn = (v) => new Set([...v.m.map((s) => v.get('m:' + s)), ...['answer', 'then', 'now', 'ask', 'after', 'scale', 'fits', 'own', 'against'].map(v.get)].filter((p) => p && p.card && !p.dim).map((p) => p.card.s));
@@ -368,7 +368,7 @@
     else if (misses < 2 && (me.unsent || st === 'thinking' || (talking && !view)) && !finished) flow.push(['busy', 1, () => work(T.chat.reading)]);
 
     if (!stop && v.free && !finished && !reading) {
-      flow.push(framed('freeread', 'rd', R.free({ ...v.free, med: v.med })));
+      flow.push(framed('freeread', 'rd', R.free({ ...v.free, med: v.med, label: v.label })));
       if (hasFree && st === 'free_ready') {
         if (v.free.offer) flow.push(['offer', [v.free.offer, paying], () => offer(v.free)]);
         if (view.redos > 0 && !me.unsent) flow.push(['wrong', view.redos, wrongBox]);
