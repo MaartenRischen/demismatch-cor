@@ -303,14 +303,14 @@
   const offer = (f) => R.offer(f, payButton('pay'), [T.free.pay_line + ' ', link('../refunds.html', T.free.pay_back), ' ' + T.free.pay_cant + ' ', link('mailto:help@demismatch.com?subject=Decode%20Talk%20for%20%245', T.free.pay_five)]);
   // Too little told for a decode (DT-124): where the block would stand, a box to tell more. The read is made again with it.
   function tellMore() {
-    const t = el('textarea'); t.rows = 6; t.maxLength = 20000; t.setAttribute('aria-label', T.free.thin_head); t.value = me.draft || '';
+    const t = el('textarea'); t.rows = 6; t.setAttribute('aria-label', T.free.thin_head); t.value = me.draft || '';
     t.addEventListener('input', () => { grow(t); keep({ draft: t.value }); });
     return el('section', 'dt-ask dt-more', el('h2', '', T.free.thin_head), el('p', '', T.free.thin), el('p', '', T.free.thin_what), el('div', 'dt-box', t), el('div', 'dt-under', btn('dt-btn go', T.free.thin_send, () => say(t.value))), el('p', 'dt-note', T.chat.privacy_short));
   }
   // Under the free read: what is wrong with it, in their words. The read is made again with it (DT: "Something wrong? Say it").
   function wrongBox() {
     const open = btn('dt-chip quiet', T.free.box, () => { open.hidden = true; form.hidden = false; t.focus(); });
-    const t = el('textarea'); t.rows = 3; t.maxLength = 20000; t.setAttribute('aria-label', T.free.box_hint); t.value = me.draft || '';
+    const t = el('textarea'); t.rows = 3; t.setAttribute('aria-label', T.free.box_hint); t.value = me.draft || '';
     t.addEventListener('input', () => { grow(t); keep({ draft: t.value }); });
     const form = el('div', 'dt-ask', el('p', '', T.free.box_hint), el('div', 'dt-box', t), el('div', 'dt-under', btn('dt-btn go', T.free.box_send, () => say(t.value))));
     form.hidden = !me.draft; open.hidden = !form.hidden;
@@ -492,7 +492,7 @@
       return [head, ask(q.q, el('div', 'dt-opts', chips))];
     });
     const note = el('textarea');
-    note.id = 'wide-note'; note.rows = 2; note.value = me.wideNote || ''; note.maxLength = 4000;
+    note.id = 'wide-note'; note.rows = 2; note.value = me.wideNote || '';
     note.setAttribute('aria-label', T.wide.note);
     note.addEventListener('input', () => { grow(note); keep({ wideNote: note.value }); });
     const miss = el('div', 'dt-err');
@@ -571,7 +571,7 @@
     const ticked = $('consent') && $('consent').checked;
     if (!on) { dock.replaceChildren(); return; }
     const t = el('textarea');
-    t.id = 'box'; t.rows = innerWidth < 560 ? 2 : 1; t.value = me.draft || ''; t.maxLength = 20000;
+    t.id = 'box'; t.rows = innerWidth < 560 ? 2 : 1; t.value = me.draft || '';
     t.placeholder = first || back_ || (asks && q.aside) ? T.chat.box : asks ? T.chat.box_answer : T.followup.box;
     t.setAttribute('aria-label', t.placeholder);
     t.addEventListener('input', () => { grow(t); keep({ draft: t.value }); });
