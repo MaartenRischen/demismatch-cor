@@ -141,6 +141,8 @@
   <p class="small">Not therapy and not medical advice. In a crisis, contact a doctor or a crisis line. <a href="privacy.html">Privacy</a>, <a href="terms.html">terms</a> and <a href="refunds.html">refunds</a></p>
 </section>
 </main>
+<script>/* somebody who comes back here has a conversation on this device: the button says so */
+try { const m = JSON.parse(localStorage.getItem('dt.talk.1')); if (m && m.id) document.querySelectorAll('a.btn[href="./start/"]').forEach((a) => { a.textContent = 'Go on where you were'; }); } catch (_) { /* the button stays as it is */ }</script>
 <footer class="ft"><p>AI made this page from Cor. General information, not medical advice. Part of <a href="https://demismatch.com">Demismatch</a>.</p><p class="ft-dt"><a href="https://demismatch.com/decode-talk/">Decode Talk</a></p></footer>
 </body>
 </html>

@@ -73,7 +73,7 @@ window.DT_READ = (() => {
   const way = (w, on) => el('section', on ? 'rd-on' : '', el('h3', '', w.name), el('b', '', T().brings), el('p', '', w.brings), el('b', '', T().costs), el('p', '', w.costs), on ? el('em', '', T().pick) : null);
   const step = (p, i) => el('section', '', el('i', '', String(i + 1)), el('div', '', el('h3', '', p.do), paras(p.how), p.say ? el('p', 'rd-say', el('b', '', T().say + ':'), ' "' + p.say + '"') : null, p.or ? el('p', 'rd-or', el('b', '', T().or + ':'), ' ' + p.or) : null));
   const GROUP = { Safety: 'body', Food: 'body', Health: 'body', Sex: 'kin', Partner: 'kin', Family: 'kin', Belonging: 'ppl', Standing: 'ppl', Reciprocity: 'ppl', Resources: 'have', Home: 'have', Information: 'know', Skills: 'know' };
-  const chip = (t, on) => el('span', 'rd-g-' + (GROUP[t] || 'have') + (on ? ' rd-on' : ''), t);
+  const chip = (t, on) => el('span', 'rd-g-' + (GROUP[t] || 'have') + (on ? ' rd-on' : ''), (T().topics || {})[t] || t);
 
   const label = (door, k) => T()[door + '_' + k] || T()[k];
   function message(door, n, answer, thin) {
@@ -96,6 +96,8 @@ window.DT_READ = (() => {
     const plain = (k, p, cls, extra) => { const l = first(p); add(k, [p, l], () => wrap(p, box(cls || 'rd-pl', paras(p.text), extra ? extra(p) : null, record(p.card, l, p.dim), p.dim ? null : page(p.link)))); };
     const all = v.part !== 'rest';
 
+    const sf = get('safe');
+    if (sf && sf.today && all) add('today', sf, () => today(sf));
     if (all) add('msg', [v.count, get('answer')], () => el('p', 'rd-msg', message(door, v.count, get('answer'))));
     if (v.label && all && door !== 'situation') add('label', v.label, () => named(v.label));
     if (science) for (const k of ['answer', 'works', 'then', 'old', 'now']) { const p = get(k); if (p && (all || p.dim)) { head(k); plain(k, p); } }
@@ -104,8 +106,7 @@ window.DT_READ = (() => {
     if (ms.length && all) add('h-m', [v.count, door], () => part(many(label(door, 'm_one'), label(door, 'm_many'), ms.length)));
     const more = () => { const p = get('deep'); if (!p || (!all && !p.dim)) return; const l = first(p); add('deep', [p, l], () => wrap(p, box('rd-pl', el('h3', '', T().deep), paras(p.text), record(p.card, l, p.dim)))); };
     ms.forEach(([p, i], at) => { if (!all && !p.dim) { if (!at) more(); return; } const l = first(p); add('m:' + p.s, [p, i, l], () => wrap(p, mismatch(p, i, { life: label(door, 'life'), alone: ms.length === 1, list: () => l }))); if (!at) more(); });
-    const sf = get('safe');
-    if (sf && (all || sf.dim)) add('safe', sf, () => box('rd-pl rd-care', el('h3', '', T().safe), paras(sf.text)));
+    if (sf && !sf.today && (all || sf.dim)) add('safe', sf, () => box('rd-pl rd-care', el('h3', '', T().safe), paras(sf.text)));
     const ask = get('ask');
     if (ask && (all || ask.dim)) { add('h-ask', ask.head, () => part(ask.head)); plain('ask', ask); }
     const wh = get('whole');
@@ -134,7 +135,7 @@ window.DT_READ = (() => {
     if (id) { head('ideal', 'ideal', true); add('ideal', id, () => wrap(id, el('section', 'rd-ideal', el('small', '', T().ideal_aside), paras(id.text)))); }
     const steps = v.steps.map((k) => [get(k), Number(k.split(':')[1])]).filter((x) => x[0]);
     if (steps.length) { head('steps', 'real', true); steps.forEach(([p, i]) => { if (all || p.dim) add('step:' + i, [p, i], () => wrap(p, el('div', 'rd-st', step(p, i)))); }); }
-    if (v.more) add('more', v.more, () => el('div', '', part(T().more), el('div', 'rd-ro', v.more.map((l) => { const a = go(l.url, ''); a.append(el('b', '', l.title), el('span', '', l.line)); return a; }))));
+    if (v.more) add('more', v.more, () => el('div', '', part(T().more), document.documentElement.lang === 'en' ? null : el('p', '', T().more_english), el('div', 'rd-ro', v.more.map((l) => { const a = go(l.url, ''); a.append(el('b', '', l.title), el('span', '', l.line)); return a; }))));
     return out;
   }
   // What a label and a disease are: fixed text, whole and open.
@@ -142,11 +143,15 @@ window.DT_READ = (() => {
   // The fixed text, whole and folded (DT-094, DT-110).
   const medicine = (t) => el('details', 'rd-fold', el('summary', '', T().med_head), ...paras(t, 'rd-med'));
 
+  // A doctor today (DT-128): one quiet line above the read, without a heading, and no part of what the page makes.
+  const today = (p) => el('p', 'rd-today', T().today_lead + ' ' + p.today + ' ' + T().today_not + (p.now ? '' : ' ' + T().today_worse));
+
   // The free read: the first mismatch whole, the names of the others, the answer to what they asked, one thing to do.
   function free(f) {
     const out = [], add = (key, src, make) => out.push([key, src, make]), science = f.door === 'science';
     const listed = new Set(), first = (p) => { const s = p && p.card && p.card.s; if (!s || listed.has(s)) return false; listed.add(s); return listed.size === 1 ? 2 : true; };
     const answer = f.head.find((p) => p.t === 'answer');
+    if (f.safe && f.safe.today) add('f-today', f.safe, () => today(f.safe));
     if (f.ready || science) add('f-msg', [f.m.length, answer], () => el('p', 'rd-msg', message(f.door, f.m.length, answer, f.thin)));
     if (f.label && f.door !== 'situation') add('f-label', f.label, () => named(f.label));
     if (science) for (const p of f.head) { const l = first(p); add('f-h-' + p.t, p.t, () => part(label('science', p.t))); add('f-' + p.t, [p, l], () => box('rd-pl', paras(p.text), record(p.card, l), page(p.link))); }
@@ -154,7 +159,7 @@ window.DT_READ = (() => {
     const whole = f.m.filter((p) => p.why), rest = f.m.filter((p) => !p.why);
     whole.forEach((p, i) => { const l = first(p); add('f-m:' + p.s, [p, l], () => mismatch(p, i, { life: label(f.door, 'life'), alone: f.m.length === 1, thin: f.thin, list: () => l })); });
     if (rest.length && f.ready) add('f-rest', rest, () => el('ol', 'rd-lock', rest.map((p, i) => el('li', '', el('i', '', String(whole.length + i + 1)), el('b', '', p.title)))));
-    if (f.safe) add('f-safe', f.safe, () => box('rd-pl rd-care', el('h3', '', T().safe), paras(f.safe.text)));
+    if (f.safe && !f.safe.today) add('f-safe', f.safe, () => box('rd-pl rd-care', el('h3', '', T().safe), paras(f.safe.text)));
     if (f.ask) { const l = first(f.ask); add('f-ask', [f.ask, l], () => box('rd-pl rd-care', el('h3', '', f.ask.head), paras(f.ask.text), record(f.ask.card, l), page(f.ask.link))); }
     if (f.label && f.door === 'situation') add('f-label', f.label, () => named(f.label));
     if (f.med) { add('f-h-takes', 1, () => part(T().takes)); add('f-takes', f.med, () => box('rd-pl', medicine(f.med))); }

@@ -26,6 +26,8 @@
   const inEnglish = () => { for (const k of Object.keys(T)) delete T[k]; Object.assign(T, JSON.parse(EN)); tr.clear(); back.clear(); document.documentElement.lang = 'en'; };
   const API = String(window.DECODE_TALK_API || '/api/decode-talk').replace(/\/$/, '');
   const KEY = 'dt.talk.1';
+  // The page goes to what is new by itself. The browser's own memory of the place came after that and left a paid wait out of sight (W-08, W-15).
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   const $ = (id) => document.getElementById(id);
   const fill = (s, v) => String(s).replace(/\{\{(\w+)\}\}/g, (_, k) => (v[k] == null ? '' : v[k]));
   const el = (tag, cls, ...kids) => {
@@ -51,7 +53,7 @@
   const wanted = DOORS.includes(asked.get('door')) ? asked.get('door') : me.door || 'situation';
   if (!me.id) me.door = 'situation';
 
-  let v = 0, view = null, items = new Map(), wantOptions = '', noOptions = '', notice = '', restarting = false, paying = false, opened = null, kept = false;   // kept: this page opened with a conversation from before
+  let v = 0, view = null, items = new Map(), wantOptions = '', noOptions = '', notice = '', broken = asked.has('cancelled'), restarting = false, paying = false, opened = null, kept = false;   // kept: this page opened with a conversation from before
 
   // -- the server ------------------------------------------------------------------------------------------------
   async function call(path, body, ms = 12000) {
@@ -319,8 +321,9 @@
 
   // "14:20 tomorrow", in the visitor's own time.
   function clock(ms) {
-    const d = new Date(ms), t = d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-    return t + (d.toDateString() === new Date().toDateString() ? ' today' : ' tomorrow');
+    const d = new Date(ms), l = document.documentElement.lang || 'en', today = d.toDateString() === new Date().toDateString();
+    const t = d.toLocaleTimeString(l === 'en' ? [] : l, { hour: '2-digit', minute: '2-digit' });
+    return t + ' ' + new Intl.RelativeTimeFormat(l, { numeric: 'auto' }).format(today ? 0 : 1, 'day');
   }
   // What stands at the top of the window stays there while something above it opens, closes or goes.
   function steady(f) {
@@ -375,13 +378,15 @@
     const wideq = all.find((i) => i.t === 'wideq');
     const openWide = () => { keep({ wide: true }); history.pushState({ wide: 1 }, ''); draw(); scrollTo(0, 0); };
 
-    if (me.unsent && !(folded && st === 'free_ready')) flow.push(['unsent', me.unsent.cid, () => bubble(me.unsent.text || (me.unsent.wide ? T.chat.wide : T.chat.vague_said), me.unsent.picked || me.unsent.hard || me.unsent.wide)]);
+    const lastMe = all.filter((i) => i.t === 'me').pop(), there = Boolean(me.unsent && me.unsent.text && lastMe && !all.some((i) => i.t === 'q' && i.n > lastMe.n) && [me.unsent.text, tr.get(me.unsent.text)].includes(lastMe.text));
+    if (me.unsent && !there && !(folded && st === 'free_ready')) flow.push(['unsent', me.unsent.cid, () => bubble(me.unsent.text || (me.unsent.wide ? T.chat.wide : T.chat.vague_said), me.unsent.picked || me.unsent.hard || me.unsent.wide)]);
     if (!stop && (st === 'reading_free' || reading) && view && view.busy) flow.push(waiting(reading));
     else if (misses < 2 && (me.unsent || st === 'thinking' || (talking && !view)) && !finished) flow.push(['busy', 1, () => work(T.chat.reading)]);
 
     // Somebody who comes back lands on the read from before, and sees there how to begin another one.
     if (kept && !stop && !reading && (finished || (hasFree && st === 'free_ready'))) flow.push(['saved', 1, () => el('div', 'dt-ask dt-saved', el('p', '', T.chat.saved), btn('dt-btn', T.chat.saved_new, startOver))]);
     if (!stop && v.free && !finished && !reading) {
+      if (broken && hasFree && st === 'free_ready') flow.push(['saved', ['pay', paying], () => el('div', 'dt-ask dt-saved', el('p', '', T.free.pay_cancelled), payButton())]);
       flow.push(framed('freeread', 'rd', R.free({ ...v.free, med: v.med, label: v.label })));
       if (hasFree && st === 'free_ready') {
         if (v.free.thin) { if (v.free.last) flow.push(['nomore', 1, () => el('p', 'dt-note', T.free.thin_last)]); else if (!me.unsent) flow.push(['tellmore', 1, tellMore]); }
@@ -421,7 +426,7 @@
     else if (wideq && st === 'asking' && !me.unsent) flow.push(['widemain', 1, () => el('div', '', el('div', 'dt-q', T.wide.main), el('div', 'dt-under', btn('dt-btn go', T.wide.main_button, openWide), btn('dt-chip quiet', T.wide.main_talk, () => say(T.wide.main_talk, { picked: true }))))]);
     const err = all.find((i) => i.t === 'error');
     if (err && !(view && view.busy)) flow.push(['err', [err.text, reading, err.over], () => (err.over ? el('div', 'dt-err', T.error.read_failed_twice + ' ' + (err.refunded ? T.error.refund_sent : T.error.refund_not_sent)) : el('div', 'dt-err', reading ? T.error.read_failed : err.text, el('br'), btn('dt-btn go', T.error.again, again)))]);
-    if (notice) flow.push(['notice', notice, () => el('div', 'dt-err', notice)]);
+    if (notice && !broken) flow.push(['notice', notice, () => el('div', 'dt-err', notice)]);
     if (restarting) tail.push(['restart', 1, () => el('div', 'dt-ask', el('p', '', T.chat.menu_restart_ask), el('div', 'dt-under', btn('dt-btn go', T.chat.menu_restart_yes, () => {
       const old = me;
       restarting = false; notice = '';
@@ -455,7 +460,7 @@
     if (sig === onPaper) return;
     onPaper = sig;
     const listed = listedIn(v);
-    box.replaceChildren(el('p', 'rd-title', el('b', '', T.read.paper_title), fill(T.read.paper_line, { date: new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) })),
+    box.replaceChildren(el('p', 'rd-title', el('b', '', T.read.paper_title), fill(T.read.paper_line, { date: new Date().toLocaleDateString(document.documentElement.lang === 'en' ? 'en-GB' : document.documentElement.lang, { day: 'numeric', month: 'long', year: 'numeric' }) })),
       el('article', 'rd', el('div', 'rd-fl', R.full(v).map((b) => b[2]()))),
       ...(says.length ? [el('div', 'rd-after', R.part(T.followup.head), says.map((s) => { const q = all.find((i) => i.id === 'me:' + s.id.slice(4)); const n = [el('div', 'rd-talk', el('p', 'rd-me', q ? q.text : '')), R.answer(s, listed)]; if (s.card) listed.add(s.card.s); return n; }))] : []),
       R.basis(v.basis, door),
@@ -532,7 +537,7 @@
     if (restarting) return;
     const q = all.filter((i) => i.t === 'q').pop();
     const say_ = all.filter((i) => i.t === 'say').pop();
-    const target = me.unsent && !hasFree ? 'unsent'
+    const target = me.unsent && !hasFree && drawn.has('unsent') ? 'unsent'
       : st === 'asking' && q ? q.id
       : st === 'reading_free' ? 'waitfree'
       : st === 'free_ready' && !reading ? 'freeread'
@@ -553,6 +558,7 @@
   const MIC = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v4M8 21h8"/></svg>';
   const agreed = () => { const c = $('consent'); if (!c || c.checked) return true; $('consent-miss').hidden = false; c.focus(); return false; };
   let dockSig = '';
+  const flatly = (s) => String(s).toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
   function drawDock() {
     const dock = $('dock');
     const st = view ? view.status : 'new';
@@ -583,7 +589,7 @@
     m.setAttribute('aria-pressed', String(Boolean(mic)));
     const s = btn('dt-btn go', T.chat.send, go);
     s.id = 'send';
-    const kids = [el('div', 'dt-box', t, m, s)];
+    const kids = [el('div', 'dt-box', t, m, s)], none = (o) => flatly(o) === flatly(T.chat.options_none);
     if (micNote) kids.push(el('div', 'dt-priv', micNote));
     const hide = () => { wantOptions = ''; noOptions = q.id; drawDock(); };
     if (showOpts && q.unit) {
@@ -598,8 +604,8 @@
       const on = new Set();
       const send_ = btn('dt-btn go', T.chat.send_tapped, () => { if (on.size) say(q.options.filter((o) => on.has(o)).join(' / '), { picked: true }); });
       send_.disabled = true;
-      kids.push(el('div', 'dt-priv', T.chat.many), el('div', 'dt-opts' + (short ? ' two' : ''), q.options.map((o) => { const b = btn('dt-chip', o, () => { if (on.has(o)) on.delete(o); else on.add(o); b.setAttribute('aria-pressed', String(on.has(o))); send_.disabled = !on.size; }); b.setAttribute('aria-pressed', 'false'); return b; })), el('div', 'dt-under', send_, btn('dt-chip quiet', T.chat.options_none, () => say(T.chat.options_none, { picked: true }))));
-    } else if (showOpts) kids.push(el('div', 'dt-opts', q.options.map((o) => btn('dt-chip', o, () => say(o, { picked: true }))), btn('dt-chip quiet', T.chat.options_none, () => { if (q.open) return say(T.chat.options_none, { picked: true }); hide(); $('box').focus(); })));
+      kids.push(el('div', 'dt-priv', T.chat.many), el('div', 'dt-opts' + (short ? ' two' : ''), q.options.filter((o) => !none(o)).map((o) => { const b = btn('dt-chip', o, () => { if (on.has(o)) on.delete(o); else on.add(o); b.setAttribute('aria-pressed', String(on.has(o))); send_.disabled = !on.size; }); b.setAttribute('aria-pressed', 'false'); return b; })), el('div', 'dt-under', send_, btn('dt-chip quiet', T.chat.options_none, () => say(T.chat.options_none, { picked: true }))));
+    } else if (showOpts) kids.push(el('div', 'dt-opts', q.options.filter((o) => !none(o)).map((o) => btn('dt-chip', o, () => say(o, { picked: true }))), btn('dt-chip quiet', T.chat.options_none, () => { if (q.open) return say(T.chat.options_none, { picked: true }); hide(); $('box').focus(); })));
     if (showOpts && q.open) kids.push(...kids.splice(0, micNote ? 2 : 1));   // who taps gets the answers first and the box to type under them
     if (asks && !q.aside) kids.push(el('div', 'dt-under', opts && !q.open ? btn('dt-chip', showOpts ? T.chat.options_hide : T.chat.options, () => { if (showOpts) hide(); else { noOptions = ''; wantOptions = q.id; drawDock(); } }) : null, btn('dt-chip quiet', T.chat.skip, () => say(T.chat.skipped, { picked: true }))));
     if (first) {
@@ -633,9 +639,8 @@
 
   // Back from the payment page.
   const cs = asked.get('paid');
-  if (asked.has('cancelled')) notice = T.free.pay_cancelled;
   if (asked.has('paid') || asked.has('door') || asked.has('cancelled')) history.replaceState(null, '', location.pathname);
-  kept = Boolean(me.id && !cs);
+  kept = Boolean(me.id && !cs && !broken);
   draw();
   if (me.id && cs) { paying = true; call('/talk/' + me.id + '/paid', { checkoutSessionId: cs }, 20000).catch(() => {}).finally(() => { paying = false; look(); }); }
   if (me.id) look(); else if (me.unsent) send(me.unsent);
