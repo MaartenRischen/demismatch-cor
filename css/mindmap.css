@@ -50,6 +50,17 @@ body[data-page="mindmap"] .masthead { margin-bottom: 0; }
 }
 .mm-caption b { color: var(--oxblood); font-weight: 600; }
 
+/* the title: read out on every screen, shown from 960px up, inside the page frame (audit of 24 Dec 2026) */
+.mm-head { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+@media (min-width: 960px) {
+  .mm-main.mm-main { flex: none; display: flex; flex-direction: column; box-sizing: border-box; padding-top: 40px; }
+  .mm-head { position: static; width: 100%; height: auto; overflow: visible; clip-path: none; box-sizing: border-box; max-width: var(--frame, 1240px); margin: 0 auto; padding: 0 var(--gut, 16px) 8px; }
+  .mm-head h1 { margin: 0 0 10px; font: 500 var(--t-h1, 3.4rem)/1.04 var(--serif); letter-spacing: -.02em; color: var(--oxblood); }
+  .mm-head p { margin: 0; font: 400 var(--t-body)/1.5 var(--serif); color: var(--oxblood-ink); }
+  #markmap { position: static; flex: 1 1 auto; height: 62vh; min-height: 460px; }
+  .mm-caption { position: static; box-sizing: border-box; width: 100%; max-width: var(--frame, 1240px); margin: 0 auto; padding: 0 var(--gut, 16px) 18px; font-size: .72rem; }
+}
+
 /* ---- markmap nodes / links: oxblood ink in Spectral, so the tree reads as
         Cor prose; links teal; code a gold mono pill ---- */
 svg.markmap text { fill: var(--oxblood-ink) !important; font-family: var(--serif); }
@@ -66,7 +77,7 @@ svg.markmap .markmap-link { opacity: .9; }
 /* ---- toolbar -> parchment card, oxblood icons, teal hover + the signature
         teal hard-shadow, matching the portal chrome ---- */
 .mm-toolbar {
-  position: fixed; right: 14px; bottom: 14px; z-index: 6;
+  position: fixed; right: max(14px, calc(50vw - 574px)); bottom: 14px; z-index: 6;
   background: var(--parchment-soft) !important;
   border: 1px solid var(--border) !important;
   border-radius: var(--radius) !important;

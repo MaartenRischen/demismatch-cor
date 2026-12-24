@@ -744,6 +744,9 @@ body:is([data-page="reference"], [data-page="derivation"]) #main :is(
   #main#main .eli-sec :is(.eli-steps, .eli-nots, .eli-pull, .eli-takeaway, li) { max-width: none; }
   #main#main .eli-steps + .eli-body { margin-top: 18px; }
   #main#main .lr-core-grid { grid-template-columns: 1fr 1fr; }
+  /* what would refute Cor: one result per row, the claim left, the text right (audit of 24 Dec 2026) */
+  #main#main .lr-fals-grid { grid-template-columns: minmax(0, 1fr); }
+  #main#main .lr-fals-item { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 0 32px; }
 
   /* the questions stand in two columns, as on demismatch.com/faq.html */
   #main#main .cor-faq-list { display: grid; grid-template-columns: 1fr 1fr; gap: 0 32px; align-items: start; }

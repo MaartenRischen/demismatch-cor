@@ -130,7 +130,7 @@
     }
     .abt-contact a:hover, .abt-contact a:focus-visible { text-decoration-color: var(--teal); }
   </style>
-<link rel="stylesheet" href="css/doors.css?v=12"><!-- doors-css -->
+<link rel="stylesheet" href="css/doors.css?v=13"><!-- doors-css -->
 
 <style data-dm-sym-css>
 /* Demismatch shared symbol grammar (look/symbols.py) */
@@ -150,6 +150,14 @@
 .abt-card .dm-sym.abt-sym{width:58px;height:58px;margin:0 0 10px}
 .abt-cards>*{min-width:0}
 .abt-card pre{max-width:100%;overflow-x:auto}
+/* desktop (audit of 24 Dec 2026): the long cards stand under each other at the full width, and the citation wraps */
+@media (min-width:960px){
+  .abt-cards.abt-three{grid-template-columns:minmax(0,1fr)}
+  .abt-three>.abt-card{display:flow-root;padding-left:112px;position:relative}
+  .abt-three>.abt-card .dm-sym.abt-sym{position:absolute;left:24px;top:22px;margin:0}
+  .abt-cards.abt-two{grid-template-columns:minmax(0,1fr)}
+  .abt-card pre{white-space:pre-wrap;overflow-wrap:anywhere}
+}
 .abt-card li{overflow-wrap:anywhere}
 .eli-tier .dm-sym.tier-sym{width:56px;height:56px;margin:0 0 10px}
 
@@ -515,22 +523,22 @@
           <a class="eli-door" href="mechanisms.html">
             <span class="eli-door-name">The systems</span>
             <span class="eli-door-desc">All <span class="eli-mech-count" data-cor="mechanisms" data-cor-fmt="plain">24</span> systems Cor maps, each with what it needs and the findings behind it.</span>
-            <span class="eli-door-go">Open the systems <span aria-hidden="true">-&gt;</span></span>
+            <span class="eli-door-go">Open the systems</span>
           </a>
           <a class="eli-door" href="reference.html#ref-cases">
             <span class="eli-door-name">The cases</span>
             <span class="eli-door-desc">The framework applied to lives you will recognise. Start here if you want examples before theory.</span>
-            <span class="eli-door-go">Read the cases <span aria-hidden="true">-&gt;</span></span>
+            <span class="eli-door-go">Read the cases</span>
           </a>
           <a class="eli-door" href="derivation.html">
             <span class="eli-door-name">The derivation</span>
             <span class="eli-door-desc">Each layer and how well it is grounded. For when you want to see it all laid out.</span>
-            <span class="eli-door-go">See how it's built <span aria-hidden="true">-&gt;</span></span>
+            <span class="eli-door-go">See how it's built</span>
           </a>
           <a class="eli-door" href="reference.html">
             <span class="eli-door-name">The reference library</span>
             <span class="eli-door-desc">Foundations, convergences, demonstrations, applications, open questions, and the thinkers behind it all.</span>
-            <span class="eli-door-go">Open the library <span aria-hidden="true">-&gt;</span></span>
+            <span class="eli-door-go">Open the library</span>
           </a>
         </div>
 

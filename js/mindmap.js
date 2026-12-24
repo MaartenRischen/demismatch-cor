@@ -46,7 +46,7 @@
   if (cap) {
     cap.innerHTML = "<b>Cor</b> &#9670; the map - generated from the live snapshot" +
       (built ? ", built " + String(built).replace(/T.*/, "") : "") +
-      ". Every node links into the spec.";
+      ". Every node links into the atlas.";
   }
 
   function refit() { return Promise.resolve(mm.setData(result.root)).then(function () { mm.fit(); }); }

@@ -178,7 +178,7 @@ def build():
     L.append("  colorFreezeLevel: 2")
     L.append("---")
     L.append("")
-    L.append("# Cor - Current State (v2)")
+    L.append("# Cor")
     L.append("")
 
     # --- Snapshot ---

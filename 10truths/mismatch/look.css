@@ -185,7 +185,7 @@ nav.doors a:focus-visible,nav.doors summary:focus-visible,.dstrip a:focus-visibl
 .dstrip .ds-pro>summary::after{content:"";position:absolute;inset:-2px -8px -14px;border:0;background:none}
 .dstrip .ds-pc{position:absolute;right:0;top:32px;box-sizing:border-box;width:min(340px,calc(100vw - 28px));padding:18px 20px 20px;border-radius:8px;background:#3b1418;color:#f2e7d0;box-shadow:0 14px 34px rgba(30,8,12,.35);font:400 17px/1.5 Spectral,Georgia,"Times New Roman",serif;letter-spacing:0;text-align:left;text-transform:none}
 .dstrip .ds-pc b{display:block;margin:0 0 6px;font-weight:600;font-size:20px;line-height:1.25;color:#fbf3e0}
-.dstrip .ds-pc a{display:inline-block;margin-top:10px;padding:4px 0;border:0;color:#e9c46a;text-decoration:underline;text-underline-offset:3px}
+.dstrip .ds-pc a{border:0;color:#e9c46a;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
 .dstrip details.ds-det{grid-column:1 / -1;grid-row:1;min-width:0}
 .dstrip details.ds-det>summary{width:max-content;margin-left:auto;min-height:48px;display:flex;align-items:center;justify-content:flex-end;list-style:none;cursor:pointer;position:relative;z-index:2;font:600 11px/1 "JetBrains Mono",ui-monospace,"SF Mono",Menlo,monospace;color:#2f6b6b;white-space:nowrap;user-select:none;padding:0}
 .dstrip details.ds-det>summary:hover{color:#1e4d4d}
@@ -243,14 +243,15 @@ nav.doors a:focus-visible,nav.doors summary:focus-visible,.dstrip a:focus-visibl
   nav.doors .dl-s{font-size:12.5px}
   nav.doors .d-links .dl-m{display:block}
   nav.doors .dmore-p .dl-t{font-weight:400;font-size:16px;line-height:1.25}
-  nav.doors .dmore-p .dl-s{display:none}
-  nav.doors .dmore-p a{min-height:38px;padding:6px 8px}
+  nav.doors .dmore-p .dl-s{display:block;font-size:13.5px;line-height:1.3}
+  nav.doors .dmore-p a{gap:2px;min-height:0;padding:8px 10px}
   nav.doors .d-act{position:relative;padding:0;height:auto;gap:10px}
   nav.doors a.dt{padding:8px 13px;font-size:14.5px}
   nav.doors details.dmore>summary{padding:7px 10px;font-size:12px}
-  nav.doors .dmore-p{right:0;top:calc(100% + 1px);width:250px;border:1px solid rgba(239,229,207,.22);border-radius:8px;padding:8px;box-shadow:0 16px 36px rgba(15,4,6,.44)}
+  nav.doors .dmore-p{right:0;top:calc(100% + 1px);width:max-content;min-width:250px;border:1px solid rgba(239,229,207,.22);border-radius:8px;padding:8px;box-shadow:0 16px 36px rgba(15,4,6,.44)}
   .dstrip .ds-pro>summary{height:34px;padding:0 16px;border-radius:0 0 6px 6px;font-size:14px;line-height:33px}
   .dstrip .ds-pc{top:42px}
+  .dstrip details.ds-det>summary{min-width:74px}
   .dstrip .ds-in{gap:16px;padding:28px 0 34px}
   .dstrip .ds-h{font-size:28px}
   .dstrip .ds-boxes{grid-template-columns:repeat(4,minmax(0,1fr))}
