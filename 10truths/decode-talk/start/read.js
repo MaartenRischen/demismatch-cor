@@ -186,7 +186,7 @@ window.DT_READ = (() => {
     if (o.others) row('get-mis', o.others === 1 ? 'get_mis_one' : 'get_mis', n(o.others), own.others);
     if (has.has('scale')) row('weigh', 'get_weigh', o.scale ? { a: o.scale[0], b: o.scale[1] } : {}, own.scale || (o.scale ? '' : lines('get_weigh_plain')));
     if (has.has('after')) row('after', 'get_after', {}, own.after);
-    if (o.smalls) { const two = o.small.join(', '); row('get-small', 'get_small', { list: o.smalls > o.small.length ? fill(lines('get_small_more'), { list: two, n: words(o.smalls - o.small.length) }) : o.small.join(' and ') }, o.small.length ? '' : lines('get_small_plain')); }
+    if (o.smalls) { const two = o.small.join(', '); row('get-small', 'get_small', { list: o.smalls > o.small.length ? fill(lines(o.smalls - o.small.length === 1 ? 'get_small_one' : 'get_small_more'), { list: two, n: words(o.smalls - o.small.length) }) : o.small.length === 2 ? fill(lines('get_small_two'), { a: o.small[0], b: o.small[1] }) : two }, o.small.length ? '' : lines('get_small_plain')); }
     if (f.door !== 'science' && (has.has('own') || has.has('fits'))) row('get-part', has.has('own') && has.has('fits') ? 'get_part' : has.has('own') ? 'get_part_own' : 'get_part_fits', {}, own.part);
     if (has.has('against')) row('get-part', 'get_against', {}, own.against);
     if (o.steps) row('real', o.steps === 1 ? 'get_real_one' : 'get_real', n(o.steps), own.steps || (f.door === 'situation' && has.has('ideal') ? lines('get_real_ideal') : ''));

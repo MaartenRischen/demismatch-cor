@@ -218,6 +218,8 @@ window.DT_STRINGS = {
    "{{list}}. What each of them shows, in a line or two."
   ],
   "get_small_more": "{{list}} and {{n}} more",
+  "get_small_one": "{{list}} and one more",
+  "get_small_two": "{{a}} and {{b}}",
   "get_small_plain": "The things you mentioned in passing, and what the research says about them.",
   "get_part": [
    "Your own part, and what already matches",
