@@ -127,6 +127,11 @@ article.r{max-width:calc(var(--col) + 50px);background:var(--card);border:1px so
 @media (min-width:1000px){
   .hero{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:48px}
   .onpage ol{grid-template-columns:repeat(4,minmax(0,1fr))}
+  /* desktop (24 Dec 2026): boxes of one row are equally high, and the wide boxes share the page's left and right edge */
+  .onpage a{box-sizing:border-box;height:100%;align-content:center}
+  .leads{max-width:none}
+  .leads .lr{max-width:calc(var(--col) + 50px)}
+  body>.dt-invite,.dt-invite#dt-invite{width:calc(100% - 2*var(--gut))!important;max-width:calc(var(--max) - 2*var(--gut))!important}
 }
 
 /* topic chips inside a card (stakes point, OB 6231) */

@@ -31,7 +31,7 @@ the swap):
   researchers -> reference.html#ref-thinkers
   gaps        -> reference.html#ref-gaps
 """
-import json, os, sys
+import json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from grade_labels import PUBLIC_GRADE, PUBLIC_GRADE_ORDER  # noqa: E402
 
@@ -124,6 +124,36 @@ applications = T.get("applications", [])
 demonstrations = T.get("empirical_demonstrations", [])
 domains = T.get("domains", [])
 researchers = T.get("researchers", [])
+
+
+def people_groups(records):
+    """The same people js/reference.js lists and scripts/corcounts.py counts (js/people-data.js): a record that holds two
+    names gives two people, a person in two records stands once, and a framework is no person. A role that is only a note
+    about work still to do in the database is left out."""
+    raw = open(os.path.join(ROOT, "js", "people-data.js"), encoding="utf-8").read()
+    table = json.loads(raw[raw.index("window.COR_PEOPLE = ") + len("window.COR_PEOPLE = "):].rstrip().rstrip(";"))
+    seen, groups, frames = set(), [], []
+    for tval, tlabel in (("foundational", "Foundational"), ("empirical", "Empirical"), ("adjacent", "Adjacent / Challenge")):
+        rows = []
+        for r in records:
+            if (r.get("tier") or "").lower() != tval:
+                continue
+            if r["name"] in table["frameworks"]:
+                frames.append((table["frameworks"][r["name"]], ""))
+                continue
+            role = (r.get("spec_role") or "").strip()
+            if re.search(r"\bv1\b|\bpending\b|placeholder", role):
+                role = ""
+            for p in table["people"].get(r["name"], [["", r["name"]]]):
+                name = (p[0] + " " + p[1]).strip()
+                if name not in seen:
+                    seen.add(name)
+                    rows.append((name, role))
+        groups.append((tlabel, rows))
+    return len(seen), groups + [("Frameworks", frames)]
+
+
+N_PEOPLE, PEOPLE_GROUPS = people_groups(researchers)
 gaps = T.get("gaps", [])
 extractions = T.get("extractions", [])
 
@@ -198,7 +228,9 @@ def build():
              ("bridge_theses", "Bridge theses"), ("gaps", "Open questions"),
              ("eea_parameters", "EEA baseline parameters (The Gap)")]
     for key, label in order:
-        if key in COUNTS:
+        if key == "researchers":
+            L.append("  - " + str(N_PEOPLE) + " " + label)
+        elif key in COUNTS:
             L.append("  - " + f"{COUNTS[key]:,}" + " " + label)
     L.append("")
 
@@ -338,18 +370,13 @@ def build():
         L.append("- " + link(d.get("name", ""), "reference.html#ref-domains"))
     L.append("")
 
-    # --- Researchers (by tier/role) ---
-    L.append("## Researchers (" + str(COUNTS.get("researchers", len(researchers))) + ")")
-    GROUPS = [("foundational", "Foundational"), ("empirical", "Empirical"),
-              ("adjacent", "Adjacent / Challenge")]
-    for tval, tlabel in GROUPS:
-        rows = [r for r in researchers if (r.get("tier") or "").lower() == tval]
+    # --- Researchers (by tier), one line per person, as on reference.html#ref-thinkers ---
+    L.append("## Researchers (" + str(N_PEOPLE) + ")")
+    for tlabel, rows in PEOPLE_GROUPS:
         if not rows:
             continue
         L.append("### " + tlabel + " (" + str(len(rows)) + ")")
-        for r in rows:
-            name = r.get("name", "")
-            role = (r.get("spec_role") or "").strip()
+        for name, role in rows:
             label = name
             if role:
                 # role is a code list ("OF1", "P2, DA6"); gloss the first with its
