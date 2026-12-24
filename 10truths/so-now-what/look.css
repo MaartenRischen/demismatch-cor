@@ -91,7 +91,8 @@ a:focus-visible{outline:2.5px solid var(--teal);outline-offset:3px;border-radius
    right the zero-JS <details class="ds-det"> ("Details +") opens the bar for every finding, four link boxes, Open Cor.
    On its lower edge, right (details.ds-pro, 23 Dec 2026): the small "Pro-technology ->" tab. It hangs over the page's empty
    margin and takes no height; it opens a card with the short text and the link to the future page. Not on Cor's own pages
-   and not on the future page itself.
+   and not on the future page itself. From 1160px up (24 Dec 2026, Maarten: "almost completely hidden. Nobody's going to see
+   that on desktop") the tab is larger, and the home page says it in its opening instead (p.mo1-p3, no tab there).
    The same block sits in look.css and doors.css; workspace look/bar-11.css is its source. */
 nav.doors{--dg:14px;position:relative;z-index:50;display:block;margin:0;padding:0;border:0;background:#3b1418;font-size:16px;line-height:1;letter-spacing:0;text-transform:none}
 nav.doors *,nav.doors *::before,nav.doors *::after,.dstrip *,.dstrip *::before,.dstrip *::after{box-sizing:border-box}
@@ -240,6 +241,7 @@ nav.doors a:focus-visible,nav.doors summary:focus-visible,.dstrip a:focus-visibl
   nav.doors .d-links a[aria-current] .dl-t{font-weight:700}
   nav.doors .dl-t{font-size:16.5px}
   nav.doors .dl-s{font-size:12.5px}
+  nav.doors .d-links .dl-m{display:block}
   nav.doors .dmore-p .dl-t{font-weight:400;font-size:16px;line-height:1.25}
   nav.doors .dmore-p .dl-s{display:none}
   nav.doors .dmore-p a{min-height:38px;padding:6px 8px}
@@ -247,6 +249,8 @@ nav.doors a:focus-visible,nav.doors summary:focus-visible,.dstrip a:focus-visibl
   nav.doors a.dt{padding:8px 13px;font-size:14.5px}
   nav.doors details.dmore>summary{padding:7px 10px;font-size:12px}
   nav.doors .dmore-p{right:0;top:calc(100% + 1px);width:250px;border:1px solid rgba(239,229,207,.22);border-radius:8px;padding:8px;box-shadow:0 16px 36px rgba(15,4,6,.44)}
+  .dstrip .ds-pro>summary{height:34px;padding:0 16px;border-radius:0 0 6px 6px;font-size:14px;line-height:33px}
+  .dstrip .ds-pc{top:42px}
   .dstrip .ds-in{gap:16px;padding:28px 0 34px}
   .dstrip .ds-h{font-size:28px}
   .dstrip .ds-boxes{grid-template-columns:repeat(4,minmax(0,1fr))}
