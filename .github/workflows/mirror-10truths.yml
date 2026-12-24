@@ -33,13 +33,24 @@ jobs:
           path: dest
           fetch-depth: 0
 
+      # A decode page goes online only when the one page maker made it (scripts/check-decodes.py says how). A page that was not is held
+      # back: what stands online stays, the rest of the site goes on, and the last step turns this run red.
+      - name: Which decode pages were not made by the page maker?
+        run: |
+          set +e
+          python3 source/scripts/check-decodes.py > held.txt 2> why.txt
+          code=$?
+          if [ $code -ne 0 ] && ! grep -q '^[a-z0-9-]*$' held.txt; then echo '*' > held.txt; fi
+          sed 's#^#/decodes/#; s#$#/#' held.txt > held-back.txt
+          cat why.txt
+
       - name: Fill Cor's counts from the snapshot (scripts/corcounts.py, OB 6383)
         run: python3 source/scripts/corcounts.py source/10truths
 
       # --checksum: both checkouts can get the same second, so an edit that keeps a file's size was skipped (23 Dec 2026)
       - name: Sync 10truths/ to destination root
         run: |
-          rsync -av --checksum --delete --exclude '.git' source/10truths/ dest/
+          rsync -av --checksum --delete --exclude '.git' --exclude-from held-back.txt source/10truths/ dest/
 
       - name: Commit and push if changed
         working-directory: dest
@@ -52,4 +63,11 @@ jobs:
             git push origin master
           else
             echo "No changes to mirror"
+          fi
+
+      - name: Say it when a decode page was held back
+        run: |
+          if [ -s held-back.txt ]; then
+            echo "::error::Held back, not made by the page maker (MAKE-A-DECODE.md in demismatch-workspace): $(tr '\n' ' ' < held-back.txt)"
+            exit 1
           fi
