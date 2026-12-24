@@ -101,11 +101,11 @@ window.DT_READ = (() => {
     if (science) for (const k of ['answer', 'works', 'then', 'old', 'now']) { const p = get(k); if (p && (all || p.dim)) { head(k); plain(k, p); } }
     // A mismatch keeps the number it had in the free read, also where that one is not drawn again.
     const ms = v.m.map((s, i) => [get('m:' + s), i]).filter((x) => x[0]);
+    const sf = get('safe');
+    if (sf && (all || sf.dim)) add('safe', sf, () => box('rd-pl rd-care', el('h3', '', T().safe), paras(sf.text)));
     if (ms.length && all) add('h-m', [v.count, door], () => part(many(label(door, 'm_one'), label(door, 'm_many'), ms.length)));
     const more = () => { const p = get('deep'); if (!p || (!all && !p.dim)) return; const l = first(p); add('deep', [p, l], () => wrap(p, box('rd-pl', el('h3', '', T().deep), paras(p.text), record(p.card, l, p.dim)))); };
     ms.forEach(([p, i], at) => { if (!all && !p.dim) { if (!at) more(); return; } const l = first(p); add('m:' + p.s, [p, i, l], () => wrap(p, mismatch(p, i, { life: label(door, 'life'), alone: ms.length === 1, list: () => l }))); if (!at) more(); });
-    const sf = get('safe');
-    if (sf && (all || sf.dim)) add('safe', sf, () => box('rd-pl rd-care', el('h3', '', T().safe), paras(sf.text)));
     const ask = get('ask');
     if (ask && (all || ask.dim)) { add('h-ask', ask.head, () => part(ask.head)); plain('ask', ask); }
     const wh = get('whole');
@@ -150,11 +150,12 @@ window.DT_READ = (() => {
     if (f.ready || science) add('f-msg', [f.m.length, answer], () => el('p', 'rd-msg', message(f.door, f.m.length, answer, f.thin)));
     if (f.label && f.door !== 'situation') add('f-label', f.label, () => named(f.label));
     if (science) for (const p of f.head) { const l = first(p); add('f-h-' + p.t, p.t, () => part(label('science', p.t))); add('f-' + p.t, [p, l], () => box('rd-pl', paras(p.text), record(p.card, l), page(p.link))); }
+    // A doctor today stands before everything else (N-42).
+    if (f.safe) add('f-safe', f.safe, () => box('rd-pl rd-care', el('h3', '', T().safe), paras(f.safe.text)));
     if (f.m.length && f.ready) add('f-h', [f.m.length, f.thin], () => part(many(f.thin ? T().m_one_yet : label(f.door, 'm_one'), label(f.door, 'm_many'), f.m.length)));
     const whole = f.m.filter((p) => p.why), rest = f.m.filter((p) => !p.why);
     whole.forEach((p, i) => { const l = first(p); add('f-m:' + p.s, [p, l], () => mismatch(p, i, { life: label(f.door, 'life'), alone: f.m.length === 1, thin: f.thin, list: () => l })); });
     if (rest.length && f.ready) add('f-rest', rest, () => el('ol', 'rd-lock', rest.map((p, i) => el('li', '', el('i', '', String(whole.length + i + 1)), el('b', '', p.title)))));
-    if (f.safe) add('f-safe', f.safe, () => box('rd-pl rd-care', el('h3', '', T().safe), paras(f.safe.text)));
     if (f.ask) { const l = first(f.ask); add('f-ask', [f.ask, l], () => box('rd-pl rd-care', el('h3', '', f.ask.head), paras(f.ask.text), record(f.ask.card, l), page(f.ask.link))); }
     if (f.label && f.door === 'situation') add('f-label', f.label, () => named(f.label));
     if (f.med) { add('f-h-takes', 1, () => part(T().takes)); add('f-takes', f.med, () => box('rd-pl', medicine(f.med))); }
