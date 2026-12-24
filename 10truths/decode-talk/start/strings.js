@@ -124,6 +124,7 @@ window.DT_STRINGS = {
   "thin": "We don't have enough information yet for a full read. The fuller and the more honest your answer, the more of your life we can decode.",
   "thin_what": "Write as much as you like: an ordinary day from getting up to going to sleep, who lives with you and who you saw this week, your work and your money, what hurts, and the thing you find hard to say.",
   "thin_send": "Make my read with this",
+  "thin_last": "You can add to a read five times, and this was the fifth. To go on, start over at the top.",
   "box": "Something wrong? Say it",
   "box_hint": "What is wrong or missing? This read is made again with what you say.",
   "box_send": "Make it again",

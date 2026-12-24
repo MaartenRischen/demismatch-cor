@@ -384,7 +384,7 @@
     if (!stop && v.free && !finished && !reading) {
       flow.push(framed('freeread', 'rd', R.free({ ...v.free, med: v.med, label: v.label })));
       if (hasFree && st === 'free_ready') {
-        if (v.free.thin) { if (!me.unsent) flow.push(['tellmore', 1, tellMore]); }
+        if (v.free.thin) { if (v.free.last) flow.push(['nomore', 1, () => el('p', 'dt-note', T.free.thin_last)]); else if (!me.unsent) flow.push(['tellmore', 1, tellMore]); }
         else {
         if (v.free.offer) flow.push(['offer', [v.free.offer, paying], () => offer(v.free)]);
         if (view.redos > 0 && !me.unsent) flow.push(['wrong', view.redos, wrongBox]);
