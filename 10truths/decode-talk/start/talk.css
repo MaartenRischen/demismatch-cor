@@ -77,7 +77,7 @@ main.dt :focus-visible{outline:2px solid var(--teal);outline-offset:2px}
 .dt-ask p{margin:0 0 10px}
 .dt-more{padding:16px}.dt-more h2{margin:0 0 8px;font-size:1.2rem;line-height:1.3}.dt-more .dt-note{margin:10px 0 0}.dt-more .dt-under{margin-top:12px}
 .dt-saved{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between}.dt-saved p{margin:0}
-.dt-ask .dt-under{margin:0}
+.dt-ask .dt-under{margin:0}.dt-ask .dt-box+.dt-under{margin-top:12px}
 .dt-old{margin:18px 0}
 .dt-old>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:8px;font:500 var(--t-label)/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim);list-style:none}
 .dt-old>summary::-webkit-details-marker{display:none}
@@ -118,7 +118,7 @@ main.dt :focus-visible{outline:2px solid var(--teal);outline-offset:2px}
 .dt-wrong{margin:16px 0 0}
 /* under a read the box is an ordinary part of the page and never lies over the text */
 .dt-dock.still{position:static;background:none;padding-top:8px}
-@media (min-width:900px){main.dt:has(.rd){max-width:760px}}
+@media (min-width:900px){main.dt:has(.rd),main.dt:has(.dt-wait){max-width:760px}}
 
 /* How it works */
 .dt-how{padding-top:18px;padding-bottom:60px}
@@ -128,3 +128,8 @@ main.dt :focus-visible{outline:2px solid var(--teal);outline-offset:2px}
 .dt-how h2{font:600 1.18rem/1.25 var(--serif);margin:0 0 6px}
 .dt-how section p{font-size:1.02rem;line-height:1.55;margin:0 0 12px}
 .dt-how a{color:var(--link)} .dt-how .go{margin:22px 0} .dt-how a.dt-btn{color:var(--card);text-decoration:none;display:inline-flex;align-items:center}
+
+/* the list in the wait stands under the clock and fades out at its upper edge, so no line is cut in two */
+.dt-held-list{max-height:34vh;margin-top:12px}
+.dt-held-list.cut{-webkit-mask-image:linear-gradient(transparent,#000 44px);mask-image:linear-gradient(transparent,#000 44px)}
+.dt-wait .dt-priv{margin:6px 0 12px}.dt-wait>.dt-held-list[hidden]{margin:0}

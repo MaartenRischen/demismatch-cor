@@ -110,6 +110,7 @@
 
 /* on paper and in the saved PDF: the read, the follow-up questions, how we know, the conversation last */
 .rd-paper{display:none}
+.rd p.rd-item,.rd-after p.rd-item{padding-left:18px;position:relative}.rd-item::before{content:'\2022';position:absolute;left:4px}
 @media print{
   @page{size:A4;margin:16mm 17mm}
   html,body{background:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -121,6 +122,9 @@
   .rd-ways,.rd-scale,.rd-st section,.rd-ro a,.rd-vs,.rd-ideal,.rd-ab{break-inside:avoid}
   .rd-b{break-inside:auto;-webkit-box-decoration-break:clone;box-decoration-break:clone}.rd-b p,.rd-vs,.rd-b li,.rd-src,.rd-cor,.rd-pld>p{break-inside:avoid;orphans:3;widows:3}.rd-pld summary{break-after:avoid;min-height:0}.rd-fl2{break-after:avoid}.rd-pld summary::after{display:none}
   .rd-pt,.rd-tag,.rd-b h3{break-after:avoid}
+  .rd-refs h4,.rd-why summary,.rd-in,.rd-fl2,.rd-pt+.rd-in,.rd-talk{break-after:avoid}.rd-lk{break-before:avoid}
+  .rd-st section{display:block;position:relative;padding-left:52px;break-inside:avoid}.rd-st section>i{position:absolute;left:12px;top:12px}
+  .rd-after .rd-talk{margin-top:16px}
   .rd-b{display:block;position:relative}.rd-n{position:absolute;left:14px;top:14px}.rd-b:has(>.rd-n){padding-left:52px}
   .rd-ar{break-before:avoid;break-after:avoid}
   .rd-fq{break-inside:auto}.rd-fq .rd-bd>p{break-inside:avoid;orphans:3;widows:3}

@@ -25,25 +25,28 @@ window.DT_READ = (() => {
    "real": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\"><g stroke=\"none\"><path d=\"M3 61V51H24V41H45V31H61V61Z\" fill=\"var(--ink,#3a1218)\" opacity=\"0.24\"/><path d=\"M37 29.1V37H49.6A11.2 11.2 0 0 1 60.8 48.2V95H50.4V153H35.2V102H28.8V153H13.6V95H3.2V48.2A11.2 11.2 0 0 1 14.4 37H27V29.1A14 14 0 1 1 37 29.1Z\" transform=\"translate(6.73 21) scale(0.2)\" fill=\"var(--ink,#3a1218)\"/><path d=\"M24 28Q30 18 38 24\" fill=\"none\" stroke=\"var(--good,#2d6b6b)\" stroke-width=\"2.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M35 19L42 27L33.5 28Z\" fill=\"var(--good,#2d6b6b)\"/></g></svg>",
    "know": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\"><g stroke=\"none\"><rect x=\"8\" y=\"6\" width=\"34\" height=\"46\" rx=\"2.5\" fill=\"var(--card,var(--parchment-soft,#f2e8cf))\" stroke=\"var(--ink,#3a1218)\" stroke-width=\"2.4\"/><path d=\"M13 12.5H37\" fill=\"none\" stroke=\"var(--ink,#3a1218)\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M13 22H37\" fill=\"none\" stroke=\"var(--ink,#3a1218)\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M13 31.5H37\" fill=\"none\" stroke=\"var(--ink,#3a1218)\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M13 41H30.1\" fill=\"none\" stroke=\"var(--ink,#3a1218)\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"46\" cy=\"46\" r=\"12\" fill=\"var(--good,#2d6b6b)\"/><path d=\"M40 46.5L44.2 51.06L52.6 41.1\" fill=\"none\" stroke=\"var(--card,var(--parchment-soft,#f2e8cf))\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g></svg>"
   };
-  const num = (n) => Number(n || 0).toLocaleString('en-US');
+  const num = (n) => Number(n || 0).toLocaleString(document.documentElement.lang === 'en' ? 'en-US' : document.documentElement.lang || 'en-US');
   const words = (n) => (T().numbers[n] || String(n));
   const Words = (n) => { const w = words(n); return w[0].toUpperCase() + w.slice(1); };
   const many = (one, more, n) => fill(n === 1 ? one : more, { n: words(n), N: Words(n) });
 
   // Text of a read: paragraphs, and "This week:" in bold where an answer ends with it.
   const paras = (t, cls = '') => String(t || '').split(/\n+/).filter(Boolean).map((x) => {
+    if (/^- /.test(x)) return el('p', (cls + ' rd-item').trim(), x.slice(2));   // one of a list
     const m = x.match(/^(This week|Today|Tomorrow):/) || (document.documentElement.lang !== 'en' && x.match(/^\p{Lu}[\p{L}' ]{2,22}:/u));
     return el('p', cls, m ? el('b', '', m[0]) : null, m ? x.slice(m[0].length) : x);
   });
   const go = (url, text, dim) => { if (dim || !url) return el('u', '', text); const a = el('a', '', text); a.href = url; a.target = '_blank'; a.rel = 'noopener'; return a; };
-  const part = (title, icon) => el('h2', 'rd-pt', icon ? svg(ICON[icon]) : null, el('span', '', title));
+  const big = (t) => { const s = String(t || ''); return s.charAt(0).toLocaleUpperCase() + s.slice(1); };   // a heading that begins with a number word
+  const part = (title, icon) => el('h2', 'rd-pt', icon ? svg(ICON[icon]) : null, el('span', '', big(title)));
   const arrow = () => { const a = el('div', 'rd-ar', svg('<svg width="18" height="20" viewBox="0 0 18 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2v14M4 11l5 6 5-6"/></svg>')); a.setAttribute('aria-hidden', 'true'); return a; };
 
   // The studies under a system, in the form of the decode pages (DT-123; DP-070 to DP-072, DP-084, DP-085 and DP-088). At every mention: where the
   // evidence is filed (the first time in a read, first = 2, with what Cor is), and under it the line with the number of studies, which opens the fixed short list. On paper the list is printed the first time only (rd-ag). The list comes from the server as it is.
   function record(c, first, dim) {
     if (!c) return null;
-    const line = fill(T().cor, { code: c.s, name: c.name, n: num(c.n) });
+    // In another language the system has its everyday name in that language, as in the rest of the read.
+    const line = fill(T().cor, { code: c.s, name: document.documentElement.lang === 'en' ? c.name : c.plain, n: num(c.n) });
     const cls = 'rd-pld' + (first ? '' : ' rd-ag'), lead = el('p', 'rd-fl2', first === 2 ? T().filed_first : T().filed);
     if (dim) return [lead, el('div', cls, el('p', 'rd-sum', line))];
     if (!c.studies || !c.studies.length) return [lead, el('p', 'rd-cor', go(c.url, line))];
@@ -112,7 +115,7 @@ window.DT_READ = (() => {
     const wh = get('whole');
     if (wh) { head('whole'); plain('whole', wh); }
     if (v.label && all && door === 'situation') add('label', v.label, () => named(v.label));
-    if (v.small.length) { head('small'); const ps = v.small.map(get).filter(Boolean); add('small', ps, () => { const n = box('rd-pl rd-sm', ps.map((p) => { const b = [el('h3', '', p.said), ...paras(p.means)]; if (p.dim) b.slice(1).forEach((x) => { x.classList.add('rd-blur'); x.setAttribute('aria-hidden', 'true'); }); return b; })); return n; }); }
+    if (v.small.length) { head('small'); const ps = v.small.map(get).filter(Boolean), sys = ps.filter((p, i) => p.card && ps.findIndex((x) => x.card && x.card.s === p.card.s) === i).slice(0, 3), marks = new Map(sys.map((p) => [p, first(p)])); add('small', [ps, [...marks.values()]], () => { const n = box('rd-pl rd-sm', ps.map((p) => { const b = [el('h3', '', p.said), ...paras(p.means)]; if (p.dim) b.slice(1).forEach((x) => { x.classList.add('rd-blur'); x.setAttribute('aria-hidden', 'true'); }); return b; }), sys.map((p) => record(p.card, marks.get(p), p.dim))); return n; }); }
     const tp = get('topics');
     if (tp) add('topics', tp, () => wrap(tp, el('section', 'rd-ab', el('b', '', T().about), el('p', 'rd-ch', tp.main.map((t) => chip(t, true)), tp.also.map((t) => chip(t))), el('p', '', tp.text))));
     const af = get('after');
@@ -157,7 +160,7 @@ window.DT_READ = (() => {
     if (science) for (const p of f.head) { const l = first(p); add('f-h-' + p.t, p.t, () => part(label('science', p.t))); add('f-' + p.t, [p, l], () => box('rd-pl', paras(p.text), record(p.card, l), page(p.link))); }
     if (f.m.length && f.ready) add('f-h', [f.m.length, f.thin], () => part(many(f.thin ? T().m_one_yet : label(f.door, 'm_one'), label(f.door, 'm_many'), f.m.length)));
     const whole = f.m.filter((p) => p.why), rest = f.m.filter((p) => !p.why);
-    whole.forEach((p, i) => { const l = first(p); add('f-m:' + p.s, [p, l], () => mismatch(p, i, { life: label(f.door, 'life'), alone: f.m.length === 1, thin: f.thin, list: () => l })); });
+    whole.forEach((p, i) => { const l = first(p); add('f-m:' + p.s, [p, l, f.thin, f.m.length], () => mismatch(p, i, { life: label(f.door, 'life'), alone: f.m.length === 1, thin: f.thin, list: () => l })); });
     if (rest.length && f.ready) add('f-rest', rest, () => el('ol', 'rd-lock', rest.map((p, i) => el('li', '', el('i', '', String(whole.length + i + 1)), el('b', '', p.title)))));
     if (f.safe && !f.safe.today) add('f-safe', f.safe, () => box('rd-pl rd-care', el('h3', '', T().safe), paras(f.safe.text)));
     if (f.ask) { const l = first(f.ask); add('f-ask', [f.ask, l], () => box('rd-pl rd-care', el('h3', '', f.ask.head), paras(f.ask.text), record(f.ask.card, l), page(f.ask.link))); }
@@ -199,7 +202,7 @@ window.DT_READ = (() => {
     row('get-ask', 'get_ask');
     return out;
   }
-  const offer = (f, button, terms) => el('section', 'rd-gx', el('h2', '', lines('get_head')), el('ul', '', getRows(f).map(([i, t, d, top]) => el('li', top ? 'rd-gtop' : '', el('span', 'rd-gi', svg(ICON[i])), el('div', '', el('b', '', t), el('p', '', d))))), button, el('p', 'rd-gs', terms));
+  const offer = (f, button, terms) => el('section', 'rd-gx', el('h2', '', lines('get_head')), el('ul', '', getRows(f).map(([i, t, d, top]) => el('li', top ? 'rd-gtop' : '', el('span', 'rd-gi', svg(ICON[i])), el('div', '', el('b', '', big(t)), el('p', '', d))))), button, el('p', 'rd-gs', terms));
 
   // "How we know": the systems the read rests on, then what each system in it has to do with this person, and the others by name, folded.
   function basis(b, door) {

@@ -255,6 +255,8 @@
   function waiting(full) {
     const key = full ? 'waitfull' : 'waitfree';
     let d = drawn.get(key);
+    // A wait that begins anew begins empty: the old lines and the old clock stood there for 15 seconds (W-29).
+    if (d && !d.node.isConnected) { drawn.delete(key); d = null; }
     if (!d) {
       const list = el('div', 'dt-held-list');
       list.setAttribute('aria-live', 'off');
@@ -262,7 +264,7 @@
       // The first mismatch comes in under this card, below the screen: the card says so and goes there.
       const ready = btn('dt-btn go dt-ready', T.wait.first_ready, () => { const r = document.querySelector('[data-key="freeread"]'); if (r) r.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
       ready.hidden = true;
-      d = { sig: '""', node: el('section', 'dt-wait', el('h3', '', T.wait.title), stage, ready, list, el('div', 'dt-work', el('i'), el('span', 'clock')), el('p', 'dt-priv', T.wait.leave)) };
+      d = { sig: '""', node: el('section', 'dt-wait', el('h3', '', T.wait.title), stage, el('div', 'dt-work', el('i'), el('span', 'clock')), el('p', 'dt-priv', T.wait.leave), ready, list) };
       d.node.dataset.key = key;
       drawn.set(key, d);
     }
@@ -273,9 +275,9 @@
       const list = d.node.querySelector('.dt-held-list'), stage = d.node.querySelector('.dt-stage');
       const has = new Set([...list.children].map((c) => c.dataset.line));
       const next = waitLines(all, full).find(([k]) => !has.has(k));
-      if (next) { const n = next[1](); n.dataset.line = next[0]; n.classList.add('dt-new'); list.append(n); list.scrollTop = list.scrollHeight; }
+      if (next) { const n = next[1](); n.dataset.line = next[0]; n.classList.add('dt-new'); list.append(n); list.scrollTop = list.scrollHeight; list.classList.toggle('cut', list.scrollHeight > list.clientHeight + 4); }
       const w = view.work || {};
-      const say = w.stage === 'full' ? (w.parts > 3 ? fill(T.wait.parts, { n: w.parts }) : T.wait.full) : full ? T.wait.full : T.wait[w.stage] || T.wait.systems;
+      const say = misses >= 2 ? T.error.offline_wait : w.stage === 'full' ? (w.parts > 3 ? fill(T.wait.parts, { n: w.parts }) : T.wait.full) : full ? T.wait.full : T.wait[w.stage] || T.wait.systems;
       if (stage.textContent !== say) stage.textContent = say;
       const early = all.find((i) => i.t === 'free');
       d.node.querySelector('.dt-ready').hidden = full || !early || Boolean(early.ready) || !early.m.length;
@@ -304,10 +306,11 @@
   const payButton = (id) => { const b = btn('rd-buy', T.free.offer_button, pay); if (id) b.id = id; b.disabled = paying; return b; };
   const offer = (f) => R.offer(f, payButton('pay'), [T.free.pay_line + ' ', link('../refunds.html', T.free.pay_back), ' ' + T.free.pay_cant + ' ', link('mailto:help@demismatch.com?subject=Decode%20Talk%20for%20%245', T.free.pay_five)]);
   // Too little told for a decode (DT-124): where the block would stand, a box to tell more. The read is made again with it.
-  function tellMore() {
+  // The second time it says that what they added was read, and what helps; somebody with nothing wrong hears that this is the read (W-07).
+  function tellMore(again, found) {
     const t = el('textarea'); t.rows = 6; t.setAttribute('aria-label', T.free.thin_head); t.value = me.draft || '';
     t.addEventListener('input', () => { grow(t); keep({ draft: t.value }); });
-    return el('section', 'dt-ask dt-more', el('h2', '', T.free.thin_head), el('p', '', T.free.thin), el('p', '', T.free.thin_what), el('div', 'dt-box', t), el('div', 'dt-under', btn('dt-btn go', T.free.thin_send, () => say(t.value))), el('p', 'dt-note', T.chat.privacy_short));
+    return el('section', 'dt-ask dt-more', el('h2', '', T.free.thin_head), again ? el('p', '', T.free.thin_again) : [el('p', '', T.free.thin), el('p', '', T.free.thin_what)], found ? null : el('p', '', T.free.thin_fine), el('div', 'dt-box', t), el('div', 'dt-under', btn('dt-btn go', T.free.thin_send, () => say(t.value))), el('p', 'dt-note', T.chat.privacy_short));
   }
   // Under the free read: what is wrong with it, in their words. The read is made again with it (DT: "Something wrong? Say it").
   function wrongBox() {
@@ -344,7 +347,7 @@
   // A question about the world or about humans in general, while only the own situation is open (DT-125): one line, and the pages that fit.
   const aside = (i) => el('div', 'dt-q dt-aside', el('p', '', T.chat.only_own + (i.news ? ' ' + T.chat.only_own_news : '')), i.care ? el('p', '', T.chat.only_own_care) : null,
     el('p', '', i.links.length ? T.chat.only_own_pages : T.chat.only_own_none), el('ul', '', (i.links.length ? i.links : [{ url: 'https://demismatch.com/decodes/', title: T.chat.only_own_all }]).map((l) => el('li', '', link(l.url, l.title), l.line ? el('span', '', l.line) : null))), el('p', '', T.chat.only_own_go));
-  const turnNode = (i) => (i.t === 'me' ? bubble(i.text, i.picked) : i.t === 'note' ? el('div', 'dt-line', i.text) : i.aside ? aside(i) : el('div', 'dt-q', i.k ? el('small', '', fill(T.chat.counter, { n: i.k, max: Math.max(i.k, (view && view.max) || 5) })) : null, i.text));
+  const turnNode = (i) => (i.t === 'me' ? bubble(i.text, i.picked && !/^[\d.,]+ \S+$/.test(i.text)) : i.t === 'note' ? el('div', 'dt-line', i.text) : i.aside ? aside(i) : el('div', 'dt-q', i.k ? el('small', '', fill(T.chat.counter, { n: i.k, max: Math.max(i.k, (view && view.max) || 5) })) : null, i.text));
 
   function draw() {
     const all = [...items.values()].filter((i) => !i.gone).sort((a, b) => a.n - b.n);
@@ -384,12 +387,13 @@
     else if (misses < 2 && (me.unsent || st === 'thinking' || (talking && !view)) && !finished) flow.push(['busy', 1, () => work(T.chat.reading)]);
 
     // Somebody who comes back lands on the read from before, and sees there how to begin another one.
+    if (kept && view && !hasFree && !finished) kept = false;
     if (kept && !stop && !reading && (finished || (hasFree && st === 'free_ready'))) flow.push(['saved', 1, () => el('div', 'dt-ask dt-saved', el('p', '', T.chat.saved), btn('dt-btn', T.chat.saved_new, startOver))]);
     if (!stop && v.free && !finished && !reading) {
       if (broken && hasFree && st === 'free_ready') flow.push(['saved', ['pay', paying], () => el('div', 'dt-ask dt-saved', el('p', '', T.free.pay_cancelled), payButton())]);
       flow.push(framed('freeread', 'rd', R.free({ ...v.free, med: v.med, label: v.label })));
       if (hasFree && st === 'free_ready') {
-        if (v.free.thin) { if (v.free.last) flow.push(['nomore', 1, () => el('p', 'dt-note', T.free.thin_last)]); else if (!me.unsent) flow.push(['tellmore', 1, tellMore]); }
+        if (v.free.thin) { if (v.free.last) flow.push(['nomore', 1, () => el('p', 'dt-note', T.free.thin_last)]); else if (!me.unsent) flow.push(['tellmore', v.free.mores || 0, () => tellMore(v.free.mores || 0, v.free.m.length)]); }
         else {
         if (v.free.offer) flow.push(['offer', [v.free.offer, paying], () => offer(v.free)]);
         if (view.redos > 0 && !me.unsent) flow.push(['wrong', view.redos, wrongBox]);
@@ -420,7 +424,7 @@
         tail.push(['made', 1, () => el('p', 'dt-note rd-noprint', T.read.made)]);
       }
     }
-    if (misses >= 2) flow.push(['offline', 1, () => el('div', 'dt-err', T.error.offline)]);
+    if (misses >= 2 && !(view && view.busy && (view.status === 'reading_free' || reading))) flow.push(['offline', 1, () => el('div', 'dt-err', T.error.offline)]);
     // From the button straight to the questions; "Back" is the chat with its first question, and a way to the questions again (DT-126).
     if (wideq && wideq.first && st === 'asking' && !me.unsent) flow.push(['wideagain', 1, () => el('div', 'dt-under', btn('dt-chip quiet', T.wide.main_button, openWide))]);
     else if (wideq && st === 'asking' && !me.unsent) flow.push(['widemain', 1, () => el('div', '', el('div', 'dt-q', T.wide.main), el('div', 'dt-under', btn('dt-btn go', T.wide.main_button, openWide), btn('dt-chip quiet', T.wide.main_talk, () => say(T.wide.main_talk, { picked: true }))))]);
@@ -640,7 +644,8 @@
   // Back from the payment page.
   const cs = asked.get('paid');
   if (asked.has('paid') || asked.has('door') || asked.has('cancelled')) history.replaceState(null, '', location.pathname);
-  kept = Boolean(me.id && !cs && !broken);
+  // A reload or the back button is the same visit, and a read that is made after the page opened is no read from before (W-01, W-29).
+  kept = Boolean(me.id && !cs && !broken && (performance.getEntriesByType('navigation')[0] || {}).type === 'navigate');
   draw();
   if (me.id && cs) { paying = true; call('/talk/' + me.id + '/paid', { checkoutSessionId: cs }, 20000).catch(() => {}).finally(() => { paying = false; look(); }); }
   if (me.id) look(); else if (me.unsent) send(me.unsent);
