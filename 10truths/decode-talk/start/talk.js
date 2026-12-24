@@ -371,7 +371,7 @@
       for (const i of talkOf(all)) flow.push([i.id, [i, view && view.max], () => turnNode(i)]);
     }
     const stop = all.find((i) => i.t === 'stop');
-    if (stop) flow.push([stop.id, stop, () => el('div', '', el('div', 'dt-line stop', stop.text), stop.paid ? el('div', 'dt-note', stop.refunded ? T.error.refund_sent : T.error.refund_not_sent) : null)]);
+    if (stop) flow.push([stop.id, stop, () => el('div', '', el('div', 'dt-line stop', fill(stop.text, { restart: T.chat.menu_restart })), stop.paid ? el('div', 'dt-note', stop.refunded ? T.error.refund_sent : T.error.refund_not_sent) : null)]);
     const wideq = all.find((i) => i.t === 'wideq');
     const openWide = () => { keep({ wide: true }); history.pushState({ wide: 1 }, ''); draw(); scrollTo(0, 0); };
 
