@@ -67,3 +67,35 @@ nav.doors.mini + .dstrip .ds-pro:not([open]){display:none}
 .dstrip .ds-pro>:not(summary){outline:1px solid rgba(239,229,207,.4)}
 /* a rule of Cor in one line keeps the same room under it as the lists do */
 .dc .pld .mr.rl{margin-bottom:14px}
+/* the wrappers of the desktop form: on a phone they are not there, and every space is the same as without them */
+.dk-row,.dk-tx,.dk-ev,.dk-wg,.dk-duo{display:contents}.dk-rail{display:none}
+.dc-top+.dk-rail+.dc-s{margin-top:28px}
+:where(.b) .dk-tx>h3+p{margin-top:5px!important}
+.dc .dk-row.pl+.b,.dc .dk-row.pl+.dk-duo>.b:first-child{margin-top:16px}.dk-row.pa+.b,.dk-row.pa+.dk-duo>.b:first-child{margin-top:22px}.b+.dk-duo>.b:first-child,.dk-duo+.b{margin-top:9px}
+.dc .b>.dk-row.pl+p,.dc .dk-row.pl+.tx,.dc .dk-row.pl+.dk-row>.dk-tx>p:first-child{margin-top:12px;border-top:1px solid var(--rule);padding-top:13px}
+.dc-s>.dk-row>.dk-ev>.exf .exb{background:var(--parchment)}.dc-s>.dk-row>.dk-ev>.exf{border-bottom:1px solid var(--rule)}.dc-s>.dk-row>.dk-ev>.exf+.pls{margin-top:-1px}
+.dc .b>.dk-row:last-child>.dk-ev>.exf:last-child{margin-bottom:-6px}
+/* desktop: the poster over the whole width, a list of the parts on the left, the evidence beside the text it belongs to */
+@media(min-width:1160px){
+.dc{--gx:max(var(--gut),calc((100% - 1148px)/2));--pad:0px;display:grid;grid-template-columns:[full-start] minmax(var(--gut),1fr) [rail-start] 178px [rail-end] 44px [main-start] minmax(0,926px) [main-end] minmax(var(--gut),1fr) [full-end];max-width:none;margin:0;border:0;border-radius:0}
+.dc>*{grid-column:main}.dc>.dc-top,.dc>.nx{grid-column:full}.dc>.dc-s{margin-top:56px}.dc>.dc-top+.dk-rail+.dc-s{margin-top:46px}
+.dc>.dc-top{display:grid;grid-template-columns:minmax(0,1fr) 380px;grid-template-rows:minmax(0,1fr) auto minmax(0,1fr);column-gap:60px;padding:34px var(--gx) 42px}
+.dc-top .ic{grid-area:1/2/4/3;align-self:center;height:330px}.dc-top .wq{align-self:end;font-size:1.35rem;padding:0 0 12px}.dc-top h1{grid-column:1;font-size:clamp(3.1rem,4.4vw,3.9rem);line-height:1.03}.dc-top .ld{grid-column:1;max-width:33em;font-size:1.2rem;padding-top:20px;text-wrap:balance}
+.dc .dk-rail{display:block;grid-column:rail;grid-row:2/span 60}.dc .dk-rail ol{position:sticky;top:78px;list-style:none;margin:50px 0 0;border-left:1px solid var(--rule)}.dc .dk-rail a{display:block;margin-left:-2px;padding:6px 0 6px 14px;border-left:3px solid transparent;text-wrap:balance;font-size:.95rem;line-height:1.25;color:var(--dim);text-decoration:none}.dc .dk-rail a:hover{color:var(--link)}.dc .dk-rail a[aria-current]{color:var(--ink);border-color:var(--oxblood)}
+.dc h2.pt{font-size:1.9rem;margin:0 0 18px!important;scroll-margin-top:64px}.dc h2.pt.sub{margin-top:56px!important}.dc .pt+.qt{margin-top:-12px}
+.dc .tx,.dc .qt{margin-left:0;margin-right:0;max-width:34em}.dc .b>p,.dc .ac p,.dc .ac li,.dc .b>.say{max-width:36em}.dc .ac .fl{max-width:none}
+.b,.b.pay{padding:22px 28px}.acs .ac>summary{padding:14px 28px}.ac>div{padding:2px 28px 22px}.b+.b{margin-top:12px}.dc .ar{margin:9px 0}
+.dk-tx,.dk-ev{display:block}.dk-row{display:grid;grid-template-columns:minmax(0,1fr) 340px;column-gap:32px}.dk-ev{border-left:1px solid var(--rule);padding-left:26px}
+.dk-tx>:first-child,.dk-ev>:first-child,.dc .dk-row.pl+.dk-row>.dk-tx>p:first-child{margin-top:0!important;border-top:0!important}.dk-row+.dk-row{margin-top:20px;border-top:1px solid var(--rule);padding-top:20px}.dc .dk-ev>:last-child{margin-bottom:-8px}.dc-s>.dk-row>.dk-ev>:last-child{border-bottom:0}
+.dk-tx{position:sticky;top:66px;align-self:start}.dk-tx:has(>.stp){position:static}.dk-tx:has(>.bh)::before{content:"";float:right;width:104px;height:74px}.dk-tx>.bh{grid-template-columns:minmax(0,1fr);margin-bottom:8px}.dk-tx>.bh.bn{grid-template-columns:28px minmax(0,1fr)}.dk-tx>.bh>.ti{position:absolute;top:0;right:0}
+.dc .dk-ev .fl{font-size:.9rem}.dc .dk-ev .exf>summary,.dc .dk-ev .pld summary{text-wrap:balance;font-size:.92rem;min-height:42px;padding:7px 0}.dk-ev>.exf:first-child>summary{padding-top:0;min-height:36px}.dc .dk-ev>.pls:first-child>.fl{border-top:0;padding-top:2px}.dc .dk-ev .rs.two2,.dc .dk-ev .pld .rs{columns:1}.dc .dk-ev .ab{margin:22px 0 0}
+.dc .dk-row+.b{margin-top:14px}.dc .b>.dk-row.pl+p{border-top:0;padding-top:0;margin-top:14px;max-width:calc(100% - 372px)}.b:has(>.dk-row.pl:first-child+p:last-child){display:grid;grid-template:auto 1fr/minmax(0,1fr) 340px;column-gap:32px}.b:has(>.dk-row.pl+p:last-child)>.dk-row:first-child{display:contents}.b:has(>.dk-row.pl+p:last-child)>.dk-row:first-child>.dk-ev{grid-area:1/2/3/3}.dc .b>.dk-row.pl:first-child+p:last-child{grid-area:2/1;max-width:none;margin-top:10px}.dc cite{white-space:nowrap}.dc cite a{white-space:normal}
+.dk-duo{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}.pt+.dk-duo{margin-top:0}.dk-duo>.b{margin-top:0!important}.dk-duo>.b:last-child:nth-child(odd){grid-column:1/-1}
+.dk-wg{display:grid;grid-template-columns:300px minmax(0,1fr);gap:34px;align-items:center;margin:26px 0 14px}.dk-wg .scale,.dk-wg .ways{margin:0}
+.dc-s>.b.ride:not(:has(.dk-row)),.ar.big{margin-right:372px!important}
+.fslot .ph-line .ln{padding:26px 28px 18px}.fslot .ph-line .ln>*{max-width:none;margin-left:0;margin-right:0}.fslot .ph-line .ln-stage{max-width:none;display:grid;grid-template:"then now" auto "band band" auto/minmax(0,1fr) minmax(0,1fr);column-gap:24px}.fslot .ln-panel-then{grid-area:then}.fslot .ln-panel-now{grid-area:now}.fslot .ln-band-wrap{grid-area:band}.fslot .ph-line .ln-panel,.fslot .ph-line .ln-panel-now{flex-direction:column;justify-content:space-between}.fslot .ph-line .ln-head,.fslot .ph-line .ln-panel-now .ln-head{text-align:left;margin:0 0 14px}.fslot .ph-line .ln-then,.fslot .ph-line .ln-now{text-align:left;font-size:1.22rem;line-height:1.25}
+.dc-s>.b:has(>.btn.sm){display:flex;justify-content:space-between;align-items:center;gap:30px}.dc .btn.sm{margin:0;flex:none}
+.b.pay{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:34px}.pay .btn{grid-area:1/2/3/3;align-self:center;margin:0!important}.dc>.dc-s:has(>.pay){margin-top:12px}
+.dc>.nx{grid-template-columns:minmax(0,1fr) 168px;column-gap:60px;margin-top:72px;padding:50px var(--gx) 54px}.nx .ti{width:168px;height:168px}.nx .ti svg{width:136px;height:136px}.nx b{font-size:2.7rem;margin:9px 0 12px}
+.dc-f{max-width:none;padding:34px max(var(--gut),calc((100% - 1148px)/2)) 80px}
+}
