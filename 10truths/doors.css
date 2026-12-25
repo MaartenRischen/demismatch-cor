@@ -192,6 +192,14 @@ nav.doors a:focus-visible,nav.doors summary:focus-visible,.dstrip a:focus-visibl
   .dstrip .ds-h{font-size:28px}
   .dstrip .ds-boxes{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
+@media (min-width:1160px) and (max-width:1239px){ /* 25 Dec 2026: the name ran into "Mismatch" on narrow desktop windows */
+  nav.doors .d-bar{gap:14px}
+  nav.doors .d-links{gap:13px}
+  nav.doors .dl-t{font-size:16px}
+  nav.doors .dl-s{font-size:12px}
+  nav.doors .d-act{gap:8px}
+  nav.doors a.dt{padding:8px 10px;font-size:14px}
+}
 @media (max-width:355px){
   nav.doors,.dstrip{--dg:10px}
   nav.doors a.dm{font-size:17px;gap:5px}
