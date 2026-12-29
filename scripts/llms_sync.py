@@ -73,6 +73,7 @@ def parts():
     m = cut(mm, r'<section id="loop">(.*?)</section>', 'Mismatch, when a feeling stops')
     out['loop'] = (text(cut(m, r'<h2[^>]*>(.*?)</h2>', 'its heading')), need(ps(cut(m, r'<div class="grid"><div>(.*?)</div>', 'its text')), 2, 'when a feeling stops'))
     m = cut(mm, r'<section id="three">(.*?)</section>', 'Mismatch, what goes wrong')
+    out['stress'] = need(ps(cut(m, r'<div class="open">(.*?)<div class="k">', 'its opening')), 1, 'what goes wrong, the opening')
     out['wrong'] = (text(cut(m, r'<h2[^>]*>(.*?)</h2>', 'its heading')),
                     need([(text(h), ps(b)) for h, b in re.findall(r'<h3>(.*?)</h3>(.*?)<div class="k">', m, re.S)], 3, 'what goes wrong'))
     out['forces'] = need([(text(a), text(b), u) for u, a, b in re.findall(
@@ -95,7 +96,7 @@ def intro():
     t += ['## What Demismatch says now', '', 'This part is copied from the pages every time the site is updated, so it says what they say.', '']
     t += ['### %s (%s)' % (d['misery'][0], DM), ''] + [x for p in d['misery'][1] for x in (p, '')]
     t += ['### %s (%smismatch/)' % (d['loop'][0], DM), ''] + [x for p in d['loop'][1] for x in (p, '')]
-    t += ['### %s (%smismatch/)' % (d['wrong'][0], DM), ''] + [x for h, b in d['wrong'][1] for x in ('**%s** %s' % (h, ' '.join(b)), '')]
+    t += ['### %s (%smismatch/)' % (d['wrong'][0], DM), ''] + [x for p in d['stress'] for x in (p, '')] + [x for h, b in d['wrong'][1] for x in ('**%s.** %s' % (h.rstrip('.'), ' '.join(b)), '')]
     t += ['### The 8 mismatch forces (%sforces/)' % DM, ''] + ['- [%s](%sforces/%s): %s' % (a, DM, u, b) for a, b, u in d['forces']] + ['']
     t += ['### Key findings (%smanifesto/)' % DM, ''] + ['%d. [%s](%smanifesto/#p%d)' % (n, a, DM, n) for n, a in d['findings']] + ['']
     t += ['### %s (%sfuture/)' % (d['augment'][0], DM), ''] + [x for p in d['augment'][1] for x in (p, '')]
