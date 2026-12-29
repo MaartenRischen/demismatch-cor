@@ -7,9 +7,17 @@ on:
       - master
     # The Cor site (dist/) is built from repo-root files only; 10truths/ is a
     # separate site deployed by mirror-10truths.yml. Skip Cor deploys for
-    # 10truths-only pushes so they don't spuriously re-deploy (and flake) here.
-    paths-ignore:
-      - '10truths/**'
+    # 10truths-only pushes so they don't spuriously re-deploy (and flake) here,
+    # except for the pages Cor's own llms.txt is filled from (scripts/llms_sync.py, 29 Dec 2026).
+    paths:
+      - '**'
+      - '!10truths/**'
+      - '10truths/index.html'
+      - '10truths/mismatch/index.html'
+      - '10truths/forces/index.html'
+      - '10truths/manifesto/index.html'
+      - '10truths/so-now-what/index.html'
+      - '10truths/change/index.html'
   workflow_dispatch:
     inputs:
       prerender:

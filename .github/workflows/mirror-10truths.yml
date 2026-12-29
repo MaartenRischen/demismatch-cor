@@ -10,6 +10,7 @@ on:
       - 'data/snapshot.json'
       - 'objections.html'
       - 'scripts/corcounts.py'
+      - 'scripts/llms_sync.py'
   workflow_dispatch:
   # Daily run (moved from whatthisreallyis read-check-deploy.yml on 5 Dec 2026) keeps Cor's counts fresh across demismatch.com
   schedule:
@@ -47,6 +48,17 @@ jobs:
       - name: Fill Cor's counts from the snapshot (scripts/corcounts.py, OB 6383)
         run: python3 source/scripts/corcounts.py source/10truths
 
+      # The text AI systems read says what the pages say (Maarten, 29 Dec 2026: "that should always be the case"). A page that changed
+      # its form leaves the old text online, and a sentence that no page carries any more is named: the last step turns this run red.
+      - name: Fill llms.txt from the pages (scripts/llms_sync.py)
+        run: |
+          set +e
+          python3 source/scripts/llms_sync.py 2>&1 | tee llms-why.txt
+          [ ${PIPESTATUS[0]} -eq 0 ] || touch llms-red
+          python3 source/scripts/llms_sync.py --check 2>&1 | tee -a llms-why.txt
+          [ ${PIPESTATUS[0]} -eq 0 ] || touch llms-red
+          exit 0
+
       # --checksum: both checkouts can get the same second, so an edit that keeps a file's size was skipped (23 Dec 2026)
       - name: Sync 10truths/ to destination root
         run: |
@@ -69,5 +81,13 @@ jobs:
         run: |
           if [ -s held-back.txt ]; then
             echo "::error::Held back, not made by the page maker (MAKE-A-DECODE.md in demismatch-workspace): $(tr '\n' ' ' < held-back.txt)"
+            exit 1
+          fi
+
+      - name: Say it when llms.txt is behind the pages
+        if: always()
+        run: |
+          if [ -f llms-red ]; then
+            echo "::error::llms.txt and the pages differ (scripts/llms_sync.py says how to fix it): $(tr '\n' ' ' < llms-why.txt | cut -c1-1500)"
             exit 1
           fi

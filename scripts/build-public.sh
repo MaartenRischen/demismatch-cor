@@ -89,6 +89,9 @@ PUBLIC_DIRS=(
 rm -rf "$DIST"
 mkdir -p "$DIST"
 
+# --- llms.txt says what the pages say (Maarten, 29 Dec 2026). When a page changed its form, the committed text goes online. ---
+python3 "$ROOT/scripts/llms_sync.py" || echo "::warning::llms.txt not refreshed, see scripts/llms_sync.py"
+
 for file in "${ROOT_FILES[@]}"; do
   if [ -f "$ROOT/$file" ]; then
     cp "$ROOT/$file" "$DIST/$file"
