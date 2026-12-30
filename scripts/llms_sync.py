@@ -76,8 +76,10 @@ def parts():
     out['stress'] = need(ps(cut(m, r'<div class="open">(.*?)<div class="k">', 'its opening')), 1, 'what goes wrong, the opening')
     out['wrong'] = (text(cut(m, r'<h2[^>]*>(.*?)</h2>', 'its heading')),
                     need([(text(h), ps(b)) for h, b in re.findall(r'<h3>(.*?)</h3>(.*?)<div class="k">', m, re.S)], 3, 'what goes wrong'))
-    out['forces'] = need([(text(a), text(b), u) for u, a, b in re.findall(
-        r'<a class="force-card" href="([a-z-]+/)">.*?<h2 class="fc-name">(.*?)</h2><p class="fc-short">(.*?)</p>', f8, re.S)], 8, 'the forces')
+    out['forces'] = need([(text(n), ' '.join(ps(b, 'fg-p')), [(text(a), text(t), u) for u, a, t in re.findall(
+        r'<a class="force-card" href="([a-z-]+/)">.*?<h3 class="fc-name">(.*?)</h3><p class="fc-short">(.*?)</p>', b, re.S)])
+        for n, b in re.findall(r'<h2 class="fg-h">(.*?)</h2>(.*?)</section>', f8, re.S)], 4, 'the forces')
+    out['forces-open'] = need(ps(f8, 'lead'), 1, 'the forces, the opening')[0].split(' This page ')[0]
     out['findings'] = need([(int(n), text(a)) for n, a in re.findall(r'<a href="#p(\d+)">(.*?)</a>', cut(kf, r'<ol class="toc">(.*?)</ol>', 'the list of findings'), re.S)], 10, 'the findings')
     out['see'] = need([(text(a), ps(b)[0]) for a, b in re.findall(r'<li class="tc">.*?<h3>(.*?)</h3>(.*?)</li>', do, re.S)], 5, 'What to do, see it differently')
     out['talk'] = text(cut(home, r'<b>Decode Talk</b><i>(.*?)</i>', 'Home, the card of Decode Talk'))
@@ -97,7 +99,9 @@ def intro():
     t += ['### %s (%s)' % (d['misery'][0], DM), ''] + [x for p in d['misery'][1] for x in (p, '')]
     t += ['### %s (%smismatch/)' % (d['loop'][0], DM), ''] + [x for p in d['loop'][1] for x in (p, '')]
     t += ['### %s (%smismatch/)' % (d['wrong'][0], DM), ''] + [x for p in d['stress'] for x in (p, '')] + [x for h, b in d['wrong'][1] for x in ('**%s.** %s' % (h.rstrip('.'), ' '.join(b)), '')]
-    t += ['### The 8 mismatch forces (%sforces/)' % DM, ''] + ['- [%s](%sforces/%s): %s' % (a, DM, u, b) for a, b, u in d['forces']] + ['']
+    t += ['### The mismatch forces (%sforces/)' % DM, '', d['forces-open'], '']
+    for n, p, cards in d['forces']:
+        t += ['**%s.**%s' % (n, ' ' + p if p else ''), ''] + ['- [%s](%sforces/%s): %s' % (a, DM, u, b) for a, b, u in cards] + ['']
     t += ['### Key findings (%smanifesto/)' % DM, ''] + ['%d. [%s](%smanifesto/#p%d)' % (n, a, DM, n) for n, a in d['findings']] + ['']
     t += ['### %s (%sfuture/)' % (d['augment'][0], DM), ''] + [x for p in d['augment'][1] for x in (p, '')]
     t += ['### What to do (%sso-now-what/)' % DM, '', 'General suggestions, not medical advice.', '']
