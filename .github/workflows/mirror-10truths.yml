@@ -11,6 +11,8 @@ on:
       - 'objections.html'
       - 'scripts/corcounts.py'
       - 'scripts/llms_sync.py'
+      - 'scripts/held_back.py'
+      - 'scripts/held-back.json'
   workflow_dispatch:
   # Daily run (moved from whatthisreallyis read-check-deploy.yml on 5 Dec 2026) keeps Cor's counts fresh across demismatch.com
   schedule:
@@ -58,6 +60,13 @@ jobs:
           python3 source/scripts/llms_sync.py --check 2>&1 | tee -a llms-why.txt
           [ ${PIPESTATUS[0]} -eq 0 ] || touch llms-red
           exit 0
+
+      # Pages held back for now (Maarten, 30 Dec 2026): out of every menu, list and link, only in this copy. scripts/held-back.json names them.
+      # When a link to one is left, this run stops here and what is online stays.
+      - name: Take the held-back pages out (scripts/held_back.py)
+        run: |
+          python3 source/scripts/held_back.py source/10truths
+          python3 source/scripts/held_back.py source/10truths --check
 
       # --checksum: both checkouts can get the same second, so an edit that keeps a file's size was skipped (23 Dec 2026)
       - name: Sync 10truths/ to destination root

@@ -112,6 +112,11 @@ fi
 # #pv-* home counts, the strip under the bar, About, and the bridge paper). Unknown keys stop the build.
 python3 "$ROOT/scripts/corcounts.py" "$DIST"
 
+# --- Pages of demismatch.com held back for now (Maarten, 30 Dec 2026): no menu, list or link in dist/ points to them.
+# scripts/held-back.json names them; the repo itself keeps every link. A link that is left stops the build.
+python3 "$ROOT/scripts/held_back.py" "$DIST"
+python3 "$ROOT/scripts/held_back.py" "$DIST" --check
+
 # --- Exclude dead, internal, and unshipped files from dist/ ---
 # Downloads off (Maarten, 26 Nov 2026, Open Brain 5757: "just delete this feature for now. No downloads").
 # Dead/internal data and legacy files stay in the repo, never published to Pages.
