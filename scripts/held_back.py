@@ -87,6 +87,7 @@ def findings(s, rel):
             for pat in (r'(<li><span class="n">)\d\d(</span><a href="#p\d+">)', r'(<section class="point" id="p\d+">.*?<span class="n">)\d\d(</span>)'):
                 n = iter(range(1, 99))
                 s = re.sub(pat, lambda m: '%s%02d%s' % (m.group(1), next(n), m.group(2)), s, flags=re.S)
+        s = re.sub(r'(<article class="r card" id="p(\d+)"><p class="n">)\2(?=</p>)', lambda m: m.group(1) + str(int(m.group(2)) - sum(k < int(m.group(2)) for k in C['findings'])), s)   # the points repeated on For AI
         w, v = words(ALL_F), words(ALL_F - len(C['findings']))
         s = POINT.sub(shown, s)
         s = PAIR.sub(lambda m: 'points %d and %d' % tuple(int(x) - sum(k < int(x) for k in C['findings']) for x in m.groups()), s)
