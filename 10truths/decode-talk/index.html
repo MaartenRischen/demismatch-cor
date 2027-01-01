@@ -35,7 +35,18 @@
 .film .under .note{margin:0}
 .film button{flex:none;min-width:76px;min-height:44px;padding:0 14px;border:1px solid var(--ink,#3a1218);border-radius:4px;background:none;color:var(--ink,#3a1218);font:500 13px/1 var(--mono,monospace);cursor:pointer}
 .film .note{margin:10px 0 0;font-size:.95rem;color:#5f4b40}
-@media(max-width:700px){.film .frame{aspect-ratio:1080/1840;margin:0 calc(-1*var(--gut))}}
+.film .say{display:none}
+/* on a phone: a small phone with the app in it, as an illustration; the line under it says what is happening */
+@media(max-width:700px){
+.film .frame{box-sizing:border-box;width:min(66vw,262px);aspect-ratio:auto;margin:22px auto 0;padding:26px 8px 8px;border:1px solid #5b2a31;border-radius:36px;background:#1d070c;box-shadow:0 14px 30px -12px #3a121873}
+.film .frame::before{content:"";position:absolute;left:50%;top:11px;width:54px;height:5px;margin-left:-27px;border-radius:3px;background:#5b2a31}
+.film video{height:auto;aspect-ratio:780/1688;border-radius:6px 6px 28px 28px;background:#3a1218}
+.film .say{display:block;min-height:2.7em;margin:18px auto 0;max-width:19em;text-align:center;font-size:1.2rem;line-height:1.35;text-wrap:balance}
+.film .under{flex-direction:column;gap:8px;margin-top:10px;text-align:center}
+.film .under .normal{display:none}
+.film .under .note{font-size:.82rem}
+}
+@media(min-width:701px){.film .under .made{display:none}}
 
 /* hero */
 .hero{padding-top:clamp(34px,6vw,72px);display:grid;gap:28px}
@@ -199,15 +210,18 @@
 <section class="film" aria-labelledby="film-h">
   <h2 id="film-h">What happens to what you write</h2>
   <div class="frame"><video muted loop playsinline preload="none" aria-label="A silent recording of Decode Talk with a made-up person. It checks what the person wrote against 587 things the human brain and body do, keeps what fits, shows that touch and sleep are missing, and explains why."></video></div>
-  <div class="under"><p class="note">At normal speed this takes about two and a half minutes.</p><button type="button" hidden>Pause</button></div>
+  <p class="say" aria-hidden="true">It checks what you wrote against 587 things the human brain and body do.</p>
+  <div class="under"><p class="note"><span class="made">Made-up person, sped up</span><span class="normal">At normal speed this takes about two and a half minutes.</span></p><button type="button" hidden>Pause</button></div>
   <script>
   (function(){
-    var v=document.querySelector('.film video'),b=document.querySelector('.film button'),phone=matchMedia('(max-width:700px)').matches,
+    var v=document.querySelector('.film video'),b=document.querySelector('.film button'),say=document.querySelector('.film .say'),phone=matchMedia('(max-width:700px)').matches,
         f='media/decode-talk-check-'+(phone?'phone':'wide');
-    v.poster=f+'.jpg?v=2'; v.src=f+'.mp4?v=2'; b.hidden=false;
+    v.poster=f+'.jpg?v=3'; v.src=f+'.mp4?v=3'; b.hidden=false;
     var hand=matchMedia('(prefers-reduced-motion: reduce)').matches;
     function label(){b.textContent=v.paused?'Play':'Pause'}
     v.addEventListener('play',label); v.addEventListener('pause',label); label();
+    var lines=[[0,'It checks what you wrote against 587 things the human brain and body do.'],[8,'What fits your life stays.'],[14,'Then you see what\u2019s missing.'],[18,'And you read why it matters, and what it does in your life.']];
+    v.addEventListener('timeupdate',function(){for(var i=lines.length-1;i>0&&v.currentTime<lines[i][0];)i--; if(say.textContent!==lines[i][1])say.textContent=lines[i][1]});
     b.onclick=function(){hand=!v.paused; if(v.paused){v.play()}else{v.pause()}};
     if('IntersectionObserver' in window) new IntersectionObserver(function(e){
       if(e[0].isIntersecting){if(!hand){var p=v.play(); if(p)p.catch(label)}} else v.pause();
