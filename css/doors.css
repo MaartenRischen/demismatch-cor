@@ -39,6 +39,12 @@ nav.doors a.dt{flex:none;display:inline-flex;align-items:center;gap:5px;padding:
 nav.doors a.dt:hover{background:#367d7d;color:#fff}
 nav.doors a.dt[aria-current]{box-shadow:inset 0 0 0 1.5px #c4962c}
 nav.doors a.dt svg{flex:none;width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+nav.doors button.dsh{position:relative;flex:none;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;margin:0;padding:0;border:0;border-radius:5px;background:none;color:#d9c9b0;cursor:pointer}
+@media (hover:hover){nav.doors button.dsh:hover{color:#fff6e3;background:rgba(239,229,207,.14)}}
+nav.doors button.dsh:focus-visible{outline:2px solid #c4962c;outline-offset:2px}
+nav.doors button.dsh svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav.doors .dsh-ok{position:absolute;z-index:95;top:50%;right:calc(100% + 6px);transform:translateY(-50%);padding:7px 10px;border-radius:5px;background:#2a0c11;color:#fff6e3;font:500 11.5px/1 "JetBrains Mono",ui-monospace,Menlo,monospace;white-space:nowrap;pointer-events:none}
+nav.doors .dsh-ok:empty{display:none}
 nav.doors details.dmore{flex:none}
 nav.doors details.dmore>summary{display:inline-flex;align-items:center;gap:4px;list-style:none;cursor:pointer;padding:6px 9px;border-radius:5px;background:rgba(239,229,207,.14);border:1px solid rgba(239,229,207,.28);color:#fff6e3;font:500 11.5px/1 "JetBrains Mono",ui-monospace,"SF Mono",Menlo,monospace;white-space:nowrap;user-select:none}
 nav.doors details.dmore>summary:hover{background:rgba(239,229,207,.24);border-color:rgba(239,229,207,.44);color:#fff}
@@ -297,3 +303,10 @@ main.pg>:first-child{margin-top:0}
 :where(main.pg) ~ footer.ft>.ft-nav>a:first-child{margin-top:16px}
 :where(main.pg) ~ footer.ft>.ft-dt a{color:var(--ink,#3a1218)}
 /* CALM END */
+
+/* room for the share button: the name never shrinks (1 Jan 2027) */
+nav.doors a.dm{flex:none}
+@media (max-width:419px){nav.doors button.dsh{width:24px}nav.doors .d-act{gap:4px;padding-left:4px}nav.doors a.dt{padding-left:7px;padding-right:7px}nav.doors details.dmore>summary{padding-left:6px;padding-right:6px}}
+@media (max-width:374px){nav.doors{--dg:10px}nav.doors a.dm{font-size:16px;gap:5px}nav.doors a.dt{font-size:11.5px}nav.doors a.dt svg{display:none}nav.doors details.dmore>summary{font-size:11px}}
+@media (min-width:1160px){nav.doors .d-bar{gap:12px}nav.doors .d-links{gap:13px}nav.doors .d-act{gap:6px}nav.doors button.dsh{width:26px}}
+@media (min-width:1160px) and (max-width:1339px){nav.doors .d-bar{gap:10px}nav.doors .d-links{gap:11px}nav.doors .dl-t{font-size:15.5px}nav.doors .dl-s{font-size:11.5px}nav.doors a.dt{padding:8px 9px;font-size:13.5px}}
