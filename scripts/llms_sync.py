@@ -61,7 +61,7 @@ def need(x, n, what):
 
 
 def parts():
-    home, mm, f8, kf, do, ch = (page(p) for p in ('index.html', 'mismatch/index.html', 'forces/index.html', 'manifesto/index.html',
+    home, mm, f8, kf, do, ch = (page(p) for p in ('index.html', 'mismatch/index.html', 'forces/index.html', 'findings/index.html',
                                                   'so-now-what/index.html', 'change/index.html'))
     out = {}
     out['open'] = need(ps(home, 'mo1-p1') + ps(home, 'mo1-p2'), 2, 'the opening of Home')
@@ -102,7 +102,7 @@ def intro():
     t += ['### The mismatch forces (%sforces/)' % DM, '', d['forces-open'], '']
     for n, p, cards in d['forces']:
         t += ['**%s.**%s' % (n, ' ' + p if p else ''), ''] + ['- [%s](%sforces/%s): %s' % (a, DM, u, b) for a, b, u in cards] + ['']
-    t += ['### Key findings (%smanifesto/)' % DM, ''] + ['%d. [%s](%smanifesto/#p%d)' % (n, a, DM, n) for n, a in d['findings']] + ['']
+    t += ['### Key findings (%sfindings/)' % DM, ''] + ['%d. [%s](%sfindings/#p%d)' % (n, a, DM, n) for n, a in d['findings']] + ['']
     t += ['### %s (%sfuture/)' % (d['augment'][0], DM), ''] + [x for p in d['augment'][1] for x in (p, '')]
     t += ['### What to do (%sso-now-what/)' % DM, '', 'General suggestions, not medical advice.', '']
     t += ['- **%s.** %s' % (a.rstrip('.'), b) for a, b in d['see']] + ['- **%s** %s' % (a, ' '.join(b)) for a, b in d['do']] + ['']
@@ -124,7 +124,7 @@ def sync(s, head, d, c):
     n = len(DECODES)
     s = re.sub(r'\): [A-Z][a-z-]+(?= pages saying what feelings)', '): ' + words(n), s)
     s = re.sub(r'\bAll \d+(?= Decodes\b)', 'All %d' % n, s)
-    s = re.sub(r'(/manifesto/\): )[A-Z][a-z-]+(?= points)', lambda m: m.group(1) + words(len(d['findings'])), s)
+    s = re.sub(r'(/findings/\): )[A-Z][a-z-]+(?= points)', lambda m: m.group(1) + words(len(d['findings'])), s)
     s = re.sub(r'(/change/\): )[A-Z][a-z-]+(?= changes)', lambda m: m.group(1) + words(len(d['change'])), s)
     s = re.sub(r'(\[Decode Talk\]\(https://demismatch\.com/decode-talk/\): )[^\n]*', lambda m: m.group(1) + d['talk'], s)
     lib = json.load(open(os.path.join(ROOT, '10truths', 'mismatch', 'library', 'entries.json'), encoding='utf-8'))

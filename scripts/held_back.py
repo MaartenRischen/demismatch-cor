@@ -66,7 +66,7 @@ def next_card(rel, pages):
     raise SystemExit('held_back: no page has a card to copy for ' + want)
 
 
-PAIR = re.compile(r'\bpoints (\d+) and (\d+)(?= of the <a href="[^"]*manifesto)')
+PAIR = re.compile(r'\bpoints (\d+) and (\d+)(?= of the <a href="[^"]*findings)')
 POINT = re.compile(r'\b((?:key findings?|findings|the key findings), point |point )(\d+)\b(?=</a>| of the key findings|\]\()', re.I)
 
 
@@ -78,12 +78,12 @@ def shown(m):
 
 def findings(s, rel):
     for k in C.get('findings', []):
-        if rel == 'manifesto/index.html':
+        if rel == 'findings/index.html':
             s, a = re.subn(r'\s*<section class="point" id="p%d">.*?</section>' % k, '', s, count=1, flags=re.S)
             s, b = re.subn(r'\s*<li><span class="n">%02d</span><a href="#p%d">.*?</a></li>' % (k, k), '', s, count=1, flags=re.S)
             if (a, b) != (1, 1): raise SystemExit('held_back: finding %d not found on the page' % k)
     if C.get('findings'):
-        if rel == 'manifesto/index.html':                                                          # the numbers a reader sees; the addresses (#p9) stay
+        if rel == 'findings/index.html':                                                          # the numbers a reader sees; the addresses (#p9) stay
             for pat in (r'(<li><span class="n">)\d\d(</span><a href="#p\d+">)', r'(<section class="point" id="p\d+">.*?<span class="n">)\d\d(</span>)'):
                 n = iter(range(1, 99))
                 s = re.sub(pat, lambda m: '%s%02d%s' % (m.group(1), next(n), m.group(2)), s, flags=re.S)
@@ -136,11 +136,11 @@ def llms(s):
     s = re.sub(r'- \*\*[^*\n]+\*\* \(https://demismatch\.com/decodes/(?:%s)/[^\n]*\n' % dec, '', s)
     s = re.sub(r'\bAll %d(?= Decodes\b)' % n, 'All %d' % (n - len(HELD_DEC)), s)
     s = re.sub(r'\b%s(?= pages saying what feelings)' % words(n), words(n - len(HELD_DEC)), s)
-    for k in C.get('findings', []): s = re.sub(r'\n%d\. \[[^\]]*\]\(%smanifesto/#p%d\)' % (k, re.escape(SITE), k), '', s)
+    for k in C.get('findings', []): s = re.sub(r'\n%d\. \[[^\]]*\]\(%sfindings/#p%d\)' % (k, re.escape(SITE), k), '', s)
     if C.get('findings'):
         s = POINT.sub(shown, s)
         c = iter(range(1, 99))
-        s = re.sub(r'(?m)^\d+(?=\. \[[^\]]*\]\(%smanifesto/#p\d+\))' % re.escape(SITE), lambda m: str(next(c)), s)
+        s = re.sub(r'(?m)^\d+(?=\. \[[^\]]*\]\(%sfindings/#p\d+\))' % re.escape(SITE), lambda m: str(next(c)), s)
         s = re.sub(r'\b%s(?= points\b)' % words(ALL_F), words(ALL_F - len(C['findings'])), s)
     return s
 
