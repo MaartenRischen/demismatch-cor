@@ -62,9 +62,7 @@ body{background:var(--bg)}
 /* the bar "Made from Cor" stays in view on the way down (DP-014) */
 .dstrip{position:sticky;top:var(--bar,0px);z-index:55;transition:top .22s ease}
 /* further down the page the small tab under it would cover text, so it shows at the top only; look/bar.py sets --bar and .mini */
-nav.doors.mini + .dstrip .ds-pro:not([open]){display:none}
 /* its card lies on the dark top of these pages: a thin light edge */
-.dstrip .ds-pro>:not(summary){outline:1px solid rgba(239,229,207,.4)}
 /* a rule of Cor in one line keeps the same room under it as the lists do */
 .dc .pld .mr.rl{margin-bottom:14px}
 /* the wrappers of the desktop form: on a phone they are not there, and every space is the same as without them */
