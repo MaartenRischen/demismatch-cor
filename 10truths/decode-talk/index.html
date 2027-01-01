@@ -59,24 +59,12 @@
 .top button{min-width:76px;min-height:44px;padding:0 16px;border:1px solid var(--ink);border-radius:var(--radius);background:none;color:var(--ink);font:600 1rem/1 var(--serif);cursor:pointer}
 .top button:hover{background:var(--ink);color:var(--on)}
 
-/* two conversations: what was said on the left, what came back on the right */
+/* two whole conversations, each in a window that scrolls */
 .soft{background:var(--parchment-soft)}
-.con{display:grid;gap:18px;margin-top:34px;padding-top:26px;border-top:1px solid var(--ink)}
-.con .who{margin:0;font-size:var(--t-card);line-height:1.15}
-.read{display:grid;gap:22px;align-content:space-between}
-.miss{padding:10px 22px 14px;border-radius:var(--radius);background:var(--oxblood);color:var(--on)}
-.miss p{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 0 8px;font-size:1.75rem;line-height:1.1}
-.miss p+p{border-top:1px solid #f2e8cf3d}
-.miss span{font-size:1.1rem;color:#f0a398;white-space:nowrap}
-.miss.ok{background:var(--teal)}
-.bits{display:grid;gap:22px}
-.bits h4{margin:0 0 5px;font:600 1.2rem/1.25 var(--serif)}
-.bits p+p{margin-top:8px}
-.bits q{quotes:"\201C" "\201D";font-style:italic;line-height:1.5;background:#e9cf8a;padding:1px 6px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
-.evi{padding-top:14px;border-top:1px solid var(--rule);font-size:1rem;line-height:1.45}
-.evi p a{font-weight:600}
-.evi ul{list-style:none;margin:8px 0 0;padding:0}
-.evi li{padding:3px 0}
+.pair{display:grid;gap:40px;margin-top:30px}
+.pair h3{margin:0 0 2px;font-size:var(--t-card);line-height:1.15}
+.pair iframe{display:block;width:100%;height:min(74vh,640px);min-height:440px;margin-top:14px;border:1px solid var(--ink);border-radius:12px;background:var(--parchment-soft)}
+.pair .whole{margin-top:8px;font-size:1rem}
 .src{list-style:none;margin:0;padding:0;font-size:1rem;line-height:1.45;color:#5f4b40}
 .src li+li{margin-top:12px;padding-top:12px;border-top:1px solid var(--rule)}
 .gr{font-weight:600;color:var(--teal)}
@@ -89,12 +77,6 @@
 .steps li:not(:last-child)::after{content:"";position:absolute;left:15px;top:38px;bottom:6px;border-left:2px solid #2d6b6b59}
 .steps li:last-child{padding-bottom:0}
 .steps h3{margin:0 0 4px;padding-top:2px;font-size:var(--t-h3)}
-.talk{display:flex;flex-direction:column;gap:12px;align-self:start;padding:22px;border-radius:var(--radius);background:var(--parchment-soft);border:1px solid var(--card-line)}
-.talk p{line-height:1.45}
-.talk .me{align-self:flex-end;max-width:90%;padding:12px 16px;border-radius:14px 14px 3px 14px;background:var(--oxblood);color:var(--on)}
-.talk .it{max-width:90%;font-weight:600}
-.talk ul{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0 0 4px;padding:0}
-.talk li{padding:7px 12px;border:1px solid var(--teal);border-radius:6px;color:var(--teal-deep);font-size:1rem;line-height:1.3}
 
 /* Cor */
 .cor .in{display:grid;gap:26px}
@@ -137,15 +119,8 @@ body>footer.ft{width:100%;margin-inline:auto}
 .ft a{color:inherit}
 
 @media(max-width:599px){
-.talk{padding:16px}
-.talk ul,.bits .later{display:none}
 .st svg{height:72px;margin-bottom:10px}
 .st{gap:24px}
-}
-@media(min-width:600px){
-.bits{grid-template-columns:1fr 1fr;gap:24px 32px}
-.miss:not(.ok){display:grid;grid-template-columns:1fr 1fr;gap:0 32px}
-.miss p+p{border-top:0}
 }
 @media(max-width:899px){
 .top .what h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
@@ -162,9 +137,8 @@ body>footer.ft{width:100%;margin-inline:auto}
 .top li{display:block;padding-top:12px;border-top:3px solid #3a121829;color:#5f4b40;transition:color .25s,border-color .25s}
 .top li.on{border-color:var(--gold);color:var(--ink);font-weight:600}
 .top .under{justify-content:flex-start;margin-top:22px}
-.con{grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:22px clamp(32px,4.4vw,60px);margin-top:44px;padding-top:30px}
-.con .who{grid-column:1/-1}
-.evi ul{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:0 24px}
+.pair{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,3.4vw,48px)}
+.pair iframe{height:min(80vh,760px)}
 .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 clamp(24px,3vw,40px);margin-top:30px}
 .steps li{padding:50px 0 0}
 .steps li:not(:last-child)::after{left:42px;right:calc(clamp(24px,3vw,40px)*-1 + 10px);top:15px;bottom:auto;border-left:0;border-top:2px solid #2d6b6b59}
@@ -194,7 +168,7 @@ body>footer.ft{width:100%;margin-inline:auto}
     <h1>Ask the research about your own life.</h1>
     <p class="lead">Everything on this site comes out of <a href="https://cor.demismatch.com/">Cor</a>, an atlas of graded research on what humans need. Decode Talk uses that same source on your own life. It asks a few questions about what you said, then tells you what the research says is going on, with a link under each point to the findings it rests on.</p>
     <p class="lead">People use it when something in their life feels wrong, or when they&rsquo;re curious why one part of it goes the way it does.</p>
-    <a class="btn gold" href="#examples">See two conversations</a>
+    <a class="btn gold" href="#examples">See two whole conversations</a>
     <p class="terms">Opens soon. First read free, full read $12, once. Adults only.<br>This is not self-help and not therapy. If you are in crisis, contact a doctor or a crisis line.</p>
   </header>
   <div class="frame"><video muted loop playsinline preload="none" aria-label="A silent recording of Decode Talk with a made-up person. It checks what the person wrote against 587 things the human brain and body do, keeps what fits, shows that touch and sleep are missing, and explains why."></video></div>
@@ -225,49 +199,22 @@ body>footer.ft{width:100%;margin-inline:auto}
 </div>
 
 <section class="sec" id="examples" aria-labelledby="ex-h"><div class="in">
-  <h2 id="ex-h">Two conversations</h2>
-  <p class="sl">Decode Talk had these conversations and wrote these answers. The two people are made up, to test it. Both are shortened here.</p>
-
-  <article class="con" aria-labelledby="c1">
-    <h3 class="who" id="c1">A man of 61 who can&rsquo;t sleep</h3>
-    <div class="talk">
-      <p class="me">Evening. I&rsquo;m 61 and I can&rsquo;t get comfortable in my own skin, that&rsquo;s the only way to say it. Restless, short with customers, cold in the bed when it&rsquo;s 25 degrees out. And my daughter wants an answer by New Year: sell up and come live by her in Atlanta, or stay here on the island. I go back and forth on it every night.</p>
-      <p class="it">Cold in bed at 25 degrees: what was last night like, from lying down to getting up?</p>
-      <ul><li>Awake for hours before I slept</li><li>Slept, then woke in the small hours</li><li>Up and down all night</li><li>Woke up sweating</li><li>Slept through until morning</li></ul>
-      <p class="me">Slept in the recliner under my boat tarp till about one, then went to bed on my side and lay there till six. No sweating, man, just cold and wide awake.</p>
-      <p class="it">You went to bed on your side. Whose side is the other one?</p>
-      <p class="me">That&rsquo;s Verlene&rsquo;s side, my wife. She passed six years ago in March, and she used to sleep with her foot on my shin, thirty-one years of that.</p>
-    </div>
-    <div class="read">
-      <div class="miss"><p>Touch <span>&#10005; missing</span></p><p>Sleep <span>&#10005; missing</span></p></div>
-      <div class="bits">
-        <div><h4>Why does touch matter this much?</h4><p>Put down and left alone, babies died. Wounded adults with nobody near often died too. That is why the brain sounds an alarm when touch is missing, and why that alarm is so strong.</p></div>
-        <div><h4>In his life</h4><p><q>Cleve just knocks on the roof of my truck</q></p><p>It&rsquo;s a hello from somebody you eat with, as you did on Wednesday with him and Joy. The knock lands on metal, though, and the part of the brain that watches for danger gets its quiet from a hand it can feel.</p></div>
-        <div><h4>Sell up for Atlanta, or stay?</h4><p>Stay for now, sell nothing by New Year, and offer Shantel a long visit as your answer. On the island you have your work, your Fridays and Cleve and Joy; in Atlanta you have the one who held on to you.</p></div>
-        <div><h4>What he can do now</h4><p>Ask Cleve for a real hug. Say: &ldquo;Cleve, leave the truck alone and come here, man.&rdquo;</p><p>See a doctor within a week about feeling cold in bed on a warm night.</p></div>
-      </div>
-      <div class="evi"><p>The evidence for this is filed in Cor under: <a href="https://cor.demismatch.com/corpus.html#m=M15">M15, Touch</a></p><ul><li><a href="https://cor.demismatch.com/corpus.html#w=1225">Packheiser J and others (2024)</a>, <i>Nature Human Behaviour</i></li><li><a href="https://cor.demismatch.com/corpus.html#w=914">Coan JA and others (2017)</a>, <i>Social Cognitive and Affective Neuroscience</i></li><li><a href="https://cor.demismatch.com/corpus.html#w=1181">Loken LS and others (2009)</a>, <i>Nature Neuroscience</i></li></ul></div>
-    </div>
-  </article>
-
-  <article class="con" aria-labelledby="c2">
-    <h3 class="who" id="c2">A happy man who is only curious</h3>
-    <div class="talk">
-      <p class="me">Hello! My daughter sent me this link from her hostel and said Acha you try. No problem is there, I am quite happy fellow. Just I want to see what your computer will say about a man who climbs trees.</p>
-      <p class="it">With the climbing: how are your back, knees and hands, and what happens with money when you cannot climb?</p>
-      <p class="me">Back, knees and hands all good, only shoulders get tired in the evening and after bath it is gone, so nothing hurts! If no climbing then my toddy money stops, but Sindhu earns, we have some savings, brother helps and cooperative gives loan without interest. I fell once long back, in paddy field only, mud got the full injury &#128516;</p>
-    </div>
-    <div class="read">
-      <div class="miss ok"><p>It says you&rsquo;re right: no problem is there.</p></div>
-      <div class="bits">
-        <div><h4>What was compared</h4><p>We compare a person&rsquo;s life with the life humans evolved with. When something a human needs is missing, we call that a mismatch. In what you told us, we found none.</p></div>
-        <div><h4>Why he is happy</h4><p>The human body tied sleep, mood and its own repair to being used every day. You climb trees for your living, and you work with the same people you always work with.</p></div>
-        <div class="later"><h4>When he can&rsquo;t climb</h4><p>You&rsquo;re also covered for a time without climbing, and mostly by people. You have Sindhu&rsquo;s earnings, your brother and the cooperative, with some savings next to them.</p></div>
-        <div><h4>One thing is open</h4><p>You don&rsquo;t know of any young man who is learning the trees from you. That takes nothing away from your days now.</p></div>
-      </div>
-      <div class="evi"><p>The evidence for this is filed in Cor under: <a href="https://cor.demismatch.com/corpus.html#m=M10">M10, Movement</a></p><ul><li><a href="https://cor.demismatch.com/corpus.html#w=1288">Ekelund U and others (2016)</a>, <i>The Lancet</i></li><li><a href="https://cor.demismatch.com/corpus.html#w=360">Pontzer H and others (2018)</a>, <i>Obesity Reviews</i></li><li><a href="https://cor.demismatch.com/corpus.html#w=4965">Singh B and others (2023)</a>, <i>British Journal of Sports Medicine</i></li></ul></div>
-    </div>
-  </article>
+  <h2 id="ex-h">Two whole conversations</h2>
+  <p class="sl">Scroll through them. You see every question, the full read and the questions asked afterwards, as Decode Talk wrote them. Both people are made up, to test it. The first is the man from the video, in a later test.</p>
+  <div class="pair">
+    <article aria-labelledby="c1">
+      <h3 id="c1">A man of 61 who can&rsquo;t sleep</h3>
+      <p>Missing: touch, people at home, sleep.</p>
+      <iframe src="conversations/restless.html" title="A man of 61 who can&rsquo;t sleep: the whole conversation" loading="lazy"></iframe>
+      <p class="whole"><a href="conversations/restless.html">Open it on a page of its own</a></p>
+    </article>
+    <article aria-labelledby="c2">
+      <h3 id="c2">A happy man who is only curious</h3>
+      <p>Missing: nothing.</p>
+      <iframe src="conversations/curious.html" title="A happy man who is only curious: the whole conversation" loading="lazy"></iframe>
+      <p class="whole"><a href="conversations/curious.html">Open it on a page of its own</a></p>
+    </article>
+  </div>
 </div></section>
 
 <section class="sec soft" aria-labelledby="how-h"><div class="in">
