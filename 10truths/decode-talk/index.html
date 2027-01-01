@@ -216,11 +216,11 @@
   (function(){
     var v=document.querySelector('.film video'),b=document.querySelector('.film button'),say=document.querySelector('.film .say'),phone=matchMedia('(max-width:700px)').matches,
         f='media/decode-talk-check-'+(phone?'phone':'wide');
-    v.poster=f+'.jpg?v=3'; v.src=f+'.mp4?v=3'; b.hidden=false;
+    v.poster=f+'.jpg?v=3'; v.src=f+'.mp4?v=4'; b.hidden=false;
     var hand=matchMedia('(prefers-reduced-motion: reduce)').matches;
     function label(){b.textContent=v.paused?'Play':'Pause'}
     v.addEventListener('play',label); v.addEventListener('pause',label); label();
-    var lines=[[0,'It checks what you wrote against 587 things the human brain and body do.'],[8,'What fits your life stays.'],[14,'Then you see what\u2019s missing.'],[18,'And you read why it matters, and what it does in your life.']];
+    var lines=[[0,'It checks what you wrote against 587 things the human brain and body do.'],[4,'What fits your life stays.'],[10,'Then you see what\u2019s missing.'],[14,'And you read why it matters, and what it does in your life.']];
     v.addEventListener('timeupdate',function(){for(var i=lines.length-1;i>0&&v.currentTime<lines[i][0];)i--; if(say.textContent!==lines[i][1])say.textContent=lines[i][1]});
     b.onclick=function(){hand=!v.paused; if(v.paused){v.play()}else{v.pause()}};
     if('IntersectionObserver' in window) new IntersectionObserver(function(e){
