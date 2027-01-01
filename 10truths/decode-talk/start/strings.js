@@ -354,6 +354,7 @@ window.DT_STRINGS = {
   "pillars": "Cor holds {{n}} studies on {{about}}. This is a brief selection of the main ones.",
   "pillars_link": "Click the link for the full list.",
   "safe": "For your safety",
+  "today_fixed": "Something you told us about has to be seen by a doctor today.",
   "today_lead": "Before you read on:",
   "today_not": "Decode Talk can't help with that part.",
   "today_worse": "If it gets worse, call your local emergency number.",

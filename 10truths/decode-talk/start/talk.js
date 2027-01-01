@@ -296,9 +296,9 @@
     const fillers = new Map(((free && free.filler) || []).map((p) => [p.key, p]));
     const get = (k) => real.get(k) || fillers.get(k) || null;
     const count = (kind) => { const mine = [...real.keys()].filter((k) => k.startsWith(kind + ':')), theirs_ = [...fillers.keys()].filter((k) => k.startsWith(kind + ':')); const l = kind === 'small' && mine.length ? mine : [...new Set([...mine, ...theirs_])]; return l.sort((a, b) => a.split(':')[1] - b.split(':')[1]); };
-    const m = free ? free.m.map((p) => p.s) : [];
+    const m = free && free.m ? free.m.map((p) => p.s) : [];
     const more = get('more');
-    return { door: (view && view.door) || me.door, get, m, count: free ? free.m.length : 0, small: count('small'), steps: count('step'), more: more ? more.links : null, med: med ? med.text : '', label: label ? { head: label.head, text: label.text } : null, basis, free };
+    return { door: (view && view.door) || me.door, get, m, count: m.length, small: count('small'), steps: count('step'), more: more ? more.links : null, med: med ? med.text : '', label: label ? { head: label.head, text: label.text } : null, basis, free };
   }
   // The systems whose studies stand in the read already: a follow-up answer shows one small link for them.
   const listedIn = (v) => new Set([...v.m.map((s) => v.get('m:' + s)), ...['answer', 'then', 'now', 'ask', 'after', 'scale', 'fits', 'own', 'against'].map(v.get)].filter((p) => p && p.card && !p.dim).map((p) => p.card.s));
@@ -370,6 +370,8 @@
     const finished = Boolean(v.basis);
     const reading = paid && !finished && (st === 'reading' || st === 'stuck' || st === 'free_ready');
     const folded = hasFree || finished;
+    // The read with the live check (live.js). Its items are there from the first line of the check on.
+    const L = window.DT_LIVE, live = Boolean(L && all.some((i) => i.t === 'check'));
 
     if (folded) flow.push(talkFold(all));
     else {
@@ -383,13 +385,26 @@
 
     const lastMe = all.filter((i) => i.t === 'me').pop(), there = Boolean(me.unsent && me.unsent.text && lastMe && !all.some((i) => i.t === 'q' && i.n > lastMe.n) && [me.unsent.text, tr.get(me.unsent.text)].includes(lastMe.text));
     if (me.unsent && !there && !(folded && st === 'free_ready')) flow.push(['unsent', me.unsent.cid, () => bubble(me.unsent.text || (me.unsent.wide ? T.chat.wide : T.chat.vague_said), me.unsent.picked || me.unsent.hard || me.unsent.wide)]);
-    if (!stop && (st === 'reading_free' || reading) && view && view.busy) flow.push(waiting(reading));
+    if (!stop && st === 'reading_free' && live && view && view.busy) { flow.push(['waitfree', 1, () => L.running(() => [...items.values()].filter((i) => !i.gone))]); if (all.some((i) => i.t === 'missing' || i.t === 'today')) flow.push(framed('freeread', 'rd lv', L.blocks(all))); }
+    else if (!stop && reading && live && view && view.busy) flow.push(['waitfull', [view.work], () => work(T.wait.full)]);
+    else if (!stop && (st === 'reading_free' || reading) && view && view.busy) flow.push(waiting(reading));
     else if (misses < 2 && (me.unsent || st === 'thinking' || (talking && !view)) && !finished) flow.push(['busy', 1, () => work(T.chat.reading)]);
 
     // Somebody who comes back lands on the read from before, and sees there how to begin another one.
     if (kept && view && !hasFree && !finished) kept = false;
     if (kept && !stop && !reading && (finished || (hasFree && st === 'free_ready'))) flow.push(['saved', 1, () => el('div', 'dt-ask dt-saved', el('p', '', T.chat.saved), btn('dt-btn', T.chat.saved_new, startOver))]);
-    if (!stop && v.free && !finished && !reading) {
+    if (!stop && live && hasFree && !finished && !reading) {
+      if (broken && st === 'free_ready') flow.push(['saved', ['pay', paying], () => el('div', 'dt-ask dt-saved', el('p', '', T.free.pay_cancelled), payButton())]);
+      flow.push(framed('freeread', 'rd lv', L.blocks(all)));
+      if (st === 'free_ready') {
+        if (v.free.thin) { if (v.free.last) flow.push(['nomore', 1, () => el('p', 'dt-note', T.free.thin_last)]); else if (!me.unsent) flow.push(['tellmore', v.free.mores || 0, () => tellMore(v.free.mores || 0, all.filter((i) => i.t === 'mark').length)]); }
+        else {
+          flow.push(['offer', [v.free.more, paying], () => L.offer(v.free, payButton('pay'), [T.free.pay_line + ' ', link('../refunds.html', T.free.pay_back), ' ' + T.free.pay_cant + ' ', link('mailto:help@demismatch.com?subject=Decode%20Talk%20for%20%245', T.free.pay_five)])]);
+          if (view.redos > 0 && !me.unsent) flow.push(['wrong', view.redos, wrongBox]);
+        }
+        flow.push(['until', view.dies, () => el('p', 'dt-note', fill(T.free.until, { time: clock(view.dies) }))]);
+      }
+    } else if (!stop && v.free && !finished && !reading) {
       if (broken && hasFree && st === 'free_ready') flow.push(['saved', ['pay', paying], () => el('div', 'dt-ask dt-saved', el('p', '', T.free.pay_cancelled), payButton())]);
       flow.push(framed('freeread', 'rd', R.free({ ...v.free, med: v.med, label: v.label })));
       if (hasFree && st === 'free_ready') {
@@ -404,9 +419,10 @@
       }
     }
     if (!stop && (finished || reading) && v.free) {
-      flow.push(framed('fullread', 'rd', R.full({ ...v, more: finished ? v.more : null })));
+      flow.push(live ? framed('fullread', 'rd lv', L.blocks(all, { paid: true, writing: !finished })) : framed('fullread', 'rd', R.full({ ...v, more: finished ? v.more : null })));
       if (finished) {
-        flow.push(['basis', [v.basis, door], () => R.basis(v.basis, door)]);
+        if (!live) flow.push(['basis', [v.basis, door], () => R.basis(v.basis, door)]);
+        else flow.push(['basis', v.basis, () => el('p', 'dt-note', fill(T.read.rests, { k: v.basis.rests.systems.length, w: R.num(v.basis.rests.works) }))]);
         const listed = listedIn(v);
         flow.push(['fq-h', 1, () => el('div', 'rd-after', R.part(T.followup.head))]);
         if (!says.length && st === 'full_ready' && view.followups === 3) flow.push(['fq-3', 1, () => el('p', 'rd-left', T.followup.start)]);
@@ -465,9 +481,9 @@
     onPaper = sig;
     const listed = listedIn(v);
     box.replaceChildren(el('p', 'rd-title', el('b', '', T.read.paper_title), fill(T.read.paper_line, { date: new Date().toLocaleDateString(document.documentElement.lang === 'en' ? 'en-GB' : document.documentElement.lang, { day: 'numeric', month: 'long', year: 'numeric' }) })),
-      el('article', 'rd', el('div', 'rd-fl', R.full(v).map((b) => b[2]()))),
+      el('article', 'rd', el('div', 'rd-fl', (all.some((i) => i.t === 'check') ? window.DT_LIVE.blocks(all, { paid: true }) : R.full(v)).map((b) => b[2]()))),
       ...(says.length ? [el('div', 'rd-after', R.part(T.followup.head), says.map((s) => { const q = all.find((i) => i.id === 'me:' + s.id.slice(4)); const n = [el('div', 'rd-talk', el('p', 'rd-me', q ? q.text : '')), R.answer(s, listed)]; if (s.card) listed.add(s.card.s); return n; }))] : []),
-      R.basis(v.basis, door),
+      v.basis.all ? R.basis(v.basis, door) : el('p', '', fill(T.read.rests, { k: v.basis.rests.systems.length, w: R.num(v.basis.rests.works) })),
       el('div', 'rd-after rd-talk', R.part(T.read.conversation_paper), talkOf(all).filter((i) => !says.length || i.n < Math.min(...says.map((s) => s.n)) - 1).map((i) => el('p', i.t === 'me' ? 'rd-me' : '', i.text))),
       el('p', 'rd-title', T.read.made));
     box.querySelectorAll('details').forEach((d) => { d.open = true; });
