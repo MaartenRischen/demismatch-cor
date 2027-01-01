@@ -414,7 +414,7 @@ window.DT_STRINGS = {
   "or": "Or",
   "more": "Read on",
   "know": "How we know",
-  "rests": "This read rests on {{k}} of the 24 systems in Cor. Together they hold {{w}} studies. A system is in Cor because research from different fields keeps coming out at the same thing: experiments, brain research, other animals, life in hunter-gatherer camps, and large groups of people followed for years. Open a system to see everything Cor has on it, also what is contested.",
+  "rests": "This read rests on {{k}} of the 24 systems in Cor. Together they hold {{w}} studies. A system is in Cor because research from different fields keeps coming out at the same thing: experiments, brain research, other animals, life in hunter-gatherer camps, and large groups of people followed for years. Open a system to see everything Cor has on it.",
   "studies": "{{n}} studies",
   "all24": "We checked all 24 systems against what {{what}}. These have a part in it.",
   "told": "you told us",
@@ -570,7 +570,7 @@ window.DT_STRINGS = {
    ],
    [
     "Where it comes from",
-    "Everything comes out of Cor, an atlas of graded research on what humans need. Under each point stands the system it rests on, with the number of studies Cor holds on it. A tap shows the main ones, and a link opens all of them, also what is contested. What the read says about you is a conclusion from what you told."
+    "Everything comes out of Cor, an atlas of graded research on what humans need. Under each point stands the system it rests on, with the number of studies Cor holds on it. A tap shows the main ones, and a link opens all of them. What the read says about you is a conclusion from what you told."
    ],
    [
     "Who writes it",

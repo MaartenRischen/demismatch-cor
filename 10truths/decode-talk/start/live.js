@@ -76,8 +76,8 @@ window.DT_LIVE = (() => {
   // What the full read adds (DT-120): only what this read has, in numbers that are true now.
   function offer(f, button, terms) {
     const m = f.more, li = (a, b) => el('li', '', el('strong', '', a + ' '), b);
-    return el('section', 'lv-offer', h(T.free.get_head), el('ul', '', li('All ' + m.lines + ' lines that show.', 'What each of them does in your life, with what you told.'), m.mismatches ? li(m.mismatches > 1 ? 'The other ' + m.mismatches + ' mismatches.' : 'The other mismatch.', 'Why your brain wants it this much, what looks like it and isn\'t, and what settles it.') : null,
-      li('The rest of the first one.', 'What looks like it and isn\'t, and what switches the alarm off.'), m.flow ? li('How they hang together.', 'Step by step, in every human.') : null, m.steps ? li(m.steps + ' more things you can do.', 'For this week, with the words to say.') : null, li('Your own part,', 'and what your days look like with every alarm switched off.'), li('Three follow-up questions,', 'and all of it as a PDF.')), button, el('p', 'dt-note', ...terms));
+    return el('section', 'lv-offer', h(T.free.get_head), el('ul', '', li('Your list, explained.', 'What most of the ' + m.lines + ' lines do in your life, with what you told.'), m.mismatches ? li(m.mismatches > 1 ? 'The other ' + m.mismatches + ' mismatches.' : 'The other mismatch.', 'Why your brain wants it this much, what looks like it and isn\'t, and what settles it.') : null,
+      li('The rest of the first one.', 'What looks like it and isn\'t, and what switches the alarm off.'), m.flow ? li('How they hang together.', 'Step by step, in every human.') : null, m.steps ? li(m.steps + ' more things you can do.', 'For this week, with the words to say.') : null, (m.parts || []).includes('part') ? li('Your own part,', 'and what your days look like with every alarm switched off.') : li('An ideal world,', 'and what your days look like in it.'), li('Three follow-up questions,', 'and all of it as a PDF.')), button, el('p', 'dt-note', ...terms));
   }
   return { running, blocks, offer };
 })();
