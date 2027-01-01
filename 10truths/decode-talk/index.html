@@ -18,161 +18,164 @@
 <link rel="stylesheet" href="look.css?v=23">
 <link rel="stylesheet" href="icons.css?v=1">
 <style>
-/* Decode Talk entry page (claude-web with Gemini 4 Neon, 2 Dec 2026). Colours, type and sizes come from look.css. */
-.dt{max-width:var(--max);margin:0 auto;padding:0 var(--gut) 64px}
-.dt section{margin-top:clamp(56px,8vw,88px)}
-.dt .ey{display:block;margin:0 0 10px;font:500 var(--t-label)/1.35 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--teal)}
-.dt h2{margin:0 0 14px;font-size:var(--t-h2)}
-.dt .sl{max-width:var(--read);margin:0 0 24px;font-size:var(--t-lead);line-height:1.5}
-.dt p{max-width:var(--read)}
+/* Decode Talk entry page. New layout (claude-web, 1 Jan 2027, on Maarten's "full pass on the graphic design of the whole page").
+   Colours, type and sizes come from look.css. One left edge, one width, dark bands at the top, in the middle and at the end. */
+.dt{--on:var(--parchment-soft);--on-dim:#d8c6b0;--gold-lt:#e0b84c}
+.dt .in{max-width:var(--max);margin:0 auto;padding:0 var(--gut)}
+.dt h2{margin:0;font-size:var(--t-h2)}
+.dt p{margin:0}
 .dt a{color:var(--link);text-decoration-thickness:1px;text-underline-offset:3px}
+.dt .sec{padding-block:clamp(44px,6.2vw,84px)}
+.dt .sl{margin-top:12px;max-width:40em}
+.dark{background:var(--oxblood);color:var(--on)}
+.dark a{color:inherit}
+.btn{display:inline-block;padding:13px 20px 12px;border:1px solid var(--on);border-radius:var(--radius);font:600 1.06rem/1.1 var(--serif);text-decoration:none!important}
+.dt .btn.gold{background:var(--gold-lt);border-color:var(--gold-lt);color:var(--oxblood)}
+.dt .btn:hover{background:var(--on);border-color:var(--on);color:var(--oxblood)}
+.dark a:focus-visible{outline-color:var(--gold-lt)}
 
-/* the check, filmed: a small phone with the app in it, as an illustration. The line that is on says what is happening (claude-web, 1 Jan 2027) */
-.film{margin-top:clamp(40px,6vw,64px)!important}
-.film .frame{position:relative;box-sizing:border-box;width:min(66vw,262px);margin:22px auto 0;padding:26px 8px 8px;border:1px solid #5b2a31;border-radius:36px;background:#1d070c;box-shadow:0 14px 30px -12px #3a121873}
-.film .frame::before{content:"";position:absolute;left:50%;top:11px;width:54px;height:5px;margin-left:-27px;border-radius:3px;background:#5b2a31}
-.film video{display:block;width:100%;height:auto;aspect-ratio:780/1688;border-radius:6px 6px 28px 28px;background:#3a1218}
-.film ol{list-style:none;min-height:2.7em;margin:18px auto 0;padding:0;max-width:19em;text-align:center;font-size:1.2rem;line-height:1.35;text-wrap:balance}
-.film li{display:none;margin:0}
-.film li.on{display:block}
-.film .under{display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:10px}
-.film .note{margin:0;font-size:.82rem;color:#5f4b40}
-.film button{min-width:76px;min-height:44px;padding:0 14px;border:1px solid var(--ink,#3a1218);border-radius:4px;background:none;color:var(--ink,#3a1218);font:500 13px/1 var(--mono,monospace);cursor:pointer}
-@media(min-width:701px){
-.film{display:grid;grid-template-columns:236px minmax(0,1fr);grid-template-rows:1fr auto auto 1fr;column-gap:clamp(36px,6vw,88px)}
-.film .frame{grid-column:1;grid-row:1/-1;width:236px;margin:0}
-.film h2{grid-column:2;grid-row:1;align-self:end;margin-bottom:22px}
-.film ol{grid-column:2;grid-row:2;min-height:0;margin:0;max-width:30em;text-align:left;font-size:var(--t-lead)}
-.film li{display:block;padding:12px 0 12px 18px;border-left:3px solid #3a121826;color:#5f4b40;transition:color .25s,border-color .25s}
-.film li.on{border-color:var(--gold,#c4962c);color:var(--ink,#3a1218);font-weight:600}
-.film .under{grid-column:2;grid-row:3;flex-direction:row;gap:18px;margin-top:20px}
-}
+/* opening: the phone stands in the dark part and runs over its edge */
+.top{display:grid;grid-template-columns:var(--gut) minmax(0,1fr) var(--gut);background:linear-gradient(var(--oxblood),var(--oxblood)) 0 0/100% 0 no-repeat}
+.top>*{grid-column:2}
+.top .back{grid-column:1/-1;grid-row:1/3;border-bottom:3px solid var(--gold)}
+.top .open{grid-row:1;padding:34px 0 30px;color:var(--on)}
+.top .open a:not(.btn){color:inherit}
+.top .name{color:var(--gold-lt);font-size:1.35rem;line-height:1.2}
+.top h1{margin:8px 0 0;max-width:11em}
+.top .lead{margin-top:20px;max-width:35em}
+.top .lead+.lead{margin-top:12px}
+.top .btn{margin-top:26px}
+.top .terms{margin-top:16px;color:var(--on-dim);font-size:1rem;line-height:1.5}
+.top .frame{grid-row:2/4;justify-self:center;position:relative;width:min(66vw,262px);padding:26px 8px 8px;border:1px solid #6d3a42;border-radius:36px;background:#1d070c;box-shadow:0 18px 34px -14px #3a121899}
+.top .frame::before{content:"";position:absolute;left:50%;top:11px;width:54px;height:5px;margin-left:-27px;border-radius:3px;background:#5b2a31}
+.top video{display:block;width:100%;height:auto;aspect-ratio:780/1688;border-radius:6px 6px 28px 28px;background:#3a1218}
+.top .what{grid-row:4;padding:20px 0 0;text-align:center}
+.top .back{grid-row:1/3}
+.top .mid{display:none}
+.top ol{list-style:none;min-height:2.7em;margin:12px auto 0;padding:0;max-width:19em;font-size:1.2rem;line-height:1.35;text-wrap:balance}
+.top li{display:none}
+.top li.on{display:block}
+.top .under{display:flex;justify-content:center;align-items:center;gap:16px;margin-top:10px;color:#5f4b40}
+.top button{min-width:76px;min-height:44px;padding:0 16px;border:1px solid var(--ink);border-radius:var(--radius);background:none;color:var(--ink);font:600 1rem/1 var(--serif);cursor:pointer}
+.top button:hover{background:var(--ink);color:var(--on)}
 
-/* hero */
-.hero{padding-top:clamp(34px,6vw,72px);display:grid;gap:28px}
-.hero .ey{color:var(--teal)}
-.hero h1{margin:0}
-.hero .big{margin:14px 0 0;max-width:17em;font:var(--w-head) clamp(1.5rem,3.4vw,2.35rem)/1.18 var(--serif);letter-spacing:-.012em}
-.hero .lead{margin:18px 0 0;font-size:var(--t-lead);line-height:1.5}
-.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 16px 11px;border:1px solid var(--ink);border-radius:4px;font:500 var(--t-label)/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;text-decoration:none!important;color:var(--ink)!important}
-.btn.solid{background:var(--oxblood);color:var(--parchment-soft)!important;border-color:var(--oxblood)}
-.btn:hover{background:var(--teal);border-color:var(--teal);color:var(--parchment-soft)!important}
-.btn .rings{width:15px;height:15px}
-.state{margin:16px 0 0;font:400 var(--t-meta)/1.5 var(--mono);color:var(--dim)}
+/* what you get: three pieces of one read */
+.get{display:grid;gap:32px;margin-top:28px}
+.get h3{margin:16px 0 6px;font-size:var(--t-h3)}
+.bit{display:flex;flex-direction:column;justify-content:center;border-radius:var(--radius);padding:22px;background:var(--card);border:1px solid var(--card-line)}
+.bit.dark{background:var(--oxblood);border-color:var(--oxblood)}
+.bit .r{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:8px 0 10px;border-bottom:1px solid #f2e8cf3d;font-size:1.75rem;line-height:1.1}
+.bit .r span{font-size:1.1rem;color:#f0a398;white-space:nowrap}
+.bit .r+p{margin-top:16px}
+.bit q{align-self:flex-start;quotes:"\201C" "\201D";font-style:italic;font-size:1.2rem;line-height:1.5;background:#e9cf8a;padding:1px 6px;-webkit-box-decoration-break:clone;box-decoration-break:clone;display:inline}
+.bit q+p{margin-top:12px}
+.bit .ev{font-weight:600;color:var(--teal)}
+.bit ul{list-style:none;margin:10px 0 0;padding:0}
+.bit li{padding:9px 0;border-top:1px solid var(--rule);font-size:1rem;line-height:1.4}
+.made{margin-top:28px!important;color:#5f4b40;font-size:1rem}
 
-/* the Cor block in the hero */
-.corbox{background:var(--oxblood);color:var(--parchment-soft);border-radius:var(--radius);padding:22px 22px 20px;align-self:start}
-.corbox .ey{color:var(--gold);display:flex;align-items:center;gap:8px}
-.corbox .ey .rings{width:18px;height:18px}
-.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:10px 0 14px;padding:0;list-style:none}
-.nums b{display:block;font:800 clamp(1.5rem,3.6vw,2.2rem)/1 var(--serif);letter-spacing:-.01em}
-.nums span{display:block;margin-top:6px;font:400 var(--t-meta)/1.3 var(--mono);opacity:.85}
-.corbox p{margin:0;font-size:var(--t-body);line-height:1.5}
-.corbox p+p{margin-top:10px}
-.corbox a{color:inherit;font-weight:500}
+/* example answers: what somebody says, the answer, the studies */
+.soft{background:var(--parchment-soft)}
+.ex{margin-top:30px}
+.exc{display:grid;gap:18px;padding:28px 0;border-top:1px solid var(--rule)}
+.exc .you{justify-self:start;align-self:start;max-width:20em;padding:14px 18px 15px;border-radius:14px 14px 14px 3px;background:var(--oxblood);color:var(--on);font-size:1.2rem;line-height:1.35}
+.exc .ans+.ans{margin-top:12px}
+.src{list-style:none;margin:0;padding:0;font-size:1rem;line-height:1.45;color:#5f4b40}
+.src li+li{margin-top:12px;padding-top:12px;border-top:1px solid var(--rule)}
+.gr{font-weight:600;color:var(--teal)}
+.gr::after{content:"."}
 
-/* what you get */
-.get{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:12px;counter-reset:g}
-.get li{background:var(--card);border:1px solid var(--card-line);border-left:4px solid var(--teal);border-radius:var(--radius);padding:18px 18px 16px}
-.get .si{float:right;width:48px;height:48px;margin:-2px -4px 6px 12px}
-.get h3{margin:0;font-size:var(--t-card);line-height:1.15}
-.get p{margin:8px 0 0}
-.then{margin:16px 0 0;font-style:italic;color:var(--dim)}
+/* how it goes, with the start of a conversation beside it */
+.how{display:grid;gap:36px}
+.steps{list-style:none;counter-reset:n;margin:24px 0 0;padding:0}
+.steps li{counter-increment:n;position:relative;padding:0 0 26px 52px}
+.steps li::before{content:counter(n);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--teal);color:var(--on);font:600 1.05rem/32px var(--serif);text-align:center}
+.steps li:not(:last-child)::after{content:"";position:absolute;left:15px;top:38px;bottom:6px;border-left:2px solid #2d6b6b59}
+.steps li:last-child{padding-bottom:0}
+.steps h3{margin:0 0 4px;padding-top:2px;font-size:var(--t-h3)}
+.talk{display:flex;flex-direction:column;gap:12px;align-self:start;padding:22px;border-radius:var(--radius);background:var(--parchment-soft);border:1px solid var(--card-line)}
+.talk p{line-height:1.45}
+.talk .me{align-self:flex-end;max-width:90%;padding:12px 16px;border-radius:14px 14px 3px 14px;background:var(--oxblood);color:var(--on)}
+.talk .it{max-width:90%;font-weight:600}
+.talk ul{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0 0 4px;padding:0}
+.talk li{padding:7px 12px;border:1px solid var(--teal);border-radius:6px;color:var(--teal-deep);font-size:1rem;line-height:1.3}
 
-/* example answers */
-.ex{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
-.exc{background:var(--card);border:1px solid var(--card-line);border-radius:var(--radius);padding:18px 18px 16px;display:flex;flex-direction:column}
-.exc .you{align-self:flex-end;max-width:92%;margin:0 0 14px;padding:11px 14px;border-radius:10px 10px 2px 10px;background:var(--oxblood);color:var(--parchment-soft);font-size:var(--t-body);line-height:1.45}
-.exc .you::before{content:"Example situation";display:block;margin-bottom:4px;font:500 .62rem/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;opacity:.75}
-.exc .ans{margin:0;line-height:1.55}
-.exc .ans+.ans{margin-top:10px}
-.exc .ans:last-of-type{margin-bottom:14px}
-.src{margin:auto 0 0;padding-top:12px;margin-top:auto;padding-top:12px;border-top:1px solid var(--rule);font:400 var(--t-meta)/1.5 var(--mono);color:var(--dim)}
-.src li{list-style:none}
-.src li+li{margin-top:6px}
-.gr{display:inline-block;margin-right:4px;padding:2px 6px 1px;border:1px solid currentColor;border-radius:3px;font-size:.92em;letter-spacing:.06em;text-transform:uppercase}
-.gr.ma{color:var(--teal)}
-.gr.th{color:var(--bad)}
-.gr.re{color:var(--teal)}
-.note{margin:14px 0 0;font:400 var(--t-meta)/1.5 var(--mono);color:var(--dim);max-width:var(--read)}
+/* Cor */
+.cor .in{display:grid;gap:26px}
+.cor dl{margin-top:20px!important}
+.cor dl{display:flex;flex-wrap:wrap;gap:14px 40px;margin:0}
+.cor dl div{display:flex;flex-direction:column-reverse}
+.cor dt{color:var(--on-dim)}
+.cor dd{margin:0;font-size:2rem;line-height:1.1;color:var(--gold-lt)}
+.cor p+p{margin-top:12px}
+.cor .btn{margin-top:22px}
 
-/* excerpts from the test run */
-.picks{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
-.pick{margin:0;padding:16px 18px;border-left:3px solid var(--gold);background:var(--band);border-radius:0 var(--radius) var(--radius) 0}
-.pick b{display:block;margin-bottom:4px;font:500 var(--t-label)/1.35 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink)}
-.pick p{margin:0;line-height:1.55}
-
-/* folds */
-.fold{margin:18px 0 0;max-width:calc(var(--read) + 60px)}
-.fold>summary{list-style:none;cursor:pointer;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;padding:13px 16px;border:1px solid var(--ink);border-radius:var(--radius)}
+/* the statement */
+.st{display:grid;gap:30px;margin-top:30px}
+.st svg{display:block;height:92px;width:auto;margin-bottom:14px}
+.st h3{margin:0 0 6px;font-size:var(--t-h3)}
+.folds{margin-top:36px;border-top:1px solid var(--ink)}
+.fold{border-bottom:1px solid var(--ink)}
+.fold>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) 20px;gap:2px 16px;align-items:center;padding:16px 0}
 .fold>summary::-webkit-details-marker{display:none}
-.fold>summary:hover{background:var(--ink);color:var(--parchment-soft)}
+.fold>summary::after{content:"";grid-column:2;grid-row:1/3;justify-self:center;width:10px;height:10px;border:solid var(--teal);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.fold[open]>summary::after{transform:rotate(-135deg)}
+.fold .fb{font-weight:600;font-size:1.2rem}
+.fold .fm{grid-column:1;color:#5f4b40;font-size:1rem}
+.fold>summary:hover .fb{color:var(--teal)}
 .fold>summary:focus-visible{outline:2.5px solid var(--teal);outline-offset:3px}
-.fold .fb{font:500 var(--t-label)/1.2 var(--mono);letter-spacing:.14em;text-transform:uppercase}
-.fold .fb::after{content:" +"}
-.fold[open] .fb::after{content:" \2212"}
-.fold .fm{font:400 var(--t-meta)/1.3 var(--mono);opacity:.75}
-.fold .fin{padding:18px 4px 4px}
-.fold .fin p{margin:0 0 12px;line-height:1.6}
-.fold .fin h3{margin:22px 0 8px;font:500 var(--t-label)/1.35 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--teal)}
-.fold .fin h3:first-child{margin-top:4px}
+.fold .fin{padding:6px 0 28px}
+.fold .fin p{max-width:var(--read);margin-bottom:12px;line-height:1.6}
+.fold .fin h3{margin:24px 0 6px;font-size:var(--t-h3)}
+.fold .fin .src{max-width:var(--read);margin:4px 0 16px}
 
-/* how it goes */
-.steps{list-style:none;margin:0;padding:0;max-width:calc(var(--read) + 60px)}
-.steps>li{display:grid;grid-template-columns:48px minmax(0,1fr);gap:14px;align-items:start;padding:14px 0;border-top:1px solid var(--rule)}
-.steps>li:last-child{border-bottom:1px solid var(--rule)}
-.steps .si{width:44px;height:44px}
-.steps b{display:block;font:var(--w-head) var(--t-h3)/1.2 var(--serif)}
-.steps span{display:block;margin-top:4px;line-height:1.55}
-.qs{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 8px;padding:0;list-style:none}
-.qs li{padding:8px 12px;border-radius:10px 10px 10px 2px;background:var(--card);border:1px solid var(--card-line);font-size:.95rem;line-height:1.35}
-
-/* the convo inside the fold */
-.convo{display:flex;flex-direction:column;gap:12px}
-.turn{border-radius:10px;padding:12px 16px 14px}
-.turn .who{display:block;margin-bottom:5px;font:500 .62rem/1 var(--mono);letter-spacing:.14em;text-transform:uppercase}
-.turn p{margin:0;line-height:1.55;max-width:none}
-.turn p+p{margin-top:10px}
-.turn.person{align-self:flex-end;max-width:90%;background:var(--oxblood);color:var(--parchment-soft)}
-.turn.person .who{opacity:.75}
-.turn.bot{align-self:flex-start;max-width:90%;background:var(--card);border:1px solid var(--card-line)}
-.turn.bot .who{color:var(--teal)}
-.turn.decode{max-width:100%;padding:18px clamp(16px,3vw,28px) 20px}
-.turn.decode h4{margin:22px 0 8px;font:var(--w-head) var(--t-h3)/1.2 var(--serif)}
-.turn.decode h4:first-of-type{margin-top:4px}
-.turn.decode ol{padding-left:1.4rem;margin:8px 0 10px}
-.turn.decode ol li{line-height:1.55}
-.turn.decode ol li+li{margin-top:6px}
-.turn.decode ol.refs li{font-size:.92rem;overflow-wrap:anywhere}
-.turn a.ref{text-decoration:none;font:400 .82em var(--mono)}
-
-/* not therapy */
-.nt{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
-.ntc{border:1px solid var(--card-line);border-radius:var(--radius);padding:18px 18px 16px;background:var(--card)}
-.ntc .si{width:40px;height:40px;margin-bottom:8px}
-.ntc h3{margin:0 0 8px;font-size:var(--t-h3)}
-.ntc p{margin:0;line-height:1.55}
-.ntc p+p{margin-top:10px}
-.ntc.danger{border-left:4px solid var(--bad)}
-
-/* close */
-.close{background:var(--oxblood);color:var(--parchment-soft);border-radius:var(--radius);padding:26px clamp(20px,4vw,36px)}
-.close h2{color:inherit}
-.close p{margin:0;line-height:1.55}
-.close a{color:inherit;font-weight:500}
-.close .acts .btn{border-color:var(--parchment-soft);color:var(--parchment-soft)!important}
-.close .acts .btn:hover{background:var(--parchment-soft);color:var(--oxblood)!important}
-.ft{max-width:var(--max);margin:0 auto;padding:22px var(--gut) 40px;border-top:1px solid var(--rule);font:400 var(--t-meta)/1.6 var(--mono);color:var(--dim)}
-.ft p{margin:0;max-width:var(--read)}
+/* end */
+.end{border-top:3px solid var(--gold)}
+.end .in{display:grid;gap:22px}
+.end p{margin-top:12px;max-width:38em}
+.end .acts{display:flex;flex-wrap:wrap;gap:12px}
+.ft{max-width:var(--max);margin:0 auto;padding:24px var(--gut) 40px;font-size:1rem;color:#5f4b40}
+.ft p{margin:0}
+.ft p+p{margin-top:6px}
+body>footer.ft{width:100%;margin-inline:auto}
 .ft a{color:inherit}
 
-@media (min-width:760px){
-  .hero{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);align-items:end;gap:44px}
-  .get{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .ex{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .picks{grid-template-columns:minmax(0,2fr) minmax(0,1fr);align-items:start}
-  .nt{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:599px){
+.talk{padding:16px}
+.talk .later{display:none}
+.exc{gap:14px;padding:24px 0}
+}
+@media(min-width:600px) and (max-width:899px){
+.exc .src{columns:2;column-gap:28px}.exc .src li{break-inside:avoid}
+}
+@media(max-width:899px){
+.top .what h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+}
+@media(min-width:900px){
+.top{grid-template-columns:max(var(--gut),calc((100% - var(--max))/2 + var(--gut))) minmax(0,1fr) clamp(280px,25.5vw,364px) max(var(--gut),calc((100% - var(--max))/2 + var(--gut)));grid-template-rows:auto auto;column-gap:0}
+.top .back{grid-row:1}
+.top .open{padding:clamp(44px,4.6vw,66px) clamp(40px,7vw,110px) clamp(44px,4.4vw,60px) 0}
+.top .name{font-size:1.5rem}
+.top .frame{grid-column:3;grid-row:1/3;align-self:center;width:100%;margin:44px 0 0;padding:30px 10px 10px;border-radius:44px}
+.top video{border-radius:8px 8px 34px 34px}
+.top .what{grid-row:2;padding:clamp(40px,4.4vw,60px) clamp(40px,7vw,110px) 0 0;text-align:left}
+.top ol{display:grid;grid-template-columns:1fr 1fr;gap:18px 36px;max-width:none;min-height:0;margin:22px 0 0;font-size:var(--t-lead);line-height:1.4;text-wrap:pretty}
+.top li{display:block;padding-top:12px;border-top:3px solid #3a121829;color:#5f4b40;transition:color .25s,border-color .25s}
+.top li.on{border-color:var(--gold);color:var(--ink);font-weight:600}
+.top .under{justify-content:flex-start;margin-top:22px}
+.get{grid-template-columns:repeat(3,minmax(0,1fr));gap:0 32px;grid-template-rows:auto auto}
+.get>div{display:grid;grid-row:1/3;grid-template-rows:subgrid;row-gap:0}
+.exc{grid-template-columns:minmax(0,4fr) minmax(0,5.2fr) minmax(0,2.8fr);gap:clamp(28px,3.6vw,52px);padding:36px 0}
+.how{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,6vw,88px);align-items:center}
+.cor .in{grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:clamp(40px,6vw,88px);align-items:center}
+.cor dl{margin-top:26px}
+.cor .tx{display:block}
+.cor dl{gap:14px clamp(22px,2.8vw,40px)}
+.cor dd{font-size:clamp(1.9rem,2.8vw,2.5rem)}
+.st{grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.end .in{grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:48px}
+.ft{display:flex;justify-content:space-between;gap:24px}
+.ft p+p{margin-top:0}
 }
 </style>
 <link rel="stylesheet" href="../doors.css?v=10"><!-- doors-css -->
@@ -183,43 +186,30 @@
 
 <main class="dt">
 
-<header class="hero">
-  <div>
-    <span class="ey">Decode Talk &middot; opens soon</span>
-    <h1>Decode Talk</h1>
-    <p class="dt-not" style="margin:6px 0 14px;font:400 12px/1.5 var(--mono,'JetBrains Mono',ui-monospace,monospace);color:#6b5a50">This is not self-help and not therapy. If you are in crisis, contact a doctor or a crisis line.</p>
-    <p class="big">Your situation, read against <span data-cor="works">15,647</span> studies on what humans are built for.</p>
-    <p class="lead">Decode Talk is a private chat connected directly to <a href="https://cor.demismatch.com/">Cor</a>, the atlas that every page on these sites was made from. You tell it what is going on. It names the evolved systems at work in your situation, reads the details of your own life against them, and links every claim to its study.</p>
-    <div class="acts">
-      <a class="btn solid" href="#examples">See example answers</a>
-    </div>
-    <p class="state">Opens soon &middot; one payment, one conversation &middot; adults only</p>
-  </div>
-  <aside class="corbox" aria-label="Cor">
-    <span class="ey"><svg class="rings" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><circle cx="13.2" cy="13.2" r="7.6"/><circle cx="14.4" cy="14.4" r="4.4"/><circle class="dot" cx="15.4" cy="15.4" r="2.1"/></svg>The machine behind it</span>
-    <ul class="nums">
-      <li><b data-cor="findings">18,054</b><span>findings</span></li>
-      <li><b data-cor="works">15,647</b><span>studies</span></li>
-      <li><b>6</b><span>fields</span></li>
-    </ul>
-    <p>Evolutionary biology, anthropology, primatology, neuroscience, psychology and psychiatry. Every finding in Cor is checked against its study and graded for how strong the evidence is. It took more than a year to build.</p>
-    <p>Ask an AI about your life without Cor and it answers from its training data, where pop psychology outnumbers research. <a href="https://cor.demismatch.com/">Open Cor</a></p>
-  </aside>
-</header>
-
-<section class="film" aria-labelledby="film-h">
-  <h2 id="film-h">What happens to what you write</h2>
+<div class="top">
+  <div class="back dark" aria-hidden="true"></div>
+  <header class="open">
+    <p class="name">Decode Talk</p>
+    <h1>Ask the research about your own life.</h1>
+    <p class="lead">Everything on this site comes out of <a href="https://cor.demismatch.com/">Cor</a>, an atlas of graded research on what humans need. Decode Talk uses that same source on your own life. It asks a few questions about what you said, then tells you what the research says is going on, with a link under each point to the findings it rests on.</p>
+    <p class="lead">People use it when something in their life feels wrong, or when they&rsquo;re curious why one part of it goes the way it does.</p>
+    <a class="btn gold" href="#examples">See example answers</a>
+    <p class="terms">Opens soon. First read free, full read $12, once. Adults only.<br>This is not self-help and not therapy. If you are in crisis, contact a doctor or a crisis line.</p>
+  </header>
   <div class="frame"><video muted loop playsinline preload="none" aria-label="A silent recording of Decode Talk with a made-up person. It checks what the person wrote against 587 things the human brain and body do, keeps what fits, shows that touch and sleep are missing, and explains why."></video></div>
-  <ol>
-    <li class="on" data-at="0">It checks what you wrote against 587 things the human brain and body do.</li>
-    <li data-at="4">What fits your life stays.</li>
-    <li data-at="10">Then you see what&rsquo;s missing.</li>
-    <li data-at="14">And you read why it matters, and what it does in your life.</li>
-  </ol>
-  <div class="under"><p class="note">Made-up person, sped up</p><button type="button" hidden>Pause</button></div>
+  <section class="what" aria-labelledby="film-h">
+    <h2 id="film-h">What happens to what you write</h2>
+    <ol>
+      <li class="on" data-at="0">It checks what you wrote against 587 things the human brain and body do.</li>
+      <li data-at="4">What fits your life stays.</li>
+      <li data-at="10">Then you see what&rsquo;s missing.</li>
+      <li data-at="14">And you read why it matters, and what it does in your life.</li>
+    </ol>
+    <div class="under"><p>Made-up person, sped up</p><button type="button" hidden>Pause</button></div>
+  </section>
   <script>
   (function(){
-    var v=document.querySelector('.film video'),b=document.querySelector('.film button'),li=[].slice.call(document.querySelectorAll('.film li')),f='media/decode-talk-check-phone';
+    var v=document.querySelector('.top video'),b=document.querySelector('.top button'),li=[].slice.call(document.querySelectorAll('.top li')),f='media/decode-talk-check-phone';
     v.poster=f+'.jpg?v=3'; v.src=f+'.mp4?v=4'; b.hidden=false;
     var hand=matchMedia('(prefers-reduced-motion: reduce)').matches;
     function label(){b.textContent=v.paused?'Play':'Pause'}
@@ -231,72 +221,93 @@
     },{threshold:.35}).observe(v);
   })();
   </script>
-</section>
+</div>
 
-<section aria-labelledby="get-h">
-  <span class="ey">One conversation, one complete decode</span>
+<section class="sec" aria-labelledby="get-h"><div class="in">
   <h2 id="get-h">What you get</h2>
-  <ol class="get">
-    <li><svg class="si" viewBox="0 0 64 64" aria-hidden="true"><circle class="f" cx="32" cy="34" r="6"/><circle cx="32" cy="34" r="14"/><circle class="g" cx="32" cy="34" r="24"/><path class="k" d="M32 4V10M32 58V64"/></svg><h3>The forces at work</h3><p>Which evolved systems drive what you feel, how old they are, and what they were for during nearly all of human history. Most of what you feel turns out to be one of these systems working as built.</p></li>
-    <li><svg class="si" viewBox="0 0 64 64" aria-hidden="true"><circle class="f" cx="32" cy="32" r="6"/><rect x="6" y="8" width="9" height="9" rx="1.5"/><rect x="49" y="8" width="9" height="9" rx="1.5"/><rect x="6" y="47" width="9" height="9" rx="1.5"/><circle class="k" cx="53.5" cy="51.5" r="8"/><rect class="kf" x="49" y="47" width="9" height="9" rx="1.5"/><path class="g" d="M17 15L26 26M47 15L38 26M17 49L26 38"/></svg><h3>The details of your own life</h3><p>The ordinary things you mention in passing, read one by one: who you spoke to yesterday, how you keep in touch with family, what your work makes. The mismatch is usually in what you treat as background.</p></li>
-    <li><svg class="si" viewBox="0 0 64 64" aria-hidden="true"><rect x="12" y="8" width="32" height="42" rx="3"/><rect x="20" y="14" width="32" height="42" rx="3" fill="var(--card)"/><path d="M27 26H45M27 34H45M27 42H38"/><circle class="kf" cx="50" cy="52" r="6"/></svg><h3>The studies</h3><p>Every claim numbered and linked to its record in Cor, with the grade of its evidence. Where the evidence is thin, it says so. You can check all of it.</p></li>
-  </ol>
-  <p class="then">Every decode ends with steps for this week, built around the people you named.</p>
-</section>
+  <div class="get">
+    <div>
+      <div class="bit dark"><p class="r">Touch <span>&#10005; missing</span></p><p class="r">Sleep <span>&#10005; missing</span></p><p>Touch from somebody you trust tells the brain that one of your people is right there.</p></div>
+      <div><h3>The forces at work</h3><p>Which evolved systems drive what you feel, how old they are, and what they were for during nearly all of human history.</p></div>
+    </div>
+    <div>
+      <div class="bit"><p><q>Cleve just knocks on the roof of my truck</q></p><p style="margin-top:12px">It&rsquo;s a hello from somebody you eat with, as you did on Wednesday with him and Joy. The knock lands on metal, though, and the part of the brain that watches for danger gets its quiet from a hand it can feel.</p></div>
+      <div><h3>The details of your own life</h3><p>The ordinary things you mention in passing, read one by one. The mismatch is usually in what you treat as background.</p></div>
+    </div>
+    <div>
+      <div class="bit"><p>The evidence for this is filed in Cor under:</p><p class="ev"><a href="https://cor.demismatch.com/corpus.html#m=M15">M15, Touch</a></p><ul><li><a href="https://cor.demismatch.com/corpus.html#w=1225">Packheiser J and others (2024)</a>, <i>Nature Human Behaviour</i></li><li><a href="https://cor.demismatch.com/corpus.html#w=914">Coan JA and others (2017)</a>, <i>Social Cognitive and Affective Neuroscience</i></li><li><a href="https://cor.demismatch.com/corpus.html#w=1181">Loken LS and others (2009)</a>, <i>Nature Neuroscience</i></li></ul></div>
+      <div><h3>The studies</h3><p>Every point links to its record in Cor, with the grade of its evidence. Where the evidence is thin, it says so. You can check all of it.</p></div>
+    </div>
+  </div>
+  <p class="made">These pieces come from the read of a made-up person, a man of 61 whose wife died six years ago. Every full read ends with steps for this week, built around the people you named.</p>
+</div></section>
 
-<section id="examples" aria-labelledby="ex-h">
-  <span class="ey">Example answers</span>
-  <h2 id="ex-h">Where the evidence starts</h2>
-  <p class="sl">Three openings, written for this page from Cor's records. A real decode goes further: it asks about your days first, then reads them.</p>
+<section class="sec soft" id="examples" aria-labelledby="ex-h"><div class="in">
+  <h2 id="ex-h">Example answers</h2>
+  <p class="sl">Three openings, written for this page from Cor's records. A real decode goes further: it asks you questions first, then reads what you said.</p>
   <div class="ex">
     <article class="exc">
       <p class="you">I have a baby and a good partner, and I am still exhausted all the time.</p>
-      <p class="ans">Two adults were never the setup. In small-scale societies where researchers timed who holds and feeds infants, mothers give about half of the care and other people give the rest, often older siblings. Among the Efe, others give 60% of the care a baby gets at 18 weeks.</p>
-      <p class="ans">Your exhaustion is an accurate reading of a job built for a camp and done by two.</p>
+      <div><p class="ans">Two adults were never the setup. In small-scale societies where researchers timed who holds and feeds infants, mothers give about half of the care and other people give the rest, often older siblings. Among the Efe, others give 60% of the care a baby gets at 18 weeks.</p><p class="ans">Your exhaustion is an accurate reading of a job built for a camp and done by two.</p></div>
       <ol class="src"><li>Kramer KL (2024). Allocare. Human Behavioral Ecology, ch. 12. <a href="https://cor.demismatch.com/corpus.html#e=2324">Cor record 2324</a></li></ol>
     </article>
     <article class="exc">
       <p class="you">I live in a city of millions and I feel completely alone.</p>
-      <p class="ans">Your brain counts the people who know you, and the numbers back it. Across 148 studies following 308,849 people for seven and a half years, people with stronger social ties were 50% more likely to survive, a gap the authors put in the range of quitting smoking.</p>
-      <p class="ans">Measures that took in many kinds of ties at once predicted survival best. Whether someone lived alone predicted least. Strangers on the street add nothing to the count.</p>
+      <div><p class="ans">Your brain counts the people who know you, and the numbers back it. Across 148 studies following 308,849 people for seven and a half years, people with stronger social ties were 50% more likely to survive, a gap the authors put in the range of quitting smoking.</p><p class="ans">Measures that took in many kinds of ties at once predicted survival best. Whether someone lived alone predicted least. Strangers on the street add nothing to the count.</p></div>
       <ol class="src"><li><span class="gr ma">Tested many times</span> Holt-Lunstad J, Smith TB, Layton JB (2010). Social Relationships and Mortality Risk. PLoS Medicine. <a href="https://cor.demismatch.com/corpus.html#e=463">Cor record 463</a></li></ol>
     </article>
     <article class="exc">
       <p class="you">I scroll for an hour every night and feel worse after.</p>
-      <p class="ans">When 143 students cut Facebook, Instagram and Snapchat to 10 minutes a day each for three weeks, their loneliness and depression scores fell compared with students who carried on. When 1,661 adults were paid to switch Facebook off for four weeks, they spent more time with friends and family and reported a small rise in well-being.</p>
-      <p class="ans">A review of ten experiments with 4,674 people found short breaks alone change nothing overall. A break takes the feed away and puts nothing in its place. That fits what Cor reads: the feed stands in for something, and what is missing does the harm. So a decode asks what that hour of the evening stands in for.</p>
+      <div><p class="ans">When 143 students cut Facebook, Instagram and Snapchat to 10 minutes a day each for three weeks, their loneliness and depression scores fell compared with students who carried on. When 1,661 adults were paid to switch Facebook off for four weeks, they spent more time with friends and family and reported a small rise in well-being.</p><p class="ans">A review of ten experiments with 4,674 people found short breaks alone change nothing overall. A break takes the feed away and puts nothing in its place. That fits what Cor reads: the feed stands in for something, and what is missing does the harm. So a decode asks what that hour of the evening stands in for.</p></div>
       <ol class="src"><li><span class="gr re">Tested</span> Hunt MG et al. (2018). No More FOMO. <a href="https://cor.demismatch.com/corpus.html#e=2024">Cor record 2024</a></li><li><span class="gr re">Tested</span> Allcott H et al. (2020). The Welfare Effects of Social Media. <a href="https://cor.demismatch.com/corpus.html#e=2006">Cor record 2006</a></li><li><span class="gr ma">Tested many times</span> Lemahieu L et al. (2025). Social media abstinence, a meta-analysis. Scientific Reports. <a href="https://cor.demismatch.com/corpus.html#e=2009">Cor record 2009</a></li></ol>
     </article>
   </div>
-</section>
+</div></section>
 
-<!-- test-run section taken offline 5 Dec 2026 (Maarten 08:44): new test runs later -->
-
-<section aria-labelledby="how-h">
-  <span class="ey">One payment, one conversation</span>
-  <h2 id="how-h">How a conversation goes</h2>
-  <ol class="steps">
-    <li><svg class="si" viewBox="0 0 64 64" aria-hidden="true"><circle class="f" cx="12" cy="40" r="5.5"/><rect x="24" y="12" width="34" height="24" rx="4"/><path d="M31 21H51M31 28H44"/><path d="M28 36L24 44L34 36"/></svg><div><b>You write what is going on</b><span>In your own words, as long or short as you like.</span></div></li>
-    <li><svg class="si" viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="10" width="30" height="22" rx="4"/><path class="k w" d="M17 17q4-4 8 0q1 4-4 6V25M21 29V29.5"/><circle class="f" cx="52" cy="44" r="5.5"/><path d="M14 32L12 40L22 32"/></svg><div><b>It asks three to five short questions</b><span>One at a time, about the parts of your life you would not think to mention:</span>
-      <ul class="qs"><li>What did you do yesterday, from waking up to going to sleep?</li><li>Who did you talk to, and about what?</li><li>What's the work, and who is it for?</li><li>Do you take or use anything most days?</li><li>When did you last feel the thing you say is missing, and who was there?</li></ul></div></li>
-    <li><svg class="si" viewBox="0 0 64 64" aria-hidden="true"><rect x="12" y="6" width="40" height="52" rx="3"/><path d="M20 16H44M20 24H44M20 32H38"/><path class="k" d="M20 42H28M20 49H28"/><circle class="kf" cx="40" cy="46" r="5"/></svg><div><b>You get the complete decode in one message</b><span>What this really is, the systems at work, your details read one by one, your own part, steps for this week, and the numbered studies.</span></div></li>
-    <li><svg class="si" viewBox="0 0 64 64" aria-hidden="true"><circle class="f" cx="12" cy="32" r="5.5"/><path class="k" d="M21 32H44M44 32L38.7 29.1M44 32L38.7 34.9"/><path class="w" d="M52 16V48"/></svg><div><b>A few follow-ups, then it ends</b><span>Up to a set number, and it tells you how many are left. The last reply sums up the decode and the steps. No memory, no persona, and it never asks you to come back.</span></div></li>
-  </ol>
-</section>
-
-<section aria-labelledby="nt-h">
-  <span class="ey">Our statement</span>
-  <h2 id="nt-h">Not a therapist, and not a therapy chatbot</h2>
-  <div class="nt">
-    <div class="ntc"><svg class="si" viewBox="0 0 64 64" aria-hidden="true"><circle class="f" cx="16" cy="30" r="6"/><circle class="f" cx="48" cy="30" r="6"/><path d="M8 52Q16 42 24 52M40 52Q48 42 56 52"/><path class="x" d="M26 14L38 26M38 14L26 26"/></svg><h3>No stand-in for your people</h3><p>A therapist is a stranger paid to listen, and a therapy chatbot is software that imitates one. Both stand in for someone who has known you for years, and neither can be that person. Decode Talk reads your situation against the research and tells you what it shows: what is going on, why, and what you can change. Then it ends.</p></div>
-    <div class="ntc"><svg class="si" viewBox="0 0 64 64" aria-hidden="true"><path d="M4 54H60"/><path d="M8 54V34L22 22L36 34V54Z"/><path d="M18 54V44H26V54"/><path class="k" d="M40 38H50M50 38L45 35M50 38L45 41"/><circle class="f" cx="56" cy="46" r="4.5"/></svg><h3>The life first, then the person</h3><p>It looks first for what in your life does not fit a human being, and for ways to change that. It points at the person only where there is a fault in the body, and that is for a doctor's test to settle.</p></div>
-    <div class="ntc danger"><svg class="si" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="22"/><path class="x w" d="M32 20V36M32 43V44"/></svg><h3>If someone is in danger</h3><p>If a message reads as someone being at risk of harming themselves or someone else, Decode Talk stops, gives the helpline for their country, and does not charge for the conversation. Someone in danger needs a real person right away.</p></div>
+<section class="cor dark sec" aria-labelledby="cor-h"><div class="in">
+  <div>
+    <h2 id="cor-h">The machine behind it is Cor</h2>
+    <dl><div><dt>findings</dt><dd data-cor="findings">18,054</dd></div><div><dt>studies</dt><dd data-cor="works">15,647</dd></div><div><dt>fields</dt><dd>6</dd></div></dl>
   </div>
+  <div class="tx">
+    <p>Evolutionary biology, anthropology, primatology, neuroscience, psychology and psychiatry. Every finding in Cor is checked against its study and graded for how strong the evidence is. It took more than a year to build.</p>
+    <p>Ask an AI about your life without Cor and it answers from its training data, where pop psychology outnumbers research.</p>
+    <a class="btn" href="https://cor.demismatch.com/">Open Cor</a>
+  </div>
+</div></section>
+
+<section class="sec" aria-labelledby="how-h"><div class="in how">
+  <div>
+    <h2 id="how-h">How a conversation goes</h2>
+    <ol class="steps">
+      <li><h3>You write what is going on</h3><p>In your own words, as long or short as you like.</p></li>
+      <li><h3>It asks at most five questions</h3><p>One at a time, each from what you just said. Type your answer or tap one.</p></li>
+      <li><h3>You get a first read, free</h3><p>What is missing and why it matters, with the evidence in Cor, and one thing you can do now.</p></li>
+      <li><h3>The full read, if you want it</h3><p>Every mismatch, your details read one by one, your own part and steps for this week. Then three follow-up questions, and it ends. No memory, no persona, and it never asks you to come back.</p></li>
+    </ol>
+  </div>
+  <div class="talk" role="group" aria-label="The start of a conversation with a made-up person">
+    <p class="me">Evening. I&rsquo;m 61 and I can&rsquo;t get comfortable in my own skin, that&rsquo;s the only way to say it. Restless, short with customers, cold in the bed when it&rsquo;s 25 degrees out.</p>
+    <p class="it">Cold in bed at 25 degrees: what was last night like, from lying down to getting up?</p>
+    <ul><li>Awake for hours before I slept</li><li>Slept, then woke in the small hours</li><li>Up and down all night</li><li>Woke up sweating</li><li>Slept through until morning</li></ul>
+    <p class="me later">Slept in the recliner under my boat tarp till about one, then went to bed on my side and lay there till six. No sweating, man, just cold and wide awake.</p>
+    <p class="it later">You went to bed on your side. Whose side is the other one?</p>
+  </div>
+</div></section>
+
+<section class="sec soft" aria-labelledby="nt-h"><div class="in">
+  <h2 id="nt-h">Not a therapist, and not a therapy chatbot</h2>
+  <div class="st">
+    <div><svg viewBox="0 0 150 92" aria-hidden="true"><circle cx="75" cy="50" r="42" fill="var(--good)" opacity=".17"/><circle cx="75" cy="50" r="27.7" fill="var(--good)" opacity=".22"/><path d="M37 29.1V37H49.6A11.2 11.2 0 0 1 60.8 48.2V95H50.4V153H35.2V102H28.8V153H13.6V95H3.2V48.2A11.2 11.2 0 0 1 14.4 37H27V29.1A14 14 0 1 1 37 29.1Z" transform="translate(8 18) scale(0.42)" fill="var(--ink)"/><path d="M37 29.1V37H49.6A11.2 11.2 0 0 1 60.8 48.2V95H50.4V153H35.2V102H28.8V153H13.6V95H3.2V48.2A11.2 11.2 0 0 1 14.4 37H27V29.1A14 14 0 1 1 37 29.1Z" transform="translate(61 18) scale(0.42)" fill="var(--good)"/><path d="M37 29.1V37H49.6A11.2 11.2 0 0 1 60.8 48.2V95H50.4V153H35.2V102H28.8V153H13.6V95H3.2V48.2A11.2 11.2 0 0 1 14.4 37H27V29.1A14 14 0 1 1 37 29.1Z" transform="translate(114 18) scale(0.42)" fill="var(--ink)"/></svg><h3>No stand-in for your people</h3><p>A therapist is somebody you pay to do what your own people used to do, and a therapy chatbot is software that imitates one. Both stand in for someone who has known you for years, and neither can be that person. Decode Talk reads your situation against the research and tells you what it shows: what is going on, why, and what you can change. Then it ends.</p></div>
+    <div><svg viewBox="0 0 150 92" aria-hidden="true"><path d="M8 88V42L75 6L142 42V88Z" fill="var(--good)" fill-opacity=".14" stroke="var(--good)" stroke-width="4" stroke-linejoin="round"/><path d="M37 29.1V37H49.6A11.2 11.2 0 0 1 60.8 48.2V95H50.4V153H35.2V102H28.8V153H13.6V95H3.2V48.2A11.2 11.2 0 0 1 14.4 37H27V29.1A14 14 0 1 1 37 29.1Z" transform="translate(61 26) scale(0.4)" fill="var(--ink)"/></svg><h3>The life first, then the person</h3><p>It looks first for what in your life does not fit a human being, and for ways to change that. It points at the person only where there is a fault in the body, and that is for a doctor's test to settle.</p></div>
+    <div><svg viewBox="0 0 150 92" aria-hidden="true"><circle cx="44" cy="48" r="42" fill="var(--bad)" opacity=".17"/><circle cx="44" cy="48" r="27.7" fill="var(--bad)" opacity=".22"/><path d="M37 29.1V37H49.6A11.2 11.2 0 0 1 60.8 48.2V95H50.4V153H35.2V102H28.8V153H13.6V95H3.2V48.2A11.2 11.2 0 0 1 14.4 37H27V29.1A14 14 0 1 1 37 29.1Z" transform="translate(30 16) scale(0.44)" fill="var(--ink)"/><path d="M37 29.1V37H49.6A11.2 11.2 0 0 1 60.8 48.2V95H50.4V153H35.2V102H28.8V153H13.6V95H3.2V48.2A11.2 11.2 0 0 1 14.4 37H27V29.1A14 14 0 1 1 37 29.1Z" transform="translate(92 16) scale(0.44)" fill="var(--good)"/><path d="M62 48H84" stroke="var(--good)" stroke-width="4" stroke-linecap="round"/><path d="M68 41L60 48L68 55" fill="none" stroke="var(--good)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>If someone is in danger</h3><p>If a message reads as someone being at risk of harming themselves or someone else, Decode Talk stops, gives the helpline for their country, and does not charge for the conversation. Someone in danger needs a real person right away.</p></div>
+  </div>
+  <div class="folds">
   <details class="fold">
     <summary><span class="fb">Read the full statement</span><span class="fm">Therapy, therapy chatbots, intuition and objectivity</span></summary>
     <div class="fin">
       <h3>What Decode Talk is</h3>
-      <p>Decode Talk is not a therapy chatbot. A therapist is a stranger paid to listen, and a therapy chatbot is software that imitates one. Both stand in for someone who has known you for years, and neither can be that person.</p>
+      <p>Decode Talk is not a therapy chatbot. A therapist is somebody you pay to do what your own people used to do, and a therapy chatbot is software that imitates one. Both stand in for someone who has known you for years, and neither can be that person.</p>
       <p>Decode Talk works from the science. You describe what is going on in your life. It finds what the research says about a situation like yours, explains it with the studies attached, and turns it into what you can see and do differently. Then the conversation ends.</p>
       <h3>What therapy does and where we differ</h3>
       <p>Therapy helps a modest amount. Part of the reason is simple: once a week a real person listens to you, and being heard by a real person makes anyone feel better. Therapists also give people things to work on. But the work is almost always aimed at the person: your thoughts, your self-esteem, how you react. When it is aimed at your life, it rarely goes far enough, and it almost never starts from what a human being is built for. Since the 1980s far more people have been treated for depression, and depression is as common as it was.</p>
@@ -320,13 +331,14 @@
       <p>Decode Talk keeps no memory between conversations. It has no name and no persona, and it never asks you to come back. It never presents itself as company. For adults only. <a href="privacy.html">Privacy</a></p>
     </div>
   </details>
-</section>
+  </div>
+</div></section>
 
-<section class="close" aria-labelledby="cl-h">
-  <h2 id="cl-h">Opens soon</h2>
-  <p>Nothing is sold here yet. Until it opens, everything Decode Talk draws on is free to read: the <a href="https://demismatch.com/decodes/">Decodes</a>, the method in <a href="https://demismatch.com/decodes/how-a-decode-is-made/">how a decode is made</a>, and the evidence itself in <a href="https://cor.demismatch.com/">Cor</a>.</p>
-  <div class="acts"><a class="btn" href="https://cor.demismatch.com/">Open Cor</a><a class="btn" href="https://demismatch.com/decodes/">Read the decodes</a></div>
-</section>
+<section class="end dark sec" aria-labelledby="cl-h"><div class="in">
+  <div><h2 id="cl-h">Opens soon</h2>
+  <p>Nothing is sold here yet. Until it opens, everything Decode Talk draws on is free to read: the <a href="https://demismatch.com/decodes/">Decodes</a>, the method in <a href="https://demismatch.com/decodes/how-a-decode-is-made/">how a decode is made</a>, and the evidence itself in <a href="https://cor.demismatch.com/">Cor</a>.</p></div>
+  <div class="acts"><a class="btn gold" href="https://demismatch.com/decodes/">Read the decodes</a><a class="btn" href="https://cor.demismatch.com/">Open Cor</a></div>
+</div></section>
 
 </main>
 <footer class="ft"><p>AI made this page from Cor. General information, not medical advice. Part of <a href="https://demismatch.com">Demismatch</a>.</p><p class="ft-dt"><a href="https://demismatch.com/decode-talk/">Decode Talk</a></p></footer>
