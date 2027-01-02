@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What follows - Demismatch</title>
+  <link rel="canonical" href="https://demismatch.com/conclusions/">
+  <meta name="description" content="Humans evolved. 28 conclusions follow from that, and most of them contradict what you were taught.">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500;1,600&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+/* Key findings. The frame, the opening, headings, links, notes and the footer come from the one calm look
+   (look/calm.css, in the shared bar sheet; STYLE.md of LAUNCH POLISH 4). This sheet keeps the layout of this page only. */
+:root { --oxblood: #3a1218; --parchment: #ece0c4; --parchment-soft: #f2e8cf; --teal: #2d6b6b; --muted-warm: #8a7d5e;
+  --serif: "Spectral", Georgia, "Times New Roman", serif; --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace; }
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg, #ece0c4); }
+body { color: var(--ink, #3a1218); font-family: var(--serif); -webkit-font-smoothing: antialiased; }
+.preview-note { margin: 0 0 1.1rem; padding: 0.6rem 0.9rem; border: 1px dashed var(--line); border-radius: var(--radius);
+  font-family: var(--mono); font-size: var(--t-label); letter-spacing: 0.04em; }
+.head { margin: 0; }
+.intro { margin: 24px 0 0; max-width: var(--col); line-height: 1.6; }
+.toc { margin: 28px 0 0; padding: 0; list-style: none; display: grid; gap: 0.32rem; max-width: var(--col); }
+.toc li { display: grid; grid-template-columns: 2.1rem 1fr; align-items: baseline; }
+.toc .n { font-family: var(--mono); font-size: var(--t-label); color: var(--link); letter-spacing: 0.06em; }
+.toc a { font-weight: 500; line-height: 1.35; color: var(--ink); text-decoration: none; }
+.toc a:hover, .toc a:focus-visible { color: var(--ink); text-decoration: underline; text-decoration-color: var(--ink); }
+.point { margin: clamp(2.6rem, 5vw, 3.6rem) 0 0; scroll-margin-top: 1rem; }
+.point .n { display: block; font-family: var(--mono); font-size: var(--t-label); letter-spacing: 0.2em;
+  color: var(--link); font-weight: 500; margin: 0 0 0.45rem; }
+.point h2 { margin: 0 0 0.6em; }
+.point p { line-height: 1.7; margin: 0 0 1em; text-wrap: pretty; }
+.point p.note { font-size: var(--t-small); line-height: 1.5; }
+.sources { margin: 0.6rem 0 0; padding: 0; list-style: none; }
+.sources li { font-size: var(--t-small); line-height: 1.45; color: var(--dim); margin: 0 0 0.42rem; overflow-wrap: anywhere; }
+.sources a { color: inherit; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
+.sources a:hover, .sources a:focus-visible { color: var(--link); text-decoration-color: var(--link); }
+.sources .lead { font: 400 var(--t-meta)/1.5 var(--mono); color: var(--dim); margin-bottom: 0.4rem; }
+.sources .g { font-family: var(--mono); font-size: var(--t-label); letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--link); margin-right: 0.35rem; white-space: nowrap; }
+.next { margin: clamp(2.6rem, 5vw, 3.6rem) 0 0; padding: 0; list-style: none; display: grid; gap: 0.5rem; }
+.next li { line-height: 1.5; }
+@media (max-width: 560px) { .toc li { grid-template-columns: 1.8rem 1fr; } }
+</style>
+<link rel="stylesheet" href="../doors.css?v=16"><!-- doors-css -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Demismatch">
+<meta property="og:title" content="What follows - Demismatch">
+<meta property="og:description" content="Humans evolved. 28 conclusions follow from that, and most of them contradict what you were taught.">
+<meta property="og:url" content="https://demismatch.com/conclusions/">
+<meta property="og:image" content="https://demismatch.com/og-demismatch.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="What follows - Demismatch">
+<meta name="twitter:description" content="Humans evolved. 28 conclusions follow from that, and most of them contradict what you were taught.">
+<meta name="twitter:image" content="https://demismatch.com/og-demismatch.jpg">
+
+<style data-dm-sym-css>
+/* Demismatch shared symbol grammar (look/symbols.py) */
+.dm-sym{display:block;width:44px;height:44px;color:var(--ink,var(--oxblood,#3a1218));fill:none;stroke:currentColor;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.dm-sym .f{fill:currentColor;stroke:none}
+.dm-sym .g{stroke-width:2.1;stroke-dasharray:2.2 3.2}
+.dm-sym .w{stroke-width:3.2}
+.dm-sym .k{stroke:var(--good,var(--teal,#2d6b6b))}
+.dm-sym .kf{fill:var(--good,var(--teal,#2d6b6b));stroke:none}
+.dm-sym .x{stroke:var(--bad,#8a2f2a)}
+.dm-sym .xf{fill:var(--bad,#8a2f2a);stroke:none}
+.dm-sym .gd{stroke:var(--gold,#c4962c)}
+.dm-sym .gdf{fill:var(--gold,#c4962c);stroke:none}
+
+.point{position:relative}
+.point .dm-sym.pt-sym{float:right;width:70px;height:70px;margin:2px 0 12px 20px;opacity:.95}
+@media (max-width:560px){.point .dm-sym.pt-sym{width:56px;height:56px;margin:0 0 8px 14px}}
+
+</style>
+<style>.grp{margin:clamp(3rem,6vw,4.4rem) 0 0;font:500 var(--t-label)/1.4 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--link)}.toc .g{display:block;margin-top:.9rem;font:500 var(--t-label)/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--link)}</style>
+<link rel="stylesheet" href="/wide.css?v=be9ca8c8">
+</head>
+<body>
+<nav class="doors" aria-label="Demismatch"><div class="d-bar"><a class="dm" href="https://demismatch.com/"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><circle cx="13.2" cy="13.2" r="7.2"/><circle cx="14.3" cy="14.3" r="4.1"/><circle class="dot" cx="15.3" cy="15.3" r="2.1"/></svg><span>Demismatch</span></a><div class="d-links"><a href="https://demismatch.com/mismatch/"><span class="dl-t">Mismatch</span><span class="dl-s"><span class="dl-b">what we need,</span> <span class="dl-b">what we get</span></span></a><a href="https://demismatch.com/decodes/"><span class="dl-t">Decodes</span><span class="dl-s"><span class="dl-b">what things</span> <span class="dl-b">really are</span></span></a><a href="https://demismatch.com/so-now-what/"><span class="dl-t">What to do</span><span class="dl-s"><span class="dl-b">steps from</span> <span class="dl-b">here</span></span></a><a href="https://demismatch.com/findings/"><span class="dl-t">Findings</span><span class="dl-s"><span class="dl-b">the fourteen</span> <span class="dl-b">points</span></span></a><a href="https://cor.demismatch.com/"><span class="dl-t">Cor</span><span class="dl-s"><span class="dl-b">the evidence</span> <span class="dl-b">atlas</span></span></a><a href="https://demismatch.com/for-ai/"><span class="dl-t">For AI</span><span class="dl-s dl-m"><span class="dl-b">what to</span> <span class="dl-b">align it to</span></span></a></div><div class="d-act"><a class="dt" href="https://demismatch.com/decode-talk/"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.3 7.6L3 21l1.4-5.2A8.5 8.5 0 1 1 21 12Z"/></svg>Decode Talk</a><button type="button" class="dsh" aria-label="Share this page" title="Share this page"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 15V3m0 0L8 7m4-4 4 4M6 11H5v10h14V11h-1"/></svg><span class="dsh-ok" role="status"></span></button><details class="dmore"><summary><span class="dm-mc"><span class="dm-w">More</span><span class="dm-p">Menu</span> <span class="dm-ico" aria-hidden="true">&#9776;</span></span><span class="dm-mo">Close <span class="dm-ico" aria-hidden="true">&times;</span></span></summary><div class="dmore-p"><a href="https://demismatch.com/conclusions/" aria-current="page"><span class="dl-t">What follows</span><span class="dl-s dl-m">28 things that are true because humans evolved</span></a><a href="https://demismatch.com/forces/"><span class="dl-t">Mismatch forces</span><span class="dl-s dl-m">missing, too much, fake</span></a><a href="https://demismatch.com/premises/"><span class="dl-t">The premises</span><span class="dl-s dl-m">what all of this rests on, with the evidence</span></a><a href="https://demismatch.com/evolutionary-psychology/"><span class="dl-t">Objections answered</span><span class="dl-s dl-m">the usual arguments against evolutionary psychology</span></a><a href="https://demismatch.com/future/"><span class="dl-t">The future</span><span class="dl-s dl-m">demismatch first, then augment</span></a><a href="https://demismatch.com/change/"><span class="dl-t">What must change</span><span class="dl-s dl-m">eight changes for those in power</span></a><a href="https://demismatch.com/faq.html"><span class="dl-t">FAQ</span><span class="dl-s dl-m">short answers to common questions</span></a><a href="https://demismatch.com/about.html"><span class="dl-t">About</span><span class="dl-s dl-m">what this project is and how it is built</span></a></div></details></div></div><script>(function(){var n=document.currentScript.parentNode,d=n.querySelector(".dmore"),r=document.documentElement,q=matchMedia("(max-width:1159px)"),y=Math.max(0,scrollY);function f(){var s=Math.max(0,scrollY),a;n.classList.toggle("mini",s>110);if(Math.abs(s-y)>7){n.classList.toggle("away",s>y&&s>140&&!d.open);y=s}a=n.classList.contains("away")||!q.matches||s<=110;r.style.setProperty("--bar",a?"0px":"80px")}var b=n.querySelector(".dsh"),o=b.querySelector(".dsh-ok"),t;b.addEventListener("click",function(){var u=location.href;function c(){if(!navigator.clipboard)return;navigator.clipboard.writeText(u).then(function(){o.textContent="Link copied";clearTimeout(t);t=setTimeout(function(){o.textContent=""},1800)})}if(navigator.share)navigator.share({title:document.title,url:u}).catch(function(e){if(e.name!=="AbortError")c()});else c()});addEventListener("scroll",f,{passive:true});addEventListener("keydown",function(e){if(e.key==="Escape")d.open=false});n.addEventListener("click",function(e){if(e.target.closest("a"))d.open=false});f()})()</script></nav>
+<div class="dstrip"><div class="ds-bar"><a class="ds-cor" href="https://cor.demismatch.com/"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><circle cx="13.2" cy="13.2" r="7.2"/><circle cx="14.3" cy="14.3" r="4.1"/><circle class="dot" cx="15.3" cy="15.3" r="2.1"/></svg><span class="ds-txt"><span class="ds-title"><span class="ds-mf">Made from Cor</span> <span class="ds-ar" aria-hidden="true">&rarr;</span></span><span class="ds-sep" aria-hidden="true">&middot;</span><span class="ds-sub"><span data-cor="findings">18,056</span> <span class="ds-w2">graded </span><span class="ds-w">study </span>findings</span></span></a><details class="ds-det"><summary><span class="ds-c">Details +</span><span class="ds-o">Hide</span></summary><div class="ds-in"><div class="ds-h">Everything on this site is written from Cor.</div><div class="ds-lead">Cor is an open atlas of <span data-cor="findings">18,056</span> findings from <span data-cor="works">15,649</span> published studies and books, drawn from evolutionary biology, anthropology, neuroscience, physiology, medicine, epidemiology, the social sciences, psychology and psychiatry.</div><div class="ds-lbl">The bar for every finding</div><ol class="ds-ol"><li>It is checked against the study's full text or abstract.</li><li>It says no more than the study does.</li><li>Its grade never goes up to help a page.</li><li>If it fails to replicate, it is marked down, however widely it is cited.</li></ol><ul class="ds-boxes"><li><a href="https://cor.demismatch.com/mechanisms.html"><span class="ds-bt">The <span data-cor="mechanisms">24</span> systems <span aria-hidden="true">&rarr;</span></span><span class="ds-bd">What humans feel, and what each feeling needs.</span></a></li><li><a href="https://cor.demismatch.com/corpus.html"><span class="ds-bt">The studies <span aria-hidden="true">&rarr;</span></span><span class="ds-bd">Search all <span data-cor="works">15,649</span> works by title, author or DOI.</span></a></li><li><a href="https://cor.demismatch.com/about.html#how-built"><span class="ds-bt">How Cor is checked <span aria-hidden="true">&rarr;</span></span><span class="ds-bd">Where each finding comes from and how it is graded.</span></a></li><li><a href="https://cor.demismatch.com/objections.html"><span class="ds-bt">The attacks on Cor <span aria-hidden="true">&rarr;</span></span><span class="ds-bd">The strongest ones, and where Cor stands on each.</span></a></li></ul><a class="ds-open" href="https://cor.demismatch.com/">Open Cor <span aria-hidden="true">&rarr;</span></a></div></details></div></div><!-- /dstrip -->
+  <main class="pg wide">
+      <header class="head">
+        <p class="label pg-k">What follows</p>
+        <h1 class="pg-t">Humans evolved. All of this follows.</h1>
+        <p class="intro">Humans evolved to stay alive and have children, in camps of people they knew. Take that seriously and you end up with these 28 conclusions. Most of them contradict what you were taught. We stand behind every one.</p>
+        <ol class="toc">
+          <li class="g">How you work</li>
+          <li><span class="n">01</span><a href="#ancestors">Everything you think, feel, say and do comes from machinery that kept your ancestors alive and breeding.</a></li>
+          <li><span class="n">02</span><a href="#world">You don't see the world. You see the version that kept your ancestors alive.</a></li>
+          <li><span class="n">03</span><a href="#choice">There is no free chooser. Deciding is one want beating another.</a></li>
+          <li><span class="n">04</span><a href="#feelings">Every feeling is an instruction. In a healthy body, no feeling is ever wrong.</a></li>
+          <li><span class="n">05</span><a href="#happiness">Happiness was never the aim.</a></li>
+          <li><span class="n">06</span><a href="#love">Love is the feeling of your genes' interests.</a></li>
+          <li><span class="n">07</span><a href="#kindness">No act is selfless. Kindness goes to family, to people who pay back, and to an audience.</a></li>
+          <li><span class="n">08</span><a href="#morality">Morality is the group's rulebook.</a></li>
+          <li><span class="n">09</span><a href="#beliefs">Beliefs are team badges. That includes ours.</a></li>
+          <li><span class="n">10</span><a href="#rank">Most of what people do in front of others is a bid for rank or a mate.</a></li>
+          <li><span class="n">11</span><a href="#meaning">Meaning is the feeling of doing what you evolved for.</a></li>
+          <li><span class="n">12</span><a href="#values">Your values are what your brain needs, put into words.</a></li>
+          <li><span class="n">13</span><a href="#self-report">What people say about themselves is not evidence.</a></li>
+          <li class="g">What this world does</li>
+          <li><span class="n">14</span><a href="#farming">Since farming, almost nobody has lived the life the body expects.</a></li>
+          <li><span class="n">15</span><a href="#family">The nuclear family and school are deprivation.</a></li>
+          <li><span class="n">16</span><a href="#independent">The independent adult is an isolated animal.</a></li>
+          <li><span class="n">17</span><a href="#couple">The couple is overloaded.</a></li>
+          <li><span class="n">18</span><a href="#ambition">Ambition among strangers never reaches "enough".</a></li>
+          <li><span class="n">19</span><a href="#strangers">Societies of strangers promote the people a camp would have brought down.</a></li>
+          <li><span class="n">20</span><a href="#economy">The economy runs on unmet needs.</a></li>
+          <li><span class="n">21</span><a href="#free">"They chose it freely" doesn't show that it's good for them.</a></li>
+          <li><span class="n">22</span><a href="#gives">What counts is what a thing gives you. What it's made of makes no difference.</a></li>
+          <li class="g">What it means for psychology</li>
+          <li><span class="n">23</span><a href="#control-group">Psychology has no healthy control group.</a></li>
+          <li><span class="n">24</span><a href="#alarms">The diagnosed are the people whose alarms work best.</a></li>
+          <li><span class="n">25</span><a href="#personality">Your personality is partly a reading of where you live and who is around you.</a></li>
+          <li><span class="n">26</span><a href="#childhood">An ordinary childhood matters less than the life you live now.</a></li>
+          <li><span class="n">27</span><a href="#resilience">Resilience training does harm. It teaches people to live with what should be changed.</a></li>
+          <li><span class="n">28</span><a href="#therapy">Therapy is a rented bond.</a></li>
+        </ol>
+      </header>
+      <div class="pg-read">
+      <p class="grp">How you work</p>
+      <section class="point" id="ancestors">
+        <span class="n">01</span>
+        <h2>Everything you think, feel, say and do comes from machinery that kept your ancestors alive and breeding.</h2>
+        <p>Every one of your ancestors lived long enough to have a child. Whatever helped them do that is what you are made of. You can use it for chess, prayer or punk rock. It was built for staying alive and having children.</p>
+        <ul class="sources"><li class="lead">In Cor</li><li><a href="https://cor.demismatch.com/derivation.html#deriv-P1">Inclusive Fitness</a></li><li><a href="https://cor.demismatch.com/derivation.html#deriv-P2">Domain-Sensitive Interacting Adaptations</a></li></ul>
+      </section>
+      <section class="point" id="world">
+        <span class="n">02</span>
+        <h2>You don't see the world. You see the version that kept your ancestors alive.</h2>
+        <p>A snake jumps out at you and the grass around it doesn't. Sugar tastes sweet and rot smells foul. The sweetness isn't in the sugar and the stink isn't in the meat. Your brain adds them, because adding them kept your ancestors alive.</p>
+        <ul class="sources"><li class="lead">In Cor</li><li><a href="https://cor.demismatch.com/derivation.html#deriv-P1">Inclusive Fitness</a></li><li><a href="https://cor.demismatch.com/derivation.html#deriv-P2">Domain-Sensitive Interacting Adaptations</a></li></ul>
+      </section>
+      <section class="point" id="choice">
+        <span class="n">03</span>
+        <h2>There is no free chooser. Deciding is one want beating another.</h2>
+        <p>You never picked the hunger, the crush or the fear. They arrive already made. When two of them pull in different directions the stronger one wins, and that feels like making up your mind. So look at where the wants come from. Change what surrounds a person, and the wants change with it.</p>
+        <ul class="sources"><li class="lead">In Cor</li><li><a href="https://cor.demismatch.com/derivation.html#deriv-DA14">Cost-benefit</a></li><li><a href="https://cor.demismatch.com/derivation.html#deriv-DC3">Environment as Primary Intervention Layer</a></li></ul>
+      </section>
+      <section class="point" id="feelings">
+        <span class="n">04</span>
+        <h2>Every feeling is an instruction. In a healthy body, no feeling is ever wrong.</h2>
+        <p>Feeling good means: this kept your kind alive, do it again. Feeling bad means: something has to change. An alarm that goes off for nothing is doing its job too. A false alarm costs a minute, and one missed bear costs everything.</p>
+        <ul class="sources"><li class="lead">In Cor</li><li><a href="https://cor.demismatch.com/derivation.html#deriv-DA1">Defensive Signals Under Mismatch</a></li><li><a href="https://cor.demismatch.com/derivation.html#deriv-DA5">The smoke detector principle</a></li><li><a href="https://cor.demismatch.com/derivation.html#deriv-DA11">Stake-Scaled Signals</a></li></ul>
+      </section>
+      <section class="point" id="happiness">
+        <span class="n">05</span>
+        <h2>Happiness was never the aim.</h2>
+        <p>Evolution uses pain as freely as pleasure. Joy comes when something goes well, and then it leaves, so that you get up again tomorrow. In a life that fits, bad feelings come and go the same way. If you aren't happy all the time, nothing is wrong with you.</p>
+        <ul class="sources"><li class="lead">In Cor</li><li><a href="https://cor.demismatch.com/derivation.html#deriv-P1">Inclusive Fitness</a></li><li><a href="https://cor.demismatch.com/derivation.html#deriv-DA1">Defensive Signals Under Mismatch</a></li></ul>
+      </section>
+      <section class="point" id="love">
+        <span class="n">06</span>
+        <h2>Love is the feeling of your genes' interests.</h2>
+        <p>You love your child because your genes are in it. You love your partner because children needed both of you, and your friends because they kept you alive when you couldn't do it yourself. Knowing that takes nothing away. Love is this strong because that much hung on it.</p>
+        <ul class="sources"><li class="lead">In Cor</li><li><a href="https://cor.demismatch.com/derivation.html#deriv-P1">Inclusive Fitness</a></li><li><a href="https://cor.demismatch.com/mechanism.html#M3">Social Bonding</a></li><li><a href="https://cor.demismatch.com/mechanism.html#M9">Caregiving</a></li><li><a href="https://cor.demismatch.com/mechanism.html#M14">Reproductive Motivation</a></li></ul>
+      </section>
+      <section class="point" id="kindness">
+        <span class="n">07</span>
+        <h2>No act is selfless. Kindness goes to family, to people who pay back, and to an audience.</h2>
+        <p>The warm feeling of helping somebody is real, and it is there because helping paid. It kept your children alive, it brought help back on the day you were the one lying sick, and it showed everybody watching that you were worth keeping. Kindness is built into humans because it works.</p>
+        <ul class="sources"><li class="lead">In Cor</li><li><a href="https://cor.demismatch.com/derivation.html#deriv-P1">Inclusive Fitness</a></li><li><a href="https://cor.demismatch.com/mechanism.html#M11">Reciprocity and cooperation</a></li></ul>
+      </section>
+      <section class="point" id="morality">
+        <span class="n">08</span>
+        <h2>Morality is the group's rulebook.</h2>
+        <p>It feels like truth because the people who felt it that way stayed in the group. A camp needed people who shared their meat and kept their word, and whoever didn't was shamed, left behind or killed. The rules differ from group to group. The feeling that ours are the right ones is the same everywhere.</p>
+        <ul class="sources"><li class="lead">In Cor</li><li><a href="https://cor.demismatch.com/mechanism.html#M11">Reciprocity and cooperation</a></li><li><a href="https://cor.demismatch.com/mechanism.html#M5">Status Monitoring</a></li></ul>
+      </section>
+      <section class="point" id="beliefs">
+        <span class="n">09</span>
+        <h2>Beliefs are team badges. That includes ours.</h2>
+        <p>Being thrown out of the group could kill you, so agreeing with your people kept you alive. What somebody believes about politics, religion or science shows whose side they are on, and that is why facts so rarely change a mind. This project is no exception. That is why <a href="https://cor.demismatch.com/programme.html#falsification">what would prove us wrong</a> is written down.</p>
+        <ul class="sources"><li class="lead">In Cor</li><li><a href="https://cor.demismatch.com/mechanism.html#M11">Reciprocity and cooperation</a></li><li><a href="https://cor.demismatch.com/mechanism.html#M3">Social Bonding</a></li></ul>
+      </section>
+      <section class="point" id="rank">
+        <span class="n">10</span>
+        <h2>Most of what people do in front of others is a bid for rank or a mate.</h2>
+        <p>Jokes, art, charity, careers, clothes and science too. Rank brought food and protection, a mate brought children, and a place among your people brought both. It all comes down to staying alive and having children.</p>
+        <ul class="sources"><li class="lead">In Cor</li><li><a href="https://cor.demismatch.com/derivation.html#deriv-P1">Inclusive Fitness</a></li><li><a href="https://cor.demismatch.com/mechanism.html#M5">Status Monitoring</a></li><li><a href="https://cor.demismatch.com/mechanism.html#M18">Mate Competition / Mate Guarding</a></li></ul>
+      </section>
+      <section class="point" id="meaning">
+        <span class="n">11</span>
+        <h2>Meaning is the feeling of doing what you evolved for.</h2>
+        <p>Staying alive, raising children, mattering to your people. Somebody who does that every day rarely has to ask what the point is. Take it away, and no book, retreat or mission statement brings it back.</p>
+        <ul class="sources"><li class="lead">In Cor</li><li><a href="https://cor.demismatch.com/derivation.html#deriv-P1">Inclusive Fitness</a></li><li><a href="https://cor.demismatch.com/mechanism.html#M16">Valued Contribution</a></li><li><a href="https://cor.demismatch.com/mechanism.html#M9">Caregiving</a></li></ul>
+      </section>
+      <section class="point" id="values">
+        <span class="n">12</span>
+        <h2>Your values are what your brain needs, put into words.</h2>
+        <p>Somebody who values loyalty needs people who won't leave. Somebody who values freedom needs a say over their own days. Ask what a value would have brought a human in a camp, and you have the need behind it.</p>
+        <ul class="sources"><li class="lead">In Cor</li><li><a href="https://cor.demismatch.com/derivation.html#deriv-P1">Inclusive Fitness</a></li><li><a href="https://cor.demismatch.com/derivation.html#deriv-P2">Domain-Sensitive Interacting Adaptations</a></li></ul>
+      </section>
+      <section class="point" id="self-report">
+        <span class="n">13</span>
+        <h2>What people say about themselves is not evidence.</h2>
+        <p>People can tell you that they feel bad. Why they feel bad has to be worked out, and the one who feels it has no view of the machinery. A survey that asks people what makes them happy collects their guesses. Evolution says what the feeling is for, and that is where the answer comes from.</p>
+        <ul class="sources"><li class="lead">In Cor</li><li><a href="https://cor.demismatch.com/derivation.html#deriv-DA1">Defensive Signals Under Mismatch</a></li><li><a href="https://cor.demismatch.com/derivation.html#deriv-P1">Inclusive Fitness</a></li></ul>
+      </section>
+      <p class="grp">What this world does</p>
+      <section class="point" id="farming">
+        <span class="n">14</span>
+        <h2>Since farming, almost nobody has lived the life the body expects.</h2>
+        <p>That was 12,000 years ago. Recorded history is humans living wrong and calling it normal. The body and the brain still expect a camp of people who know you, work you can see the result of, and a day spent outside.</p>
+        <ul class="sources"><li class="lead">In Cor</li><li><a href="https://cor.demismatch.com/derivation.html#deriv-P3">Systematic Mismatch</a></li></ul>
+      </section>
+      <section class="point" id="family">
+        <span class="n">15</span>
+        <h2>The nuclear family and school are deprivation.</h2>
+        <p>Raising a child took a camp, and now it is two tired adults or one. Children learned by playing and by following older children around, and now they sit at desks with thirty others born in the same year. Parents and children both pay for it, and both are told that it is normal.</p>
+        <ul class="sources"><li class="lead">In Cor</li><li><a href="https://cor.demismatch.com/mechanism.html#M9">Caregiving</a></li><li><a href="https://cor.demismatch.com/mechanism.html#M4">Play</a></li><li><a href="https://cor.demismatch.com/derivation.html#deriv-P3">Systematic Mismatch</a></li></ul>
+      </section>
+      <section class="point" id="independent">
+        <span class="n">16</span>
+        <h2>The independent adult is an isolated animal.</h2>
+        <p>Your own front door, your own bed, your own money, nobody you have to ask. We call that growing up. In a camp, somebody who ate alone and slept alone was in danger, and your brain still reads it that way.</p>
+        <ul class="sources"><li class="lead">In Cor</li><li><a href="https://cor.demismatch.com/mechanism.html#M3">Social Bonding</a></li><li><a href="https://cor.demismatch.com/derivation.html#deriv-P3">Systematic Mismatch</a></li></ul>
+      </section>
+      <section class="point" id="couple">
+        <span class="n">17</span>
+        <h2>The couple is overloaded.</h2>
+        <p>One person now has to be lover, best friend, co-parent, nurse and company every evening for fifty years. A whole camp used to do that. Most couples who break down under it think they picked the wrong person.</p>
+        <ul class="sources"><li class="lead">In Cor</li><li><a href="https://cor.demismatch.com/mechanism.html#M14">Reproductive Motivation</a></li><li><a href="https://cor.demismatch.com/mechanism.html#M9">Caregiving</a></li><li><a href="https://cor.demismatch.com/mechanism.html#M3">Social Bonding</a></li></ul>
+      </section>
+      <section class="point" id="ambition">
+        <span class="n">18</span>
+        <h2>Ambition among strangers never reaches "enough".</h2>
+        <p>The pull to rise was built for a few dozen people who all knew what you were good for. There it could be settled. Among millions of strangers somebody is always ahead, so the alarm never goes off duty. That goes for founders, for scientists and for the people who made this site.</p>
+        <ul class="sources"><li class="lead">In Cor</li><li><a href="https://cor.demismatch.com/mechanism.html#M5">Status Monitoring</a></li><li><a href="https://cor.demismatch.com/derivation.html#deriv-P3">Systematic Mismatch</a></li></ul>
+      </section>
+      <section class="point" id="strangers">
+        <span class="n">19</span>
+        <h2>Societies of strangers promote the people a camp would have brought down.</h2>
+        <p>In a camp, a man who tried to lord it over the rest was mocked, ignored, left behind and, when nothing else worked, killed. Everybody knew what he was like. Strangers can't know, so elections, companies and fame carry the same man to the top.</p>
+        <ul class="sources"><li class="lead">In Cor</li><li><a href="https://cor.demismatch.com/mechanism.html#M5">Status Monitoring</a></li><li><a href="https://cor.demismatch.com/mechanism.html#M11">Reciprocity and cooperation</a></li><li><a href="https://cor.demismatch.com/derivation.html#deriv-P3">Systematic Mismatch</a></li></ul>
+      </section>
+      <section class="point" id="economy">
+        <span class="n">20</span>
+        <h2>The economy runs on unmet needs.</h2>
+        <p>A satisfied human is a terrible customer. People who have company, respect and something to do in the evening don't need the feed, the takeaway, the confidence course or the dating app. Much of what is for sale only sells for as long as the need stays open.</p>
+        <ul class="sources"><li class="lead">In Cor</li><li><a href="https://cor.demismatch.com/derivation.html#deriv-DC2">Market Proxy Exploitation</a></li><li><a href="https://cor.demismatch.com/derivation.html#deriv-DA4">Proxy Hijacking via Open Loops</a></li></ul>
+      </section>
+      <section class="point" id="free">
+        <span class="n">21</span>
+        <h2>"They chose it freely" doesn't show that it's good for them.</h2>
+        <p>Something fake sets off the same want as the real thing, often harder. People choose porn, gambling and junk food every day, freely, and end up with less of what they were after. A want tells you what a brain is looking for. Whether this is it has to be checked.</p>
+        <ul class="sources"><li class="lead">In Cor</li><li><a href="https://cor.demismatch.com/derivation.html#deriv-DA4">Proxy Hijacking via Open Loops</a></li><li><a href="https://cor.demismatch.com/derivation.html#deriv-DC2">Market Proxy Exploitation</a></li></ul>
+      </section>
+      <section class="point" id="gives">
+        <span class="n">22</span>
+        <h2>What counts is what a thing gives you. What it's made of makes no difference.</h2>
+        <p>A call with your sister on the other side of the world counts, because she knows you and would come. A machine that says kind things can't come, needs nothing from you and loses nothing when you die. It isn't the technology that makes something fake. It's what you end up with.</p>
+        <ul class="sources"><li class="lead">In Cor</li><li><a href="https://cor.demismatch.com/derivation.html#deriv-DA4">Proxy Hijacking via Open Loops</a></li><li><a href="https://cor.demismatch.com/mechanism.html#M3">Social Bonding</a></li></ul>
+      </section>
+      <p class="grp">What it means for psychology</p>
+      <section class="point" id="control-group">
+        <span class="n">23</span>
+        <h2>Psychology has no healthy control group.</h2>
+        <p>The "normal" people in every study live in this world too: among strangers, indoors, under worries that never end. So a study of patients compares people who are badly mismatched with people who are mismatched. Normal sleep, normal anxiety and normal happiness were all measured in the zoo.</p>
+        <ul class="sources"><li class="lead">In Cor</li><li><a href="https://cor.demismatch.com/derivation.html#deriv-P3">Systematic Mismatch</a></li></ul>
+      </section>
+      <section class="point" id="alarms">
+        <span class="n">24</span>
+        <h2>The diagnosed are the people whose alarms work best.</h2>
+        <p>An alarm that goes off in a world that isn't built for humans is working. Where no fault in the body is the cause, a diagnosis of depression, anxiety or ADHD names somebody who picks up what is wrong sooner, or harder, or who has more wrong around them to pick up. A camp needed people like that.</p>
+        <ul class="sources"><li class="lead">In Cor</li><li><a href="https://cor.demismatch.com/derivation.html#deriv-DA1">Defensive Signals Under Mismatch</a></li><li><a href="https://cor.demismatch.com/derivation.html#deriv-DA10">Heritable Parameter Variation</a></li></ul>
+      </section>
+      <section class="point" id="personality">
+        <span class="n">25</span>
+        <h2>Your personality is partly a reading of where you live and who is around you.</h2>
+        <p>How sensitive you are is largely inherited. What comes out of it depends on the place. The same person is shy in an office full of strangers and loud at a table of old friends, and a test taken in the office calls them an introvert.</p>
+        <ul class="sources"><li class="lead">In Cor</li><li><a href="https://cor.demismatch.com/derivation.html#deriv-DA10">Heritable Parameter Variation</a></li><li><a href="https://cor.demismatch.com/derivation.html#deriv-P3">Systematic Mismatch</a></li></ul>
+      </section>
+      <section class="point" id="childhood">
+        <span class="n">26</span>
+        <h2>An ordinary childhood matters less than the life you live now.</h2>
+        <p>Extreme neglect leaves marks. The ordinary mistakes of ordinary parents explain far less about how you feel than who you eat with, how you sleep and who needs you this week. That is good news, because this week can be changed.</p>
+        <ul class="sources"><li class="lead">In Cor</li><li><a href="https://cor.demismatch.com/derivation.html#deriv-DA10">Heritable Parameter Variation</a></li><li><a href="https://cor.demismatch.com/derivation.html#deriv-DC3">Environment as Primary Intervention Layer</a></li></ul>
+      </section>
+      <section class="point" id="resilience">
+        <span class="n">27</span>
+        <h2>Resilience training does harm. It teaches people to live with what should be changed.</h2>
+        <p>A bad feeling that stays is pointing at something in a life. Teach somebody to breathe through it, reframe it or sit with it, and what it pointed at is still there. Only the push to change it is gone. It suits the employer who pays for the course.</p>
+        <ul class="sources"><li class="lead">In Cor</li><li><a href="https://cor.demismatch.com/derivation.html#deriv-DA1">Defensive Signals Under Mismatch</a></li><li><a href="https://cor.demismatch.com/derivation.html#deriv-DC3">Environment as Primary Intervention Layer</a></li></ul>
+      </section>
+      <section class="point" id="therapy">
+        <span class="n">28</span>
+        <h2>Therapy is a rented bond.</h2>
+        <p>Somebody listens to you every week, and your brain starts to bond with them. They don't need you, they aren't there when you're ill, and it ends when the payments do. It can go on for years while the real thing stays missing. <a href="/decodes/therapy/">What therapy really is</a></p>
+        <ul class="sources"><li class="lead">In Cor</li><li><a href="https://cor.demismatch.com/mechanism.html#M3">Social Bonding</a></li><li><a href="https://cor.demismatch.com/mechanism.html#M11">Reciprocity and cooperation</a></li></ul>
+      </section>
+      <!-- next:begin --><section class="nx-w" aria-label="Read this next"><style>.nx-w{box-sizing:border-box;width:100%;max-width:1240px;margin:56px auto 0}.nx-w.nx-in{padding:0 clamp(16px,3.2vw,46px)}.nx-w.nx-in{margin-bottom:40px}.nx-w a.nx{display:block;box-sizing:border-box;background:#3b1418;color:#f2e7d0;border-radius:8px;padding:26px 30px 28px;text-decoration:none!important}.nx-w a.nx *{text-decoration:none!important}.nx-w a.nx:hover{background:#4a1c21;color:#f2e7d0}.nx-w a.nx:focus-visible{outline:2px solid #c4962c;outline-offset:3px}.nx-w .nx-k{display:block;font:600 11px/1.4 "JetBrains Mono",ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:#d9ab45}.nx-w .nx-t{display:block;margin:8px 0 10px;font:500 clamp(30px,4vw,46px)/1.1 Spectral,Georgia,serif;color:#f2e7d0;text-wrap:balance}.nx-w .nx-s{display:block;max-width:640px;font:400 19px/1.5 Spectral,Georgia,serif;color:#f2e7d0}.nx-w .nx-m{display:flex;flex-wrap:wrap;gap:8px 26px;margin:16px 0 0;font:400 16px/1.4 Spectral,Georgia,serif}.nx-w .nx-m a{color:#2d6b6b;text-decoration:underline;text-underline-offset:3px}@media(max-width:700px){.nx-w{margin-top:44px}.nx-w a.nx{padding:22px 20px 24px}.nx-w .nx-s{font-size:18px}}</style><a class="nx" href="https://demismatch.com/change/"><span class="nx-k">Read this next</span><span class="nx-t">What those in power must change</span><span class="nx-s">Eight changes in law, in public money and in how institutions are run.</span></a></section><!-- next:end -->
+      <ul class="next">
+        <li><a href="/premises/">The premises, and the evidence for each</a>: what these conclusions rest on.</li>
+        <li><a href="/findings/">Key findings</a>: what Demismatch found, in short.</li>
+        <li><a href="/so-now-what/">What to do</a>: steps from where you are.</li>
+      </ul>
+      </div>
+  </main>
+<footer class="ft"><p><a href="/">Back to Demismatch</a></p><nav class="ft-nav" aria-label="Demismatch pages"><a href="https://demismatch.com/mismatch/">Mismatch</a><a href="https://demismatch.com/decodes/">Decodes</a><a href="https://demismatch.com/so-now-what/">What to do</a><a href="https://demismatch.com/findings/">Findings</a><a href="https://cor.demismatch.com/">Cor</a><a href="https://demismatch.com/for-ai/">For AI</a><a href="https://demismatch.com/change/">What must change</a><a href="https://demismatch.com/faq.html">FAQ</a><a href="https://demismatch.com/about.html">About</a></nav><p class="ft-dt"><a href="https://demismatch.com/decode-talk/">Decode Talk</a></p></footer>
+</body>
+</html>

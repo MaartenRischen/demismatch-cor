@@ -81,6 +81,7 @@ def parts():
         for n, b in re.findall(r'<h2 class="fg-h">(.*?)</h2>(.*?)</section>', f8, re.S)], 4, 'the forces')
     out['forces-open'] = need(ps(f8, 'lead'), 1, 'the forces, the opening')[0].split(' This page ')[0]
     out['findings'] = need([(int(n), text(a)) for n, a in re.findall(r'<a href="#p(\d+)">(.*?)</a>', cut(kf, r'<ol class="toc">(.*?)</ol>', 'the list of findings'), re.S)], 10, 'the findings')
+    out['follows'] = need([(text(h), text(b)) for h, b in re.findall(r'<section class="point" id="[a-z-]+">.*?<h2>(.*?)</h2>\s*<p>(.*?)</p>', page('conclusions/index.html'), re.S)], 20, 'What follows')
     out['see'] = need([(text(a), ps(b)[0]) for a, b in re.findall(r'<li class="tc">.*?<h3>(.*?)</h3>(.*?)</li>', do, re.S)], 5, 'What to do, see it differently')
     out['talk'] = text(cut(home, r'<b>Decode Talk</b><i>(.*?)</i>', 'Home, the card of Decode Talk'))
     # each rule whole: the sentence, its reason, and the note with its conditions (coming off drugs, sleeping beside a baby)
@@ -103,6 +104,7 @@ def intro():
     for n, p, cards in d['forces']:
         t += ['**%s.**%s' % (n, ' ' + p if p else ''), ''] + ['- [%s](%sforces/%s): %s' % (a, DM, u, b) for a, b, u in cards] + ['']
     t += ['### Key findings (%sfindings/)' % DM, ''] + ['%d. [%s](%sfindings/#p%d)' % (n, a, DM, n) for n, a in d['findings']] + ['']
+    t += ['### Humans evolved. All of this follows. (%sconclusions/)' % DM, ''] + ['- **%s** %s' % x for x in d['follows']] + ['']
     t += ['### %s (%sfuture/)' % (d['augment'][0], DM), ''] + [x for p in d['augment'][1] for x in (p, '')]
     t += ['### What to do (%sso-now-what/)' % DM, '', 'General suggestions, not medical advice.', '']
     t += ['- **%s.** %s' % (a.rstrip('.'), b) for a, b in d['see']] + ['- **%s** %s' % (a, ' '.join(b)) for a, b in d['do']] + ['']
