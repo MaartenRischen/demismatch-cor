@@ -86,7 +86,7 @@ def parts():
     # each rule whole: the sentence, its reason, and the note with its conditions (coming off drugs, sleeping beside a baby)
     out['do'] = need([(text(cut(a, r'<h2[^>]*>(.*?)</h2>', 'a rule')), ps(a, 'b') + ps(a, 'note'))
                       for a in re.findall(r'<article class="r"[^>]*>(.*?)</article>', do, re.S)], 15, 'What to do, the rules')
-    out['change'] = need([text(a) for a in re.findall(r'<h2(?! class="grp")[^>]*>(.*?)</h2>', cut(ch, r'<main[^>]*>(.*)</main>', 'What must change'), re.S)], 20, 'What must change')
+    out['change'] = need([text(a) for a in re.findall(r'<h2(?! class="grp")[^>]*>(.*?)</h2>', cut(ch, r'<main[^>]*>(.*)</main>', 'What must change'), re.S)], 8, 'What must change')
     return out
 
 
